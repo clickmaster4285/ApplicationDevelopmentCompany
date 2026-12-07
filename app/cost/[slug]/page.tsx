@@ -2,14 +2,14 @@
 import costData from "@/content/cost";
 import { Metadata } from "next";
 import { canonicalUrl } from "@/lib/site";
-import { limitSeoText } from "@/lib/seo";
+import { limitSeoText, limitSeoTitle, seoTopic, DEFAULT_OG_IMAGE } from "@/lib/seo";
 import {
   FAQSection,
   CTASection,
-  StructuredData,
   FAQSchema,
   MainContent,
 } from "@/components/shared/IndustryServicePage";
+import { PageJsonLd } from "@/components/shared/PageJsonLd";
 import { extractFAQs } from "@/components/shared/IndustryServicePageUtils";
 import { HeroHeader } from "@/components/shared/HeroHeader";
 import { RelatedPages } from "@/components/shared/RelatedPages";
@@ -46,18 +46,19 @@ export async function generateMetadata({
   }
 
   return withEditedSeo(cmsPath, {
-    title: limitSeoText(pageData.meta.title, 60),
-    description: limitSeoText(pageData.meta.description, 160),
+    title: limitSeoTitle(pageData.meta.title),
+    description: limitSeoText(pageData.meta.description, 155),
     openGraph: {
-      title: limitSeoText(pageData.meta.title, 60),
-      description: limitSeoText(pageData.meta.description, 160),
+      images: [DEFAULT_OG_IMAGE],
+      title: limitSeoTitle(pageData.meta.title),
+      description: limitSeoText(pageData.meta.description, 155),
       url: canonicalUrl(pageData.url),
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
-      title: limitSeoText(pageData.meta.title, 60),
-      description: limitSeoText(pageData.meta.description, 160),
+      title: limitSeoTitle(pageData.meta.title),
+      description: limitSeoText(pageData.meta.description, 155),
     },
     alternates: {
       canonical: canonicalUrl(pageData.url),
@@ -91,8 +92,8 @@ export default async function CostPage({
       <MainContent pageData={pageData} />
       <FAQSection pageData={pageData} />
       <CTASection pageData={pageData} />
-      <RelatedPages url={pageData.url} />
-      <StructuredData pageData={pageData} />
+      <RelatedPages url={pageData.url} topic={seoTopic(pageData.meta.title)} />
+      <PageJsonLd pageData={pageData} />
       <FAQSchema faqs={faqs} />
     </div>
   );

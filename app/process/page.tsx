@@ -4,10 +4,12 @@ import { ArrowUpRight } from "lucide-react";
 import { canonicalUrl } from "@/lib/site";
 import { PROCESS_STEPS } from "@/lib/process-steps";
 import { withEditedSeo } from "@/lib/cms/metadata";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
+import { BreadcrumbJsonLd } from "@/components/shared/PageJsonLd";
 
 const title = "Our Application Development Process | ClickMasters";
 const description =
-  "How ClickMasters delivers applications: discovery, UI/UX design, development, QA, deployment, and long-term maintenance — the same process for every client.";
+  "How ClickMasters delivers applications: discovery, UI/UX design, development, QA, deployment and long-term maintenance — the same process for every client.";
 
 const baseMetadata: Metadata = {
   title,
@@ -16,6 +18,7 @@ const baseMetadata: Metadata = {
     canonical: canonicalUrl("/process"),
   },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title,
     description,
     url: canonicalUrl("/process"),
@@ -83,6 +86,7 @@ export default function ProcessPage() {
 
   return (
     <main className="min-h-screen bg-[#050505] px-6 pb-24 pt-32 text-white">
+      <BreadcrumbJsonLd path="/process" name="Process" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}

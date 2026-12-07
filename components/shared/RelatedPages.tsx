@@ -6,7 +6,7 @@ import { getRelatedGroups } from "@/lib/related-pages";
  * Server-rendered "Explore related pages" block. Links are computed at build
  * time from the content collections, so no content data ships to the client.
  */
-export function RelatedPages({ url }: { url: string }) {
+export function RelatedPages({ url, topic }: { url: string; topic?: string }) {
   const groups = getRelatedGroups(url);
   if (groups.length === 0) return null;
 
@@ -21,7 +21,7 @@ export function RelatedPages({ url }: { url: string }) {
             id="related-pages-heading"
             className="text-chrome text-xl md:text-2xl lg:text-3xl font-medium tracking-tight"
           >
-            Explore Related Pages
+            {topic ? `Related to ${topic}` : "Explore Related Pages"}
           </h2>
           <div className="h-px flex-1 bg-gradient-to-r from-white/10 to-transparent max-w-md" />
         </div>

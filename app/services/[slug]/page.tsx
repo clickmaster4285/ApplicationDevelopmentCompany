@@ -6,15 +6,20 @@ import {
 } from "../../../content/services";
 import { Metadata } from "next";
 import { canonicalUrl } from "@/lib/site";
-import { limitSeoText } from "@/lib/seo";
+import { limitSeoText, limitSeoTitle, seoTopic, DEFAULT_OG_IMAGE } from "@/lib/seo";
 import {
   FAQSection,
   CTASection,
   RelatedServices,
-  StructuredData,
+  type RelatedServiceCard,
   FAQSchema,
   MainContent,
 } from "@/components/shared/IndustryServicePage";
+import {
+  BreadcrumbJsonLd,
+  PageJsonLd,
+  pageBreadcrumbs,
+} from "@/components/shared/PageJsonLd";
 import { extractFAQs } from "@/components/shared/IndustryServicePageUtils";
 import { HeroHeader } from "@/components/shared/HeroHeader";
 import { RelatedPages } from "@/components/shared/RelatedPages";
@@ -26,6 +31,15 @@ import ARVRDevelopment from "@/components/landingPage/ARVRDevelopment";
 import BlockchainDevelopment from "@/components/landingPage/BlockchainDevelopment";
 import { cmsMetadataOr, renderCmsPageOrNotFound } from "@/components/cms/CmsRoute";
 import { withEditedSeo } from "@/lib/cms/metadata";
+
+// Server-side trim (IndustryServicePage is a client module, so this can't live there).
+function toRelatedServiceCard(page: RelatedServiceCard): RelatedServiceCard {
+  return {
+    url: page.url,
+    meta: { title: page.meta.title, description: page.meta.description },
+    metadata: { primaryKeyword: page.metadata.primaryKeyword },
+  };
+}
 
 export async function generateStaticParams() {
   return servicesData.pages.map((page) => ({
@@ -50,18 +64,19 @@ export async function generateMetadata({
   }
 
   return withEditedSeo(cmsPath, {
-    title: limitSeoText(pageData.meta.title, 60),
-    description: limitSeoText(pageData.meta.description, 160),
+    title: limitSeoTitle(pageData.meta.title),
+    description: limitSeoText(pageData.meta.description, 155),
     openGraph: {
-      title: limitSeoText(pageData.meta.title, 60),
-      description: limitSeoText(pageData.meta.description, 160),
+      images: [DEFAULT_OG_IMAGE],
+      title: limitSeoTitle(pageData.meta.title),
+      description: limitSeoText(pageData.meta.description, 155),
       url: canonicalUrl(pageData.url),
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
-      title: limitSeoText(pageData.meta.title, 60),
-      description: limitSeoText(pageData.meta.description, 160),
+      title: limitSeoTitle(pageData.meta.title),
+      description: limitSeoText(pageData.meta.description, 155),
     },
     alternates: {
       canonical: canonicalUrl(pageData.url),
@@ -93,29 +108,61 @@ export default async function ServicePage({
     : null;
 
   const faqs = extractFAQs(pageData);
+  // Custom landing pages below carry their own Service schema; add only the trail.
+  const breadcrumbs = <BreadcrumbJsonLd crumbs={pageBreadcrumbs(pageData).slice(1)} />;
 
   if (slug === "custom-application-development") {
-    return <CustomApplicationDevelopment />;
+    return (
+      <>
+        {breadcrumbs}
+        <CustomApplicationDevelopment />
+      </>
+    );
   }
 
   if (slug === "desktop-application-development") {
-    return <DesktopApplicationDevelopment />;
+    return (
+      <>
+        {breadcrumbs}
+        <DesktopApplicationDevelopment />
+      </>
+    );
   }
 
   if (slug === "iot-development") {
-    return <IoTDevelopment />;
+    return (
+      <>
+        {breadcrumbs}
+        <IoTDevelopment />
+      </>
+    );
   }
 
   if (slug === "embedded-software-development") {
-    return <EmbeddedSoftwareDevelopment />;
+    return (
+      <>
+        {breadcrumbs}
+        <EmbeddedSoftwareDevelopment />
+      </>
+    );
   }
 
   if (slug === "ar-vr-development") {
-    return <ARVRDevelopment />;
+    return (
+      <>
+        {breadcrumbs}
+        <ARVRDevelopment />
+      </>
+    );
   }
 
   if (slug === "blockchain-development") {
-    return <BlockchainDevelopment />;
+    return (
+      <>
+        {breadcrumbs}
+        <BlockchainDevelopment />
+      </>
+    );
   }
 
   return (
@@ -128,12 +175,14 @@ export default async function ServicePage({
       <MainContent pageData={pageData} />
       <FAQSection pageData={pageData} />
       <CTASection pageData={pageData} />
+      {/* Pass only what the cards show; full sibling pages (with their
+          article text) would be serialized into this page's HTML. */}
       <RelatedServices
-        siblingServices={siblingServices}
-        parentService={parentService}
+        siblingServices={siblingServices.map(toRelatedServiceCard)}
+        parentService={parentService && toRelatedServiceCard(parentService)}
       />
-      <RelatedPages url={pageData.url} />
-      <StructuredData pageData={pageData} />
+      <RelatedPages url={pageData.url} topic={seoTopic(pageData.meta.title)} />
+      <PageJsonLd pageData={pageData} />
       <FAQSchema faqs={faqs} />
     </div>
   );

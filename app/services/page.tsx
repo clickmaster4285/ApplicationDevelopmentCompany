@@ -2,6 +2,8 @@ import { Metadata } from "next";
 import AppServices from "@/components/landingPage/AppServices";
 import { canonicalUrl } from "@/lib/site";
 import { withEditedSeo } from "@/lib/cms/metadata";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
+import { BreadcrumbJsonLd } from "@/components/shared/PageJsonLd";
 
 const SITE = "https://clickmastersapplicationdevelopment.com";
 
@@ -144,6 +146,7 @@ const baseMetadata: Metadata = {
     canonical: canonicalUrl("/services"),
   },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "Application Development Services USA | clickmasters",
     description:
       "clickmasters provides application development services for web, mobile, AI, cloud and enterprise apps, from strategy and design to development and support.",
@@ -165,6 +168,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function ServicesPage() {
   return (
     <>
+      <BreadcrumbJsonLd crumbs={[{ name: "Services", path: "/services" }]} />
       <AppServices />
       <script
         type="application/ld+json"

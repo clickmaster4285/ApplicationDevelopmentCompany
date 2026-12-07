@@ -61,15 +61,15 @@ export function WhyUs() {
               <div className="text-[10px] uppercase tracking-[0.4em] text-white/40 mb-5">
                 — WHY CHOOSE US AS YOUR APP DEVELOPMENT AGENCY
               </div>
-              <ScopedHeading className="text-chrome text-5xl md:text-7xl font-medium leading-[1.02] tracking-[-0.03em] max-w-2xl">
+              <ScopedHeading className="text-chrome text-4xl sm:text-5xl md:text-7xl font-medium leading-[1.02] tracking-[-0.03em] max-w-2xl">
                 Why Choose
                 <br />
                 <span className="text-zinc-300"> ClickMasters?</span>
               </ScopedHeading>
             </div>
             <p className="max-w-md text-white/55 leading-relaxed">
-              Choosing the right app development agency is about more than
-              finding a team that can write code. You need a development partner
+              Choosing the right custom application development company is
+              about more than finding a team that can write code. You need a development partner
               that understands your goals, communicates clearly, and builds with
               the future in mind.
             </p>

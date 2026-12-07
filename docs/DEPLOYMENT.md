@@ -100,3 +100,90 @@ node scripts/verify-deploy.mjs https://clickmastersapplicationdevelopment.com --
 This checks every page and every referenced JS/CSS asset for HTTP 200 and the
 right content type. With `--markdown` it also checks for raw Markdown in the
 rendered text.
+
+## TLS: apex and www (one-time server fix)
+
+**Problem (verified 7 Dec 2026).** `www.clickmastersapplicationdevelopment.com` is a
+CNAME to the apex (same server, 209.145.61.86). nginx serves the Let's Encrypt
+certificate `CN=clickmastersapplicationdevelopment.com`, whose only SAN is the
+apex, for both names. Browsers reject `https://www…` before any redirect can run.
+`http://www…` also redirects to `https://www…`, straight into the broken
+certificate.
+
+DNS is already correct. No DNS change is needed.
+
+### Fix (on the server, as root)
+
+```bash
+# 1. See which certificate nginx uses and what it covers.
+sudo certbot certificates
+sudo grep -rn "server_name\|ssl_certificate" /etc/nginx/sites-enabled/
+
+# 2. Re-issue the existing certificate so it covers both names.
+#    --cert-name keeps the same file paths, so nginx needs no path change.
+sudo certbot certonly --nginx \
+  --cert-name clickmastersapplicationdevelopment.com \
+  -d clickmastersapplicationdevelopment.com \
+  -d www.clickmastersapplicationdevelopment.com
+```
+
+Then make sure nginx answers on both names and sends **every** www request, over
+http or https, to the https apex in a single hop:
+
+```nginx
+# http: both names -> https apex (one hop)
+server {
+    listen 80;
+    listen [::]:80;
+    server_name clickmastersapplicationdevelopment.com www.clickmastersapplicationdevelopment.com;
+    location /.well-known/acme-challenge/ { root /var/www/html; }
+    location / { return 301 https://clickmastersapplicationdevelopment.com$request_uri; }
+}
+
+# https www -> https apex
+server {
+    # nginx 1.24 (current server): http2 goes on the listen line.
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name www.clickmastersapplicationdevelopment.com;
+    ssl_certificate     /etc/letsencrypt/live/clickmastersapplicationdevelopment.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/clickmastersapplicationdevelopment.com/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+    return 301 https://clickmastersapplicationdevelopment.com$request_uri;
+}
+
+# The existing apex https server block (proxy to Next.js) stays as it is.
+```
+
+Keep the `acme-challenge` location, or whatever the current port-80 block uses,
+so renewals keep working. Then:
+
+```bash
+sudo nginx -t && sudo systemctl reload nginx
+sudo certbot renew --dry-run          # renewal must cover both names
+```
+
+`next.config.ts` still has a host-based www → apex redirect as a fallback.
+That redirect is harmless once nginx handles www.
+
+### Verify (from any machine)
+
+```bash
+# Both names must list both SANs and verify against the hostname.
+for h in clickmastersapplicationdevelopment.com www.clickmastersapplicationdevelopment.com; do
+  echo | openssl s_client -connect $h:443 -servername $h -verify_hostname $h 2>/dev/null \
+    | grep -E "Verify return code|subject="
+  echo | openssl s_client -connect $h:443 -servername $h 2>/dev/null \
+    | openssl x509 -noout -ext subjectAltName
+done
+
+# Each must be a single 301 to https://clickmastersapplicationdevelopment.com/about
+curl -sI http://www.clickmastersapplicationdevelopment.com/about  | grep -iE "^HTTP|^location"
+curl -sI https://www.clickmastersapplicationdevelopment.com/about | grep -iE "^HTTP|^location"
+curl -sI http://clickmastersapplicationdevelopment.com/about      | grep -iE "^HTTP|^location"
+curl -sI https://clickmastersapplicationdevelopment.com/about     | grep -iE "^HTTP|strict-transport"
+```
+
+HSTS is already sent with `includeSubDomains`. Once www has a valid certificate,
+it satisfies that policy too.

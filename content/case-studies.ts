@@ -80,7 +80,7 @@ export const caseStudiesData: CaseStudiesData = {
       },
       content: `# Telehealth Platform: Scaling Virtual Care Across 12 States
 
-## The Client
+## The Client Behind the Telehealth Platform
 
 A growing telehealth startup connecting specialists with patients in rural and underserved areas. They had a basic video consultation product but were struggling with:
 - State-by-state provider licensing compliance
@@ -343,7 +343,7 @@ We built a comprehensive telehealth platform with:
       },
       content: `# Fleet Management Platform: Real-Time Visibility Across 200+ Vehicles
 
-## The Client
+## The Client Behind the Fleet Management Platform
 
 A regional logistics company operating 200+ vehicles across 15 states. They managed freight, last-mile delivery, and warehousing for retail and ecommerce clients.
 
@@ -609,7 +609,7 @@ A regional logistics company operating 200+ vehicles across 15 states. They mana
       },
       content: `# Ecommerce Ops Platform: Scaling D2C Brand from $2M to $15M GMV
 
-## The Client
+## The Client Behind the Ecommerce Ops Platform
 
 A D2C consumer goods brand selling through their Shopify store, Amazon, and retail partnerships. They grew from $2M to $5M GMV in 18 months but operations couldn't keep up.
 

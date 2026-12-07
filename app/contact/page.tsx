@@ -4,6 +4,8 @@ import Link from "next/link";
 import { canonicalUrl } from "@/lib/site";
 import { ContactForm } from "./contact-form";
 import { withEditedSeo } from "@/lib/cms/metadata";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
+import { BreadcrumbJsonLd } from "@/components/shared/PageJsonLd";
 
 const pageTitle = "Contact ClickMasters | Start a Project";
 const pageDescription =
@@ -16,6 +18,7 @@ const baseMetadata: Metadata = {
     canonical: canonicalUrl("/contact"),
   },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: pageTitle,
     description: pageDescription,
     type: "website",
@@ -79,6 +82,12 @@ const expectations = [
 export default function ContactPage() {
   return (
     <main className="relative isolate min-h-screen overflow-hidden bg-[#050505] pb-20 pt-28 text-white md:pb-24 md:pt-32">
+      <BreadcrumbJsonLd
+        path="/contact"
+        name="Contact"
+        pageType="ContactPage"
+        description={baseMetadata.description ?? undefined}
+      />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[760px] bg-[radial-gradient(ellipse_at_50%_0%,rgba(226,232,240,0.15),transparent_58%)] motion-safe:animate-pulse-slow"

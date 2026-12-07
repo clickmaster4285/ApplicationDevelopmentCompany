@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { FooterColumn } from "@/lib/cms/navigation";
+import { NewsletterForm } from "./NewsletterForm";
 
 const logo = "/images/logo-white.webp";
 
@@ -29,6 +30,9 @@ const defaultCols: FooterColumn[] = [
       { label: "Case Studies", href: "/case-studies" },
       { label: "Blog", href: "/blog" },
       { label: "Guides", href: "/resources" },
+      { label: "Ebooks", href: "/ebooks" },
+      { label: "Comparisons", href: "/compare" },
+      { label: "Platforms", href: "/platforms" },
       { label: "Engineering", href: "/resources/software-engineering" },
     ],
   },
@@ -53,6 +57,8 @@ export function Footer({ cmsColumns }: { cmsColumns?: FooterColumn[] } = {}) {
               <img
                 src={logo}
                 alt="ClickMasters"
+                width={1074}
+                height={232}
                 className="h-12 w-auto object-contain"
               />
             </div>
@@ -66,19 +72,10 @@ export function Footer({ cmsColumns }: { cmsColumns?: FooterColumn[] } = {}) {
               <div className="text-[10px] uppercase tracking-[0.3em] text-white/40 mb-3">
                 Newsletter
               </div>
-              <form className="flex items-center gap-2 max-w-sm">
-                <input
-                  type="email"
-                  placeholder="you@company.com"
-                  className="flex-1 h-11 rounded-full bg-white/5 border border-white/10 px-5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white/30"
-                />
-                <button className="h-11 px-5 rounded-full bg-chrome text-[#050505] text-sm font-medium">
-                  Join
-                </button>
-              </form>
+              <NewsletterForm />
             </div>
           </div>
-          <div className="lg:col-span-5 grid grid-cols-3 gap-8">
+          <div className="lg:col-span-5 grid grid-cols-2 sm:grid-cols-3 gap-8">
             {cols.map((c) => (
               <div key={c.title}>
                 <div className="text-[10px] uppercase tracking-[0.3em] text-white/40 mb-5">
@@ -107,7 +104,9 @@ export function Footer({ cmsColumns }: { cmsColumns?: FooterColumn[] } = {}) {
               Contact
             </div>
             <p className="text-sm leading-relaxed text-white/65">
-              sales@clickmastersapplicationdevelopment.com
+              <span className="break-all">
+                sales@clickmastersapplicationdevelopment.com
+              </span>
               <br />
               +44 7988 576086
               <br />

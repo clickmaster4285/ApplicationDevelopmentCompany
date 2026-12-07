@@ -45,7 +45,7 @@ const projects = [
   {
     name: "NexusEdu",
     category: "Education Platform",
-    desc: "Adaptive learning for ambitious learners across 27 countries.",
+    desc: "Adaptive learning platform for ambitious learners.",
     metric: "98% retention",
     hue: "#161e1c",
     image: Sapien,
@@ -127,9 +127,12 @@ function ProjectCard({ p, i }: { p: (typeof projects)[number]; i: number }) {
             <div className="mt-8 flex items-center gap-6">
               <span className="text-2xl text-white font-light">{p.metric}</span>
               <span className="h-px w-12 bg-white/20" />
-              <span className="text-xs uppercase tracking-[0.3em] text-white/40">
-                Case study
-              </span>
+              <Link
+                href="/case-studies"
+                className="text-xs uppercase tracking-[0.3em] text-white/40 hover:text-white transition-colors"
+              >
+                Case studies
+              </Link>
             </div>
           </div>
           <div className="md:col-span-7 [direction:ltr]">
@@ -158,6 +161,8 @@ function ProjectCard({ p, i }: { p: (typeof projects)[number]; i: number }) {
                     ref={imageRef}
                     src={p.image}
                     alt={p.name}
+                    width={1200}
+                    height={896}
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -192,7 +197,7 @@ export function Projects() {
         <div className="text-[10px] uppercase tracking-[0.4em] text-white/40 mb-5">
           — Our Application Development Work
         </div>
-        <ScopedHeading className="text-white text-5xl md:text-7xl font-medium tracking-[-0.03em] leading-[1.02] max-w-3xl">
+        <ScopedHeading className="text-white text-4xl sm:text-5xl md:text-7xl font-medium tracking-[-0.03em] leading-[1.02] max-w-3xl">
           Work that solves real problems and creates useful results.
         </ScopedHeading>
         <p className="mt-6 text-white/55 leading-relaxed max-w-2xl">

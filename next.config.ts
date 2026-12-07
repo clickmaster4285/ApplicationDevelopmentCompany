@@ -71,6 +71,13 @@ const nextConfig: NextConfig = {
         destination: "/images/:name.webp",
         permanent: true,
       },
+      // Duplicate of the /compare hub (same list of comparisons, thin on its
+      // own). The hub is the canonical page.
+      {
+        source: "/compare/technology-comparisons",
+        destination: "/compare",
+        permanent: true,
+      },
       {
         source: "/security",
         destination: "/about/security",

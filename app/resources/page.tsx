@@ -4,9 +4,10 @@ import resourcesData from "@/content/resources";
 import { canonicalUrl } from "@/lib/site";
 import { withEditedSeo } from "@/lib/cms/metadata";
 import { normalizePageMarkdown } from "@/lib/markdown";
+import { BreadcrumbJsonLd } from "@/components/shared/PageJsonLd";
 
 const baseMetadata: Metadata = {
-  title: "Resources | ClickMasters",
+  title: "Application Development Guides & Resources | ClickMasters",
   description:
     "Explore ClickMasters' collection of resources, guides, insights, case studies, and digital marketing content to help grow your business online.",
   alternates: {
@@ -29,6 +30,12 @@ export default function ResourcesPage() {
 
   return (
     <main className="min-h-screen bg-[#050505] px-6 pb-24 pt-32 text-white">
+      <BreadcrumbJsonLd
+        path="/resources"
+        name="Resources"
+        pageType="CollectionPage"
+        description={baseMetadata.description ?? undefined}
+      />
       <div className="mx-auto max-w-6xl">
         <p className="mb-4 text-xs uppercase tracking-[0.3em] text-white/40">
           Guides and insights
@@ -40,7 +47,10 @@ export default function ResourcesPage() {
           Browse practical guides and insights on application development,
           technology, and building digital products.
         </p>
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <h2 className="mt-12 text-xl font-medium tracking-tight text-white/80">
+          Guide categories ({categories.length})
+        </h2>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {categories.map((page) => {
             const title =
               normalizePageMarkdown(page.content).match(/^#\s+(.+)$/m)?.[1] ?? page.meta.title;

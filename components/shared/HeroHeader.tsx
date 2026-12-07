@@ -1,18 +1,17 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useId, useState, useRef } from "react";
 import { 
   Zap, Users, Sparkles, Check, MapPin, GitCompare, 
   ArrowRight, Shield, Clock, Star, Mail, Phone, 
-  MessageCircle, Send, Award, TrendingUp, Headphones,
-  ChevronDown,
-  MousePointer2
+  Send, Award, TrendingUp,
 } from "lucide-react";
 import { MagneticButton } from "../landingPage/MagneticButton";
 import { submitLeadToCrm } from "@/lib/crm";
 import { ContactForm } from "@/app/contact/contact-form";
 import { CLIENTS_LABEL } from "@/lib/company";
 import { normalizePageMarkdown } from "@/lib/markdown";
+import { trackEvent } from "@/lib/analytics";
 
 const Badge = ({ 
   children, 
@@ -169,9 +168,12 @@ export function HeroHeader({
   pageData,
   type = "Service",
   useContactForm = false,
+  byline,
 }: {
   pageData: PageData;
   useContactForm?: boolean;
+  /** Article byline: author line and ISO date (YYYY-MM-DD) of the last update. */
+  byline?: { author: string; dateModified?: string };
   type?:
     | "Industry"
     | "Service"
@@ -284,6 +286,7 @@ export function HeroHeader({
       }
 
       setSubmitStatus('success');
+      trackEvent('generate_lead', { form_id: 'page_hero' });
       setFormData({ name: "", email: "", phone: "", company: "", message: "" });
       setTimeout(() => setSubmitStatus('idle'), 3000);
     } catch {
@@ -359,6 +362,26 @@ export function HeroHeader({
               </p>
             </div>
 
+            {byline && (
+              <p className="text-sm text-white/50">
+                By {byline.author}
+                {byline.dateModified && (
+                  <>
+                    <span aria-hidden="true" className="mx-2 text-white/25">·</span>
+                    Last updated{" "}
+                    <time dateTime={byline.dateModified}>
+                      {new Date(`${byline.dateModified}T00:00:00Z`).toLocaleDateString("en-US", {
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric",
+                        timeZone: "UTC",
+                      })}
+                    </time>
+                  </>
+                )}
+              </p>
+            )}
+
             <div className="animate-[fade-slide-up_0.8s_ease-out_forwards]" style={{ animationDelay: '0.4s' }}>
               <div className="flex flex-wrap items-center gap-4 md:gap-6">
                 <div className="flex items-center gap-2 text-white/50 text-sm">
@@ -425,7 +448,7 @@ export function HeroHeader({
               <div className="relative">
                 <div className="mb-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="min-w-0">
-                    <h3 className="text-white text-2xl font-semibold">Get Started Today</h3>
+                    <p className="text-white text-2xl font-semibold">Get Started Today</p>
                     <p className="text-white/50 text-sm mt-1">
                       Fill out the form and we'll get back to you within 24 hours.
                     </p>
@@ -645,12 +668,14 @@ function Field({
 }) {
   const hasValue = value.length > 0;
   const isTextarea = type === 'textarea';
+  const fieldId = `${useId()}-${name}`;
 
   return (
     <div className="relative">
-      <label className="sr-only">{label}</label>
+      <label htmlFor={fieldId} className="sr-only">{label}</label>
       {isTextarea ? (
         <textarea
+          id={fieldId}
           name={name}
           value={value}
           onChange={onChange}
@@ -669,6 +694,7 @@ function Field({
         />
       ) : (
         <input
+          id={fieldId}
           type={type}
           name={name}
           value={value}

@@ -6,10 +6,16 @@ const siteUrl = "https://clickmastersapplicationdevelopment.com";
 export async function GET() {
   const urls = [
     `${siteUrl}/compare`,
-    ...compareData.pages.map((page) => {
-      const path = page.url.replace(/^\/+|\/+$/g, "");
-      return `${siteUrl}/${path}`;
-    }),
+    // /compare/technology-comparisons redirects to /compare (next.config.ts).
+    ...compareData.pages
+      .filter(
+        (page) =>
+          page.url.replace(/\/+$/, "") !== "/compare/technology-comparisons",
+      )
+      .map((page) => {
+        const path = page.url.replace(/^\/+|\/+$/g, "");
+        return `${siteUrl}/${path}`;
+      }),
   ];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

@@ -6,6 +6,9 @@ export function Cursor() {
   const dot = useRef<HTMLDivElement>(null);
   const ring = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    // Touch devices have no cursor to follow; don't run a per-frame loop there.
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+
     let x = 0,
       y = 0,
       rx = 0,

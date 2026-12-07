@@ -1,20 +1,26 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { canonicalUrl } from "@/lib/site";
-import { directoryLetters } from "@/lib/location-directory";
+import { directoryLetters, isDirectoryIndexable } from "@/lib/location-directory";
 import { withEditedSeo } from "@/lib/cms/metadata";
+import { BreadcrumbJsonLd } from "@/components/shared/PageJsonLd";
 
 const baseMetadata: Metadata = {
   title: "Cities We Serve | ClickMasters",
   description:
-    "Browse application development locations by city. ClickMasters builds software for businesses across the USA and worldwide.",
+    "Browse application development locations by city. ClickMasters builds software for businesses across the USA, working remotely.",
   alternates: {
     canonical: canonicalUrl("/locations/directory"),
   },
 };
 
 export async function generateMetadata(): Promise<Metadata> {
-  return withEditedSeo("/locations/directory", baseMetadata);
+  return withEditedSeo("/locations/directory", {
+    ...baseMetadata,
+    robots: isDirectoryIndexable()
+      ? { index: true, follow: true }
+      : { index: false, follow: true },
+  });
 }
 
 export default function LocationDirectoryPage() {
@@ -22,6 +28,7 @@ export default function LocationDirectoryPage() {
 
   return (
     <main className="min-h-screen bg-[#050505] text-white">
+      <BreadcrumbJsonLd path="/locations/directory" name="City Directory" />
       <div className="mx-auto w-[85vw] px-6 pb-24 pt-32">
         <p className="text-[10px] uppercase tracking-[0.4em] text-white/40 mb-5">
           — Locations

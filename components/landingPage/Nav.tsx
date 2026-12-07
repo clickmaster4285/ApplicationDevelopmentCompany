@@ -1,178 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { allPages } from "@/content";
 import type { NavGroup } from "@/lib/cms/navigation";
+import type { MainNavItem } from "@/lib/nav-items";
 
 const logo = "/images/logo-white.webp";
-
-// Helper to get clean label from title
-const getCleanLabel = (title: string) => {
-  // Remove "Company | Clickmasters" or similar suffixes
-  let clean = title.split(" | ")[0];
-  
-  // Remove "Industry" from the end if present (for industry pages)
-  clean = clean.replace(/\s+Industry$/i, "");
-  
-  // Remove common prefixes like "Top ", "Best ", "Professional " etc.
-  clean = clean.replace(/^(Top|Best|Professional|Expert|Affordable|Leading)\s+/i, "");
-  
-  // Truncate if too long, but keep meaningful names
-  if (clean.length > 35) {
-    clean = clean.substring(0, 35) + "...";
-  }
-  
-  return clean.trim();
-};
-
-// Get nav items from content data
-const getNavItems = () => {
-  const servicesPages = allPages.services?.pages || [];
-  const solutionsPages = allPages.solutions?.pages || [];
-  const industriesPages = allPages.industries?.pages || [];
-  const technologiesPages = allPages.technologies?.pages || [];
-  const platformsPages = allPages.platforms?.pages || [];
-  const frameworksPages = allPages.frameworks?.pages || [];
-  const locationsPages = allPages.locations?.pages || [];
-  const comparePages = allPages.compare?.pages || [];
-  const costPages = allPages.cost?.pages || [];
-  const resourcesPages = allPages.resources?.pages || [];
-  const aboutPages = allPages.about?.pages || [];
-  const blogsPages = allPages.blogs?.pages || [];
-  const caseStudiesPages = allPages.caseStudies?.pages || [];
-  const ebooksPages = allPages.ebooks?.pages || [];
-
-  return {
-    services: servicesPages.map((page) => ({
-      label: getCleanLabel(page.meta.title),
-      href: page.url,
-    })),
-    solutions: solutionsPages.map((page) => ({
-      label: getCleanLabel(page.meta.title),
-      href: page.url,
-    })),
-    industries: industriesPages.map((page) => ({
-      label: getCleanLabel(page.meta.title),
-      href: page.url,
-    })),
-    technologies: technologiesPages.map((page) => ({
-      label: getCleanLabel(page.meta.title),
-      href: page.url,
-    })),
-    platforms: platformsPages.map((page) => ({
-      label: getCleanLabel(page.meta.title),
-      href: page.url,
-    })),
-    frameworks: frameworksPages.map((page) => ({
-      label: getCleanLabel(page.meta.title),
-      href: page.url,
-    })),
-    locations: locationsPages.map((page) => ({
-      label: getCleanLabel(page.meta.title),
-      href: page.url,
-    })),
-    compare: comparePages.map((page) => ({
-      label: getCleanLabel(page.meta.title),
-      href: page.url,
-    })),
-    cost: costPages.map((page) => ({
-      label: getCleanLabel(page.meta.title),
-      href: page.url,
-    })),
-    resources: resourcesPages.map((page) => ({
-      label: getCleanLabel(page.meta.title),
-      href: page.url,
-    })),
-    about: aboutPages.map((page) => ({
-      label: getCleanLabel(page.meta.title),
-      href: page.url,
-    })),
-    blogs: blogsPages.map((page) => ({
-      label: getCleanLabel(page.meta.title),
-      href: page.url,
-    })),
-    caseStudies: caseStudiesPages.map((page) => ({
-      label: getCleanLabel(page.meta.title),
-      href: page.url,
-    })),
-    ebooks: ebooksPages.map((page) => ({
-      label: getCleanLabel(page.meta.title),
-      href: page.url,
-    })),
-  };
-};
-
-type MainNavItem = {
-  label: string;
-  href: string;
-  items: { label: string; href: string; target?: "_blank" }[];
-  seeAll?: string;
-  target?: "_blank";
-};
-
-// Main navigation structure
-const getMainNav = (): MainNavItem[] => {
-  const navItems = getNavItems();
-
-  return [
-    {
-      label: "Services",
-      href: "/services",
-      items: navItems.services,
-      seeAll: "/services",
-    },
-    {
-      label: "About",
-      href: "/about",
-      items: navItems.about,
-      seeAll: "/about",
-    },
-    {
-      label: "Solutions",
-      href: "/solutions",
-      items: navItems.solutions,
-      seeAll: "/solutions",
-    },
-    {
-      label: "Industries",
-      href: "/industries",
-      items: navItems.industries,
-      seeAll: "/industries",
-    },
-    {
-      label: "Resources",
-      href: "/resources",
-      items: navItems.resources,
-      seeAll: "/resources",
-    },
-    {
-      label: "Blogs",
-      href: "/blog",
-      items: navItems.blogs,
-      seeAll: "/blog",
-    },
-    {
-      label: "Case Studies",
-      href: "/case-studies",
-      items: navItems.caseStudies,
-      seeAll: "/case-studies",
-    },
-    {
-      label: "Ebooks",
-      href: "/ebooks",
-      items: navItems.ebooks,
-      seeAll: "/ebooks",
-    },
-    {
-      label: "Locations",
-      href: "/locations",
-      items: navItems.locations,
-      seeAll: "/locations",
-    },
-  ];
-};
 
 // Sub-component for dropdown item
 function DropdownItem({
@@ -206,15 +40,23 @@ function DropdownItem({
   );
 }
 
-export function Nav({ cmsItems }: { cmsItems?: NavGroup[] } = {}) {
+export function Nav({
+  cmsItems,
+  items = [],
+}: {
+  cmsItems?: NavGroup[];
+  /** Built-in menu, computed on the server (see lib/nav-items.ts). */
+  items?: MainNavItem[];
+} = {}) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const pathname = usePathname();
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   // ERP header navigation replaces the built-in menu only when the ERP has items.
   const mainNav: MainNavItem[] =
-    cmsItems && cmsItems.length > 0 ? cmsItems : getMainNav();
+    cmsItems && cmsItems.length > 0 ? cmsItems : items;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -228,6 +70,19 @@ export function Nav({ cmsItems }: { cmsItems?: NavGroup[] } = {}) {
     setMobileMenuOpen(false);
     setActiveDropdown(null);
   }, [pathname]);
+
+  // Escape closes the mobile menu and returns focus to the toggle.
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileMenuOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [mobileMenuOpen]);
 
   const isActivePath = (href: string) => {
     if (href === "/") return pathname === "/";
@@ -248,6 +103,8 @@ export function Nav({ cmsItems }: { cmsItems?: NavGroup[] } = {}) {
           <img
             src={logo}
             alt="ClickMasters"
+            width={1074}
+            height={232}
             className="h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.025]"
           />
         </Link>
@@ -320,9 +177,13 @@ export function Nav({ cmsItems }: { cmsItems?: NavGroup[] } = {}) {
 
         {/* Mobile Menu Toggle */}
         <button
+          ref={toggleRef}
+          type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="lg:hidden flex flex-col gap-1.5 p-2"
-          aria-label="Toggle menu"
+          className="lg:hidden flex h-11 w-11 shrink-0 flex-col items-center justify-center gap-1.5"
+          aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-menu"
         >
           <span
             className={`block w-6 h-0.5 bg-white transition-all duration-300 ${
@@ -343,9 +204,13 @@ export function Nav({ cmsItems }: { cmsItems?: NavGroup[] } = {}) {
       </div>
 
       {/* Mobile Menu */}
-      <div
-        className={`lg:hidden fixed inset-x-0 top-[72px] bg-black/95 backdrop-blur-xl border-b border-white/5 transition-all duration-300 overflow-hidden ${
-          mobileMenuOpen ? "max-h-[80vh] opacity-100" : "max-h-0 opacity-0"
+      <nav
+        id="mobile-menu"
+        aria-label="Mobile"
+        className={`lg:hidden absolute inset-x-0 top-full bg-black/95 backdrop-blur-xl border-b border-white/5 transition-all duration-300 overflow-hidden ${
+          mobileMenuOpen
+            ? "visible max-h-[80vh] opacity-100"
+            : "invisible max-h-0 opacity-0"
         }`}
       >
         <div className="p-4 overflow-y-auto max-h-[80vh]">
@@ -365,14 +230,18 @@ export function Nav({ cmsItems }: { cmsItems?: NavGroup[] } = {}) {
                       {item.label}
                     </Link>
                     <button
+                      type="button"
                       onClick={() =>
                         setActiveDropdown(
                           activeDropdown === item.label ? null : item.label,
                         )
                       }
                       className="px-4 py-3 text-white/40 hover:text-white transition-colors"
+                      aria-label={`${item.label} submenu`}
+                      aria-expanded={activeDropdown === item.label}
                     >
                       <svg
+                        aria-hidden="true"
                         className={`w-4 h-4 transition-transform duration-300 ${
                           activeDropdown === item.label ? "rotate-180" : ""
                         }`}
@@ -433,7 +302,7 @@ export function Nav({ cmsItems }: { cmsItems?: NavGroup[] } = {}) {
             Start a Project
           </Link>
         </div>
-      </div>
+      </nav>
 
       {/* Custom scrollbar styles */}
       <style jsx>{`

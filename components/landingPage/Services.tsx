@@ -125,6 +125,8 @@ function Capsule({ s, i }: { s: (typeof services)[number]; i: number }) {
         <img
           src={s.img}
           alt={s.title}
+          width={1200}
+          height={896}
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/60 to-transparent" />
@@ -170,17 +172,17 @@ export function Services() {
             <div className="text-[10px] uppercase tracking-[0.4em] text-white/40 mb-5">
               — App Development Services
             </div>
-            <ScopedHeading className="text-chrome text-5xl md:text-7xl font-medium leading-[1.02] tracking-[-0.03em] max-w-2xl">
+            <ScopedHeading className="text-chrome text-4xl sm:text-5xl md:text-7xl font-medium leading-[1.02] tracking-[-0.03em] max-w-2xl">
               End&#8209;to&#8209;End App
               <br />
               Development Services
             </ScopedHeading>
           </div>
           <p className="max-w-md text-white/55 leading-relaxed">
-            Our app development services cover the full journey from an early
-            idea to a working digital product. We focus on building
-            applications that are simple to use, reliable, secure, and ready to
-            grow with your business.
+            As a web and application development company, our app development
+            services cover the full journey from an early idea to a working
+            digital product. We focus on building applications that are simple
+            to use, reliable, secure, and ready to grow with your business.
           </p>
         </div>
 

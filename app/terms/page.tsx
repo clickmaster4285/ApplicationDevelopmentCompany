@@ -3,9 +3,10 @@ import Link from "next/link";
 import { canonicalUrl } from "@/lib/site";
 import { LegalPage, LEGAL_CONTACT_EMAIL } from "@/components/shared/LegalPage";
 import { withEditedSeo } from "@/lib/cms/metadata";
+import { BreadcrumbJsonLd } from "@/components/shared/PageJsonLd";
 
 const baseMetadata: Metadata = {
-  title: "Terms of Use | ClickMasters",
+  title: "Terms of Use | ClickMasters Application Development",
   description:
     "The terms that apply when you use the ClickMasters website, including content use, estimates, third-party links, and limitations of liability.",
   alternates: { canonical: canonicalUrl("/terms") },
@@ -22,6 +23,7 @@ export default function TermsPage() {
       title="Terms of Use"
       intro="These terms apply to your use of this website. By using the site, you agree to them. If you do not agree, please do not use the site."
     >
+      <BreadcrumbJsonLd path="/terms" name="Terms of Use" />
       <section>
         <h2>About these terms</h2>
         <p>
@@ -111,7 +113,7 @@ export default function TermsPage() {
       </section>
 
       <section>
-        <h2>Contact us</h2>
+        <h2>Contact Us About These Terms</h2>
         <p>
           Questions about these terms? Email{" "}
           <a href={`mailto:${LEGAL_CONTACT_EMAIL}`}>{LEGAL_CONTACT_EMAIL}</a> or

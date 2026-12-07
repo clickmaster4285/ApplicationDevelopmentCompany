@@ -2,14 +2,14 @@
 import aboutData from "@/content/about";
 import { Metadata } from "next";
 import { canonicalUrl } from "@/lib/site";
-import { limitSeoText } from "@/lib/seo";
+import { limitSeoText, limitSeoTitle, DEFAULT_OG_IMAGE } from "@/lib/seo";
 import {
   FAQSection,
   CTASection,
-  StructuredData,
   FAQSchema,
   MainContent,
 } from "@/components/shared/IndustryServicePage";
+import { PageJsonLd } from "@/components/shared/PageJsonLd";
 import { extractFAQs } from "@/components/shared/IndustryServicePageUtils";
 import { HeroHeader } from "@/components/shared/HeroHeader";
 import { cmsMetadataOr, renderCmsPageOrNotFound } from "@/components/cms/CmsRoute";
@@ -45,18 +45,19 @@ export async function generateMetadata({
   }
 
   return withEditedSeo(cmsPath, {
-    title: limitSeoText(pageData.meta.title, 60),
-    description: limitSeoText(pageData.meta.description, 160),
+    title: limitSeoTitle(pageData.meta.title),
+    description: limitSeoText(pageData.meta.description, 155),
     openGraph: {
-      title: limitSeoText(pageData.meta.title, 60),
-      description: limitSeoText(pageData.meta.description, 160),
+      images: [DEFAULT_OG_IMAGE],
+      title: limitSeoTitle(pageData.meta.title),
+      description: limitSeoText(pageData.meta.description, 155),
       url: canonicalUrl(pageData.url),
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
-      title: limitSeoText(pageData.meta.title, 60),
-      description: limitSeoText(pageData.meta.description, 160),
+      title: limitSeoTitle(pageData.meta.title),
+      description: limitSeoText(pageData.meta.description, 155),
     },
     alternates: {
       canonical: canonicalUrl(pageData.url),
@@ -90,7 +91,7 @@ export default async function AboutPage({
       <MainContent pageData={pageData} />
       <FAQSection pageData={pageData} />
       <CTASection pageData={pageData} />
-      <StructuredData pageData={pageData} />
+      <PageJsonLd pageData={pageData} type="WebPage" />
       <FAQSchema faqs={faqs} />
     </div>
   );

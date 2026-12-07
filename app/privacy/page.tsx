@@ -3,9 +3,10 @@ import Link from "next/link";
 import { canonicalUrl } from "@/lib/site";
 import { LegalPage, LEGAL_CONTACT_EMAIL } from "@/components/shared/LegalPage";
 import { withEditedSeo } from "@/lib/cms/metadata";
+import { BreadcrumbJsonLd } from "@/components/shared/PageJsonLd";
 
 const baseMetadata: Metadata = {
-  title: "Privacy Policy | ClickMasters",
+  title: "Privacy Policy | ClickMasters Application Development",
   description:
     "How ClickMasters collects, uses, and protects the personal information you share through our website and contact forms.",
   alternates: { canonical: canonicalUrl("/privacy") },
@@ -22,6 +23,7 @@ export default function PrivacyPage() {
       title="Privacy Policy"
       intro="This policy explains what personal information ClickMasters collects when you use this website, how we use it, and the choices you have."
     >
+      <BreadcrumbJsonLd path="/privacy" name="Privacy Policy" />
       <section>
         <h2>Information we collect</h2>
         <p>
@@ -120,7 +122,7 @@ export default function PrivacyPage() {
       </section>
 
       <section>
-        <h2>Contact us</h2>
+        <h2>Contact Us About This Privacy Policy</h2>
         <p>
           Questions about this policy or your information? Email{" "}
           <a href={`mailto:${LEGAL_CONTACT_EMAIL}`}>{LEGAL_CONTACT_EMAIL}</a> or

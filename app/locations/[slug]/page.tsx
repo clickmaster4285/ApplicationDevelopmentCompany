@@ -2,16 +2,16 @@
 import locationData from "@/content/locations";
 import { Metadata } from "next";
 import { canonicalUrl } from "@/lib/site";
-import { limitSeoText } from "@/lib/seo";
+import { limitSeoText, limitSeoTitle, DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { isLocationPageIndexable } from "@/lib/location-indexing";
 import {
   FAQSection,
   CTASection,
-  StructuredData,
   FAQSchema,
   MainContent,
   type PageData,
 } from "@/components/shared/IndustryServicePage";
+import { PageJsonLd } from "@/components/shared/PageJsonLd";
 import { extractFAQs } from "@/components/shared/IndustryServicePageUtils";
 import { HeroHeader } from "@/components/shared/HeroHeader";
 import { cmsMetadataOr, renderCmsPageOrNotFound } from "@/components/cms/CmsRoute";
@@ -50,21 +50,22 @@ export async function generateMetadata({
   }
 
   return withEditedSeo(cmsPath, {
-    title: limitSeoText(pageData.meta.title, 60),
-    description: limitSeoText(pageData.meta.description, 160),
+    title: limitSeoTitle(pageData.meta.title),
+    description: limitSeoText(pageData.meta.description, 155),
     robots: isLocationPageIndexable(pageData)
       ? { index: true, follow: true }
       : { index: false, follow: true },
     openGraph: {
-      title: limitSeoText(pageData.meta.title, 60),
-      description: limitSeoText(pageData.meta.description, 160),
+      images: [DEFAULT_OG_IMAGE],
+      title: limitSeoTitle(pageData.meta.title),
+      description: limitSeoText(pageData.meta.description, 155),
       url: canonicalUrl(pageData.url),
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
-      title: limitSeoText(pageData.meta.title, 60),
-      description: limitSeoText(pageData.meta.description, 160),
+      title: limitSeoTitle(pageData.meta.title),
+      description: limitSeoText(pageData.meta.description, 155),
     },
     alternates: {
       canonical: canonicalUrl(pageData.url),
@@ -100,8 +101,8 @@ export default async function LocationPage({
       <HeroHeader pageData={pageData} type="Location" />
       <MainContent pageData={pageData} />
       {isIndexable && <FAQSection pageData={pageData} />}
-      <CTASection pageData={pageData} />
-      <StructuredData pageData={pageData} />
+      <CTASection pageData={pageData} showFaqLink={isIndexable} />
+      <PageJsonLd pageData={pageData} />
       {isIndexable && <FAQSchema faqs={faqs} />}
     </div>
   );

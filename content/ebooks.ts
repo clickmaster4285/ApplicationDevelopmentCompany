@@ -91,7 +91,7 @@ export const ebooksData: EbooksData = {
       },
       content: `# AI for Business: A Practical Guide to Implementation
 
-## About This eBook
+## About the AI for Business eBook
 
 **AI is transforming every industry—but most businesses don't know where to start. This eBook is your practical guide to implementing AI that actually delivers ROI.**
 
@@ -227,7 +227,7 @@ Yes—we encourage internal sharing to help your team align on AI strategy.
         intent: "Commercial",
         funnel: "Top of Funnel",
         schema: ["Article", "EBook", "FAQPage", "BreadcrumbList"],
-        cta: "Download the eBook",
+        cta: "[#download] Download the eBook",
         wordCount: 0,
         tier: 1,
         searchVolume: "1,200 avg monthly",
@@ -340,7 +340,7 @@ Yes—we encourage internal sharing to help your team align on AI strategy.
             ],
           },
         ],
-        cta: "Download the eBook now",
+        cta: "[#download] Download the eBook now",
         sourceFile: "ebooks/ai-for-business-guide.md",
       },
       ebook: {
@@ -474,7 +474,7 @@ Yes—we encourage internal sharing to help your team align on AI strategy.
       },
       content: `# Custom Software Cost Guide: Pricing Your Project
 
-## About This eBook
+## About the Custom Software Cost Guide eBook
 
 **One of the most common questions we hear: "How much does custom software cost?" This eBook gives you the answer—and the context to make the right decisions.**
 
@@ -603,7 +603,7 @@ Get instant access to the complete guide:
         intent: "Commercial",
         funnel: "Consideration",
         schema: ["Article", "EBook", "FAQPage", "BreadcrumbList"],
-        cta: "Download the eBook",
+        cta: "[#download] Download the eBook",
         wordCount: 0,
         tier: 1,
         searchVolume: "950 avg monthly",
@@ -684,7 +684,7 @@ Get instant access to the complete guide:
             ],
           },
         ],
-        cta: "Download the cost guide now",
+        cta: "[#download] Download the cost guide now",
         sourceFile: "ebooks/custom-software-cost-guide.md",
       },
       ebook: {
@@ -824,7 +824,7 @@ Get instant access to the complete guide:
       },
       content: `# Scaling Your Startup's Technology: A Founder's Guide
 
-## About This eBook
+## About the Scaling Your Startup's Technology eBook
 
 **Your startup's technology is either your rocket fuel or your anchor. This guide helps you navigate the critical transition from MVP to scalable product.**
 
@@ -937,7 +937,7 @@ Get instant access to the complete guide:
         intent: "Commercial",
         funnel: "Consideration",
         schema: ["Article", "EBook", "FAQPage", "BreadcrumbList"],
-        cta: "Download the eBook",
+        cta: "[#download] Download the eBook",
         wordCount: 0,
         tier: 1,
         searchVolume: "650 avg monthly",
@@ -1013,7 +1013,7 @@ Get instant access to the complete guide:
             ],
           },
         ],
-        cta: "Download the startup scaling guide now",
+        cta: "[#download] Download the startup scaling guide now",
         sourceFile: "ebooks/scaling-startup-technology.md",
       },
       ebook: {

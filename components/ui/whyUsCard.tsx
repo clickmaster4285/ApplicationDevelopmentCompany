@@ -27,6 +27,8 @@ export function TravelRouteCard({
           <img
             src={imageUrl}
             alt={title}
+            width={1200}
+            height={896}
             className="h-full w-full object-cover"
           />
         </div>

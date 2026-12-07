@@ -520,7 +520,7 @@ export default function CustomApplicationDevelopment() {
 
       <section className="relative border-t border-white/5 py-16 md:py-24">
         <div className="mx-auto w-[min(92vw,1120px)] px-4">
-          <SectionHeading title="Custom Application Development Company for USA Businesses" />
+          <SectionHeading title="Custom Application Development Services for USA Businesses" />
           <div className="grid gap-4 md:grid-cols-3">
             {[
               "A custom application is developed specifically around the requirements of one business rather than designed for a broad market.",

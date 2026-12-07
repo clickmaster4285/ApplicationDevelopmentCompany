@@ -1,15 +1,16 @@
 // app/ebooks/[slug]/page.tsx
 import ebooksData from "@/content/ebooks";
+import { ContentIndex, toContentIndexItems } from "@/components/shared/ContentIndex";
 import { Metadata } from "next";
 import { canonicalUrl } from "@/lib/site";
-import { limitSeoText } from "@/lib/seo";
+import { limitSeoText, limitSeoTitle, seoTopic, DEFAULT_OG_IMAGE } from "@/lib/seo";
 import {
   FAQSection,
   CTASection,
-  StructuredData,
   FAQSchema,
   MainContent,
 } from "@/components/shared/IndustryServicePage";
+import { PageJsonLd } from "@/components/shared/PageJsonLd";
 import { extractFAQs } from "@/components/shared/IndustryServicePageUtils";
 import { HeroHeader } from "@/components/shared/HeroHeader";
 import { cmsMetadataOr, renderCmsPageOrNotFound } from "@/components/cms/CmsRoute";
@@ -46,18 +47,19 @@ export async function generateMetadata({
   }
 
   return withEditedSeo(cmsPath, {
-    title: limitSeoText(pageData.meta.title, 60),
-    description: limitSeoText(pageData.meta.description, 160),
+    title: limitSeoTitle(pageData.meta.title),
+    description: limitSeoText(pageData.meta.description, 155),
     openGraph: {
-      title: limitSeoText(pageData.meta.title, 60),
-      description: limitSeoText(pageData.meta.description, 160),
+      images: [DEFAULT_OG_IMAGE],
+      title: limitSeoTitle(pageData.meta.title),
+      description: limitSeoText(pageData.meta.description, 155),
       url: canonicalUrl(pageData.url),
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
-      title: limitSeoText(pageData.meta.title, 60),
-      description: limitSeoText(pageData.meta.description, 160),
+      title: limitSeoTitle(pageData.meta.title),
+      description: limitSeoText(pageData.meta.description, 155),
     },
     alternates: {
       canonical: canonicalUrl(pageData.url),
@@ -91,7 +93,14 @@ export default async function EbookPage({
       <MainContent pageData={pageData} />
       <FAQSection pageData={pageData} />
       <CTASection pageData={pageData} />
-      <StructuredData pageData={pageData} />
+      <ContentIndex
+        eyebrow="— More free guides"
+        heading={`More eBooks Like ${seoTopic(pageData.meta.title)}`}
+        items={toContentIndexItems(
+          ebooksData.pages.filter((page) => page.url !== pageData.url),
+        )}
+      />
+      <PageJsonLd pageData={pageData} type="Article" />
       <FAQSchema faqs={faqs} />
     </div>
   );

@@ -476,12 +476,27 @@ export function FAQSection({
 // ENHANCED CTA SECTION COMPONENT
 // ============================================================
 
-export function CTASection({ pageData }: { pageData: PageData }) {
+export function CTASection({
+  pageData,
+  showFaqLink = true,
+}: {
+  pageData: PageData;
+  /** Set false when the page hides its FAQSection. */
+  showFaqLink?: boolean;
+}) {
   const ctaText =
     pageData.structured?.cta ||
     pageData.metadata.cta ||
     "Ready to Get Started?";
+  // A leading "[#id]" marks the CTA's anchor (e.g. "[#estimate] Get a Free
+  // Estimate"): it becomes the heading id that in-page "#estimate" links
+  // target, and is never shown as text.
+  const ctaFirstLine = ctaText.split("\n")[0] || ctaText;
+  const ctaAnchorId = ctaFirstLine.match(/^\s*\[#([\w-]+)\]/)?.[1];
+  const ctaHeading = ctaFirstLine.replace(/^\s*\[#[\w-]+\]\s*/, "");
   const primaryKeyword = pageData.metadata.primaryKeyword || "your project";
+  const hasFaqs =
+    showFaqLink && normalizeFaqs(pageData.structured?.faqs || []).length > 0;
 
   return (
     <SectionWrapper background="gradient">
@@ -517,12 +532,13 @@ export function CTASection({ pageData }: { pageData: PageData }) {
           </motion.div>
 
           <motion.h3
+            id={ctaAnchorId}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="text-chrome text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-medium leading-[1.05] tracking-[-0.02em] max-w-3xl mx-auto"
+            className="text-chrome text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-medium leading-[1.05] tracking-[-0.02em] max-w-3xl mx-auto scroll-mt-28"
           >
-            {ctaText.split("\n")[0] || ctaText}
+            {ctaHeading}
           </motion.h3>
 
           <motion.p
@@ -556,13 +572,16 @@ export function CTASection({ pageData }: { pageData: PageData }) {
               </motion.span>
             </Link>
 
-            <Link
-              href="#faq"
-              className="group inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 px-8 py-3.5 md:px-10 md:py-4 text-sm md:text-base font-medium text-white/80 transition-all hover:border-white/30 hover:text-white hover:bg-white/5 backdrop-blur"
-            >
-              View FAQs
-              <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
+            {/* FAQSection only renders #faq when the page has FAQs. */}
+            {hasFaqs && (
+              <Link
+                href="#faq"
+                className="group inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 px-8 py-3.5 md:px-10 md:py-4 text-sm md:text-base font-medium text-white/80 transition-all hover:border-white/30 hover:text-white hover:bg-white/5 backdrop-blur"
+              >
+                View FAQs
+                <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+            )}
           </motion.div>
 
           {/* Trust badges */}
@@ -602,12 +621,17 @@ export function CTASection({ pageData }: { pageData: PageData }) {
 // ENHANCED RELATED SERVICES COMPONENT
 // ============================================================
 
+/** Only the fields a related-service card shows (keeps page payloads small). */
+export type RelatedServiceCard = Pick<PageData, "url" | "meta"> & {
+  metadata: Pick<PageMetadata, "primaryKeyword">;
+};
+
 export function RelatedServices({
   siblingServices,
   parentService,
 }: {
-  siblingServices: PageData[];
-  parentService: PageData | null;
+  siblingServices: RelatedServiceCard[];
+  parentService: RelatedServiceCard | null;
 }) {
   if (siblingServices.length === 0 && !parentService) return null;
 
@@ -905,28 +929,6 @@ export function ProcessSteps({
 // ============================================================
 // STRUCTURED DATA COMPONENTS
 // ============================================================
-
-export function StructuredData({ pageData }: { pageData: PageData }) {
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Service",
-          name: pageData.meta.title,
-          description: pageData.meta.description,
-          provider: {
-            "@type": "Organization",
-            name: "Clickmasters",
-            url: "https://clickmastersapplicationdevelopment.com",
-          },
-          serviceType: pageData.metadata.primaryKeyword,
-        }),
-      }}
-    />
-  );
-}
 
 export function FAQSchema({ faqs }: { faqs: FAQ[] }) {
   const normalizedFaqs = normalizeFaqs(faqs);

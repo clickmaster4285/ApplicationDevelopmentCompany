@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { ArrowRight, LoaderCircle } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 type SubmissionState = "idle" | "sending" | "success" | "error";
 
@@ -32,7 +33,8 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
 
       form.reset();
       setStatus("success");
-    } catch (error) {
+      trackEvent("generate_lead", { form_id: compact ? "contact_compact" : "contact_page" });
+    } catch {
       setStatus("error");
     }
   }

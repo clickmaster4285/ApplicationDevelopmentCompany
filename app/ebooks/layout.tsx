@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { canonicalUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Ebooks | ClickMasters",
+  title: "Free Software Development Ebooks | ClickMasters",
   description:
     "Free guides and playbooks from ClickMasters on application development, security, and delivery.",
   alternates: {

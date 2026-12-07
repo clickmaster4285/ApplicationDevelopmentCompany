@@ -4,9 +4,10 @@ import compareData from "@/content/compare";
 import { canonicalUrl } from "@/lib/site";
 import { withEditedSeo } from "@/lib/cms/metadata";
 import { normalizePageMarkdown } from "@/lib/markdown";
+import { BreadcrumbJsonLd } from "@/components/shared/PageJsonLd";
 
 const baseMetadata: Metadata = {
-  title: "Technology Comparisons | Clickmasters",
+  title: "Technology Comparisons | ClickMasters",
   description:
     "Compare technologies, platforms, and software approaches to understand the trade-offs and choose the right fit for your project.",
   alternates: {
@@ -25,6 +26,12 @@ export default function CompareIndexPage() {
 
   return (
     <main className="min-h-screen bg-[#050505] px-6 pb-24 pt-32 text-white">
+      <BreadcrumbJsonLd
+        path="/compare"
+        name="Comparisons"
+        pageType="CollectionPage"
+        description={baseMetadata.description ?? undefined}
+      />
       <div className="mx-auto max-w-6xl">
         <p className="mb-4 text-xs uppercase tracking-[0.3em] text-white/40">
           Make an informed choice
@@ -37,7 +44,10 @@ export default function CompareIndexPage() {
           development approaches, including the trade-offs that matter in
           real-world projects.
         </p>
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <h2 className="mt-12 text-xl font-medium tracking-tight text-white/80">
+          All comparisons ({comparisons.length})
+        </h2>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {comparisons.map((page) => {
             const title =
               normalizePageMarkdown(page.content).match(/^#\s+(.+)$/m)?.[1] ?? page.meta.title;
