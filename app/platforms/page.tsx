@@ -36,7 +36,10 @@ export default function Page() {
           Custom development, integrations, and migrations on the commerce, CRM,
           ERP, and cloud platforms businesses already run on.
         </p>
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <h2 className="mt-12 text-xl font-medium tracking-tight text-white/80">
+          Platforms we work with ({platformsData.pages.length})
+        </h2>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {platformsData.pages.map((page) => {
             const title =
               normalizePageMarkdown(page.content).match(/^#\s+(.+)$/m)?.[1] ?? page.meta.title;

@@ -5,11 +5,12 @@ import "./globals.css";
 import { Nav } from "@/components/landingPage/Nav";
 import { Footer } from "@/components/landingPage/Footer";
 import { ErpPageEdits } from "@/components/cms/ErpPageEdits";
-import { getCmsSiteInfo, getEditedPageSlugs } from "@/lib/cms/client";
+import { getCmsSiteInfo, getEditedPageSlugs, getPageEdits } from "@/lib/cms/client";
 import { toFooterColumns, toHeaderNav } from "@/lib/cms/navigation";
 import { safeColor } from "@/lib/cms/sanitize";
 import { erpAntiFlickerCss, erpAntiFlickerScript } from "@/lib/cms/anti-flicker";
 import { getMainNav } from "@/lib/nav-items";
+import StyledJsxRegistry from "./registry";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { organizationJsonLd, serializeJsonLd } from "@/lib/structured-data";
 
@@ -52,6 +53,18 @@ export const metadata: Metadata = {
 // CMS env vars (then no ERP fetch happens at build to set a revalidate).
 export const revalidate = 60;
 
+// Edits are fetched through the 60s data cache; cap the list defensively.
+const MAX_ANTI_FLICKER_SLUGS = 100;
+async function domEditedSlugs(slugs: string[]): Promise<string[]> {
+  const checked = await Promise.all(
+    slugs.slice(0, MAX_ANTI_FLICKER_SLUGS).map(async (slug) => {
+      const edits = await getPageEdits(slug);
+      return edits && edits.instructions.length > 0 ? slug : null;
+    }),
+  );
+  return checked.filter((slug): slug is string => slug !== null);
+}
+
 export default async function RootLayout({
   children,
 }: Readonly<{
@@ -59,10 +72,15 @@ export default async function RootLayout({
 }>) {
   // ERP CMS (optional): resolves to null / [] when unconfigured or unreachable,
   // in which case everything below renders exactly as before.
-  const [cmsSite, editedSlugs] = await Promise.all([
+  const [cmsSite, listedSlugs] = await Promise.all([
     getCmsSiteInfo(),
     getEditedPageSlugs(),
   ]);
+  // Anti-flicker hides <main> until edits apply, so only use it for pages
+  // whose edits change the DOM. A page listed with SEO-only edits (the
+  // homepage today) has nothing to wait for. Live edits are still fetched on
+  // every page by ErpPageEdits; this list only controls the hiding.
+  const editedSlugs = await domEditedSlugs(listedSlugs);
   const cmsHeaderNav = toHeaderNav(cmsSite?.navigation?.header);
   const cmsFooterColumns = toFooterColumns(cmsSite?.navigation?.footer);
   const erpPrimary = safeColor(
@@ -136,13 +154,15 @@ export default async function RootLayout({
           />
         </noscript>
 
-        <div>
-          {/* Must stay before {children}: see ErpPageEdits for why. */}
-          <ErpPageEdits editedSlugs={editedSlugs} antiFlicker={antiFlicker} />
-          <Nav cmsItems={cmsHeaderNav} items={getMainNav()} />
-          {children}
-          <Footer cmsColumns={cmsFooterColumns} />
-        </div>
+        <StyledJsxRegistry>
+          <div>
+            {/* Must stay before {children}: see ErpPageEdits for why. */}
+            <ErpPageEdits editedSlugs={editedSlugs} antiFlicker={antiFlicker} />
+            <Nav cmsItems={cmsHeaderNav} items={getMainNav()} />
+            {children}
+            <Footer cmsColumns={cmsFooterColumns} />
+          </div>
+        </StyledJsxRegistry>
       </body>
     </html>
   );

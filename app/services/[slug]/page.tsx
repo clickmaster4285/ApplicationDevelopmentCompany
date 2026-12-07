@@ -11,6 +11,7 @@ import {
   FAQSection,
   CTASection,
   RelatedServices,
+  type RelatedServiceCard,
   FAQSchema,
   MainContent,
 } from "@/components/shared/IndustryServicePage";
@@ -30,6 +31,15 @@ import ARVRDevelopment from "@/components/landingPage/ARVRDevelopment";
 import BlockchainDevelopment from "@/components/landingPage/BlockchainDevelopment";
 import { cmsMetadataOr, renderCmsPageOrNotFound } from "@/components/cms/CmsRoute";
 import { withEditedSeo } from "@/lib/cms/metadata";
+
+// Server-side trim (IndustryServicePage is a client module, so this can't live there).
+function toRelatedServiceCard(page: RelatedServiceCard): RelatedServiceCard {
+  return {
+    url: page.url,
+    meta: { title: page.meta.title, description: page.meta.description },
+    metadata: { primaryKeyword: page.metadata.primaryKeyword },
+  };
+}
 
 export async function generateStaticParams() {
   return servicesData.pages.map((page) => ({
@@ -165,9 +175,11 @@ export default async function ServicePage({
       <MainContent pageData={pageData} />
       <FAQSection pageData={pageData} />
       <CTASection pageData={pageData} />
+      {/* Pass only what the cards show; full sibling pages (with their
+          article text) would be serialized into this page's HTML. */}
       <RelatedServices
-        siblingServices={siblingServices}
-        parentService={parentService}
+        siblingServices={siblingServices.map(toRelatedServiceCard)}
+        parentService={parentService && toRelatedServiceCard(parentService)}
       />
       <RelatedPages url={pageData.url} />
       <PageJsonLd pageData={pageData} />

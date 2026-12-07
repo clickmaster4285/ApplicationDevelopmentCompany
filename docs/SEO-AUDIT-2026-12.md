@@ -189,5 +189,44 @@ Local Lighthouse can't fully show the GTM gain, because it doesn't simulate real
 - **G6**: the confirmed homepage case cards (HMS, Auto Motive, NexusEdu) have no detail pages. Publish them when the write-ups are ready.
 - **Blog posts** name individual authors (e.g. "Sarah Thompson", "Alex Rivera"), and the /blog showcase cards show "Dr. Sarah Chen, CTO, Lumen Studio" and "Marcus Aurelius". These were not in the confirmed list. The new `Article` schema uses the organization as author instead. Confirm the people or replace the bylines.
 - **Template hero badges** on every content page: "4.9/5 Rating" and "98% Retention" (`components/shared/HeroHeader.tsx`). Neither was in the confirmed list (98% *satisfaction* was). A rating with no review source should be confirmed or removed.
-- **ERP anti-flicker** still hides `<main>` for up to 1.5 s on CMS-edited paths (§6).
+- ~~ERP anti-flicker~~: now applied only to pages whose ERP edits change the DOM (§10).
 - **Backlinks**: the Ubersuggest connector needs authorizing in claude.ai connector settings.
+
+## 10. Third pass: 3 December 2026 audit (TLS, content, performance)
+
+Method: an extended crawl of every sitemap URL (titles, descriptions, H1/H2, word counts, inlinks, HTML size, TTFB). It ran against the live site (what the audit saw) and against this branch's production build. Plus Lighthouse mobile and Playwright layout/CLS checks.
+
+### TLS (Priority 1): diagnosed; the fix is server-side
+
+- `www` is a CNAME to the apex (same IP, 209.145.61.86). DNS is fine.
+- nginx serves one Let's Encrypt certificate whose **only SAN is the apex**, for both names. So `https://www…` fails hostname verification in every browser.
+- `http://www…` 301s to `https://www…` (into the broken certificate). With verification skipped, `https://www…` returns a 308 to the apex from `next.config.ts`.
+- The apex works: http → https, valid chain (Let's Encrypt YE1, expires 8 Jan 2027), HSTS `includeSubDomains`.
+- Fix: re-issue the certificate with both names, and send all www traffic to the https apex in one hop at nginx. Exact commands, the nginx block (nginx 1.24 syntax) and verification steps are in `docs/DEPLOYMENT.md` → "TLS: apex and www". The repo has no server access, and this is a production change, so it has **not been applied**.
+
+### SEO (Priority 2)
+
+| Audit item | Live today | This branch | What was done |
+|---|---|---|---|
+| Pages with fewer than 3 internal links (26) | 35 | 0 | Pass 2 (hub link lists, sibling links, footer) |
+| Titles under 30 chars (8) | 8 | 2 | Blog, Case Studies, Ebooks and Resources titles made descriptive. /compare brand casing fixed. Privacy and Terms kept short on purpose. |
+| H1 over 70 chars (9) | 9 | 9 | Reviewed, kept. These are 71–79-char editorial article headlines; search engines set no H1 limit and shortening would lose meaning. |
+| Duplicate H1s (2) | 3 groups | 0 | Pass 2 renames. /compare/technology-comparisons now redirects (below). |
+| Pages with no H2 (7) | 7 | 0 | Visible H2 above the card list on /compare, /industries, /platforms, /resources and /solutions (the other two were fixed in pass 2) |
+| Descriptions over 155 / under 70 (48 / 24) | 51 / 24 | 0 / 0 | Pass 2 |
+| Pages under 200 / 300 words (41 / 43) | 42 / 43 | 0 / 0 | Pass 1 + this pass: /resources/application-development and /resources/checklists gained "what this covers" text based on their guides, plus related-category links |
+| Thin pages (2) | — | — | /compare/technology-comparisons was a copy of the /compare hub's list (the hub already excluded it). It now **permanently redirects to /compare** and is removed from `sitemap_compare.xml` (455 URLs). No internal links pointed to it. |
+
+### Performance (Priority 3)
+
+| Item | Finding | Change |
+|---|---|---|
+| Homepage mobile LCP (4.9 s live; 11.2 s in local simulation) | The ERP lists `/` as edited, but its edits contain **no DOM instructions** (`/api/cms/page-edits` returns `edits: null`). The anti-flicker still hid `<main>` until JavaScript ran or 1.5 s passed. | The layout now uses anti-flicker only for pages whose edits contain DOM instructions (`app/layout.tsx`). Live edits are still fetched on every page. **Local LCP 11.2 s → 1.2 s.** |
+| CLS revealed by that change | `<style jsx>` rules (testimonial carousel, nav, gallery, hero header) were not server-rendered in the App Router. Elements rendered unstyled, then the page shrank about 2,500px after hydration. | Added the styled-jsx registry from the Next.js CSS-in-JS guide (`app/registry.tsx`). CLS 0.158 → **0** (home, service, article). This also removes a flash of unstyled content sitewide. |
+| HTML over 300 KB (8) | Service pages serialized each sibling service's **full article text** into the page for the "related services" cards | Cards now receive only url, title, description and keyword. Heaviest pages 500 KB → about 375 KB (about 48 KB gzipped). 9 pages remain over 300 KB uncompressed. That is their own long content rendered as HTML plus its RSC copy. Getting under 300 KB would mean rendering the article markdown on the server instead of in a client component, a larger refactor. |
+| Unused JS (193 KB) | About 144 KB is GTM/gtag (third-party, now `lazyOnload`). About 70 KB is unused code inside React, framer-motion, GSAP and Lenis. | Further gains would come from lazy-loading below-the-fold homepage sections (recommended, not done). |
+| TBT / Speed Index / TTI | Local mobile Lighthouse: SI 7.3 s, TTI 14.8 s. TBT 0.8–2.2 s (noisy here; other dev servers were running). A throttled real-browser test showed visible vs hidden `<main>` within noise (2.40 s vs 2.20 s). `content-visibility` was tried; it only helped about 10% and risks GSAP pin measurements, so it was not shipped. | Biggest remaining costs: ~3.8 s of script on a 35,000px animated page, and the hero video (~5 MB after load) |
+| Image over 100 KB (1) | No file in `public/` is over 100 KB (largest 97 KB). The heaviest media is `hero.mp4` (5.8 MB) and `about.mp4` (4.4 MB). | Hero video now also skipped on 2G/3G (as before with Data Saver). **Recommended:** a ~720p mobile encode of both videos. Not done: ffmpeg isn't installed here, and running a downloaded binary was blocked. |
+| 21 pages with TTFB over 1 s | Not reproduced: 0 of 481 live pages and 0 of 455 local pages took over 1 s (crawled from Pakistan to the US server). | Pages are static with 60 s revalidation (regenerated in the background). Slow responses are most likely the crawler hitting during a deploy or PM2 restart, or cold regenerations. Re-check with `scripts/verify-deploy.mjs --all` after deploy. |
+
+Final local Lighthouse, homepage (mobile, 5-run median): score 68, FCP 1.2 s, **LCP 1.2 s**, CLS 0, SI 7.3 s, TTI 14.8 s, TBT 1.7 s.

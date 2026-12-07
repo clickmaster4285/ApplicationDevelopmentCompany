@@ -34,7 +34,10 @@ export default function IndustriesPage() {
           Learn how our application development work can support the needs,
           systems, and workflows of different industries.
         </p>
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <h2 className="mt-12 text-xl font-medium tracking-tight text-white/80">
+          Industries ({industriesData.pages.length})
+        </h2>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {industriesData.pages.map((page) => {
             const title =
               normalizePageMarkdown(page.content).match(/^#\s+(.+)$/m)?.[1] ?? page.meta.title;

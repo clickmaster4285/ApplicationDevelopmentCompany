@@ -34,7 +34,10 @@ export default function Page() {
           Explore custom software solutions for business operations, customer
           experiences, and connected systems.
         </p>
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <h2 className="mt-12 text-xl font-medium tracking-tight text-white/80">
+          Solutions ({solutionsData.pages.length})
+        </h2>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {solutionsData.pages.map((page) => {
             const title =
               normalizePageMarkdown(page.content).match(/^#\s+(.+)$/m)?.[1] ?? page.meta.title;

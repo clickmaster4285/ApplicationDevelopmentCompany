@@ -614,12 +614,17 @@ export function CTASection({
 // ENHANCED RELATED SERVICES COMPONENT
 // ============================================================
 
+/** Only the fields a related-service card shows (keeps page payloads small). */
+export type RelatedServiceCard = Pick<PageData, "url" | "meta"> & {
+  metadata: Pick<PageMetadata, "primaryKeyword">;
+};
+
 export function RelatedServices({
   siblingServices,
   parentService,
 }: {
-  siblingServices: PageData[];
-  parentService: PageData | null;
+  siblingServices: RelatedServiceCard[];
+  parentService: RelatedServiceCard | null;
 }) {
   if (siblingServices.length === 0 && !parentService) return null;
 

@@ -41,12 +41,15 @@ export function Hero() {
 
   // The ~3 MB background video is attached only after the page has loaded, so
   // it doesn't compete with the HTML, CSS and JavaScript needed to render and
-  // become interactive. It is skipped entirely when Data Saver is on.
+  // become interactive. It is skipped entirely with Data Saver or on 2G/3G.
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    if (connection?.saveData) return;
+    const connection = (
+      navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }
+    ).connection;
+    // Data Saver or a slow connection: keep the poster frame instead of ~5 MB of video.
+    if (connection?.saveData || /(^|-)(2g|3g)$/.test(connection?.effectiveType ?? "")) return;
 
     let idleId: number | undefined;
     let timeoutId: ReturnType<typeof setTimeout> | undefined;

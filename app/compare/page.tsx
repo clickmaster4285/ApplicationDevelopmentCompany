@@ -7,7 +7,7 @@ import { normalizePageMarkdown } from "@/lib/markdown";
 import { BreadcrumbJsonLd } from "@/components/shared/PageJsonLd";
 
 const baseMetadata: Metadata = {
-  title: "Technology Comparisons | Clickmasters",
+  title: "Technology Comparisons | ClickMasters",
   description:
     "Compare technologies, platforms, and software approaches to understand the trade-offs and choose the right fit for your project.",
   alternates: {
@@ -39,7 +39,10 @@ export default function CompareIndexPage() {
           development approaches, including the trade-offs that matter in
           real-world projects.
         </p>
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <h2 className="mt-12 text-xl font-medium tracking-tight text-white/80">
+          All comparisons ({comparisons.length})
+        </h2>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {comparisons.map((page) => {
             const title =
               normalizePageMarkdown(page.content).match(/^#\s+(.+)$/m)?.[1] ?? page.meta.title;
