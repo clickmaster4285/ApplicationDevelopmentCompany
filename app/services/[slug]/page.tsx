@@ -6,15 +6,19 @@ import {
 } from "../../../content/services";
 import { Metadata } from "next";
 import { canonicalUrl } from "@/lib/site";
-import { limitSeoText } from "@/lib/seo";
+import { limitSeoText, DEFAULT_OG_IMAGE } from "@/lib/seo";
 import {
   FAQSection,
   CTASection,
   RelatedServices,
-  StructuredData,
   FAQSchema,
   MainContent,
 } from "@/components/shared/IndustryServicePage";
+import {
+  BreadcrumbJsonLd,
+  PageJsonLd,
+  pageBreadcrumbs,
+} from "@/components/shared/PageJsonLd";
 import { extractFAQs } from "@/components/shared/IndustryServicePageUtils";
 import { HeroHeader } from "@/components/shared/HeroHeader";
 import { RelatedPages } from "@/components/shared/RelatedPages";
@@ -51,17 +55,18 @@ export async function generateMetadata({
 
   return withEditedSeo(cmsPath, {
     title: limitSeoText(pageData.meta.title, 60),
-    description: limitSeoText(pageData.meta.description, 160),
+    description: limitSeoText(pageData.meta.description, 155),
     openGraph: {
+      images: [DEFAULT_OG_IMAGE],
       title: limitSeoText(pageData.meta.title, 60),
-      description: limitSeoText(pageData.meta.description, 160),
+      description: limitSeoText(pageData.meta.description, 155),
       url: canonicalUrl(pageData.url),
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
       title: limitSeoText(pageData.meta.title, 60),
-      description: limitSeoText(pageData.meta.description, 160),
+      description: limitSeoText(pageData.meta.description, 155),
     },
     alternates: {
       canonical: canonicalUrl(pageData.url),
@@ -93,29 +98,61 @@ export default async function ServicePage({
     : null;
 
   const faqs = extractFAQs(pageData);
+  // Custom landing pages below carry their own Service schema; add only the trail.
+  const breadcrumbs = <BreadcrumbJsonLd crumbs={pageBreadcrumbs(pageData).slice(1)} />;
 
   if (slug === "custom-application-development") {
-    return <CustomApplicationDevelopment />;
+    return (
+      <>
+        {breadcrumbs}
+        <CustomApplicationDevelopment />
+      </>
+    );
   }
 
   if (slug === "desktop-application-development") {
-    return <DesktopApplicationDevelopment />;
+    return (
+      <>
+        {breadcrumbs}
+        <DesktopApplicationDevelopment />
+      </>
+    );
   }
 
   if (slug === "iot-development") {
-    return <IoTDevelopment />;
+    return (
+      <>
+        {breadcrumbs}
+        <IoTDevelopment />
+      </>
+    );
   }
 
   if (slug === "embedded-software-development") {
-    return <EmbeddedSoftwareDevelopment />;
+    return (
+      <>
+        {breadcrumbs}
+        <EmbeddedSoftwareDevelopment />
+      </>
+    );
   }
 
   if (slug === "ar-vr-development") {
-    return <ARVRDevelopment />;
+    return (
+      <>
+        {breadcrumbs}
+        <ARVRDevelopment />
+      </>
+    );
   }
 
   if (slug === "blockchain-development") {
-    return <BlockchainDevelopment />;
+    return (
+      <>
+        {breadcrumbs}
+        <BlockchainDevelopment />
+      </>
+    );
   }
 
   return (
@@ -133,7 +170,7 @@ export default async function ServicePage({
         parentService={parentService}
       />
       <RelatedPages url={pageData.url} />
-      <StructuredData pageData={pageData} />
+      <PageJsonLd pageData={pageData} />
       <FAQSchema faqs={faqs} />
     </div>
   );

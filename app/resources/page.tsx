@@ -4,6 +4,7 @@ import resourcesData from "@/content/resources";
 import { canonicalUrl } from "@/lib/site";
 import { withEditedSeo } from "@/lib/cms/metadata";
 import { normalizePageMarkdown } from "@/lib/markdown";
+import { BreadcrumbJsonLd } from "@/components/shared/PageJsonLd";
 
 const baseMetadata: Metadata = {
   title: "Resources | ClickMasters",
@@ -29,6 +30,7 @@ export default function ResourcesPage() {
 
   return (
     <main className="min-h-screen bg-[#050505] px-6 pb-24 pt-32 text-white">
+      <BreadcrumbJsonLd crumbs={[{ name: "Resources", path: "/resources" }]} />
       <div className="mx-auto max-w-6xl">
         <p className="mb-4 text-xs uppercase tracking-[0.3em] text-white/40">
           Guides and insights

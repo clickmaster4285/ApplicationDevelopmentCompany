@@ -5,6 +5,7 @@ import { About } from "@/components/landingPage/AboutUs";
 import { canonicalUrl } from "@/lib/site";
 import { withEditedSeo } from "@/lib/cms/metadata";
 import { PROCESS_STEPS } from "@/lib/process-steps";
+import { BreadcrumbJsonLd } from "@/components/shared/PageJsonLd";
 
 const baseMetadata: Metadata = {
   title: "About ClickMasters | Application Development Company",
@@ -122,6 +123,7 @@ const card =
 export default function AboutPage() {
   return (
     <main className="relative bg-[#050505] text-white">
+      <BreadcrumbJsonLd crumbs={[{ name: "About", path: "/about" }]} />
       <About headingLevel="h1" />
 
       {/* Who we are */}

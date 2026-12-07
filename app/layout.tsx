@@ -10,6 +10,8 @@ import { toFooterColumns, toHeaderNav } from "@/lib/cms/navigation";
 import { safeColor } from "@/lib/cms/sanitize";
 import { erpAntiFlickerCss, erpAntiFlickerScript } from "@/lib/cms/anti-flicker";
 import { getMainNav } from "@/lib/nav-items";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
+import { organizationJsonLd, serializeJsonLd } from "@/lib/structured-data";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,6 +32,15 @@ export const metadata: Metadata = {
     icon: "/images/logo-app.webp",
     shortcut: "/images/logo-app.webp",
     apple: "/images/logo-app.webp",
+  },
+  openGraph: {
+    images: [DEFAULT_OG_IMAGE],
+    siteName: "ClickMasters",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [DEFAULT_OG_IMAGE.url],
   },
   verification: {
     google: "gNfCYQJTRuy2Ot2iF5ME4PmBagxr1Z1rHWzO1_ptOvc",
@@ -85,6 +96,10 @@ export default async function RootLayout({
             />
           </>
         )}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(organizationJsonLd()) }}
+        />
         <link rel="icon" href="/images/logo-app.webp" sizes="any" />
         <link rel="apple-touch-icon" href="/images/logo-app.webp" />
         <meta name="theme-color" content="#000000" />
@@ -93,7 +108,10 @@ export default async function RootLayout({
         <meta name="google-site-verification" content="gNfCYQJTRuy2Ot2iF5ME4PmBagxr1Z1rHWzO1_ptOvc" />
 
         {/* Google Tag Manager */}
-        <Script id="gtm-script" strategy="afterInteractive">
+        {/* lazyOnload: GTM (and the GA4/Clarity tags it loads) starts after the
+            page load event so it no longer competes with first render and
+            hydration. Visits that leave before load are not recorded. */}
+        <Script id="gtm-script" strategy="lazyOnload">
           {`
             (function(w,d,s,l,i){w[l]=w[l]||[];
             w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});

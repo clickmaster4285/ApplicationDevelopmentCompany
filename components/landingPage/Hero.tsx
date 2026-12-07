@@ -34,6 +34,7 @@ export function Hero() {
   const headlineRef = useRef<HTMLHeadingElement>(null);
   const subRef = useRef<HTMLParagraphElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);
+  const moreRef = useRef<HTMLDivElement>(null);
   const eyebrowRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -102,7 +103,7 @@ export function Hero() {
       );
     }
 
-    tl.to(subRef.current, { opacity: 1, y: 0, duration: 1 }, 0.9)
+    tl.to([subRef.current, moreRef.current], { opacity: 1, y: 0, duration: 1 }, 0.9)
       .to(ctaRef.current, { opacity: 1, y: 0, duration: 1 }, 1.1)
       .to(scrollRef.current, { opacity: 1, duration: 1 }, 1.3);
   }, []);
@@ -132,7 +133,7 @@ export function Hero() {
       <div className="pointer-events-none absolute inset-0 opacity-[0.05] [background-image:repeating-linear-gradient(180deg,#fff_0_1px,transparent_1px_3px)]" />
 
       {/* Copy - Left aligned */}
-      <div className="relative z-10 mx-auto flex w-[85vw] flex-col items-start justify-center px-6 pt-44 pb-32 min-h-screen">
+      <div className="relative z-10 mx-auto flex w-[85vw] flex-col items-start justify-center px-6 pt-32 md:pt-44 pb-32 min-h-screen">
         <h1
           ref={headlineRef}
           className="mt-8 font-display text-[clamp(2.2rem,6.5vw,6.5rem)] leading-[0.95] tracking-[-0.04em] font-semibold font-['Fraunces'] italic text-white"
@@ -168,7 +169,24 @@ export function Hero() {
             Turn your idea into a secure, scalable, and easy-to-use application
             with ClickMasters.
           </p>
-          <p className="mt-4 text-base md:text-lg text-white/70 leading-relaxed">
+        </div>
+
+        {/* On mobile the CTA follows the short intro so it is visible in the
+            first screen; from md up it moves back below the full copy. */}
+        <div
+          ref={ctaRef}
+          className="translate-y-4 mt-8 md:mt-10 md:order-1 flex flex-wrap items-center justify-center gap-4"
+        >
+          <MagneticButton variant="chrome" href="/contact">
+            Start Your Project
+          </MagneticButton>
+          <MagneticButton variant="ghost" href="/contact">
+            Request a Proposal
+          </MagneticButton>
+        </div>
+
+        <div ref={moreRef} className="translate-y-4 mt-8 md:mt-4 max-w-3xl">
+          <p className="text-base md:text-lg text-white/70 leading-relaxed">
             We are an application development company helping startups, growing
             businesses, and enterprises build digital products around real
             business needs. From planning and design to development, testing,
@@ -177,18 +195,6 @@ export function Hero() {
             improve an existing product, or replace an outdated system, we help
             you move forward with a clear development plan.
           </p>
-        </div>
-
-        <div
-          ref={ctaRef}
-          className="translate-y-4 mt-10 flex flex-wrap items-center justify-center gap-4"
-        >
-          <MagneticButton variant="chrome" href="/contact">
-            Start Your Project
-          </MagneticButton>
-          <MagneticButton variant="ghost" href="/contact">
-            Request a Proposal
-          </MagneticButton>
         </div>
 
         <div

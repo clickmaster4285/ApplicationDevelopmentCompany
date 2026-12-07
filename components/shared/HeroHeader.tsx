@@ -169,9 +169,12 @@ export function HeroHeader({
   pageData,
   type = "Service",
   useContactForm = false,
+  byline,
 }: {
   pageData: PageData;
   useContactForm?: boolean;
+  /** Article byline: author line and ISO date (YYYY-MM-DD) of the last update. */
+  byline?: { author: string; dateModified?: string };
   type?:
     | "Industry"
     | "Service"
@@ -358,6 +361,26 @@ export function HeroHeader({
                 {description}
               </p>
             </div>
+
+            {byline && (
+              <p className="text-sm text-white/50">
+                By {byline.author}
+                {byline.dateModified && (
+                  <>
+                    <span aria-hidden="true" className="mx-2 text-white/25">·</span>
+                    Last updated{" "}
+                    <time dateTime={byline.dateModified}>
+                      {new Date(`${byline.dateModified}T00:00:00Z`).toLocaleDateString("en-US", {
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric",
+                        timeZone: "UTC",
+                      })}
+                    </time>
+                  </>
+                )}
+              </p>
+            )}
 
             <div className="animate-[fade-slide-up_0.8s_ease-out_forwards]" style={{ animationDelay: '0.4s' }}>
               <div className="flex flex-wrap items-center gap-4 md:gap-6">

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { canonicalUrl } from "@/lib/site";
 import { LegalPage, LEGAL_CONTACT_EMAIL } from "@/components/shared/LegalPage";
 import { withEditedSeo } from "@/lib/cms/metadata";
+import { BreadcrumbJsonLd } from "@/components/shared/PageJsonLd";
 
 const baseMetadata: Metadata = {
   title: "Terms of Use | ClickMasters",
@@ -22,6 +23,7 @@ export default function TermsPage() {
       title="Terms of Use"
       intro="These terms apply to your use of this website. By using the site, you agree to them. If you do not agree, please do not use the site."
     >
+      <BreadcrumbJsonLd crumbs={[{ name: "Terms of Use", path: "/terms" }]} />
       <section>
         <h2>About these terms</h2>
         <p>

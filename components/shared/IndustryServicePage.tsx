@@ -476,12 +476,21 @@ export function FAQSection({
 // ENHANCED CTA SECTION COMPONENT
 // ============================================================
 
-export function CTASection({ pageData }: { pageData: PageData }) {
+export function CTASection({
+  pageData,
+  showFaqLink = true,
+}: {
+  pageData: PageData;
+  /** Set false when the page hides its FAQSection. */
+  showFaqLink?: boolean;
+}) {
   const ctaText =
     pageData.structured?.cta ||
     pageData.metadata.cta ||
     "Ready to Get Started?";
   const primaryKeyword = pageData.metadata.primaryKeyword || "your project";
+  const hasFaqs =
+    showFaqLink && normalizeFaqs(pageData.structured?.faqs || []).length > 0;
 
   return (
     <SectionWrapper background="gradient">
@@ -556,13 +565,16 @@ export function CTASection({ pageData }: { pageData: PageData }) {
               </motion.span>
             </Link>
 
-            <Link
-              href="#faq"
-              className="group inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 px-8 py-3.5 md:px-10 md:py-4 text-sm md:text-base font-medium text-white/80 transition-all hover:border-white/30 hover:text-white hover:bg-white/5 backdrop-blur"
-            >
-              View FAQs
-              <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
+            {/* FAQSection only renders #faq when the page has FAQs. */}
+            {hasFaqs && (
+              <Link
+                href="#faq"
+                className="group inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 px-8 py-3.5 md:px-10 md:py-4 text-sm md:text-base font-medium text-white/80 transition-all hover:border-white/30 hover:text-white hover:bg-white/5 backdrop-blur"
+              >
+                View FAQs
+                <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+            )}
           </motion.div>
 
           {/* Trust badges */}
@@ -905,28 +917,6 @@ export function ProcessSteps({
 // ============================================================
 // STRUCTURED DATA COMPONENTS
 // ============================================================
-
-export function StructuredData({ pageData }: { pageData: PageData }) {
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Service",
-          name: pageData.meta.title,
-          description: pageData.meta.description,
-          provider: {
-            "@type": "Organization",
-            name: "Clickmasters",
-            url: "https://clickmastersapplicationdevelopment.com",
-          },
-          serviceType: pageData.metadata.primaryKeyword,
-        }),
-      }}
-    />
-  );
-}
 
 export function FAQSchema({ faqs }: { faqs: FAQ[] }) {
   const normalizedFaqs = normalizeFaqs(faqs);

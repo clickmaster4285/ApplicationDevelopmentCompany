@@ -2,15 +2,15 @@
 import compareData from "@/content/compare";
 import { Metadata } from "next";
 import { canonicalUrl } from "@/lib/site";
-import { limitSeoText } from "@/lib/seo";
+import { limitSeoText, DEFAULT_OG_IMAGE } from "@/lib/seo";
 import {
   FAQSection,
   CTASection,
-  StructuredData,
   FAQSchema,
   MainContent,
   type PageData,
 } from "@/components/shared/IndustryServicePage";
+import { PageJsonLd } from "@/components/shared/PageJsonLd";
 import { extractFAQs } from "@/components/shared/IndustryServicePageUtils";
 import { HeroHeader } from "@/components/shared/HeroHeader";
 import { RelatedPages } from "@/components/shared/RelatedPages";
@@ -49,17 +49,18 @@ export async function generateMetadata({
 
   return withEditedSeo(cmsPath, {
     title: limitSeoText(pageData.meta.title, 60),
-    description: limitSeoText(pageData.meta.description, 160),
+    description: limitSeoText(pageData.meta.description, 155),
     openGraph: {
+      images: [DEFAULT_OG_IMAGE],
       title: limitSeoText(pageData.meta.title, 60),
-      description: limitSeoText(pageData.meta.description, 160),
+      description: limitSeoText(pageData.meta.description, 155),
       url: canonicalUrl(pageData.url),
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
       title: limitSeoText(pageData.meta.title, 60),
-      description: limitSeoText(pageData.meta.description, 160),
+      description: limitSeoText(pageData.meta.description, 155),
     },
     alternates: {
       canonical: canonicalUrl(pageData.url),
@@ -94,7 +95,7 @@ export default async function ComparePage({
       <FAQSection pageData={pageData} />
       <CTASection pageData={pageData} />
       <RelatedPages url={pageData.url} />
-      <StructuredData pageData={pageData} />
+      <PageJsonLd pageData={pageData} type="Article" />
       <FAQSchema faqs={faqs} />
     </div>
   );

@@ -1,4 +1,4 @@
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, canonicalUrl } from "@/lib/site";
 
 /**
  * Site-wide schema.org entities.
@@ -8,50 +8,57 @@ import { SITE_URL } from "@/lib/site";
  * the footer and on /contact). No street address, ratings, reviews or social
  * profiles are included because none are published or verified.
  *
- * Other pages (e.g. /services, service landing pages) already reference the
- * organization as `provider: { "@id": ORGANIZATION_ID }`; this is the single
- * place that entity is defined, so it must only be emitted once (homepage).
+ * The Organization is emitted once per page from the root layout; every other
+ * entity references it as `{ "@id": ORGANIZATION_ID }`. No `sameAs` is set
+ * because no verified social profiles are published.
  */
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 
 const SALES_EMAIL = "sales@clickmastersapplicationdevelopment.com";
 
-export function homepageJsonLd() {
+export function organizationJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": ORGANIZATION_ID,
+    name: "ClickMasters",
+    url: `${SITE_URL}/`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE_URL}/images/logo-app.webp`,
+      width: 736,
+      height: 755,
+    },
+    description:
+      "ClickMasters is an application development company building custom web, mobile and business applications for startups, growing businesses and enterprises.",
+    email: SALES_EMAIL,
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        email: SALES_EMAIL,
+        telephone: "+1-325-202-4074",
+        availableLanguage: "English",
+      },
+      {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        email: SALES_EMAIL,
+        telephone: "+44-7988-576086",
+        availableLanguage: "English",
+      },
+    ],
+  };
+}
+
+export type FaqItem = { question: string; answer: string };
+
+/** WebSite + the homepage FAQ (the questions rendered by components/landingPage/FAQ). */
+export function homepageJsonLd(faqs: FaqItem[]) {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Organization",
-        "@id": ORGANIZATION_ID,
-        name: "ClickMasters",
-        url: `${SITE_URL}/`,
-        logo: {
-          "@type": "ImageObject",
-          url: `${SITE_URL}/images/logo-app.webp`,
-          width: 736,
-          height: 755,
-        },
-        description:
-          "ClickMasters is an application development company building custom web, mobile and business applications for startups, growing businesses and enterprises.",
-        email: SALES_EMAIL,
-        contactPoint: [
-          {
-            "@type": "ContactPoint",
-            contactType: "sales",
-            email: SALES_EMAIL,
-            telephone: "+1-325-202-4074",
-            availableLanguage: "English",
-          },
-          {
-            "@type": "ContactPoint",
-            contactType: "sales",
-            email: SALES_EMAIL,
-            telephone: "+44-7988-576086",
-            availableLanguage: "English",
-          },
-        ],
-      },
       {
         "@type": "WebSite",
         "@id": WEBSITE_ID,
@@ -60,9 +67,37 @@ export function homepageJsonLd() {
         inLanguage: "en",
         publisher: { "@id": ORGANIZATION_ID },
       },
+      faqPageJsonLd(faqs, `${SITE_URL}/`),
     ],
   };
 }
+
+export function faqPageJsonLd(faqs: FaqItem[], pageUrl: string) {
+  return {
+    "@type": "FAQPage",
+    "@id": `${pageUrl}#faq`,
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
+  };
+}
+
+export type Crumb = { name: string; path: string };
+
+export function breadcrumbJsonLd(crumbs: Crumb[]) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map((crumb, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: crumb.name,
+      item: canonicalUrl(crumb.path),
+    })),
+  };
+}
+
 
 /** Serialise JSON-LD for a <script> tag, escaping "<" as Next.js recommends. */
 export function serializeJsonLd(data: unknown): string {

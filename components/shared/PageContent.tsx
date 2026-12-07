@@ -351,8 +351,10 @@ export function PageContent({
     );
   }
 
+  // overflow-x-clip: the ±60px slide-in offsets below otherwise widen the page
+  // on phones until they animate. clip (unlike hidden) keeps lg:sticky working.
   return (
-    <section className="relative py-16 md:py-32 border-t border-white/5">
+    <section className="relative overflow-x-clip py-16 md:py-32 border-t border-white/5">
       <div className="mx-auto w-[85vw] px-6">
         {introRemainder && (
           <motion.div

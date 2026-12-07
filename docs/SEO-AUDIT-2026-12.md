@@ -26,7 +26,7 @@ throttling) in headless Chrome 158; median of 3–5 runs unless noted.
 - `Organization` (`@id` `https://clickmastersapplicationdevelopment.com/#organization`): name, url, logo (`/images/logo-app.webp`, 736×755), description, email, and two `ContactPoint`s (sales; +1 325 202 4074 and +44 7988 576086). Every value appears in the visible footer or on /contact.
 - `WebSite` (`/#website`) with `publisher` → the Organization.
 - Not included, because none of it is published or verified: street address, `ProfessionalService`/`LocalBusiness` (both need an address), ratings, reviews, `sameAs` social profiles, founding date.
-- The Organization is defined only on the homepage. Existing `Service` schemas on /services and service pages already point to it by `@id`.
+- Second pass (§9): the Organization now comes from the root layout, so it is defined exactly once on every page. The homepage keeps `WebSite` and gains `FAQPage`.
 
 Next step after deploy: run the homepage through Google's Rich Results Test and validator.schema.org.
 
@@ -143,8 +143,51 @@ Legitimate authority building:
 ## 8. Items requiring business confirmation
 
 1. **Countries served**: if a verified number exists, set `COUNTRIES_SERVED` in `lib/company.ts` and state what it measures (e.g. "countries with delivered projects").
-2. **Other trust figures** (not part of this audit, left unchanged): 150+ projects, 120+ clients, founded 2014 / 12+ years (`lib/company.ts`), "98% Client Satisfaction" and "24/7 Support Available" (`SpiralGallery.tsx`). Confirm or remove.
-3. **Template portfolio items** with the same origin as the fake offices: "Auto Motive" ($3.8B AUM, 99.997% uptime) and "NexusEdu" (98% retention, NPS 87) on the homepage and /case-studies. Confirm they are real clients, or replace them.
+2. ~~Other trust figures~~: **confirmed accurate by the business owner** (7 Dec 2026). This covers 150+ projects, 120+ clients, founded 2014, 98% satisfaction, 24/7 support, 40+ enterprise clients, 10M+ users and the Sarah Mitchell / FitTrack testimonial. Kept.
+3. ~~Template portfolio items~~: the HMS, Auto Motive and NexusEdu homepage cards are **confirmed by the business owner**. Kept. They have no detail pages yet (see §9, open items).
 4. **City pages** (398, all noindex): the FAQ answers and local-data sections are unfilled writer notes. They aren't shown as visible FAQ text, but they are present in the page's serialized data. Fill them with verified information or keep the pages noindex.
 5. **Resource hubs** with 1–2 guides (`application-development`, `checklists`): merge or keep.
 6. **Analytics loading strategy** and the **CMS anti-flicker** setting (§6).
+
+## 9. Second pass: full audit spreadsheet (7 Dec 2026)
+
+Verified on a local production build: a crawl of all 456 sitemap URLs, an FAQ text-match check, Playwright layout and navigation tests, and Lighthouse mobile.
+
+| ID | Finding | Change | Verified result |
+|---|---|---|---|
+| A5 / G3 | Organization schema only on the homepage | `organizationJsonLd()` rendered once in `app/layout.tsx`. Other entities reference it by `@id`. No `sameAs`: there are no verified profiles. | Organization on 456/456 pages, one definition each |
+| A2 | Homepage FAQ has no schema | FAQ data moved to `lib/home-faqs.ts` (shared by the client accordion and the server page). `FAQPage` added to the homepage graph. | 8 Q&As; text matches the visible FAQ |
+| A6 | No breadcrumbs | New server component `components/shared/PageJsonLd.tsx`: page entity + `BreadcrumbList`. Hub levels are included only where the hub page exists (no /cost, /frameworks or /technologies hub). Static pages and hubs use `BreadcrumbJsonLd`. The 6 custom service landing pages keep their own `Service` schema and get the trail only. | `BreadcrumbList` on 455/456 (all but `/`) |
+| — | Old `StructuredData` was a client component with provider name "Clickmasters" | Replaced in all 15 templates. Types: `Service` (services, solutions, industries, platforms, technologies, frameworks, cost, locations), `Article` (resources articles, blog, case studies, ebooks, compare), `CollectionPage` (resource hubs), `WebPage` (about sub-pages) | Service 247, Article 177, CollectionPage 16 |
+| S13 / A7 | Resources have no author or date | Visible "By the ClickMasters team · Last updated <date>" on resource articles. `Article` has `author` (the Organization), `publisher` and `dateModified`. Dates come from `git blame -w` per content entry (`scripts/generate-content-dates.mjs` → `lib/content-dates.json`; re-run after editing content). No named authors were invented. | e.g. ai-agents-vs-rpa: "Last updated July 28, 2026" |
+| S2 | Descriptions over 155 characters | Template limit 160 → 155. /industries, /locations and /process descriptions rewritten. (/industries also no longer mentions digital marketing, SEO or branding, which this site doesn't offer.) | 0 over 155 |
+| S3 | Duplicate H1s | /compare/technology-comparisons → "All Technology Comparisons". /platforms/{firebase,supabase} → "… Platform Services". /technologies/{firebase,supabase} → "… App Development". The 9 long resource H1s (>70 chars) were left as they are. | 0 duplicate H1s |
+| S7 | Orphan / weakly linked pages | Hubs (/blog, /ebooks, /case-studies) now server-render a link list of every entry. Detail pages link to their siblings. Footer adds Ebooks, Comparisons and Platforms. | 0 pages with fewer than 3 internal links (9 before) |
+| C7 | No og:image | `public/images/og-default.png` (1200×630, existing logo). A child `openGraph` object replaces the parent's, so `DEFAULT_OG_IMAGE` is set in every `openGraph` block and in the root layout. Twitter falls back to it. | og:image on 456/456 |
+| G8 | No llms.txt | `public/llms.txt`: summary, contact details and key sections. Only published facts. | All linked URLs return 200 |
+| C1 | Hero CTA below the first mobile screen | On mobile the CTA now follows the one-line intro and the long paragraph moves below it (CSS `order`, desktop unchanged). Mobile top padding reduced from `pt-44` to `pt-32`. | CTA bottom at 556px on 320×568, 527px on 360×640; desktop unchanged |
+| T10 / C6 | GTM blocks the main thread | GTM `strategy="afterInteractive"` → `"lazyOnload"`. GA4 and Clarity load through it, so they also start after the load event. Nothing was removed. **Trade-off:** visits that leave before `load` are no longer recorded. Revert this one line if complete bounce data matters more. | See below |
+| — | "View FAQs" button pointed at a missing `#faq` | Shown only when the page renders its FAQ section | — |
+| — | Article template wider than the screen (332px on a 320px phone; also on the live site) | `overflow-x-clip` on the content section (the ±60px slide-in offsets caused it) | Width = viewport at 320 and 390 on home, resource, blog, service and locations pages |
+
+Lighthouse mobile, local production build:
+
+| Page | Score | TBT | TTI | LCP | CLS |
+|---|---|---|---|---|---|
+| Home (5-run median) | 49 | 757 ms (was 918) | 15.1 s (was 15.4) | 11.2 s (ERP anti-flicker, §6) | 0 |
+| /resources/ai-development/ai-agents-vs-rpa (3 runs) | 82 | 677 ms | 11.1 s | 1.2 s | 0 |
+| Same article, live site (for reference; includes network) | 57 | 1301 ms | 17.1 s | 3.0 s | 0 |
+
+Local Lighthouse can't fully show the GTM gain, because it doesn't simulate real third-party latency. Re-measure on the live site after deploy.
+
+### Still open (cannot be fixed in code, or needs a decision)
+
+- **T15, www TLS certificate**: on the server, run `certbot --expand -d clickmastersapplicationdevelopment.com -d www.clickmastersapplicationdevelopment.com` (plus the existing names), then reload nginx.
+- **S10 / S11 / G5**: off-site work (listings, reviews, links). See §7.
+- **S14**: needs the target keyword list before titles and copy can be mapped.
+- **G4**: author or team pages need real people with their consent.
+- **G6**: the confirmed homepage case cards (HMS, Auto Motive, NexusEdu) have no detail pages. Publish them when the write-ups are ready.
+- **Blog posts** name individual authors (e.g. "Sarah Thompson", "Alex Rivera"), and the /blog showcase cards show "Dr. Sarah Chen, CTO, Lumen Studio" and "Marcus Aurelius". These were not in the confirmed list. The new `Article` schema uses the organization as author instead. Confirm the people or replace the bylines.
+- **Template hero badges** on every content page: "4.9/5 Rating" and "98% Retention" (`components/shared/HeroHeader.tsx`). Neither was in the confirmed list (98% *satisfaction* was). A rating with no review source should be confirmed or removed.
+- **ERP anti-flicker** still hides `<main>` for up to 1.5 s on CMS-edited paths (§6).
+- **Backlinks**: the Ubersuggest connector needs authorizing in claude.ai connector settings.

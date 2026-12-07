@@ -4,6 +4,7 @@ import solutionsData from "@/content/solutions";
 import { canonicalUrl } from "@/lib/site";
 import { withEditedSeo } from "@/lib/cms/metadata";
 import { normalizePageMarkdown } from "@/lib/markdown";
+import { BreadcrumbJsonLd } from "@/components/shared/PageJsonLd";
 
 const baseMetadata: Metadata = {
   title: "Application Solutions | ClickMasters",
@@ -21,6 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function Page() {
   return (
     <main className="min-h-screen bg-[#050505] px-6 pb-24 pt-32 text-white">
+      <BreadcrumbJsonLd crumbs={[{ name: "Solutions", path: "/solutions" }]} />
       <div className="mx-auto max-w-6xl">
         <p className="mb-4 text-xs uppercase tracking-[0.3em] text-white/40">
           Application development

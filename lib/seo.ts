@@ -22,3 +22,14 @@ export function limitSeoText(value: string, maxLength: number): string {
 
   return `${body.trimEnd()}…${preserveBrand ? brand : ""}`;
 }
+
+/**
+ * Default social share image (1200×630). A child segment's `openGraph` object
+ * replaces the parent's entirely, so every `openGraph` block includes it.
+ */
+export const DEFAULT_OG_IMAGE = {
+  url: "/images/og-default.png",
+  width: 1200,
+  height: 630,
+  alt: "ClickMasters – Application Development Company",
+};
