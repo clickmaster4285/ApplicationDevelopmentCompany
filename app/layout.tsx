@@ -12,6 +12,8 @@ import { getMainNav } from "@/lib/nav-items";
 import StyledJsxRegistry from "./registry";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { organizationJsonLd, serializeJsonLd } from "@/lib/structured-data";
+import { GTM_ID } from "@/lib/analytics";
+import { ConversionTracking } from "@/components/shared/ConversionTracking";
 
 // Geist / Geist Mono were loaded and preloaded here but never referenced
 // (--font-sans is Inter; font-mono is the default stack), so they were
@@ -138,7 +140,7 @@ export default async function RootLayout({
                 j.async=true;
                 j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
                 f.parentNode.insertBefore(j,f);
-                })(w,d,'script','dataLayer','GTM-5KDWQXP7');
+                })(w,d,'script','dataLayer',${JSON.stringify(GTM_ID)});
               }
               ev.forEach(function(e){w.addEventListener(e,load,o)});
               function fallback(){setTimeout(function(){w.requestIdleCallback?w.requestIdleCallback(load,{timeout:2000}):load()},8000)}
@@ -152,7 +154,7 @@ export default async function RootLayout({
         {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-5KDWQXP7"
+            src={`https://www.googletagmanager.com/ns.html?id=${encodeURIComponent(GTM_ID)}`}
             height="0"
             width="0"
             style={{ display: "none", visibility: "hidden" }}
@@ -166,6 +168,7 @@ export default async function RootLayout({
             <Nav cmsItems={cmsHeaderNav} items={getMainNav()} />
             {children}
             <Footer cmsColumns={cmsFooterColumns} />
+            <ConversionTracking />
           </div>
         </StyledJsxRegistry>
       </body>

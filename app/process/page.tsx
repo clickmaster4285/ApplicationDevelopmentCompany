@@ -86,7 +86,7 @@ export default function ProcessPage() {
 
   return (
     <main className="min-h-screen bg-[#050505] px-6 pb-24 pt-32 text-white">
-      <BreadcrumbJsonLd crumbs={[{ name: "Process", path: "/process" }]} />
+      <BreadcrumbJsonLd path="/process" name="Process" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}

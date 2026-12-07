@@ -4,6 +4,7 @@ import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { SITE_URL, canonicalUrl } from "@/lib/site";
 import {
   ORGANIZATION_ID,
+  WEBSITE_ID,
   breadcrumbJsonLd,
   serializeJsonLd,
   type Crumb,
@@ -29,13 +30,17 @@ const HUB_LABELS: Record<string, string> = {
   blog: "Blog",
   "case-studies": "Case Studies",
   compare: "Comparisons",
+  contact: "Contact",
   ebooks: "Ebooks",
   industries: "Industries",
   locations: "Locations",
   platforms: "Platforms",
+  privacy: "Privacy Policy",
+  process: "Process",
   resources: "Resources",
   services: "Services",
   solutions: "Solutions",
+  terms: "Terms of Use",
 };
 
 const normalize = (url: string) => `/${url.replace(/^\/+|\/+$/g, "")}`;
@@ -61,6 +66,27 @@ function titleFor(path: string): string | undefined {
 /** Last git change of a content entry (see scripts/generate-content-dates.mjs). */
 export function contentDate(url: string): string | undefined {
   return (contentDates as Record<string, string>)[normalize(url)];
+}
+
+/**
+ * Breadcrumbs built from a route's segments: Home → section hub → intermediate
+ * pages that exist → this page. `name` overrides the label of the last crumb.
+ */
+export function routeBreadcrumbs(path: string, name?: string): Crumb[] {
+  const route = normalize(path);
+  const segments = route.split("/").filter(Boolean);
+  const crumbs: Crumb[] = [{ name: "Home", path: "/" }];
+  segments.forEach((segment, i) => {
+    const prefix = `/${segments.slice(0, i + 1).join("/")}`;
+    const isLast = i === segments.length - 1;
+    const label =
+      (isLast ? name : undefined) ??
+      (i === 0 ? HUB_LABELS[segment] : undefined) ??
+      titleFor(prefix) ??
+      (isLast ? segment.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()) : undefined);
+    if (label) crumbs.push({ name: label, path: prefix });
+  });
+  return crumbs;
 }
 
 /** Home → section hub → intermediate pages that exist → this page. */
@@ -149,12 +175,51 @@ export function PageJsonLd({
   );
 }
 
-/** BreadcrumbList for static pages and hubs (Home → … → this page). */
-export function BreadcrumbJsonLd({ crumbs }: { crumbs: Crumb[] }) {
-  const data = {
-    "@context": "https://schema.org",
-    ...breadcrumbJsonLd([{ name: "Home", path: "/" }, ...crumbs]),
-  };
+type StaticPageType = "AboutPage" | "ContactPage" | "CollectionPage" | "WebPage";
+
+/**
+ * BreadcrumbList for static pages and hubs (Home → … → this page), built from
+ * the route `path` (or explicit `crumbs`). With `pageType`, the page entity
+ * (AboutPage, ContactPage, CollectionPage …) is emitted in the same graph.
+ */
+export function BreadcrumbJsonLd({
+  crumbs,
+  path,
+  name,
+  pageType,
+  description,
+}: {
+  crumbs?: Crumb[];
+  path?: string;
+  name?: string;
+  pageType?: StaticPageType;
+  description?: string;
+}) {
+  const list = path
+    ? routeBreadcrumbs(path, name)
+    : [{ name: "Home", path: "/" }, ...(crumbs ?? [])];
+  const breadcrumb = breadcrumbJsonLd(list);
+  const last = list[list.length - 1];
+  const data = pageType
+    ? {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": pageType,
+            "@id": `${canonicalUrl(last.path)}#webpage`,
+            name: last.name,
+            ...(description ? { description } : {}),
+            url: canonicalUrl(last.path),
+            isPartOf: { "@id": WEBSITE_ID },
+            publisher: { "@id": ORGANIZATION_ID },
+            ...(pageType === "AboutPage" || pageType === "ContactPage"
+              ? { mainEntity: { "@id": ORGANIZATION_ID } }
+              : {}),
+          },
+          breadcrumb,
+        ],
+      }
+    : { "@context": "https://schema.org", ...breadcrumb };
   return (
     <script
       type="application/ld+json"

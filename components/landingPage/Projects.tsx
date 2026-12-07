@@ -127,9 +127,12 @@ function ProjectCard({ p, i }: { p: (typeof projects)[number]; i: number }) {
             <div className="mt-8 flex items-center gap-6">
               <span className="text-2xl text-white font-light">{p.metric}</span>
               <span className="h-px w-12 bg-white/20" />
-              <span className="text-xs uppercase tracking-[0.3em] text-white/40">
-                Case study
-              </span>
+              <Link
+                href="/case-studies"
+                className="text-xs uppercase tracking-[0.3em] text-white/40 hover:text-white transition-colors"
+              >
+                Case studies
+              </Link>
             </div>
           </div>
           <div className="md:col-span-7 [direction:ltr]">

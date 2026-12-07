@@ -23,7 +23,7 @@ export default function PrivacyPage() {
       title="Privacy Policy"
       intro="This policy explains what personal information ClickMasters collects when you use this website, how we use it, and the choices you have."
     >
-      <BreadcrumbJsonLd crumbs={[{ name: "Privacy Policy", path: "/privacy" }]} />
+      <BreadcrumbJsonLd path="/privacy" name="Privacy Policy" />
       <section>
         <h2>Information we collect</h2>
         <p>

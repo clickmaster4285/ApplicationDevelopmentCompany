@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { canonicalUrl } from "@/lib/site";
 import { cityLinks, directoryLetters, isDirectoryIndexable } from "@/lib/location-directory";
 import { withEditedSeo } from "@/lib/cms/metadata";
+import { BreadcrumbJsonLd } from "@/components/shared/PageJsonLd";
 
 export function generateStaticParams() {
   return directoryLetters().map((letter) => ({
@@ -46,6 +47,7 @@ export default async function LocationLetterPage({
 
   return (
     <main className="min-h-screen bg-[#050505] text-white">
+      <BreadcrumbJsonLd path={`/locations/directory/${letter.toLowerCase()}`} name={`Cities: ${label}`} />
       <div className="mx-auto w-[85vw] px-6 pb-24 pt-32">
         <Link
           href="/locations/directory"

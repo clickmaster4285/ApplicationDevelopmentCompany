@@ -123,7 +123,12 @@ const card =
 export default function AboutPage() {
   return (
     <main className="relative bg-[#050505] text-white">
-      <BreadcrumbJsonLd crumbs={[{ name: "About", path: "/about" }]} />
+      <BreadcrumbJsonLd
+        path="/about"
+        name="About"
+        pageType="AboutPage"
+        description={baseMetadata.description ?? undefined}
+      />
       <About headingLevel="h1" />
 
       {/* Who we are */}

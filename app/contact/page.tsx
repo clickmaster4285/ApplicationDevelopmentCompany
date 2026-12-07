@@ -82,7 +82,12 @@ const expectations = [
 export default function ContactPage() {
   return (
     <main className="relative isolate min-h-screen overflow-hidden bg-[#050505] pb-20 pt-28 text-white md:pb-24 md:pt-32">
-      <BreadcrumbJsonLd crumbs={[{ name: "Contact", path: "/contact" }]} />
+      <BreadcrumbJsonLd
+        path="/contact"
+        name="Contact"
+        pageType="ContactPage"
+        description={baseMetadata.description ?? undefined}
+      />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[760px] bg-[radial-gradient(ellipse_at_50%_0%,rgba(226,232,240,0.15),transparent_58%)] motion-safe:animate-pulse-slow"

@@ -22,7 +22,12 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function IndustriesPage() {
   return (
     <main className="min-h-screen bg-[#050505] px-6 pb-24 pt-32 text-white">
-      <BreadcrumbJsonLd crumbs={[{ name: "Industries", path: "/industries" }]} />
+      <BreadcrumbJsonLd
+        path="/industries"
+        name="Industries"
+        pageType="CollectionPage"
+        description={baseMetadata.description ?? undefined}
+      />
       <div className="mx-auto max-w-6xl">
         <p className="mb-4 text-xs uppercase tracking-[0.3em] text-white/40">
           Industries

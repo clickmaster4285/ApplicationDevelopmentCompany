@@ -118,6 +118,9 @@ function hash(input: string): number {
   return h >>> 0;
 }
 
+/** Content entries that 301 elsewhere (see next.config.ts): never link to them. */
+const REDIRECTED_PATHS = new Set(["/compare/technology-comparisons"]);
+
 let cache: {
   bySection: Record<SectionKey, IndexedPage[]>;
   byPath: Map<string, IndexedPage>;
@@ -132,7 +135,7 @@ function getIndex() {
     const list: IndexedPage[] = [];
     for (const raw of SOURCES[section].pages) {
       const href = normalizePath(raw.url);
-      if (!href || byPath.has(href)) continue;
+      if (!href || byPath.has(href) || REDIRECTED_PATHS.has(href)) continue;
       const segments = href.split("/").filter(Boolean);
       const page: IndexedPage = {
         href,

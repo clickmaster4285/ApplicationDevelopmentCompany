@@ -1,12 +1,12 @@
 "use client";
 
 import { ScopedHeading } from "@/components/landingPage/heading-level";
-import {
-  CircularGallery,
-  type GalleryItem,
-} from "@/components/ui/circular-gallery";
-import { motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, MousePointer2, Sparkles } from "lucide-react";
+import dynamic from "next/dynamic";
+import type { GalleryItem } from "@/components/ui/circular-gallery";
+// LazyMotion + `m` ships the ~5 KB DOM-animation feature set instead of the
+// full framer-motion bundle.
+import { LazyMotion, domAnimation, m as motion } from "framer-motion";
+import { MousePointer2, Sparkles } from "lucide-react";
 import { PROJECTS_LABEL, YEARS_LABEL } from "@/lib/company";
 import { PROCESS_STEPS as processSteps } from "@/lib/process-steps";
 
@@ -15,6 +15,13 @@ const p2 = "/images/p2.webp";
 const p3 = "/images/p3.webp";
 const p4 = "/images/p4.webp";
 const p5 = "/images/p5.webp";
+
+// The WebGL carousel (ogl) is canvas-only: no text or links for crawlers, so
+// it is safe to render on the client only, in its own chunk.
+const CircularGallery = dynamic(
+  () => import("@/components/ui/circular-gallery").then((mod) => mod.CircularGallery),
+  { ssr: false },
+);
 
 const galleryItems: GalleryItem[] = [
   { image: p3, text: "Discovery & Planning" },
@@ -31,7 +38,7 @@ const galleryItems: GalleryItem[] = [
  */
 export default function SpiralGallery() {
   return (
-    <>
+    <LazyMotion features={domAnimation}>
       {/* Header Section */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
@@ -194,7 +201,7 @@ export default function SpiralGallery() {
           50% { opacity: 1; transform: scale(1.3); }
         }
       `}</style>
-    </>
+    </LazyMotion>
   );
 }
 

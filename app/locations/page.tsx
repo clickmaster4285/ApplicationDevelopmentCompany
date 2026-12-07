@@ -3,6 +3,7 @@ import { ArrowUpRight, Clock3, FileText, Globe, MapPin, Video } from "lucide-rea
 import { cityLinks, directoryLetters } from "@/lib/location-directory";
 import { PROCESS_STEPS } from "@/lib/process-steps";
 import { BreadcrumbJsonLd } from "@/components/shared/PageJsonLd";
+import { metadata as layoutMetadata } from "./layout";
 
 // Service-area page. ClickMasters works with clients remotely; the only
 // location the company publishes is "San Francisco · Remote" (see /contact and
@@ -54,7 +55,12 @@ export default function LocationsPage() {
 
   return (
     <main className="relative bg-[#050505] overflow-hidden min-h-screen text-white">
-      <BreadcrumbJsonLd crumbs={[{ name: "Locations", path: "/locations" }]} />
+      <BreadcrumbJsonLd
+        path="/locations"
+        name="Locations"
+        pageType="CollectionPage"
+        description={layoutMetadata.description ?? undefined}
+      />
       {/* Background effects */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(255,255,255,0.015)_0%,_transparent_70%)] pointer-events-none" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_rgba(59,130,246,0.03)_0%,_transparent_60%)] pointer-events-none" />

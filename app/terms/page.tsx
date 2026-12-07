@@ -23,7 +23,7 @@ export default function TermsPage() {
       title="Terms of Use"
       intro="These terms apply to your use of this website. By using the site, you agree to them. If you do not agree, please do not use the site."
     >
-      <BreadcrumbJsonLd crumbs={[{ name: "Terms of Use", path: "/terms" }]} />
+      <BreadcrumbJsonLd path="/terms" name="Terms of Use" />
       <section>
         <h2>About these terms</h2>
         <p>

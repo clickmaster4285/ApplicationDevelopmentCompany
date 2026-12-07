@@ -1,18 +1,17 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useRef } from "react";
 import { 
   Zap, Users, Sparkles, Check, MapPin, GitCompare, 
   ArrowRight, Shield, Clock, Star, Mail, Phone, 
-  MessageCircle, Send, Award, TrendingUp, Headphones,
-  ChevronDown,
-  MousePointer2
+  Send, Award, TrendingUp,
 } from "lucide-react";
 import { MagneticButton } from "../landingPage/MagneticButton";
 import { submitLeadToCrm } from "@/lib/crm";
 import { ContactForm } from "@/app/contact/contact-form";
 import { CLIENTS_LABEL } from "@/lib/company";
 import { normalizePageMarkdown } from "@/lib/markdown";
+import { trackEvent } from "@/lib/analytics";
 
 const Badge = ({ 
   children, 
@@ -287,6 +286,7 @@ export function HeroHeader({
       }
 
       setSubmitStatus('success');
+      trackEvent('generate_lead', { form_id: 'page_hero' });
       setFormData({ name: "", email: "", phone: "", company: "", message: "" });
       setTimeout(() => setSubmitStatus('idle'), 3000);
     } catch {

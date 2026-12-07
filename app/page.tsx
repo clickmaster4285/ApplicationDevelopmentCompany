@@ -2,18 +2,15 @@ import { Metadata } from "next";
 import { SingleH2Scope } from "@/components/landingPage/heading-level";
 import { canonicalUrl } from "@/lib/site";
 
-import { Nav } from "@/components/landingPage/Nav";
 import { Hero } from "@/components/landingPage/Hero";
 import { Marquee } from "@/components/landingPage/Marquee";
 import { Services } from "@/components/landingPage/Services";
-// import { Tunnel } from "@/components/landingPage/Tunnel";
 import { Projects } from "@/components/landingPage/Projects";
 import { WhyUs } from "@/components/landingPage/WhyUs";
 import { Stack } from "@/components/landingPage/Stack";
 import { Stats } from "@/components/landingPage/Stats";
 import { FAQ } from "@/components/landingPage/FAQ";
 import { CTA } from "@/components/landingPage/CTA";
-import { Footer } from "@/components/landingPage/Footer";
 import { Cursor } from "@/components/landingPage/Cursor";
 import { SmoothScroll } from "@/components/landingPage/SmoothScroll";
 import { About } from "@/components/landingPage/AboutUs";
