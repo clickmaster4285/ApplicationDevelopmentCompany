@@ -45,7 +45,7 @@ const projects = [
   {
     name: "NexusEdu",
     category: "Education Platform",
-    desc: "Adaptive learning for ambitious learners across 27 countries.",
+    desc: "Adaptive learning platform for ambitious learners.",
     metric: "98% retention",
     hue: "#161e1c",
     image: Sapien,
@@ -192,7 +192,7 @@ export function Projects() {
         <div className="text-[10px] uppercase tracking-[0.4em] text-white/40 mb-5">
           — Our Application Development Work
         </div>
-        <ScopedHeading className="text-white text-5xl md:text-7xl font-medium tracking-[-0.03em] leading-[1.02] max-w-3xl">
+        <ScopedHeading className="text-white text-4xl sm:text-5xl md:text-7xl font-medium tracking-[-0.03em] leading-[1.02] max-w-3xl">
           Work that solves real problems and creates useful results.
         </ScopedHeading>
         <p className="mt-6 text-white/55 leading-relaxed max-w-2xl">

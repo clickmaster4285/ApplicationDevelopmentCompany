@@ -26,6 +26,7 @@ import { SecuritySection } from "@/components/landingPage/SecuritySection";
 import { USALocationSection } from "@/components/landingPage/USALocationSection";
 import { PostLaunchSection } from "@/components/landingPage/PostLaunchSection";
 import { withEditedSeo } from "@/lib/cms/metadata";
+import { homepageJsonLd, serializeJsonLd } from "@/lib/structured-data";
 
 const baseMetadata: Metadata = {
   title: "Application development company USA - Clickmasters",
@@ -58,6 +59,10 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function HomePage() {
   return (
     <main className="relative bg-[#050505] text-white antialiased">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(homepageJsonLd()) }}
+      />
       <SingleH2Scope>
       <SmoothScroll />
       <Cursor />

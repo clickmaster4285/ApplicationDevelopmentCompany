@@ -164,6 +164,16 @@
     text-rendering: optimizeLegibility;
   }
 
+  /* Display headings are very large on phones; a single long word must never
+     be wider than the screen (that makes the whole page scroll sideways and
+     pushes the fixed header's menu button out of view). Only breaks a word
+     when it cannot fit on a line of its own. */
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
+  }
+
   body {
     font-family: var(--font-sans);
     overflow-x: hidden;

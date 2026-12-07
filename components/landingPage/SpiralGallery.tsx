@@ -47,7 +47,7 @@ export default function SpiralGallery() {
             Our Process
           </span>
         </div>
-        <ScopedHeading className="text-white text-5xl md:text-7xl font-medium tracking-[-0.03em] leading-[1.02] max-w-3xl">
+        <ScopedHeading className="text-white text-4xl sm:text-5xl md:text-7xl font-medium tracking-[-0.03em] leading-[1.02] max-w-3xl">
           From Idea to Launch — Our Application Development Process
         </ScopedHeading>
         <p className="mt-4 text-white/40 text-base md:text-lg max-w-2xl">
@@ -107,7 +107,10 @@ export default function SpiralGallery() {
         </motion.div>
 
         {/* Phase indicators */}
-        <div className="absolute bottom-20 left-1/2 -translate-x-1/2 flex items-center gap-6 md:gap-10">
+        {/* Constrained to the gallery width and allowed to wrap: a single
+            nowrap row is ~730px wide and made the whole page scroll sideways
+            on phones (which pushed the header's menu button off-screen). */}
+        <div className="absolute inset-x-6 bottom-20 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 md:gap-x-10">
           {galleryItems.map((item, index) => (
             <motion.button
               key={index}

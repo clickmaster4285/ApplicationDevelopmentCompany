@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import aboutData from "@/content/about";
 import frameworksData from "@/content/frameworks";
-import { directoryLetters } from "@/lib/location-directory";
+import { indexableDirectoryPaths } from "@/lib/location-directory";
 import { contentPagePaths } from "@/lib/sitemap";
 
 export async function GET() {
@@ -20,8 +20,8 @@ export async function GET() {
     // Indexable pages not covered by a section sitemap.
     ...contentPagePaths(aboutData.pages).map((path) => path.slice(1)),
     ...contentPagePaths(frameworksData.pages).map((path) => path.slice(1)),
-    "locations/directory",
-    ...directoryLetters().map((letter) => `locations/directory/${letter.toLowerCase()}`),
+    // Directory pages are listed only once they link to indexable city pages.
+    ...indexableDirectoryPaths(),
   ];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

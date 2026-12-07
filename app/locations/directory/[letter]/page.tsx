@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { canonicalUrl } from "@/lib/site";
-import { cityLinks, directoryLetters } from "@/lib/location-directory";
+import { cityLinks, directoryLetters, isDirectoryIndexable } from "@/lib/location-directory";
 import { withEditedSeo } from "@/lib/cms/metadata";
 
 export function generateStaticParams() {
@@ -23,6 +23,9 @@ export async function generateMetadata({
   return withEditedSeo(cmsPath, {
     title: `Software Development Cities — ${label} | ClickMasters`,
     description: `Application development for cities starting with ${label}.`,
+    robots: isDirectoryIndexable(label)
+      ? { index: true, follow: true }
+      : { index: false, follow: true },
     alternates: {
       canonical: canonicalUrl(`/locations/directory/${letter.toLowerCase()}`),
     },

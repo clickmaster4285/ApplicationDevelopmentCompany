@@ -6,11 +6,13 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "lucide-react";
 import { ScopedHeading } from "@/components/landingPage/heading-level";
-import { COUNTRIES_SERVED, FOUNDED_YEAR, HAPPY_CLIENTS, PROJECTS_DELIVERED, YEARS_EXPERIENCE } from "@/lib/company";
+import { COUNTRIES_SERVED, FOUNDED_YEAR, HAPPY_CLIENTS, PROJECTS_DELIVERED, REPLY_TIME_HOURS, YEARS_EXPERIENCE } from "@/lib/company";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const aboutVideo = "/images/about.mp4";
+// First frame of about.mp4, shown until the video is loaded.
+const aboutPoster = "/images/about-poster.webp";
 
 // Counter component for stats
 function Counter({ to, suffix }: { to: number; suffix: string }) {
@@ -105,6 +107,27 @@ export function About({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) {
     const el = videoRef.current;
     if (!el) return;
 
+    // Load the ~2.7 MB video only when it is about to scroll into view.
+    let observer: IntersectionObserver | undefined;
+    const attach = () => {
+      el.src = aboutVideo;
+      el.play().catch(() => {});
+    };
+    if (typeof IntersectionObserver === "undefined") {
+      attach();
+    } else {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            observer?.disconnect();
+            attach();
+          }
+        },
+        { rootMargin: "400px 0px" },
+      );
+      observer.observe(el);
+    }
+
     const ctx = gsap.context(() => {
       gsap.to(el, {
         yPercent: -8,
@@ -118,7 +141,10 @@ export function About({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) {
       });
     });
 
-    return () => ctx.revert();
+    return () => {
+      observer?.disconnect();
+      ctx.revert();
+    };
   }, []);
 
   return (
@@ -133,7 +159,7 @@ export function About({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) {
             </div>
             <ScopedHeading
               as={headingLevel}
-              className="text-5xl md:text-7xl font-medium leading-[1.02] tracking-[-0.03em] mb-8"
+              className="text-4xl sm:text-5xl md:text-7xl font-medium leading-[1.02] tracking-[-0.03em] mb-8"
             >
               Solutions built{" "}
               <span className="bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">
@@ -170,7 +196,10 @@ export function About({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) {
               {[
                 { n: PROJECTS_DELIVERED, s: "+", l: "Projects Delivered" },
                 { n: HAPPY_CLIENTS, s: "+", l: "Happy Clients" },
-                { n: COUNTRIES_SERVED, s: "", l: "Countries Served" },
+                // Shown only once a verified figure is set in lib/company.ts.
+                COUNTRIES_SERVED !== null
+                  ? { n: COUNTRIES_SERVED, s: "", l: "Countries Served" }
+                  : { n: REPLY_TIME_HOURS, s: "h", l: "Target Reply Time" },
                 { n: YEARS_EXPERIENCE, s: "+", l: "Years Experience" },
               ].map((stat) => (
                 <div key={stat.l}>
@@ -189,7 +218,9 @@ export function About({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) {
           <div className="relative h-[480px] lg:h-[560px] rounded-3xl overflow-hidden order-first lg:order-last mt-12">
             <video
               ref={videoRef}
-              src={aboutVideo}
+              preload="none"
+              poster={aboutPoster}
+              aria-hidden="true"
               autoPlay
               loop
               muted

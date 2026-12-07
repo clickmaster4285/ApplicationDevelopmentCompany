@@ -11,7 +11,7 @@ export function USALocationSection() {
             <div className="text-[10px] uppercase tracking-[0.4em] text-white/40 mb-5">
               — Application Development Company in USA
             </div>
-            <ScopedHeading className="text-chrome text-5xl md:text-7xl font-medium leading-[1.02] tracking-[-0.03em] mb-8">
+            <ScopedHeading className="text-chrome text-4xl sm:text-5xl md:text-7xl font-medium leading-[1.02] tracking-[-0.03em] mb-8">
               Serving businesses across the USA.
             </ScopedHeading>
 

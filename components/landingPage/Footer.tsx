@@ -70,7 +70,7 @@ export function Footer({ cmsColumns }: { cmsColumns?: FooterColumn[] } = {}) {
                 <input
                   type="email"
                   placeholder="you@company.com"
-                  className="flex-1 h-11 rounded-full bg-white/5 border border-white/10 px-5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white/30"
+                  className="w-full min-w-0 flex-1 h-11 rounded-full bg-white/5 border border-white/10 px-5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white/30"
                 />
                 <button className="h-11 px-5 rounded-full bg-chrome text-[#050505] text-sm font-medium">
                   Join
@@ -78,7 +78,7 @@ export function Footer({ cmsColumns }: { cmsColumns?: FooterColumn[] } = {}) {
               </form>
             </div>
           </div>
-          <div className="lg:col-span-5 grid grid-cols-3 gap-8">
+          <div className="lg:col-span-5 grid grid-cols-2 sm:grid-cols-3 gap-8">
             {cols.map((c) => (
               <div key={c.title}>
                 <div className="text-[10px] uppercase tracking-[0.3em] text-white/40 mb-5">
@@ -107,7 +107,9 @@ export function Footer({ cmsColumns }: { cmsColumns?: FooterColumn[] } = {}) {
               Contact
             </div>
             <p className="text-sm leading-relaxed text-white/65">
-              sales@clickmastersapplicationdevelopment.com
+              <span className="break-all">
+                sales@clickmastersapplicationdevelopment.com
+              </span>
               <br />
               +44 7988 576086
               <br />

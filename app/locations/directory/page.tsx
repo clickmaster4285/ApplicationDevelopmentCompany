@@ -1,20 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { canonicalUrl } from "@/lib/site";
-import { directoryLetters } from "@/lib/location-directory";
+import { directoryLetters, isDirectoryIndexable } from "@/lib/location-directory";
 import { withEditedSeo } from "@/lib/cms/metadata";
 
 const baseMetadata: Metadata = {
   title: "Cities We Serve | ClickMasters",
   description:
-    "Browse application development locations by city. ClickMasters builds software for businesses across the USA and worldwide.",
+    "Browse application development locations by city. ClickMasters builds software for businesses across the USA, working remotely.",
   alternates: {
     canonical: canonicalUrl("/locations/directory"),
   },
 };
 
 export async function generateMetadata(): Promise<Metadata> {
-  return withEditedSeo("/locations/directory", baseMetadata);
+  return withEditedSeo("/locations/directory", {
+    ...baseMetadata,
+    robots: isDirectoryIndexable()
+      ? { index: true, follow: true }
+      : { index: false, follow: true },
+  });
 }
 
 export default function LocationDirectoryPage() {

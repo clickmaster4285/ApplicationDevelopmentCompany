@@ -28,8 +28,8 @@ export function SecuritySection() {
             <div className="text-[10px] uppercase tracking-[0.4em] text-white/40 mb-5">
               — Built For The Long Run
             </div>
-            <ScopedHeading className="text-chrome text-5xl md:text-7xl font-medium leading-[1.02] tracking-[-0.03em] max-w-3xl">
-              Secure, scalable, and integration&#8209;ready applications.
+            <ScopedHeading className="text-chrome text-4xl sm:text-5xl md:text-7xl font-medium leading-[1.02] tracking-[-0.03em] max-w-3xl">
+              Secure, scalable, and integration-ready applications.
             </ScopedHeading>
           </div>
           <p className="max-w-md text-white/55 leading-relaxed">

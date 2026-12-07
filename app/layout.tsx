@@ -9,6 +9,7 @@ import { getCmsSiteInfo, getEditedPageSlugs } from "@/lib/cms/client";
 import { toFooterColumns, toHeaderNav } from "@/lib/cms/navigation";
 import { safeColor } from "@/lib/cms/sanitize";
 import { erpAntiFlickerCss, erpAntiFlickerScript } from "@/lib/cms/anti-flicker";
+import { getMainNav } from "@/lib/nav-items";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -120,7 +121,7 @@ export default async function RootLayout({
         <div>
           {/* Must stay before {children}: see ErpPageEdits for why. */}
           <ErpPageEdits editedSlugs={editedSlugs} antiFlicker={antiFlicker} />
-          <Nav cmsItems={cmsHeaderNav} />
+          <Nav cmsItems={cmsHeaderNav} items={getMainNav()} />
           {children}
           <Footer cmsColumns={cmsFooterColumns} />
         </div>

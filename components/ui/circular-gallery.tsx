@@ -749,30 +749,55 @@ const CircularGallery = ({
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!containerRef.current) return;
+    const container = containerRef.current;
+    if (!container) return;
 
-    const computedStyle = getComputedStyle(containerRef.current);
-    const computedColor = computedStyle.color || "#ffffff";
-    const computedFontWeight = computedStyle.fontWeight || "600";
-    const computedFontSize = computedStyle.fontSize || "24px";
-    const computedFontFamily = computedStyle.fontFamily;
+    let app: App | null = null;
 
-    const computedFont = `${computedFontWeight} ${computedFontSize} ${computedFontFamily}`;
+    const start = () => {
+      const computedStyle = getComputedStyle(container);
+      const computedColor = computedStyle.color || "#ffffff";
+      const computedFontWeight = computedStyle.fontWeight || "600";
+      const computedFontSize = computedStyle.fontSize || "24px";
+      const computedFontFamily = computedStyle.fontFamily;
 
-    const app = new App(containerRef.current, {
-      items,
-      bend,
-      textColor: computedColor,
-      borderRadius,
-      font: computedFont,
-      scrollSpeed,
-      scrollEase,
-      autoRotate,
-      autoRotateSpeed,
-    });
+      const computedFont = `${computedFontWeight} ${computedFontSize} ${computedFontFamily}`;
+
+      app = new App(container, {
+        items,
+        bend,
+        textColor: computedColor,
+        borderRadius,
+        font: computedFont,
+        scrollSpeed,
+        scrollEase,
+        autoRotate,
+        autoRotateSpeed,
+      });
+    };
+
+    // WebGL setup, texture loading and the per-frame render loop are deferred
+    // until the gallery is about to scroll into view, so they don't compete
+    // with page load and hydration (the gallery sits well below the fold).
+    if (typeof IntersectionObserver === "undefined") {
+      start();
+      return () => app?.destroy();
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          start();
+        }
+      },
+      { rootMargin: "300px 0px" },
+    );
+    observer.observe(container);
 
     return () => {
-      app.destroy();
+      observer.disconnect();
+      app?.destroy();
     };
   }, [items, bend, borderRadius, scrollSpeed, scrollEase, fontClassName, autoRotate, autoRotateSpeed]);
 

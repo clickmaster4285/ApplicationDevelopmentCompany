@@ -76,7 +76,7 @@ const projects: Project[] = [
   {
     name: "NexusEdu",
     category: "Education Platform",
-    desc: "Adaptive learning for ambitious learners across 27 countries.",
+    desc: "Adaptive learning platform for ambitious learners.",
     metric: "98% retention",
     hue: "#161e1c",
     image: images.sapien,

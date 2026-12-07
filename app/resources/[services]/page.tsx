@@ -13,6 +13,11 @@ import {
 import { extractFAQs } from "@/components/shared/IndustryServicePageUtils";
 import { HeroHeader } from "@/components/shared/HeroHeader";
 import { RelatedPages } from "@/components/shared/RelatedPages";
+import {
+  ResourceGuideList,
+  resourceGuides,
+  withoutGuideLinkList,
+} from "@/components/shared/ResourceGuideList";
 import { cmsMetadataOr, renderCmsPageOrNotFound } from "@/components/cms/CmsRoute";
 import { withEditedSeo } from "@/lib/cms/metadata";
 
@@ -103,10 +108,20 @@ export default async function ResourcesPage({
 
   const faqs = extractFAQs(pageData);
 
+  // Category hubs: show each guide with its opening summary instead of a bare
+  // list of titles, so the hub explains what every guide answers.
+  const guides = resourceGuides(pageData.url);
+  const topic = pageData.meta.title.split(" | ")[0].replace(/\s+Resources$/i, "").trim();
+  const bodyData =
+    guides.length > 0
+      ? { ...pageData, content: withoutGuideLinkList(pageData.content, pageData.url) }
+      : pageData;
+
   return (
     <div className="min-h-screen bg-[#050505] text-white selection:bg-white/20">
       <HeroHeader pageData={pageData} type="Resource" />
-      <MainContent pageData={pageData} />
+      <MainContent pageData={bodyData} />
+      <ResourceGuideList guides={guides} topic={topic} />
       <FAQSection pageData={pageData} />
       <CTASection pageData={pageData} />
       <RelatedPages url={pageData.url} />
