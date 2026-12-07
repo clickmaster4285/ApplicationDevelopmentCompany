@@ -22,26 +22,23 @@ function Counter({ to, suffix }: { to: number; suffix: string }) {
     const el = ref.current;
     if (!el) return;
 
+    // Tween a plain number and write textContent: reading innerText forces a
+    // synchronous layout, which the old version did on every frame.
+    const value = { n: 0 };
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        el,
-        { innerText: 0 },
-        {
-          innerText: to,
-          duration: 2,
-          ease: "power2.out",
-          snap: { innerText: 1 },
-          immediateRender: false,
-          scrollTrigger: {
-            trigger: el,
-            start: "top 80%",
-            toggleActions: "play none none none",
-          },
-          onUpdate: function () {
-            el.innerText = Math.floor(Number(el.innerText)).toString();
-          },
+      gsap.to(value, {
+        n: to,
+        duration: 2,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: el,
+          start: "top 80%",
+          toggleActions: "play none none none",
         },
-      );
+        onUpdate: () => {
+          el.textContent = Math.floor(value.n).toString();
+        },
+      });
     });
 
     return () => ctx.revert();

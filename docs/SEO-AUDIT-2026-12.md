@@ -277,3 +277,32 @@ The Screaming Frog export was taken from the **live** site, so it doesn't reflec
 - **4 `/services` pages with `next/image fill` images.** These render without `width`/`height` by design and sit in fixed-height boxes, so they cause no layout shift (CLS measured 0).
 - **3 URLs over 115 characters** (`/resources/hiring-developers/staff-augmentation-vs-dedicated-team-vs-outsourcing` and two others). Changing a URL needs a 301 and loses some link signal, for a warning-level gain. Not changed. If you want them shortened, add a redirect in `next.config.ts` and update internal links.
 - **HTML over 300 KB (9 pages)** and **TTFB**: unchanged from section 10.
+
+## 13. Page speed pass (7 Dec 2026)
+
+The PageSpeed row (mobile: FCP 1.9 s, LCP 4.9 s, TBT 756 ms, SI 9.7 s, TTI 20.3 s; "Redirects 630 ms", "Unused JavaScript 193 KB") was measured on the **live** site, which doesn't have this branch's earlier LCP work yet.
+
+Local Lighthouse, mobile homepage, branch build (median of 3 runs; lab numbers on this machine run higher than PageSpeed's):
+
+| | Score | FCP/LCP | TBT | Speed Index | TTI | Main-thread work |
+|---|---|---|---|---|---|---|
+| Start of this pass | 63 | 1.2 s | 2.73 s | 7.9 s | 14.6 s | 14.4 s |
+| After | **70** | **1.06 s** | **1.60 s** | **4.9 s** | **6.5 s** | **7.3 s** |
+
+A service page (`/services/mvp-development`): score 72, LCP 1.08 s, SI 3.0 s, TTI 4.5 s. CLS is 0 throughout. Section layout is pixel-identical to before at 1440px and 412px.
+
+**Changes**
+- **Analytics timing** (`app/layout.tsx`). GTM, which loads GA4 and Clarity, now starts on the first interaction (scroll, tap, key, mouse move), or when the browser is idle 8 s after load. Before, it started right after `load`, and its ~1 s of script kept TTI out at 14–20 s. GTM, GA4 and Clarity are all still loaded; nothing was removed. **Trade-off:** a visitor who leaves within 8 s without scrolling, tapping or moving the mouse is not recorded.
+- **Unused fonts removed.** Geist and Geist Mono were preloaded on every page but never used: the CSS uses "Inter" and "Playfair Display". That was two high-priority downloads competing with the LCP image, now gone.
+- **Smooth scroll (Lenis)** is skipped on touch devices and with reduced motion. It only smooths mouse-wheel scrolling, but it ran a per-frame loop on phones for the life of the page, and its cleanup never stopped that loop. On desktop it now runs on GSAP's ticker.
+- **About counters** tween a number and write `textContent`. The old code read `innerText`, which forces a layout on every animation frame.
+
+**Tried and rejected:** wrapping homepage sections in `<Suspense>` to split hydration. React's server renderer then moved those sections into `<div hidden>` segments that are revealed by script. That causes extra full-page relayouts, and it hides homepage text from non-JS crawlers. Reverted.
+
+**Not fixable in code (server / assets)**
+- **"Redirects 630 ms":** the test was run against `http://`, so the first hop is http→https. Test with `https://clickmastersapplicationdevelopment.com/`. `http://www` currently takes **two** hops; the one-hop nginx config is in `docs/DEPLOYMENT.md` (TLS section). After the www certificate is fixed, adding `preload` to HSTS and submitting the domain at hstspreload.org removes the http hop for real visitors too.
+- **Page weight on mobile:** `hero.mp4` (5.8 MB) and `about.mp4` (4.4 MB) are most of the homepage's bytes. They already load only after `load`, and not on Data Saver or 2G/3G. A 720p mobile encode (target ≤ 1.5 MB) is the biggest remaining win. It could not be produced here because ffmpeg isn't available.
+- **Unused JavaScript (193 KB):** about 140 KB of this is GTM/gtag (third-party). The rest is unused code inside React, GSAP and framer-motion.
+- **Remaining TBT:** mostly a single style/layout pass during startup, plus React hydration of the 35,000 px animated homepage. Reducing it further means simplifying the page's animation/hydration design, which is a design decision.
+- **TTFB / global latency:** a CDN in front of nginx (e.g. Cloudflare, caching `/_next/static/*` and images at the edge) would cut connection and redirect time for visitors far from the US server.
+- **Fonts:** "Inter" and "Playfair Display" are named in the CSS but never loaded, so visitors see their system font. Loading them would match the intended design, but adds about 50–100 KB. That's a design decision; not changed.

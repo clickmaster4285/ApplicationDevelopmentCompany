@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/landingPage/Nav";
 import { Footer } from "@/components/landingPage/Footer";
@@ -14,15 +13,9 @@ import StyledJsxRegistry from "./registry";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { organizationJsonLd, serializeJsonLd } from "@/lib/structured-data";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+// Geist / Geist Mono were loaded and preloaded here but never referenced
+// (--font-sans is Inter; font-mono is the default stack), so they were
+// removed: two high-priority font downloads on every page for nothing.
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://clickmastersapplicationdevelopment.com"),
@@ -98,7 +91,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className="h-full antialiased"
       style={erpThemeVars}
       // The anti-flicker <head> script may set data-erp-pending before hydration.
       suppressHydrationWarning
@@ -126,19 +119,31 @@ export default async function RootLayout({
         <meta name="google-site-verification" content="gNfCYQJTRuy2Ot2iF5ME4PmBagxr1Z1rHWzO1_ptOvc" />
 
         {/* Google Tag Manager */}
-        {/* lazyOnload: GTM (and the GA4/Clarity tags it loads) starts after the
-            page load event so it no longer competes with first render and
-            hydration. Visits that leave before load are not recorded. */}
-        <Script id="gtm-script" strategy="lazyOnload">
+        {/* GTM (and the GA4/Clarity tags it loads) starts on the visitor's first
+            interaction (scroll, tap, key, mouse move) or, failing that, when the
+            browser is idle 8 s after load. Its ~1 s of script then no longer
+            competes with hydration and page startup. Visits that leave within
+            8 s without any interaction are not recorded. */}
+        <Script id="gtm-script" strategy="afterInteractive">
           {`
-            (function(w,d,s,l,i){w[l]=w[l]||[];
-            w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});
-            var f=d.getElementsByTagName(s)[0],
-            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
-            j.async=true;
-            j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
-            f.parentNode.insertBefore(j,f);
-            })(window,document,'script','dataLayer','GTM-5KDWQXP7');
+            (function(w,d){
+              var done=false,ev=['scroll','pointerdown','keydown','touchstart','mousemove'],o={passive:true};
+              function load(){
+                if(done)return;done=true;
+                ev.forEach(function(e){w.removeEventListener(e,load,o)});
+                (function(w,d,s,l,i){w[l]=w[l]||[];
+                w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});
+                var f=d.getElementsByTagName(s)[0],
+                j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+                j.async=true;
+                j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+                f.parentNode.insertBefore(j,f);
+                })(w,d,'script','dataLayer','GTM-5KDWQXP7');
+              }
+              ev.forEach(function(e){w.addEventListener(e,load,o)});
+              function fallback(){setTimeout(function(){w.requestIdleCallback?w.requestIdleCallback(load,{timeout:2000}):load()},8000)}
+              if(d.readyState==='complete')fallback();else w.addEventListener('load',fallback);
+            })(window,document);
           `}
         </Script>
       </head>
