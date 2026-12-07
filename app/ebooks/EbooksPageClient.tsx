@@ -345,9 +345,14 @@ function EbookCard({ ebook, index }: { ebook: Ebook; index: number }) {
 
           {/* Download Button */}
           <div className="mt-4">
-            <button className="w-full px-4 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-white/70 hover:text-white text-xs uppercase tracking-[0.2em] transition-all duration-300 group-hover:border-white/20">
-              Download Free PDF
-            </button>
+            {/* There is no PDF behind these showcase cards (the button used to do
+                nothing), so it points to the published ebooks listed below. */}
+            <a
+              href="#content-index-heading"
+              className="block w-full text-center px-4 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-white/70 hover:text-white text-xs uppercase tracking-[0.2em] transition-all duration-300 group-hover:border-white/20"
+            >
+              See Published Ebooks
+            </a>
           </div>
         </div>
       </div>

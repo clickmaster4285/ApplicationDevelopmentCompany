@@ -1723,7 +1723,7 @@ export const solutionsData: SolutionsData = {
     {
       url: "/solutions/erp-development/",
       meta: {
-        title: "Custom ERP Development Company | Clickmasters",
+        title: "Custom ERP Development Solutions | Clickmasters",
         description:
           "Custom ERP development for mid-market companies — right-sized ERP that fits your operation, module by module, without the mega-implementation. Fixed milestones.",
       },
