@@ -158,6 +158,8 @@ function ProjectCard({ p, i }: { p: (typeof projects)[number]; i: number }) {
                     ref={imageRef}
                     src={p.image}
                     alt={p.name}
+                    width={1200}
+                    height={896}
                     className="w-full h-full object-cover"
                   />
                 </div>

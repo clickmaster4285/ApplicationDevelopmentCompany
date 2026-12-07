@@ -3,7 +3,7 @@ import caseStudiesData from "@/content/case-studies";
 import { ContentIndex, toContentIndexItems } from "@/components/shared/ContentIndex";
 import { Metadata } from "next";
 import { canonicalUrl } from "@/lib/site";
-import { limitSeoText, DEFAULT_OG_IMAGE } from "@/lib/seo";
+import { limitSeoText, limitSeoTitle, seoTopic, DEFAULT_OG_IMAGE } from "@/lib/seo";
 import {
   FAQSection,
   CTASection,
@@ -50,11 +50,11 @@ export async function generateMetadata({
   }
 
   return withEditedSeo(cmsPath, {
-    title: limitSeoText(pageData.meta.title, 60),
+    title: limitSeoTitle(pageData.meta.title),
     description: limitSeoText(pageData.meta.description, 155),
     openGraph: {
       images: [DEFAULT_OG_IMAGE],
-      title: limitSeoText(pageData.meta.title, 60),
+      title: limitSeoTitle(pageData.meta.title),
       description: limitSeoText(pageData.meta.description, 155),
       url: canonicalUrl(pageData.url),
       type: "article",
@@ -62,7 +62,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: limitSeoText(pageData.meta.title, 60),
+      title: limitSeoTitle(pageData.meta.title),
       description: limitSeoText(pageData.meta.description, 155),
     },
     alternates: {
@@ -101,7 +101,7 @@ export default async function CaseStudyPage({
       <CTASection pageData={pageData} />
       <ContentIndex
         eyebrow="— More client work"
-        heading="Other case studies"
+        heading={`More Case Studies Like ${seoTopic(pageData.meta.title)}`}
         items={toContentIndexItems(
           caseStudiesData.pages.filter((page) => page.url !== pageData.url),
         )}

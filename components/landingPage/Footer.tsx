@@ -56,6 +56,8 @@ export function Footer({ cmsColumns }: { cmsColumns?: FooterColumn[] } = {}) {
               <img
                 src={logo}
                 alt="ClickMasters"
+                width={1074}
+                height={232}
                 className="h-12 w-auto object-contain"
               />
             </div>

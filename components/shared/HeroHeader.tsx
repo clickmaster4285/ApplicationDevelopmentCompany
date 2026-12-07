@@ -448,7 +448,7 @@ export function HeroHeader({
               <div className="relative">
                 <div className="mb-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="min-w-0">
-                    <h3 className="text-white text-2xl font-semibold">Get Started Today</h3>
+                    <p className="text-white text-2xl font-semibold">Get Started Today</p>
                     <p className="text-white/50 text-sm mt-1">
                       Fill out the form and we'll get back to you within 24 hours.
                     </p>

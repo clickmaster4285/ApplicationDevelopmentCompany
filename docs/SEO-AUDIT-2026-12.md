@@ -254,3 +254,26 @@ Each keyword was checked on its mapped URL in the rendered HTML (title, H1, H2, 
 - **Close variants** ("mobile application development company usa", "custom software development company in usa", "website application development company", "hybrid application development company", "internet of things application development company"): the placed phrases already cover them. Adding every exact variant would be keyword stuffing.
 
 Also fixed: the visible writer placeholder "[Related capability links to be finalized in internal-linking pass]" on **23 service pages** (replaced on the enterprise page, removed on the other 22).
+
+## 12. Screaming Frog summary (7 Dec 2026)
+
+The Screaming Frog export was taken from the **live** site, so it doesn't reflect this branch. Every row was re-measured on a local production build of the branch (482 URLs, 455 indexable), using the same rules: pixel widths in Arial 20px/13px, H2 text duplicates across indexable pages, heading-level skips, `<img>` without `width`/`height`, and generic anchor text.
+
+| Row (live count) | Cause | Fix | Branch now |
+|---|---|---|---|
+| Non-sequential H2 (340) | The hero form label "Get Started Today" was an `<h3>` between the H1 and the first H2 on every template page. | It is now a styled `<p>`: a form label, not a section heading. | 0 |
+| Duplicate H2 (346) | Template "Explore Related Pages" (422 pages) plus repeated content headings ("Core Capabilities" ×27, "What Actually Drives the Cost" ×25, "What This Service Covers" ×21, "How We'd Decide for You" ×15, …). | The related-pages H2 is now "Related to {page topic}". The repeated content headings now name the page's subject (e.g. "Core Payroll Software Capabilities", "What Actually Drives the Cost of MVP Development"). Blog, case-study and ebook "keep reading" headings, and the legal pages' "Contact us", are now page-specific. | 2 (see below) |
+| H2 over 70 characters (1) | The marketplace page's H2 showed raw HTML `<a name="leakage"></a>` as visible text. | `PageContent` turns the tag into the heading's `id`. The page's `#leakage` links now work; before, the anchor never existed. | 0 |
+| H2 multiple (342) / readability | Not an error: long-form pages naturally have several H2s. Readability needs editorial rewriting, not a template change. | — | informational |
+| Titles over 561px (12) | Titles were cut by character count, keeping "… \| Clickmasters". | New `limitSeoTitle()`: pixel-aware (≤558px) and ≤60 characters. It drops subtitle segments or the brand before using an ellipsis. Eight long resource titles were rewritten by hand. | 0 |
+| Doubled word (found during the fix) | 26 solution pages had "… Development Development" in the title and H1. | Fixed in `content/solutions.ts`. | 0 |
+| Images missing size attributes (69) | The logo (every page), homepage, hub-card and testimonial `<img>` tags. | Added intrinsic `width`/`height` (CSS still sets the rendered size). | 4 (see below) |
+| Non-descriptive anchor text (3) | Bare "Go" links to `/technologies/golang/`. | Now "Golang". | 0 |
+| Meta description / title length rows | Fixed in earlier passes (sections 9–10). | — | 0 |
+| Structured data missing (39) | Fixed in pass 2 (every page has Organization + page JSON-LD). | — | 0 |
+
+**Left as-is, on purpose:**
+- **"Related to Custom ERP Development Company" on 2 pages.** `/services/erp-software-development` and `/solutions/erp-development` have the *same title* ("Custom ERP Development Company"). That is a keyword-cannibalization question: merge, canonicalize or retarget one page. It needs a business decision, not a heading tweak.
+- **4 `/services` pages with `next/image fill` images.** These render without `width`/`height` by design and sit in fixed-height boxes, so they cause no layout shift (CLS measured 0).
+- **3 URLs over 115 characters** (`/resources/hiring-developers/staff-augmentation-vs-dedicated-team-vs-outsourcing` and two others). Changing a URL needs a 301 and loses some link signal, for a warning-level gain. Not changed. If you want them shortened, add a redirect in `next.config.ts` and update internal links.
+- **HTML over 300 KB (9 pages)** and **TTFB**: unchanged from section 10.

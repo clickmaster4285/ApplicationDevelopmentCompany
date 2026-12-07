@@ -113,7 +113,7 @@ export default function TermsPage() {
       </section>
 
       <section>
-        <h2>Contact us</h2>
+        <h2>Contact Us About These Terms</h2>
         <p>
           Questions about these terms? Email{" "}
           <a href={`mailto:${LEGAL_CONTACT_EMAIL}`}>{LEGAL_CONTACT_EMAIL}</a> or

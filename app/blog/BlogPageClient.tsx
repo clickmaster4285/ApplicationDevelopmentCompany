@@ -199,6 +199,8 @@ function BlogCard({ post, index }: { post: BlogPost; index: number }) {
         <img
           src={post.image}
           alt={post.title}
+          width={1200}
+          height={800}
           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           loading="lazy"
         />
@@ -377,6 +379,8 @@ export function BlogPage({ children }: { children?: React.ReactNode }) {
                 <img
                   src={featuredPosts[0].image}
                   alt={featuredPosts[0].title}
+                  width={1200}
+                  height={800}
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-[#050505] via-transparent to-transparent opacity-60 lg:opacity-0" />

@@ -125,6 +125,8 @@ function Capsule({ s, i }: { s: (typeof services)[number]; i: number }) {
         <img
           src={s.img}
           alt={s.title}
+          width={1200}
+          height={896}
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/60 to-transparent" />

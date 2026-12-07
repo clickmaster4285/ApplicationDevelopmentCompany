@@ -124,7 +124,11 @@ export function PageContent({
     .map((section) => {
       const lines = section.split("\n");
       const titleLine = lines[0] || "";
-      const title = cleanHeading(titleLine.replace(/^##\s*/, "").trim());
+      // An inline "<a name=\"x\"></a>" anchor becomes the heading id, not visible text.
+      const anchorId = titleLine.match(/<a name="([\w-]+)"><\/a>/)?.[1];
+      const title = cleanHeading(
+        titleLine.replace(/^##\s*/, "").replace(/<a name="[\w-]+"><\/a>/, "").trim(),
+      );
       let description = removeRepeatedContentBlocks(
         lines.slice(1).join("\n").trim(),
       );
@@ -141,6 +145,7 @@ export function PageContent({
       return {
         raw,
         title,
+        anchorId,
         description,
         isUtilitySection: isFaq,
       };
@@ -407,7 +412,7 @@ export function PageContent({
                       </span>
                     </div>
                   </div>
-                  <h2 className="font-display text-white text-3xl md:text-4xl lg:text-5xl leading-[1.05] tracking-tight mb-6">
+                  <h2 id={section.anchorId} className="font-display text-white text-3xl md:text-4xl lg:text-5xl leading-[1.05] tracking-tight mb-6">
                     {section.title}
                   </h2>
                   
@@ -504,7 +509,7 @@ export function PageContent({
                         .toUpperCase()} · {String(index + 1).padStart(2, "0")} ]
                     </span>
                   </div>
-                  <h3 className="font-display text-white text-3xl md:text-4xl lg:text-5xl leading-[1.05] tracking-tight mb-6">
+                  <h3 id={section.anchorId} className="font-display text-white text-3xl md:text-4xl lg:text-5xl leading-[1.05] tracking-tight mb-6">
                     {section.title}
                   </h3>
                 </motion.div>

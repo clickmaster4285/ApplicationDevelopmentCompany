@@ -103,6 +103,8 @@ export function Nav({
           <img
             src={logo}
             alt="ClickMasters"
+            width={1074}
+            height={232}
             className="h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.025]"
           />
         </Link>

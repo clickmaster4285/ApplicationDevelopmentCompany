@@ -2,7 +2,7 @@
 import aboutData from "@/content/about";
 import { Metadata } from "next";
 import { canonicalUrl } from "@/lib/site";
-import { limitSeoText, DEFAULT_OG_IMAGE } from "@/lib/seo";
+import { limitSeoText, limitSeoTitle, DEFAULT_OG_IMAGE } from "@/lib/seo";
 import {
   FAQSection,
   CTASection,
@@ -45,18 +45,18 @@ export async function generateMetadata({
   }
 
   return withEditedSeo(cmsPath, {
-    title: limitSeoText(pageData.meta.title, 60),
+    title: limitSeoTitle(pageData.meta.title),
     description: limitSeoText(pageData.meta.description, 155),
     openGraph: {
       images: [DEFAULT_OG_IMAGE],
-      title: limitSeoText(pageData.meta.title, 60),
+      title: limitSeoTitle(pageData.meta.title),
       description: limitSeoText(pageData.meta.description, 155),
       url: canonicalUrl(pageData.url),
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
-      title: limitSeoText(pageData.meta.title, 60),
+      title: limitSeoTitle(pageData.meta.title),
       description: limitSeoText(pageData.meta.description, 155),
     },
     alternates: {

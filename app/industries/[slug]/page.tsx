@@ -2,7 +2,7 @@
 import industriesData from "@/content/industries";
 import { Metadata } from "next";
 import { canonicalUrl } from "@/lib/site";
-import { limitSeoText, DEFAULT_OG_IMAGE } from "@/lib/seo";
+import { limitSeoText, limitSeoTitle, seoTopic, DEFAULT_OG_IMAGE } from "@/lib/seo";
 import {
   FAQSection,
   CTASection,
@@ -49,18 +49,18 @@ export async function generateMetadata({
   }
 
   return withEditedSeo(cmsPath, {
-    title: limitSeoText(pageData.meta.title, 60),
+    title: limitSeoTitle(pageData.meta.title),
     description: limitSeoText(pageData.meta.description, 155),
     openGraph: {
       images: [DEFAULT_OG_IMAGE],
-      title: limitSeoText(pageData.meta.title, 60),
+      title: limitSeoTitle(pageData.meta.title),
       description: limitSeoText(pageData.meta.description, 155),
       url: canonicalUrl(pageData.url),
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
-      title: limitSeoText(pageData.meta.title, 60),
+      title: limitSeoTitle(pageData.meta.title),
       description: limitSeoText(pageData.meta.description, 155),
     },
     alternates: {
@@ -97,7 +97,7 @@ export default async function IndustryPage({
       <MainContent pageData={pageData} />
       <FAQSection pageData={pageData} />
       <CTASection pageData={pageData} />
-      <RelatedPages url={pageData.url} />
+      <RelatedPages url={pageData.url} topic={seoTopic(pageData.meta.title)} />
       <PageJsonLd pageData={pageData} />
       <FAQSchema faqs={faqs} />
     </div>

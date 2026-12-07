@@ -224,6 +224,8 @@ function EbookCard({ ebook, index }: { ebook: Ebook; index: number }) {
             <img
               src={ebook.image}
               alt={ebook.title}
+              width={1200}
+              height={1600}
               className="w-full h-full object-cover"
               loading="lazy"
             />

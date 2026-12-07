@@ -122,7 +122,7 @@ export default function PrivacyPage() {
       </section>
 
       <section>
-        <h2>Contact us</h2>
+        <h2>Contact Us About This Privacy Policy</h2>
         <p>
           Questions about this policy or your information? Email{" "}
           <a href={`mailto:${LEGAL_CONTACT_EMAIL}`}>{LEGAL_CONTACT_EMAIL}</a> or
