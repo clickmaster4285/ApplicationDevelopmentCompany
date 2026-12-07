@@ -488,6 +488,12 @@ export function CTASection({
     pageData.structured?.cta ||
     pageData.metadata.cta ||
     "Ready to Get Started?";
+  // A leading "[#id]" marks the CTA's anchor (e.g. "[#estimate] Get a Free
+  // Estimate"): it becomes the heading id that in-page "#estimate" links
+  // target, and is never shown as text.
+  const ctaFirstLine = ctaText.split("\n")[0] || ctaText;
+  const ctaAnchorId = ctaFirstLine.match(/^\s*\[#([\w-]+)\]/)?.[1];
+  const ctaHeading = ctaFirstLine.replace(/^\s*\[#[\w-]+\]\s*/, "");
   const primaryKeyword = pageData.metadata.primaryKeyword || "your project";
   const hasFaqs =
     showFaqLink && normalizeFaqs(pageData.structured?.faqs || []).length > 0;
@@ -526,12 +532,13 @@ export function CTASection({
           </motion.div>
 
           <motion.h3
+            id={ctaAnchorId}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="text-chrome text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-medium leading-[1.05] tracking-[-0.02em] max-w-3xl mx-auto"
+            className="text-chrome text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-medium leading-[1.05] tracking-[-0.02em] max-w-3xl mx-auto scroll-mt-28"
           >
-            {ctaText.split("\n")[0] || ctaText}
+            {ctaHeading}
           </motion.h3>
 
           <motion.p

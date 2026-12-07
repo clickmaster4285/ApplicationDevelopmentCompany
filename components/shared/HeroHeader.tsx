@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef } from "react";
+import React, { useId, useState, useRef } from "react";
 import { 
   Zap, Users, Sparkles, Check, MapPin, GitCompare, 
   ArrowRight, Shield, Clock, Star, Mail, Phone, 
@@ -668,12 +668,14 @@ function Field({
 }) {
   const hasValue = value.length > 0;
   const isTextarea = type === 'textarea';
+  const fieldId = `${useId()}-${name}`;
 
   return (
     <div className="relative">
-      <label className="sr-only">{label}</label>
+      <label htmlFor={fieldId} className="sr-only">{label}</label>
       {isTextarea ? (
         <textarea
+          id={fieldId}
           name={name}
           value={value}
           onChange={onChange}
@@ -692,6 +694,7 @@ function Field({
         />
       ) : (
         <input
+          id={fieldId}
           type={type}
           name={name}
           value={value}

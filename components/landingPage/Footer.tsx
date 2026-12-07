@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { FooterColumn } from "@/lib/cms/navigation";
+import { NewsletterForm } from "./NewsletterForm";
 
 const logo = "/images/logo-white.webp";
 
@@ -71,16 +72,7 @@ export function Footer({ cmsColumns }: { cmsColumns?: FooterColumn[] } = {}) {
               <div className="text-[10px] uppercase tracking-[0.3em] text-white/40 mb-3">
                 Newsletter
               </div>
-              <form className="flex items-center gap-2 max-w-sm">
-                <input
-                  type="email"
-                  placeholder="you@company.com"
-                  className="w-full min-w-0 flex-1 h-11 rounded-full bg-white/5 border border-white/10 px-5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white/30"
-                />
-                <button className="h-11 px-5 rounded-full bg-chrome text-[#050505] text-sm font-medium">
-                  Join
-                </button>
-              </form>
+              <NewsletterForm />
             </div>
           </div>
           <div className="lg:col-span-5 grid grid-cols-2 sm:grid-cols-3 gap-8">

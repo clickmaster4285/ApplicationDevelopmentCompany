@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { NewsletterForm } from "@/components/landingPage/NewsletterForm";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -496,15 +497,15 @@ export function EbooksPage({ children }: { children?: React.ReactNode }) {
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
-              <input
-                type="email"
+            <div className="w-full md:w-auto">
+              <NewsletterForm
+                list="early access to new ClickMasters ebooks"
                 placeholder="Your email address"
-                className="flex-1 min-w-[220px] px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/30 text-sm focus:outline-none focus:border-white/30 transition-colors"
+                buttonLabel="Notify Me"
+                formClassName="flex flex-col sm:flex-row gap-3 w-full md:w-auto"
+                inputClassName="flex-1 min-w-[220px] px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/30 text-sm focus:outline-none focus:border-white/30 transition-colors"
+                buttonClassName="px-8 py-3 bg-white/10 hover:bg-white/20 border border-white/10 rounded-xl text-white text-sm font-medium transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-60"
               />
-              <button className="px-8 py-3 bg-white/10 hover:bg-white/20 border border-white/10 rounded-xl text-white text-sm font-medium transition-all hover:scale-[1.02] active:scale-[0.98]">
-                Notify Me
-              </button>
             </div>
           </div>
         </div>
