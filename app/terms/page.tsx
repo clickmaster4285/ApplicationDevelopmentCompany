@@ -6,7 +6,7 @@ import { withEditedSeo } from "@/lib/cms/metadata";
 import { BreadcrumbJsonLd } from "@/components/shared/PageJsonLd";
 
 const baseMetadata: Metadata = {
-  title: "Terms of Use | ClickMasters",
+  title: "Terms of Use | ClickMasters Application Development",
   description:
     "The terms that apply when you use the ClickMasters website, including content use, estimates, third-party links, and limitations of liability.",
   alternates: { canonical: canonicalUrl("/terms") },

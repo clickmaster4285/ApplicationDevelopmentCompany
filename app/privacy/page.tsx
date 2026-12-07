@@ -6,7 +6,7 @@ import { withEditedSeo } from "@/lib/cms/metadata";
 import { BreadcrumbJsonLd } from "@/components/shared/PageJsonLd";
 
 const baseMetadata: Metadata = {
-  title: "Privacy Policy | ClickMasters",
+  title: "Privacy Policy | ClickMasters Application Development",
   description:
     "How ClickMasters collects, uses, and protects the personal information you share through our website and contact forms.",
   alternates: { canonical: canonicalUrl("/privacy") },

@@ -22,7 +22,7 @@ export async function generateMetadata({
 
   return withEditedSeo(cmsPath, {
     title: `Software Development Cities — ${label} | ClickMasters`,
-    description: `Application development for cities starting with ${label}.`,
+    description: `US cities starting with ${label} where ClickMasters builds custom web and mobile applications for local businesses, working remotely.`,
     robots: isDirectoryIndexable(label)
       ? { index: true, follow: true }
       : { index: false, follow: true },
