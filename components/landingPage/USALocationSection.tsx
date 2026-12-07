@@ -2,6 +2,9 @@ import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { ScopedHeading } from "@/components/landingPage/heading-level";
 
+const LINK =
+  "text-white/80 underline decoration-white/20 underline-offset-4 transition-colors hover:text-white hover:decoration-white/60";
+
 export function USALocationSection() {
   return (
     <section className="relative py-32 md:py-40 border-t border-white/5 overflow-hidden">
@@ -30,6 +33,37 @@ export function USALocationSection() {
               system, improving an existing product, or turning a business
               process into a digital solution, our team can help you move from
               idea to execution.
+            </p>
+            <p className="mt-6 text-white/55 text-lg leading-relaxed">
+              Depending on the project, we work as your{" "}
+              <Link href="/services/mobile-app-development" className={LINK}>
+                mobile application development company in USA
+              </Link>{" "}
+              for iOS and Android, your{" "}
+              <Link href="/services/android-app-development" className={LINK}>
+                Android application development company
+              </Link>
+              , your{" "}
+              <Link href="/services/custom-software-development" className={LINK}>
+                custom software development company
+              </Link>{" "}
+              for internal systems, or your{" "}
+              <Link href="/services/web-application-development" className={LINK}>
+                website and application development company
+              </Link>{" "}
+              for browser-based products. We also provide{" "}
+              <Link href="/services/custom-application-development" className={LINK}>
+                custom application development services
+              </Link>
+              ,{" "}
+              <Link href="/services/cross-platform-app-development" className={LINK}>
+                hybrid and cross-platform apps
+              </Link>{" "}
+              and{" "}
+              <Link href="/services/iot-development" className={LINK}>
+                internet of things (IoT) applications
+              </Link>
+              .
             </p>
 
             <Link

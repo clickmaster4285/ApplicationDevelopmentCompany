@@ -68,8 +68,8 @@ export function WhyUs() {
               </ScopedHeading>
             </div>
             <p className="max-w-md text-white/55 leading-relaxed">
-              Choosing the right app development agency is about more than
-              finding a team that can write code. You need a development partner
+              Choosing the right custom application development company is
+              about more than finding a team that can write code. You need a development partner
               that understands your goals, communicates clearly, and builds with
               the future in mind.
             </p>

@@ -31,7 +31,7 @@ export function organizationJsonLd() {
       height: 755,
     },
     description:
-      "ClickMasters is an application development company building custom web, mobile and business applications for startups, growing businesses and enterprises.",
+      "ClickMasters is an application development company in the USA building custom web, mobile and business applications for startups, growing businesses and enterprises.",
     email: SALES_EMAIL,
     contactPoint: [
       {

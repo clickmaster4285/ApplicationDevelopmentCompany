@@ -230,3 +230,27 @@ Method: an extended crawl of every sitemap URL (titles, descriptions, H1/H2, wor
 | 21 pages with TTFB over 1 s | Not reproduced: 0 of 481 live pages and 0 of 455 local pages took over 1 s (crawled from Pakistan to the US server). | Pages are static with 60 s revalidation (regenerated in the background). Slow responses are most likely the crawler hitting during a deploy or PM2 restart, or cold regenerations. Re-check with `scripts/verify-deploy.mjs --all` after deploy. |
 
 Final local Lighthouse, homepage (mobile, 5-run median): score 68, FCP 1.2 s, **LCP 1.2 s**, CLS 0, SI 7.3 s, TTI 14.8 s, TBT 1.7 s.
+
+## 11. Keyword map (S14) — placements
+
+Each keyword was checked on its mapped URL in the rendered HTML (title, H1, H2, first paragraph, body).
+
+| Keyword(s) | Target | Placement |
+|---|---|---|
+| application development company / usa / in usa (primary) | `/` | Already in title, H1 and first paragraph. Organization schema description now says "…company in the USA". |
+| web and application development company | `/` | Services section intro |
+| custom application development company | `/` | "Why choose" intro |
+| best mobile application development company | `/` | FAQ question (and FAQPage schema). Phrased as a question, not a claim. |
+| mobile application development company in USA, Android application development company, custom software development company, website and application development company, custom application development services | `/` | New paragraph in the USA section. Each phrase is a link to the matching service page (internal anchor text). |
+| iOS mobile application development company | `/services/mobile-app-development` | Body sentence linking to the iOS, Android and cross-platform pages |
+| custom web / progressive web application development company | `/services/web-application-development` | Intro paragraph; the PWA phrase links to the dedicated `/services/progressive-web-app-development` page to avoid cannibalization |
+| cross platform application development company | `/services/cross-platform-app-development` | H2 |
+| enterprise mobile application development company | `/services/enterprise-application-development` | Bullet (replaced a visible writer placeholder) |
+| iot application development company | `/services/iot-development` | H2 |
+
+**Not placed, on purpose:**
+- **City keywords** (New York, Houston, Chicago, Los Angeles): the company is San Francisco-based and remote. Putting city phrases on the homepage would imply local offices. The right home for these is the city pages, but those 398 pages are noindex with unfilled writer notes. They need real, verified local content before they can rank.
+- **"top" application development company / top mobile application development company**: an unsupported ranking claim.
+- **Close variants** ("mobile application development company usa", "custom software development company in usa", "website application development company", "hybrid application development company", "internet of things application development company"): the placed phrases already cover them. Adding every exact variant would be keyword stuffing.
+
+Also fixed: the visible writer placeholder "[Related capability links to be finalized in internal-linking pass]" on **23 service pages** (replaced on the enterprise page, removed on the other 22).

@@ -177,10 +177,10 @@ export function Services() {
             </ScopedHeading>
           </div>
           <p className="max-w-md text-white/55 leading-relaxed">
-            Our app development services cover the full journey from an early
-            idea to a working digital product. We focus on building
-            applications that are simple to use, reliable, secure, and ready to
-            grow with your business.
+            As a web and application development company, our app development
+            services cover the full journey from an early idea to a working
+            digital product. We focus on building applications that are simple
+            to use, reliable, secure, and ready to grow with your business.
           </p>
         </div>
 

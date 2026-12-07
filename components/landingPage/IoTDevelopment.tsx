@@ -801,7 +801,7 @@ export default function IoTDevelopment() {
 
       <section className="relative border-t border-white/5 py-16 md:py-24">
         <div className="mx-auto w-[min(92vw,1120px)] px-4">
-          <SectionHeading title="IoT Development Company for USA Businesses" />
+          <SectionHeading title="IoT Application Development Company for USA Businesses" />
           <div className="grid gap-4 md:grid-cols-2">
             <PremiumCard className="p-6">
               <p className="text-[15px] leading-relaxed text-white/62">IoT development brings physical devices and software together so businesses can collect data, monitor equipment, automate processes and remotely interact with connected products.</p>

@@ -20,7 +20,7 @@ export const HOME_FAQS: { q: string; a: string }[] = [
     a: "The timeline depends on application size and complexity. An MVP can often be developed faster than a large application with advanced integrations, several user roles, and complex features.",
   },
   {
-    q: "How do I choose the right app development agency?",
+    q: "How do I choose the best mobile application development company?",
     a: "Look at the agency's technical experience, development process, case studies, communication, relevant industry knowledge, security approach, support options, and ability to handle your project requirements.",
   },
   {
