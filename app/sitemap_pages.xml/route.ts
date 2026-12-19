@@ -15,6 +15,13 @@ export async function GET() {
     "about",
     "contact",
     "process",
+    // Pillar pages for the software and web development service groups.
+    "software-development",
+    "web-development",
+    "mobile-app-development",
+    "ai-data-cloud-development",
+    "software-engineering-teams-modernization",
+    "business-solutions",
     "privacy",
     "terms",
     // Indexable pages not covered by a section sitemap.

@@ -51,7 +51,7 @@ export interface ServicesData {
 }
 
 export const servicesData: ServicesData = {
-  totalPages: 57,
+  totalPages: 59,
   generatedAt: "2026-07-28T10:29:45.608354",
   pages: [
     {
@@ -510,6 +510,93 @@ export const servicesData: ServicesData = {
         ],
         cta: "[#assessment]  Get an Integration Assessment\nOne week: systems map, honest API audit, sequenced plan, fixed quotes per integration.",
         sourceFile: "wave0-batch2/08-api-development.md",
+      },
+    },
+    {
+      url: "/services/application-performance-optimization/",
+      meta: {
+        title: "Application Performance Optimization Services | ClickMasters",
+        description:
+          "Application performance optimization: profiling, Core Web Vitals, API and database tuning, load testing and cloud cost reduction for faster, cheaper software.",
+      },
+      content:
+        "# Application Performance Optimization\n\n**Slow software costs money twice: once in lost users and conversions, and again in the infrastructure you over-provision to hide the problem.** ClickMasters finds where your application actually spends its time, fixes the causes rather than the symptoms, and puts monitoring in place so performance stays fixed.\n\n## What Our Application Performance Optimization Service Covers\n\n- **Performance audit and profiling** across frontend, APIs, database and infrastructure, using real traces rather than guesswork\n- **Frontend speed and Core Web Vitals**: rendering strategy, bundle size, images, caching and third-party scripts ([our Core Web Vitals guide](/resources/best-practices/web-performance-core-web-vitals/) explains the metrics)\n- **Backend and API latency**: slow endpoints, N+1 queries, blocking work moved to [background jobs and queues](/resources/software-engineering/background-jobs-queues/), and sensible caching layers\n- **Database tuning**: query plans, indexing, connection pooling, read replicas and data model fixes\n- **Scalability and load testing**: realistic load profiles, capacity limits found before your users find them ([load testing with JMeter and k6](/resources/qa-testing/performance-testing-jmeter-k6/))\n- **Cloud cost and efficiency**: right-sizing, autoscaling and removing waste once the code is efficient ([cloud cost optimization](/resources/cloud-devops/cloud-cost-optimization/))\n- **Observability**: dashboards, alerts and performance budgets so regressions are caught in review, not in production\n\n## Signs Your Application Needs Performance Work\n\nPages or screens that take seconds to respond, timeouts at busy periods, a database at constant high load, infrastructure bills that grow faster than usage, or a team that is afraid to touch a slow part of the system. If performance problems keep returning after quick fixes, the cause is usually architectural, and a [software architecture review](/services/software-architecture-consulting/) or [application reengineering](/services/application-reengineering/) may be the better investment.\n\n## How We Deliver\n\n1. **Baseline**: agree the metrics that matter (response times, throughput, error rates, Core Web Vitals, cost) and measure them in production.\n2. **Diagnose**: profile and trace the slowest, most used paths and rank the causes by impact and effort.\n3. **Fix in priority order**: each change is tested, load-tested where relevant and released behind safe deployment practices.\n4. **Prove it**: before-and-after measurements against the baseline, shared with your team.\n5. **Keep it fast**: monitoring, alerts and performance budgets added to your pipeline, with optional ongoing [maintenance and support](/services/software-maintenance-support/).\n\n## Part of Our Teams & Modernization Practice\n\nPerformance work often sits alongside [legacy modernization](/services/legacy-software-modernization/), [QA and software testing](/services/qa-software-testing/) and [DevOps](/services/devops-services/). See the full [software engineering teams and modernization overview](/software-engineering-teams-modernization/) to compare related services.\n",
+      metadata: {
+        primaryKeyword: "application performance optimization services",
+        secondaryKeywords: [
+          "application performance tuning",
+          "web application performance optimization",
+          "database performance optimization",
+        ],
+        intent: "Commercial",
+        funnel: "",
+        schema: ["Service", "FAQPage", "BreadcrumbList"],
+        cta: "Request a Performance Audit",
+        wordCount: 389,
+        tier: "",
+      },
+      internalLinks: [
+        "/services/software-architecture-consulting/",
+        "/services/application-reengineering/",
+        "/services/qa-software-testing/",
+        "/services/devops-services/",
+        "/software-engineering-teams-modernization/",
+      ],
+      related: {
+        services: [
+          "/services/application-reengineering/",
+          "/services/software-maintenance-support/",
+          "/services/devops-services/",
+        ],
+        solutions: [],
+        platforms: [],
+        technologies: [],
+        industries: [],
+        compare: [],
+        resources: [
+          "/resources/best-practices/web-performance-core-web-vitals/",
+          "/resources/qa-testing/performance-testing-jmeter-k6/",
+          "/resources/cloud-devops/cloud-cost-optimization/",
+        ],
+        parent: "",
+        siblings: [
+          "/services/application-reengineering/",
+          "/services/legacy-software-modernization/",
+          "/services/qa-software-testing/",
+        ],
+        children: [],
+      },
+      structured: {
+        faqs: [
+          {
+            question: "What does application performance optimization include?",
+            answer:
+              "It covers measuring where time is spent across the frontend, APIs, database and infrastructure, fixing the highest-impact causes, load testing, and adding monitoring so performance does not regress.",
+          },
+          {
+            question: "Will optimization reduce our cloud costs?",
+            answer:
+              "Often, yes. Efficient code and queries need less infrastructure, and right-sizing and autoscaling remove capacity that was only there to compensate for slow software. Savings depend on your current setup and are measured against the baseline.",
+          },
+          {
+            question: "Do you need to rewrite our application to make it faster?",
+            answer:
+              "Rarely. Most gains come from targeted fixes such as query tuning, caching, background processing and frontend changes. If the architecture itself is the bottleneck, we explain the options, including incremental reengineering.",
+          },
+          {
+            question: "How do you prove the improvements?",
+            answer:
+              "We agree metrics up front, measure them in production before work starts, and report the same metrics after each change, so every improvement is visible and verifiable.",
+          },
+          {
+            question: "Can you work on software another team built?",
+            answer:
+              "Yes. We start with an audit of the existing code, infrastructure and monitoring, and we can work alongside your developers or hand over documented changes.",
+          },
+        ],
+        tables: [],
+        cta: "Request a Performance Audit\nTell us what is slowing you down. A senior engineer will reply with an honest read and a recommended next step.",
+        sourceFile: null,
       },
     },
     {
@@ -2549,6 +2636,92 @@ export const servicesData: ServicesData = {
         cta: "Get a Scoping Call\nTell us the goal — leave with an honest read, a fixed quote, and a timeline.",
         sourceFile:
           "wave1-generated/services/desktop-application-development.md",
+      },
+    },
+    {
+      url: "/services/digital-transformation-consulting/",
+      meta: {
+        title: "Digital Transformation Consulting Services | ClickMasters",
+        description:
+          "Digital transformation consulting: process and system assessment, automation priorities, integration strategy and a phased roadmap we can also deliver.",
+      },
+      content:
+        "# Digital Transformation Consulting\n\n**Digital transformation succeeds when it starts from the work people actually do, not from a technology wish list.** ClickMasters helps organizations decide what to digitize, automate, replace or keep, then turns that plan into delivered software with measurable results.\n\n## What Our Digital Transformation Consulting Covers\n\n- **Current-state assessment**: processes, systems, data and integrations mapped with the people who use them ([process mapping before automation](/resources/digital-transformation/process-mapping-before-automation/))\n- **Legacy system assessment**: which systems to retain, modernize, replace or retire, with risks and costs ([legacy system assessment guide](/resources/digital-transformation/legacy-system-assessment/))\n- **Automation opportunities** ranked by value and effort ([automation opportunity audit](/resources/digital-transformation/automation-opportunity-audit/))\n- **Integration and data strategy**: how systems will share data, from middleware choices to [data migration planning](/resources/digital-transformation/data-migration-planning/)\n- **Build vs buy decisions** made with your numbers using our [build vs buy framework](/frameworks/build-vs-buy/)\n- **Roadmap and business case**: a phased plan where each phase delivers value on its own\n- **Change management**: training, communication and adoption planning for new systems ([change management for software rollouts](/resources/digital-transformation/change-management-software-rollouts/))\n\n## When Digital Transformation Consulting Is the Right Starting Point\n\nIt fits when several systems or departments are involved, when there is pressure to \"modernize\" without agreement on what that means, or when previous software projects delivered tools nobody adopted. If you already know exactly what needs to be built, you may not need a consulting phase; our [IT consulting](/services/it-consulting/) or a direct scoping call can be the faster path.\n\n## How We Deliver\n\n1. **Discovery**: interviews, workshops and system reviews across the teams involved.\n2. **Assessment**: current-state map, pain points, constraints and opportunities, documented in plain language.\n3. **Roadmap**: prioritized initiatives with scope, cost ranges, dependencies and expected outcomes.\n4. **Delivery**: the same team can build the roadmap through [legacy software modernization](/services/legacy-software-modernization/), [API development and integration](/services/api-development/), [dedicated development teams](/services/dedicated-development-teams/) or [business process automation](/solutions/business-process-automation/).\n5. **Measure and adjust**: agreed metrics reviewed after each phase so the roadmap stays honest.\n\n## Part of Our Teams & Modernization Practice\n\nDigital transformation connects strategy with modernization and delivery capacity. Explore the full [software engineering teams and modernization overview](/software-engineering-teams-modernization/) to see how these services work together.\n",
+      metadata: {
+        primaryKeyword: "digital transformation consulting services",
+        secondaryKeywords: [
+          "digital transformation consultants",
+          "digital transformation strategy",
+          "business process digitization",
+        ],
+        intent: "Commercial",
+        funnel: "",
+        schema: ["Service", "FAQPage", "BreadcrumbList"],
+        cta: "Book a Transformation Assessment",
+        wordCount: 346,
+        tier: "",
+      },
+      internalLinks: [
+        "/services/it-consulting/",
+        "/services/legacy-software-modernization/",
+        "/solutions/business-process-automation/",
+        "/software-engineering-teams-modernization/",
+      ],
+      related: {
+        services: [
+          "/services/it-consulting/",
+          "/services/legacy-software-modernization/",
+          "/services/api-development/",
+        ],
+        solutions: [],
+        platforms: [],
+        technologies: [],
+        industries: [],
+        compare: [],
+        resources: [
+          "/resources/digital-transformation/",
+          "/resources/digital-transformation/legacy-system-assessment/",
+          "/resources/digital-transformation/automation-opportunity-audit/",
+        ],
+        parent: "",
+        siblings: [
+          "/services/it-consulting/",
+          "/services/legacy-software-modernization/",
+          "/services/application-reengineering/",
+        ],
+        children: [],
+      },
+      structured: {
+        faqs: [
+          {
+            question: "What is digital transformation consulting?",
+            answer:
+              "It is a structured review of how your organization works and which systems support it, followed by a prioritized plan to digitize, automate, integrate or replace those systems so the business runs better.",
+          },
+          {
+            question: "How long does a digital transformation assessment take?",
+            answer:
+              "A focused assessment for one department usually takes a few weeks; organization-wide programs take longer. The scope and timeline are agreed before work starts.",
+          },
+          {
+            question: "Do you only advise, or can you also implement the roadmap?",
+            answer:
+              "Both. You can take the roadmap to any delivery partner, or our engineering teams can implement it through modernization, integration, automation or new software builds.",
+          },
+          {
+            question: "How is this different from IT consulting?",
+            answer:
+              "IT consulting typically answers a specific technology question. Digital transformation consulting looks across processes, people, data and systems together and produces a phased roadmap for change.",
+          },
+          {
+            question: "How do you measure success?",
+            answer:
+              "Each initiative in the roadmap has agreed metrics, such as time saved, error rates, cost or adoption, which are reviewed after every phase.",
+          },
+        ],
+        tables: [],
+        cta: "Book a Transformation Assessment\nTell us what is slowing you down. A senior engineer will reply with an honest read and a recommended next step.",
+        sourceFile: null,
       },
     },
     {

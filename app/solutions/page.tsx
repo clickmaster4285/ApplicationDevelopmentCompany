@@ -39,6 +39,16 @@ export default function Page() {
           Explore custom software solutions for business operations, customer
           experiences, and connected systems.
         </p>
+        <p className="mt-4 max-w-2xl text-white/55">
+          Not sure where to start? Our{" "}
+          <Link
+            href="/business-solutions"
+            className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white"
+          >
+            business solutions guide
+          </Link>{" "}
+          groups these by the problem they solve, with typical use cases.
+        </p>
         <h2 className="mt-12 text-xl font-medium tracking-tight text-white/80">
           Solutions ({solutionsData.pages.length})
         </h2>

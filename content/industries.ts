@@ -2267,7 +2267,6 @@ export const industriesData: IndustriesData = {
         industries: [],
         compare: [],
         resources: [
-          "/resources/industry-insights/last-mile-logistics-software/",
           "/resources/industry-insights/warehouse-automation-wms-wes-wcs/",
           "/resources/architecture/logistics-tracking-reference-architecture/",
         ],
@@ -2424,7 +2423,7 @@ export const industriesData: IndustriesData = {
         compare: [],
         resources: [
           "/resources/industry-insights/smart-manufacturing-iiot-mes/",
-          "/resources/digital-transformation/from-paper-to-digital-field-operations/",
+          "/resources/digital-transformation/",
         ],
         parent: "",
         siblings: [],
@@ -3103,7 +3102,7 @@ export const industriesData: IndustriesData = {
         industries: [],
         compare: [],
         resources: [
-          "/resources/industry-insights/proptech-trends-software-real-estate/",
+          "/resources/industry-insights/",
           "/resources/software-cost-guides/",
         ],
         parent: "",
@@ -3331,7 +3330,7 @@ export const industriesData: IndustriesData = {
         industries: [],
         compare: [],
         resources: [
-          "/resources/industry-insights/retail-tech-unified-commerce/",
+          "/resources/industry-insights/",
           "/resources/checklists/ecommerce-peak-season-readiness/",
         ],
         parent: "",

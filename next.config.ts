@@ -71,11 +71,41 @@ const nextConfig: NextConfig = {
         destination: "/images/:name.webp",
         permanent: true,
       },
+      // The Insights & Resources hub lives at /resources (the URL already in
+      // the menu and sitemap); /insights is a friendly alias for it.
+      {
+        source: "/insights",
+        destination: "/resources",
+        permanent: true,
+      },
       // Duplicate of the /compare hub (same list of comparisons, thin on its
       // own). The hub is the canonical page.
       {
         source: "/compare/technology-comparisons",
         destination: "/compare",
+        permanent: true,
+      },
+      // Section paths without an index page of their own: send them to the
+      // page that serves as their hub instead of a 404.
+      {
+        source: "/cost",
+        destination: "/resources/software-cost-guides",
+        permanent: true,
+      },
+      {
+        source: "/frameworks",
+        destination: "/frameworks/build-vs-buy",
+        permanent: true,
+      },
+      // Misspelled ebook URLs from an earlier release.
+      {
+        source: "/eboos",
+        destination: "/ebooks",
+        permanent: true,
+      },
+      {
+        source: "/eboos/:slug*",
+        destination: "/ebooks/:slug*",
         permanent: true,
       },
       {

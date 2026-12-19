@@ -31,6 +31,8 @@ import ARVRDevelopment from "@/components/landingPage/ARVRDevelopment";
 import BlockchainDevelopment from "@/components/landingPage/BlockchainDevelopment";
 import { cmsMetadataOr, renderCmsPageOrNotFound } from "@/components/cms/CmsRoute";
 import { withEditedSeo } from "@/lib/cms/metadata";
+import { pillarForService } from "@/lib/pillars";
+import { PillarBacklink } from "@/components/shared/PillarPage";
 
 // Server-side trim (IndustryServicePage is a client module, so this can't live there).
 function toRelatedServiceCard(page: RelatedServiceCard): RelatedServiceCard {
@@ -110,12 +112,16 @@ export default async function ServicePage({
   const faqs = extractFAQs(pageData);
   // Custom landing pages below carry their own Service schema; add only the trail.
   const breadcrumbs = <BreadcrumbJsonLd crumbs={pageBreadcrumbs(pageData).slice(1)} />;
+  // Supporting pages of a pillar (/software-development, /web-development) link back up to it.
+  const pillar = pillarForService(pageData.url);
+  const pillarLink = pillar ? <PillarBacklink pillar={pillar} currentUrl={pageData.url} /> : null;
 
   if (slug === "custom-application-development") {
     return (
       <>
         {breadcrumbs}
         <CustomApplicationDevelopment />
+        {pillarLink}
       </>
     );
   }
@@ -125,6 +131,7 @@ export default async function ServicePage({
       <>
         {breadcrumbs}
         <DesktopApplicationDevelopment />
+        {pillarLink}
       </>
     );
   }
@@ -134,6 +141,7 @@ export default async function ServicePage({
       <>
         {breadcrumbs}
         <IoTDevelopment />
+        {pillarLink}
       </>
     );
   }
@@ -143,6 +151,7 @@ export default async function ServicePage({
       <>
         {breadcrumbs}
         <EmbeddedSoftwareDevelopment />
+        {pillarLink}
       </>
     );
   }
@@ -152,6 +161,7 @@ export default async function ServicePage({
       <>
         {breadcrumbs}
         <ARVRDevelopment />
+        {pillarLink}
       </>
     );
   }
@@ -161,6 +171,7 @@ export default async function ServicePage({
       <>
         {breadcrumbs}
         <BlockchainDevelopment />
+        {pillarLink}
       </>
     );
   }
@@ -181,6 +192,7 @@ export default async function ServicePage({
         siblingServices={siblingServices.map(toRelatedServiceCard)}
         parentService={parentService && toRelatedServiceCard(parentService)}
       />
+      {pillarLink}
       <RelatedPages url={pageData.url} topic={seoTopic(pageData.meta.title)} />
       <PageJsonLd pageData={pageData} />
       <FAQSchema faqs={faqs} />

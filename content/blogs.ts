@@ -284,13 +284,12 @@ Teams optimize cost without measuring quality impact. The result: you save money
         platforms: [],
         technologies: [
           "/technologies/openai/",
-          "/technologies/llama/",
           "/technologies/rag/",
         ],
         industries: [],
         compare: [
           "/compare/openai-vs-claude-vs-gemini/",
-          "/compare/aws-vs-azure-vs-gcp/",
+          "/compare/aws-vs-azure-vs-google-cloud/",
         ],
         resources: [
           "/resources/ai-development/ai-cost-optimization/",
@@ -588,7 +587,7 @@ The best software fails if people don't use it.
           "/solutions/workflow-automation/",
         ],
         platforms: [],
-        technologies: ["/technologies/postgresql/", "/technologies/sql/"],
+        technologies: ["/technologies/postgresql/", "/technologies/mysql/"],
         industries: [],
         compare: [],
         resources: [

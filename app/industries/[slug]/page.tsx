@@ -14,6 +14,7 @@ import { PageJsonLd } from "@/components/shared/PageJsonLd";
 import { extractFAQs } from "@/components/shared/IndustryServicePageUtils";
 import { HeroHeader } from "@/components/shared/HeroHeader";
 import { RelatedPages } from "@/components/shared/RelatedPages";
+import { IndustriesBacklink } from "@/components/shared/IndustriesBacklink";
 import { cmsMetadataOr, renderCmsPageOrNotFound } from "@/components/cms/CmsRoute";
 import { withEditedSeo } from "@/lib/cms/metadata";
 // Generate static params
@@ -97,6 +98,7 @@ export default async function IndustryPage({
       <MainContent pageData={pageData} />
       <FAQSection pageData={pageData} />
       <CTASection pageData={pageData} />
+      <IndustriesBacklink currentUrl={pageData.url} />
       <RelatedPages url={pageData.url} topic={seoTopic(pageData.meta.title)} />
       <PageJsonLd pageData={pageData} />
       <FAQSchema faqs={faqs} />

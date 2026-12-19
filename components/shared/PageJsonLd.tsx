@@ -22,9 +22,11 @@ type JsonLdPage = {
   url: string;
   meta: { title: string; description: string };
   metadata?: { primaryKeyword?: string };
+  /** Blog posts carry a real publish date; they are marked up as BlogPosting. */
+  blog?: { publishDate?: string };
 };
 
-/** Section hubs that exist as real pages (cost, frameworks and technologies have none). */
+/** Section hubs that exist as real pages (cost and frameworks redirect to theirs). */
 const HUB_LABELS: Record<string, string> = {
   about: "About",
   blog: "Blog",
@@ -37,9 +39,16 @@ const HUB_LABELS: Record<string, string> = {
   platforms: "Platforms",
   privacy: "Privacy Policy",
   process: "Process",
-  resources: "Resources",
+  resources: "Insights & Resources",
   services: "Services",
+  "software-development": "Software Development",
+  "web-development": "Web Development",
+  "mobile-app-development": "Mobile App Development",
+  "ai-data-cloud-development": "AI, Data & Cloud Development",
+  "software-engineering-teams-modernization": "Software Engineering Teams & Modernization",
+  "business-solutions": "Business Solutions",
   solutions: "Solutions",
+  technologies: "Technologies",
   terms: "Terms of Use",
 };
 
@@ -120,7 +129,7 @@ export function PageJsonLd({
   switch (type) {
     case "Article":
       entity = {
-        "@type": "Article",
+        "@type": pageData.blog ? "BlogPosting" : "Article",
         "@id": `${url}#article`,
         headline: name.slice(0, 110),
         description,
@@ -134,6 +143,7 @@ export function PageJsonLd({
           url: `${SITE_URL}/`,
         },
         publisher: { "@id": ORGANIZATION_ID },
+        ...(pageData.blog?.publishDate ? { datePublished: pageData.blog.publishDate } : {}),
         ...(dateModified ? { dateModified } : {}),
       };
       break;

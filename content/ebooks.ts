@@ -259,7 +259,7 @@ Yes—we encourage internal sharing to help your team align on AI strategy.
         industries: [],
         compare: [
           "/compare/openai-vs-claude-vs-gemini/",
-          "/compare/aws-vs-azure-vs-gcp/",
+          "/compare/aws-vs-azure-vs-google-cloud/",
         ],
         resources: [
           "/resources/ai-development/ai-readiness-assessment/",

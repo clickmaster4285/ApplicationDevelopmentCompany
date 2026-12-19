@@ -478,7 +478,7 @@ A regional logistics company operating 200+ vehicles across 15 states. They mana
         solutions: [
           "/solutions/fleet-management-software/",
           "/solutions/warehouse-management-system/",
-          "/solutions/delivery-management/",
+          "/solutions/on-demand-delivery/",
         ],
         platforms: [],
         technologies: [

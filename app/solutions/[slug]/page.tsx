@@ -15,6 +15,8 @@ import { HeroHeader } from "@/components/shared/HeroHeader";
 import { RelatedPages } from "@/components/shared/RelatedPages";
 import { cmsMetadataOr, renderCmsPageOrNotFound } from "@/components/cms/CmsRoute";
 import { withEditedSeo } from "@/lib/cms/metadata";
+import { pillarForService } from "@/lib/pillars";
+import { PillarBacklink } from "@/components/shared/PillarPage";
 
 // Generate static params
 export async function generateStaticParams() {
@@ -92,6 +94,8 @@ export default async function SolutionPage({
 
   // Extract FAQs from pageData
   const faqs = extractFAQs(pageData);
+  // Solutions that support a pillar (e.g. AI automation -> /ai-data-cloud-development) link back up to it.
+  const pillar = pillarForService(pageData.url);
 
   return (
     <div className="min-h-screen bg-[#050505] text-white selection:bg-white/20">
@@ -99,6 +103,7 @@ export default async function SolutionPage({
       <MainContent pageData={pageData} />
       <FAQSection pageData={pageData} />
       <CTASection pageData={pageData} />
+      {pillar && <PillarBacklink pillar={pillar} currentUrl={pageData.url} />}
       <RelatedPages url={pageData.url} topic={seoTopic(pageData.meta.title)} />
       <PageJsonLd pageData={pageData} />
       <FAQSchema faqs={faqs} />

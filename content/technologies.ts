@@ -2906,7 +2906,6 @@ export const technologiesData: TechnologiesData = {
         industries: [],
         compare: [],
         resources: [
-          "/resources/ai-development/rag-explained-enterprise/",
           "/resources/ai-development/hallucination-mitigation-strategies/",
           "/resources/ai-development/fine-tuning-vs-rag-vs-prompting/",
         ],
