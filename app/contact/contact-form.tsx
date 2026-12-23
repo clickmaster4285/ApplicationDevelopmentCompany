@@ -9,7 +9,21 @@ type SubmissionState = "idle" | "sending" | "success" | "error";
 const inputClassName =
   "mt-2 h-12 w-full rounded-[13px] border border-white/[0.12] bg-black/30 px-4 text-sm text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.025)] outline-none transition duration-200 placeholder:text-white/30 placeholder:transition-colors hover:border-white/20 focus:border-white/40 focus:bg-black/45 focus:ring-2 focus:ring-white/[0.07] focus:placeholder:text-white/40";
 
-export function ContactForm({ compact = false }: { compact?: boolean }) {
+export function ContactForm({
+  compact = false,
+  formId,
+  messageLabel = "What are you looking to build?",
+  messagePlaceholder = "Tell us about the idea, the challenge, or what you need help with...",
+  submitLabel = "Send project details",
+}: {
+  compact?: boolean;
+  /** GA4 `form_id` for the generate_lead event; defaults to the existing ids. */
+  formId?: string;
+  /** Optional page-specific copy; the defaults keep the existing wording. */
+  messageLabel?: string;
+  messagePlaceholder?: string;
+  submitLabel?: string;
+}) {
   const [status, setStatus] = useState<SubmissionState>("idle");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -33,7 +47,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
 
       form.reset();
       setStatus("success");
-      trackEvent("generate_lead", { form_id: compact ? "contact_compact" : "contact_page" });
+      trackEvent("generate_lead", { form_id: formId ?? (compact ? "contact_compact" : "contact_page") });
     } catch {
       setStatus("error");
     }
@@ -43,30 +57,30 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
     <form className={compact ? "space-y-3" : "space-y-[18px]"} onSubmit={handleSubmit}>
       <div className={`grid ${compact ? "gap-4" : "gap-5"} sm:grid-cols-2`}>
         <label className="block text-[11px] font-medium tracking-[0.015em] text-white/70">
-          Your name <span className="text-white/35">*</span>
+          Your name <span aria-hidden="true" className="text-white/55">*</span>
           <input className={inputClassName} name="name" autoComplete="name" placeholder="Alex Morgan" required />
         </label>
         <label className="block text-[11px] font-medium tracking-[0.015em] text-white/70">
-          Work email <span className="text-white/35">*</span>
+          Work email <span aria-hidden="true" className="text-white/55">*</span>
           <input className={inputClassName} name="email" type="email" autoComplete="email" placeholder="alex@company.com" required />
         </label>
       </div>
       <div className={`grid ${compact ? "gap-4" : "gap-5"} sm:grid-cols-2`}>
         <label className="block text-[11px] font-medium tracking-[0.015em] text-white/70">
-          Phone <span className="text-white/35">(optional)</span>
+          Phone <span className="text-white/55">(optional)</span>
           <input className={inputClassName} name="phone" type="tel" autoComplete="tel" placeholder="+1 (555) 000-0000" />
         </label>
         <label className="block text-[11px] font-medium tracking-[0.015em] text-white/70">
-          Company <span className="text-white/35">(optional)</span>
+          Company <span className="text-white/55">(optional)</span>
           <input className={inputClassName} name="company" autoComplete="organization" placeholder="Your company" />
         </label>
       </div>
       <label className="block text-[11px] font-medium tracking-[0.015em] text-white/70">
-        What are you looking to build? <span className="text-white/35">*</span>
+        {messageLabel} <span aria-hidden="true" className="text-white/55">*</span>
         <textarea
           className={`${compact ? "mt-2 min-h-28" : "mt-2 min-h-36"} w-full resize-y rounded-[13px] border border-white/[0.12] bg-black/30 px-4 py-3 text-sm leading-6 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.025)] outline-none transition duration-200 placeholder:text-white/30 placeholder:transition-colors hover:border-white/20 focus:border-white/40 focus:bg-black/45 focus:ring-2 focus:ring-white/[0.07] focus:placeholder:text-white/40`}
           name="message"
-          placeholder="Tell us about the idea, the challenge, or what you need help with..."
+          placeholder={messagePlaceholder}
           required
         />
       </label>
@@ -87,11 +101,11 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
           </>
         ) : (
           <>
-            Send project details <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            {submitLabel} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </>
         )}
       </button>
-      <p className="text-[11px] leading-5 text-white/35">
+      <p className="text-[11px] leading-5 text-white/55">
         By submitting, you agree that our team may contact you about your inquiry.
       </p>
     </form>

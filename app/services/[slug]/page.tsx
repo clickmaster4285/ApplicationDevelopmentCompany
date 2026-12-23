@@ -24,7 +24,6 @@ import { extractFAQs } from "@/components/shared/IndustryServicePageUtils";
 import { HeroHeader } from "@/components/shared/HeroHeader";
 import { RelatedPages } from "@/components/shared/RelatedPages";
 import CustomApplicationDevelopment from "@/components/landingPage/CustomApplicationDevelopment";
-import DesktopApplicationDevelopment from "@/components/landingPage/DesktopApplicationDevelopment";
 import IoTDevelopment from "@/components/landingPage/IoTDevelopment";
 import EmbeddedSoftwareDevelopment from "@/components/landingPage/EmbeddedSoftwareDevelopment";
 import ARVRDevelopment from "@/components/landingPage/ARVRDevelopment";
@@ -44,9 +43,13 @@ function toRelatedServiceCard(page: RelatedServiceCard): RelatedServiceCard {
 }
 
 export async function generateStaticParams() {
-  return servicesData.pages.map((page) => ({
-    slug: page.url.replace(/^\/+|\/+$/g, "").replace(/^services\//, ""),
-  }));
+  // Entries that moved out of /services/ (e.g. custom software development,
+  // now /software-development/custom-software-development) have their own route.
+  return servicesData.pages
+    .filter((page) => page.url.startsWith("/services/"))
+    .map((page) => ({
+      slug: page.url.replace(/^\/+|\/+$/g, "").replace(/^services\//, ""),
+    }));
 }
 
 export async function generateMetadata({
@@ -121,16 +124,6 @@ export default async function ServicePage({
       <>
         {breadcrumbs}
         <CustomApplicationDevelopment />
-        {pillarLink}
-      </>
-    );
-  }
-
-  if (slug === "desktop-application-development") {
-    return (
-      <>
-        {breadcrumbs}
-        <DesktopApplicationDevelopment />
         {pillarLink}
       </>
     );

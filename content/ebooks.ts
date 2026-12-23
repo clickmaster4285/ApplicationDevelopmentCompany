@@ -617,7 +617,7 @@ Get instant access to the complete guide:
       ],
       related: {
         services: [
-          "/services/custom-software-development/",
+          "/software-development/custom-software-development",
           "/services/web-application-development/",
           "/services/mobile-app-development/",
         ],
@@ -945,15 +945,15 @@ Get instant access to the complete guide:
       },
       internalLinks: [
         "/industries/startups/",
-        "/services/mvp-development/",
+        "/software-development/mvp-development",
         "/resources/hiring-developers/fractional-cto/",
         "/contact/",
       ],
       related: {
         services: [
-          "/services/mvp-development/",
-          "/services/saas-development/",
-          "/services/software-architecture-consulting/",
+          "/software-development/mvp-development",
+          "/software-development/saas-development",
+          "/software-development/software-architecture-consulting",
           "/services/it-staff-augmentation/",
         ],
         solutions: [],

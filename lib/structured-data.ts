@@ -54,19 +54,24 @@ export function organizationJsonLd() {
 
 export type FaqItem = { question: string; answer: string };
 
+/** The WebSite node, so pages that reference WEBSITE_ID can include it in their own graph. */
+export function websiteJsonLd() {
+  return {
+    "@type": "WebSite",
+    "@id": WEBSITE_ID,
+    name: "ClickMasters Application Development",
+    url: `${SITE_URL}/`,
+    inLanguage: "en",
+    publisher: { "@id": ORGANIZATION_ID },
+  };
+}
+
 /** WebSite + the homepage FAQ (the questions rendered by components/landingPage/FAQ). */
 export function homepageJsonLd(faqs: FaqItem[]) {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": WEBSITE_ID,
-        name: "ClickMasters Application Development",
-        url: `${SITE_URL}/`,
-        inLanguage: "en",
-        publisher: { "@id": ORGANIZATION_ID },
-      },
+      websiteJsonLd(),
       faqPageJsonLd(faqs, `${SITE_URL}/`),
     ],
   };

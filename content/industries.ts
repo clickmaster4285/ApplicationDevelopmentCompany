@@ -81,7 +81,7 @@ export const industriesData: IndustriesData = {
           "Tier-3 generated draft. Per quality gates — enrich with 1+ real case study, verified proof points, and a section of original insight before indexing. Replace all [PLACEHOLDER] items.",
       },
       internalLinks: [
-        "/services/custom-software-development/",
+        "/software-development/custom-software-development",
         "/services/ai-application-development/",
       ],
       related: {
@@ -156,7 +156,7 @@ export const industriesData: IndustriesData = {
           "Tier-2 generated draft. Per quality gates — enrich with 1+ real case study, verified proof points, and a section of original insight before indexing. Replace all [PLACEHOLDER] items.",
       },
       internalLinks: [
-        "/services/custom-software-development/",
+        "/software-development/custom-software-development",
         "/services/ai-application-development/",
       ],
       related: {
@@ -231,7 +231,7 @@ export const industriesData: IndustriesData = {
           "Tier-3 generated draft. Per quality gates — enrich with 1+ real case study, verified proof points, and a section of original insight before indexing. Replace all [PLACEHOLDER] items.",
       },
       internalLinks: [
-        "/services/custom-software-development/",
+        "/software-development/custom-software-development",
         "/services/ai-application-development/",
       ],
       related: {
@@ -309,7 +309,7 @@ export const industriesData: IndustriesData = {
       internalLinks: [],
       related: {
         services: [
-          "/services/custom-software-development/",
+          "/software-development/custom-software-development",
           "/services/api-development/",
           "/services/legacy-software-modernization/",
           "/services/ai-application-development/",
@@ -456,7 +456,7 @@ export const industriesData: IndustriesData = {
           "Tier-3 generated draft. Per quality gates — enrich with 1+ real case study, verified proof points, and a section of original insight before indexing. Replace all [PLACEHOLDER] items.",
       },
       internalLinks: [
-        "/services/custom-software-development/",
+        "/software-development/custom-software-development",
         "/services/ai-application-development/",
       ],
       related: {
@@ -531,7 +531,7 @@ export const industriesData: IndustriesData = {
           "Tier-2 generated draft. Per quality gates — enrich with 1+ real case study, verified proof points, and a section of original insight before indexing. Replace all [PLACEHOLDER] items.",
       },
       internalLinks: [
-        "/services/custom-software-development/",
+        "/software-development/custom-software-development",
         "/services/ai-application-development/",
       ],
       related: {
@@ -606,7 +606,7 @@ export const industriesData: IndustriesData = {
           "Tier-3 generated draft. Per quality gates — enrich with 1+ real case study, verified proof points, and a section of original insight before indexing. Replace all [PLACEHOLDER] items.",
       },
       internalLinks: [
-        "/services/custom-software-development/",
+        "/software-development/custom-software-development",
         "/services/ai-application-development/",
       ],
       related: {
@@ -662,7 +662,7 @@ export const industriesData: IndustriesData = {
           "Software development for ecommerce businesses — the ops layer behind the storefront: inventory, fulfillment, subscriptions, analytics & AI that scale with GMV.",
       },
       content:
-        "# INDUSTRY 09 — Ecommerce\n\n# Software Development for Ecommerce Businesses\n\n**This page is for ecommerce *businesses* — brands, D2C companies, and online sellers — and the software that runs them behind the storefront: inventory and fulfillment operations, subscription infrastructure, customer-service tooling, analytics, and the automation layer that decides whether growth scales or snaps.** (Building or replatforming the storefront itself? That's our [ecommerce development service page](/services/ecommerce-development/) — this page is about everything the storefront doesn't do.)\n\nThe pattern we see at every growth stage: **storefronts scale automatically; operations scale manually — until they don't.** At $1M GMV the founder does ops in Shopify admin and spreadsheets. At $5M there are three apps, a VA, and a nightly export ritual. At $15M the ops stack is 14 apps that almost integrate, a customer-service backlog, and a finance team that doesn't trust the numbers. The storefront looked identical the whole time; the business underneath it changed completely. Our ecommerce practice builds the ops layer for the stage you're *entering*, not the one you're leaving. [Book an ops consultation](#consult); bring your app-subscription list — it's diagnostic.\n\n[Trust bar: ecommerce clients · GMV supported (if real) · reviews]\n\n## What We Build Behind the Storefront\n\n## The App-Stack Intervention\n\nSomewhere between $3M and $20M GMV, most brands hit the same wall: 12–20 apps, each $50–$500/month, each solving 70% of its job, integrating through hope. Our standing engagement for this: an ops-stack audit that maps every app to its actual job, keeps what earns its fee, and replaces the duct-tape cluster with a [custom ops layer](/services/custom-software-development/) where the math says build. The honest output includes \"keep these six apps\" — we're not here to rebuild what works. [Build-vs-buy framework →](/frameworks/build-vs-buy/)\n\n## Engineering for Peak and for Trust\n\nEverything ships [idempotent](/resources/software-engineering/idempotency-in-apis/) (webhook storms must not double-fulfill), reconciled (daily reports: platform vs OMS vs 3PL vs bank), and [peak-tested](/resources/checklists/ecommerce-peak-season-readiness/) at your Black-Friday multiple — because ecommerce ops failures cluster at exactly the moment they're most expensive.\n\n## Recent Ecommerce Ops Work\n\n> ** 2–3 case studies: e.g., \"D2C brand at $8M GMV: 11 apps to 4 + custom OMS, fulfillment errors down X%, contribution-margin dashboard live\" — verifiable]**\n\n## Cost Context\n\nOps-stack audit: **$5K–$12K** fixed. Targeted ops builds (returns portal, subscription layer, service console): **$30K–$100K**. OMS/inventory-truth layers: **$80K–$250K**. Typically self-funding against app fees, error costs, and headcount deferred — the audit quantifies your version of that math. [Cost guides →](/resources/software-cost-guides/)\n\nShopify handles selling superbly; operations at scale is where its edges show, which is why the app ecosystem exists. The question isn't platform loyalty, it's whether your current app cluster is cheaper than owning the layer — and that flips at a GMV point the audit can locate for your specific stack.\n\n**When is the right stage to build custom ops?**\nThe tells: a nightly manual export someone must run, oversell/fulfillment errors trending with volume, app fees crossing ~$3–5K/month, or a hiring plan that scales ops headcount linearly with orders. Two or more tells → the audit pays for itself.\n\n**Can AI handle our customer service?**\nMeasured deployments: yes for the high-volume intents (WISMO, returns initiation, order changes) with real order tools and [refund approval gates](/services/ai-agent-development/) — typically 40–70% auto-resolution at accuracy you verify before autonomy. The long tail stays human, by design.\n\n**Can you fix our marketplace sync (Amazon/Walmart)?**\nYes — feed management with error queues, inventory buffers per channel, and reconciliation against settlement reports, so marketplace ops stops being a daily firefight. [Integration services →](/services/api-development/)\n\n**How fast does an ops build land?**\nTargeted builds: 6–12 weeks. Inventory/OMS truth layers: 3–6 months, phased so the highest-bleed problem stops first.\n\n[Form] [Calendar embed]",
+        "# INDUSTRY 09 — Ecommerce\n\n# Software Development for Ecommerce Businesses\n\n**This page is for ecommerce *businesses* — brands, D2C companies, and online sellers — and the software that runs them behind the storefront: inventory and fulfillment operations, subscription infrastructure, customer-service tooling, analytics, and the automation layer that decides whether growth scales or snaps.** (Building or replatforming the storefront itself? That's our [ecommerce development service page](/services/ecommerce-development/) — this page is about everything the storefront doesn't do.)\n\nThe pattern we see at every growth stage: **storefronts scale automatically; operations scale manually — until they don't.** At $1M GMV the founder does ops in Shopify admin and spreadsheets. At $5M there are three apps, a VA, and a nightly export ritual. At $15M the ops stack is 14 apps that almost integrate, a customer-service backlog, and a finance team that doesn't trust the numbers. The storefront looked identical the whole time; the business underneath it changed completely. Our ecommerce practice builds the ops layer for the stage you're *entering*, not the one you're leaving. [Book an ops consultation](#consult); bring your app-subscription list — it's diagnostic.\n\n[Trust bar: ecommerce clients · GMV supported (if real) · reviews]\n\n## What We Build Behind the Storefront\n\n## The App-Stack Intervention\n\nSomewhere between $3M and $20M GMV, most brands hit the same wall: 12–20 apps, each $50–$500/month, each solving 70% of its job, integrating through hope. Our standing engagement for this: an ops-stack audit that maps every app to its actual job, keeps what earns its fee, and replaces the duct-tape cluster with a [custom ops layer](/software-development/custom-software-development) where the math says build. The honest output includes \"keep these six apps\" — we're not here to rebuild what works. [Build-vs-buy framework →](/frameworks/build-vs-buy/)\n\n## Engineering for Peak and for Trust\n\nEverything ships [idempotent](/resources/software-engineering/idempotency-in-apis/) (webhook storms must not double-fulfill), reconciled (daily reports: platform vs OMS vs 3PL vs bank), and [peak-tested](/resources/checklists/ecommerce-peak-season-readiness/) at your Black-Friday multiple — because ecommerce ops failures cluster at exactly the moment they're most expensive.\n\n## Recent Ecommerce Ops Work\n\n> ** 2–3 case studies: e.g., \"D2C brand at $8M GMV: 11 apps to 4 + custom OMS, fulfillment errors down X%, contribution-margin dashboard live\" — verifiable]**\n\n## Cost Context\n\nOps-stack audit: **$5K–$12K** fixed. Targeted ops builds (returns portal, subscription layer, service console): **$30K–$100K**. OMS/inventory-truth layers: **$80K–$250K**. Typically self-funding against app fees, error costs, and headcount deferred — the audit quantifies your version of that math. [Cost guides →](/resources/software-cost-guides/)\n\nShopify handles selling superbly; operations at scale is where its edges show, which is why the app ecosystem exists. The question isn't platform loyalty, it's whether your current app cluster is cheaper than owning the layer — and that flips at a GMV point the audit can locate for your specific stack.\n\n**When is the right stage to build custom ops?**\nThe tells: a nightly manual export someone must run, oversell/fulfillment errors trending with volume, app fees crossing ~$3–5K/month, or a hiring plan that scales ops headcount linearly with orders. Two or more tells → the audit pays for itself.\n\n**Can AI handle our customer service?**\nMeasured deployments: yes for the high-volume intents (WISMO, returns initiation, order changes) with real order tools and [refund approval gates](/services/ai-agent-development/) — typically 40–70% auto-resolution at accuracy you verify before autonomy. The long tail stays human, by design.\n\n**Can you fix our marketplace sync (Amazon/Walmart)?**\nYes — feed management with error queues, inventory buffers per channel, and reconciliation against settlement reports, so marketplace ops stops being a daily firefight. [Integration services →](/services/api-development/)\n\n**How fast does an ops build land?**\nTargeted builds: 6–12 weeks. Inventory/OMS truth layers: 3–6 months, phased so the highest-bleed problem stops first.\n\n[Form] [Calendar embed]",
       metadata: {
         primaryKeyword: "ecommerce software development",
         secondaryKeywords: [
@@ -685,7 +685,7 @@ export const industriesData: IndustriesData = {
       related: {
         services: [
           "/services/api-development/",
-          "/services/custom-software-development/",
+          "/software-development/custom-software-development",
           "/services/ai-application-development/",
         ],
         solutions: [
@@ -834,9 +834,9 @@ export const industriesData: IndustriesData = {
       internalLinks: [],
       related: {
         services: [
-          "/services/custom-software-development/",
+          "/software-development/custom-software-development",
           "/services/mobile-app-development/",
-          "/services/saas-development/",
+          "/software-development/saas-development",
           "/services/ai-application-development/",
         ],
         solutions: [
@@ -919,7 +919,7 @@ export const industriesData: IndustriesData = {
                 System: "**Edtech products**",
                 "Who it serves": "Founders, publishers",
                 "Education-specific engineering":
-                  "[MVP-disciplined](/services/mvp-development/) builds, [multi-tenant SaaS](/services/saas-development/) architecture, rostering integration (Clever/ClassLink-class), district-procurement readiness",
+                  "[MVP-disciplined](/software-development/mvp-development) builds, [multi-tenant SaaS](/software-development/saas-development) architecture, rostering integration (Clever/ClassLink-class), district-procurement readiness",
               },
               {
                 System:
@@ -975,7 +975,7 @@ export const industriesData: IndustriesData = {
           "Tier-2 generated draft. Per quality gates — enrich with 1+ real case study, verified proof points, and a section of original insight before indexing. Replace all [PLACEHOLDER] items.",
       },
       internalLinks: [
-        "/services/custom-software-development/",
+        "/software-development/custom-software-development",
         "/services/ai-application-development/",
       ],
       related: {
@@ -1050,7 +1050,7 @@ export const industriesData: IndustriesData = {
           "Tier-3 generated draft. Per quality gates — enrich with 1+ real case study, verified proof points, and a section of original insight before indexing. Replace all [PLACEHOLDER] items.",
       },
       internalLinks: [
-        "/services/custom-software-development/",
+        "/software-development/custom-software-development",
         "/services/ai-application-development/",
       ],
       related: {
@@ -1125,7 +1125,7 @@ export const industriesData: IndustriesData = {
           "Tier-3 generated draft. Per quality gates — enrich with 1+ real case study, verified proof points, and a section of original insight before indexing. Replace all [PLACEHOLDER] items.",
       },
       internalLinks: [
-        "/services/custom-software-development/",
+        "/software-development/custom-software-development",
         "/services/ai-application-development/",
       ],
       related: {
@@ -1200,7 +1200,7 @@ export const industriesData: IndustriesData = {
           "Tier-1 generated draft. Per quality gates — enrich with 1+ real case study, verified proof points, and a section of original insight before indexing. Replace all [PLACEHOLDER] items.",
       },
       internalLinks: [
-        "/services/custom-software-development/",
+        "/software-development/custom-software-development",
         "/services/ai-application-development/",
       ],
       related: {
@@ -1278,7 +1278,7 @@ export const industriesData: IndustriesData = {
       internalLinks: [],
       related: {
         services: [
-          "/services/custom-software-development/",
+          "/software-development/custom-software-development",
           "/services/mobile-app-development/",
           "/services/api-development/",
           "/services/ai-application-development/",
@@ -1418,7 +1418,7 @@ export const industriesData: IndustriesData = {
           "Tier-2 generated draft. Per quality gates — enrich with 1+ real case study, verified proof points, and a section of original insight before indexing. Replace all [PLACEHOLDER] items.",
       },
       internalLinks: [
-        "/services/custom-software-development/",
+        "/software-development/custom-software-development",
         "/services/ai-application-development/",
       ],
       related: {
@@ -1493,7 +1493,7 @@ export const industriesData: IndustriesData = {
           "Tier-2 generated draft. Per quality gates — enrich with 1+ real case study, verified proof points, and a section of original insight before indexing. Replace all [PLACEHOLDER] items.",
       },
       internalLinks: [
-        "/services/custom-software-development/",
+        "/software-development/custom-software-development",
         "/services/ai-application-development/",
       ],
       related: {
@@ -1568,7 +1568,7 @@ export const industriesData: IndustriesData = {
           "Tier-2 generated draft. Per quality gates — enrich with 1+ real case study, verified proof points, and a section of original insight before indexing. Replace all [PLACEHOLDER] items.",
       },
       internalLinks: [
-        "/services/custom-software-development/",
+        "/software-development/custom-software-development",
         "/services/ai-application-development/",
       ],
       related: {
@@ -1646,7 +1646,7 @@ export const industriesData: IndustriesData = {
       internalLinks: [],
       related: {
         services: [
-          "/services/custom-software-development/",
+          "/software-development/custom-software-development",
           "/services/mobile-app-development/",
           "/services/ai-application-development/",
           "/services/api-development/",
@@ -1798,7 +1798,7 @@ export const industriesData: IndustriesData = {
           "Tier-3 generated draft. Per quality gates — enrich with 1+ real case study, verified proof points, and a section of original insight before indexing. Replace all [PLACEHOLDER] items.",
       },
       internalLinks: [
-        "/services/custom-software-development/",
+        "/software-development/custom-software-development",
         "/services/ai-application-development/",
       ],
       related: {
@@ -1873,7 +1873,7 @@ export const industriesData: IndustriesData = {
           "Tier-2 generated draft. Per quality gates — enrich with 1+ real case study, verified proof points, and a section of original insight before indexing. Replace all [PLACEHOLDER] items.",
       },
       internalLinks: [
-        "/services/custom-software-development/",
+        "/software-development/custom-software-development",
         "/services/ai-application-development/",
       ],
       related: {
@@ -1948,7 +1948,7 @@ export const industriesData: IndustriesData = {
           "Tier-2 generated draft. Per quality gates — enrich with 1+ real case study, verified proof points, and a section of original insight before indexing. Replace all [PLACEHOLDER] items.",
       },
       internalLinks: [
-        "/services/custom-software-development/",
+        "/software-development/custom-software-development",
         "/services/ai-application-development/",
       ],
       related: {
@@ -2026,7 +2026,7 @@ export const industriesData: IndustriesData = {
       internalLinks: [],
       related: {
         services: [
-          "/services/custom-software-development/",
+          "/software-development/custom-software-development",
           "/services/legacy-software-modernization/",
           "/services/api-development/",
           "/services/ai-application-development/",
@@ -2172,7 +2172,7 @@ export const industriesData: IndustriesData = {
           "Tier-2 generated draft. Per quality gates — enrich with 1+ real case study, verified proof points, and a section of original insight before indexing. Replace all [PLACEHOLDER] items.",
       },
       internalLinks: [
-        "/services/custom-software-development/",
+        "/software-development/custom-software-development",
         "/services/ai-application-development/",
       ],
       related: {
@@ -2250,7 +2250,7 @@ export const industriesData: IndustriesData = {
       internalLinks: [],
       related: {
         services: [
-          "/services/custom-software-development/",
+          "/software-development/custom-software-development",
           "/services/mobile-app-development/",
           "/services/api-development/",
           "/services/ai-application-development/",
@@ -2404,7 +2404,7 @@ export const industriesData: IndustriesData = {
       internalLinks: [],
       related: {
         services: [
-          "/services/custom-software-development/",
+          "/software-development/custom-software-development",
           "/services/legacy-software-modernization/",
           "/services/api-development/",
           "/services/iot-development/",
@@ -2557,7 +2557,7 @@ export const industriesData: IndustriesData = {
           "Tier-3 generated draft. Per quality gates — enrich with 1+ real case study, verified proof points, and a section of original insight before indexing. Replace all [PLACEHOLDER] items.",
       },
       internalLinks: [
-        "/services/custom-software-development/",
+        "/software-development/custom-software-development",
         "/services/ai-application-development/",
       ],
       related: {
@@ -2632,7 +2632,7 @@ export const industriesData: IndustriesData = {
           "Tier-2 generated draft. Per quality gates — enrich with 1+ real case study, verified proof points, and a section of original insight before indexing. Replace all [PLACEHOLDER] items.",
       },
       internalLinks: [
-        "/services/custom-software-development/",
+        "/software-development/custom-software-development",
         "/services/ai-application-development/",
       ],
       related: {
@@ -2707,7 +2707,7 @@ export const industriesData: IndustriesData = {
           "Tier-2 generated draft. Per quality gates — enrich with 1+ real case study, verified proof points, and a section of original insight before indexing. Replace all [PLACEHOLDER] items.",
       },
       internalLinks: [
-        "/services/custom-software-development/",
+        "/software-development/custom-software-development",
         "/services/ai-application-development/",
       ],
       related: {
@@ -2782,7 +2782,7 @@ export const industriesData: IndustriesData = {
           "Tier-3 generated draft. Per quality gates — enrich with 1+ real case study, verified proof points, and a section of original insight before indexing. Replace all [PLACEHOLDER] items.",
       },
       internalLinks: [
-        "/services/custom-software-development/",
+        "/software-development/custom-software-development",
         "/services/ai-application-development/",
       ],
       related: {
@@ -2857,7 +2857,7 @@ export const industriesData: IndustriesData = {
           "Tier-3 generated draft. Per quality gates — enrich with 1+ real case study, verified proof points, and a section of original insight before indexing. Replace all [PLACEHOLDER] items.",
       },
       internalLinks: [
-        "/services/custom-software-development/",
+        "/software-development/custom-software-development",
         "/services/ai-application-development/",
       ],
       related: {
@@ -2932,7 +2932,7 @@ export const industriesData: IndustriesData = {
           "Tier-3 generated draft. Per quality gates — enrich with 1+ real case study, verified proof points, and a section of original insight before indexing. Replace all [PLACEHOLDER] items.",
       },
       internalLinks: [
-        "/services/custom-software-development/",
+        "/software-development/custom-software-development",
         "/services/ai-application-development/",
       ],
       related: {
@@ -3007,7 +3007,7 @@ export const industriesData: IndustriesData = {
           "Tier-3 generated draft. Per quality gates — enrich with 1+ real case study, verified proof points, and a section of original insight before indexing. Replace all [PLACEHOLDER] items.",
       },
       internalLinks: [
-        "/services/custom-software-development/",
+        "/software-development/custom-software-development",
         "/services/ai-application-development/",
       ],
       related: {
@@ -3063,7 +3063,7 @@ export const industriesData: IndustriesData = {
           "Real estate software development — property management platforms, MLS/IDX integration, tenant portals, proptech products & real estate CRMs built to close.",
       },
       content:
-        '# INDUSTRY 04 — Real Estate\n\n# Real Estate Software Development Company\n\n**Real estate software development spans the systems that run property businesses — management platforms, tenant and owner portals, real-estate CRMs, listing and MLS/IDX integrations — and the proptech products trying to reinvent them.** Clickmasters builds both for US brokerages, property managers, investors, and proptech founders: software shaped around the industry\'s actual units of work — the listing, the lease, the transaction, the unit turn — rather than generic CRM abstractions with "property" fields bolted on.\n\nThe industry-specific insight that shapes everything we build here: **real estate runs on transactions with long lifecycles and many parties** — a lease touches applicant, guarantor, agent, manager, owner, and maintenance; a sale touches buyer, seller, two agents, lender, title, and inspectors. Software that models these as simple records produces the email-and-spreadsheet shadow system every brokerage secretly runs. Software that models the *workflow* — states, parties, documents, deadlines, and money — replaces it. [Book a consultation](#consult) and bring your messiest transaction; that\'s the one we design around.\n\n[Trust bar: real estate clients · doors/units under management on our systems (if real) · reviews]\n\n## What We Build\n\n## The Integration Landscape\n\nReal estate builds live inside an ecosystem, and we speak its dialects: **MLS via RESO Web API** (and the per-MLS quirks the standard politely ignores) · IDX display-compliance rules · payment rails for rent and deposits ([Stripe](/platforms/stripe/)/ACH with the state-by-state deposit-handling awareness) · accounting (QuickBooks/property-specific GLs, trust-account separation) · e-signature (DocuSign-class) in transaction flows · background/credit screening providers in leasing · and Zillow/portal lead feeds into CRM routing. Every integration ships with the [exception-queue discipline](/services/api-development/) that keeps bad data from silently corrupting a transaction file.\n\n## Compliance Notes Buyers Ask About\n\nFair-housing-aware design (advertising surfaces, screening workflows, and AI features reviewed so automation can\'t encode discrimination — this is a design review we run deliberately) · trust/escrow account separation in anything touching deposits or owner funds · state-specific security-deposit and notice rules modeled as configuration, not hardcoded assumptions · TCPA-aware texting workflows in CRM follow-up. The honest boundary: your broker counsel owns the legal theory; we make the software match it and keep the audit trail.\n\n## Recent Real Estate Work\n\n> ** 2–3 case studies: e.g., "PM platform for X-thousand doors: rent collection automated, owner statements from 3 days to 1 hour"; "brokerage CRM: lead response time from A to B minutes" — verifiable only]**\n\n## Cost Context\n\nPortals and CRMs: **$50K–$150K**. Property management platforms: **$120K–$350K+** (payments, accounting, and state-rule configurability are the drivers). Listing/marketplace products: **$80K–$300K** with MLS integration itemized per feed. [Cost guides →](/resources/software-cost-guides/)\n\nYes — via RESO Web API where offered (most US MLSs now), with the per-board approval process and display-rule compliance handled as part of scope. Multi-MLS brokerages get a normalization layer so your product sees one schema, not thirty.\n\n**Buy Yardi/AppFolio/Buildium — or build?**\nBuy when your operation fits their model and the per-unit fees pencil out; build when your workflow *is* your edge (niche asset classes, unusual fee structures, owner-experience differentiation) or when platform fees at your door count exceed ownership cost. We\'ll run the [build-vs-buy math](/frameworks/build-vs-buy/) with your numbers — and hybrid (keep their accounting, build your ops layer) is often the honest winner.\n\n**Can you handle rent payments and owner distributions?**\nYes — ACH/card collection, late-fee logic per state config, trust-account-separated flows, and owner statements with distributions — engineered with the [ledger discipline](/industries/fintech/) money deserves, because a PM platform is quietly a fintech product.\n\n**Where does AI actually pay in real estate now?**\nSpeed-to-lead agents (responding to portal leads in seconds, booking showings, with human handoff), lease and offer document extraction, maintenance-request triage, and listing-content drafting with agent review. All with [approval gates](/services/ai-agent-development/) — and fair-housing review on anything tenant-facing.\n\n**How long does a build take?**\nPortals and CRMs: 3–5 months. Management platforms: 6–10 months, shipped module-by-module — rent collection first is the usual ROI-ordering.\n\n**We\'re a proptech startup, not an operator. Same team?**\nSame team, different track: [MVP discipline](/services/mvp-development/), [SaaS architecture](/services/saas-development/), and the industry-integration fluency above — which is precisely the combination proptech founders struggle to hire.\n\n[Form] [Calendar embed]',
+        '# INDUSTRY 04 — Real Estate\n\n# Real Estate Software Development Company\n\n**Real estate software development spans the systems that run property businesses — management platforms, tenant and owner portals, real-estate CRMs, listing and MLS/IDX integrations — and the proptech products trying to reinvent them.** Clickmasters builds both for US brokerages, property managers, investors, and proptech founders: software shaped around the industry\'s actual units of work — the listing, the lease, the transaction, the unit turn — rather than generic CRM abstractions with "property" fields bolted on.\n\nThe industry-specific insight that shapes everything we build here: **real estate runs on transactions with long lifecycles and many parties** — a lease touches applicant, guarantor, agent, manager, owner, and maintenance; a sale touches buyer, seller, two agents, lender, title, and inspectors. Software that models these as simple records produces the email-and-spreadsheet shadow system every brokerage secretly runs. Software that models the *workflow* — states, parties, documents, deadlines, and money — replaces it. [Book a consultation](#consult) and bring your messiest transaction; that\'s the one we design around.\n\n[Trust bar: real estate clients · doors/units under management on our systems (if real) · reviews]\n\n## What We Build\n\n## The Integration Landscape\n\nReal estate builds live inside an ecosystem, and we speak its dialects: **MLS via RESO Web API** (and the per-MLS quirks the standard politely ignores) · IDX display-compliance rules · payment rails for rent and deposits ([Stripe](/platforms/stripe/)/ACH with the state-by-state deposit-handling awareness) · accounting (QuickBooks/property-specific GLs, trust-account separation) · e-signature (DocuSign-class) in transaction flows · background/credit screening providers in leasing · and Zillow/portal lead feeds into CRM routing. Every integration ships with the [exception-queue discipline](/services/api-development/) that keeps bad data from silently corrupting a transaction file.\n\n## Compliance Notes Buyers Ask About\n\nFair-housing-aware design (advertising surfaces, screening workflows, and AI features reviewed so automation can\'t encode discrimination — this is a design review we run deliberately) · trust/escrow account separation in anything touching deposits or owner funds · state-specific security-deposit and notice rules modeled as configuration, not hardcoded assumptions · TCPA-aware texting workflows in CRM follow-up. The honest boundary: your broker counsel owns the legal theory; we make the software match it and keep the audit trail.\n\n## Recent Real Estate Work\n\n> ** 2–3 case studies: e.g., "PM platform for X-thousand doors: rent collection automated, owner statements from 3 days to 1 hour"; "brokerage CRM: lead response time from A to B minutes" — verifiable only]**\n\n## Cost Context\n\nPortals and CRMs: **$50K–$150K**. Property management platforms: **$120K–$350K+** (payments, accounting, and state-rule configurability are the drivers). Listing/marketplace products: **$80K–$300K** with MLS integration itemized per feed. [Cost guides →](/resources/software-cost-guides/)\n\nYes — via RESO Web API where offered (most US MLSs now), with the per-board approval process and display-rule compliance handled as part of scope. Multi-MLS brokerages get a normalization layer so your product sees one schema, not thirty.\n\n**Buy Yardi/AppFolio/Buildium — or build?**\nBuy when your operation fits their model and the per-unit fees pencil out; build when your workflow *is* your edge (niche asset classes, unusual fee structures, owner-experience differentiation) or when platform fees at your door count exceed ownership cost. We\'ll run the [build-vs-buy math](/frameworks/build-vs-buy/) with your numbers — and hybrid (keep their accounting, build your ops layer) is often the honest winner.\n\n**Can you handle rent payments and owner distributions?**\nYes — ACH/card collection, late-fee logic per state config, trust-account-separated flows, and owner statements with distributions — engineered with the [ledger discipline](/industries/fintech/) money deserves, because a PM platform is quietly a fintech product.\n\n**Where does AI actually pay in real estate now?**\nSpeed-to-lead agents (responding to portal leads in seconds, booking showings, with human handoff), lease and offer document extraction, maintenance-request triage, and listing-content drafting with agent review. All with [approval gates](/services/ai-agent-development/) — and fair-housing review on anything tenant-facing.\n\n**How long does a build take?**\nPortals and CRMs: 3–5 months. Management platforms: 6–10 months, shipped module-by-module — rent collection first is the usual ROI-ordering.\n\n**We\'re a proptech startup, not an operator. Same team?**\nSame team, different track: [MVP discipline](/software-development/mvp-development), [SaaS architecture](/software-development/saas-development), and the industry-integration fluency above — which is precisely the combination proptech founders struggle to hire.\n\n[Form] [Calendar embed]',
       metadata: {
         primaryKeyword: "real estate software development",
         secondaryKeywords: [
@@ -3085,7 +3085,7 @@ export const industriesData: IndustriesData = {
       internalLinks: [],
       related: {
         services: [
-          "/services/custom-software-development/",
+          "/software-development/custom-software-development",
           "/services/web-application-development/",
           "/services/mobile-app-development/",
           "/services/ai-application-development/",
@@ -3134,7 +3134,7 @@ export const industriesData: IndustriesData = {
           {
             question: "We're a proptech startup, not an operator. Same team?",
             answer:
-              "Same team, different track: [MVP discipline](/services/mvp-development/), [SaaS architecture](/services/saas-development/), and the industry-integration fluency above — which is precisely the combination proptech founders struggle to hire.",
+              "Same team, different track: [MVP discipline](/software-development/mvp-development), [SaaS architecture](/software-development/saas-development), and the industry-integration fluency above — which is precisely the combination proptech founders struggle to hire.",
           },
         ],
         tables: [
@@ -3235,7 +3235,7 @@ export const industriesData: IndustriesData = {
           "Tier-2 generated draft. Per quality gates — enrich with 1+ real case study, verified proof points, and a section of original insight before indexing. Replace all [PLACEHOLDER] items.",
       },
       internalLinks: [
-        "/services/custom-software-development/",
+        "/software-development/custom-software-development",
         "/services/ai-application-development/",
       ],
       related: {
@@ -3314,7 +3314,7 @@ export const industriesData: IndustriesData = {
       related: {
         services: [
           "/services/ecommerce-development/",
-          "/services/custom-software-development/",
+          "/software-development/custom-software-development",
           "/services/mobile-app-development/",
           "/services/api-development/",
           "/services/ai-application-development/",
@@ -3446,7 +3446,7 @@ export const industriesData: IndustriesData = {
           "Custom software for small businesses — right-sized systems that replace the spreadsheet chaos: quoting tools, customer portals, scheduling & automation that pays for itself.",
       },
       content:
-        "# INDUSTRY 12 — Small Business\n\n# Custom Software for Small Businesses\n\n**Small-business software development is the art of right-sizing: building the one system that removes your operation's biggest daily friction — the quoting tool, the scheduling system, the customer portal, the spreadsheet that became load-bearing — at a cost the business recovers in months, not a five-year enterprise fantasy.** Clickmasters builds custom software for US small businesses that have outgrown off-the-shelf tools but have zero appetite for enterprise-project theater.\n\nLet's open with the sentence most development companies won't put on a page: **most small businesses shouldn't buy custom software yet — and the ones that should usually need one system, not a \"digital transformation.\"** If QuickBooks + a scheduling app + a CRM subscription covers your workflow, buy them and keep your capital; we'll tell you so on a free call and cost ourselves the project. The build case appears at a specific, recognizable moment: when your *particular way of working* — the thing that wins you customers — no longer fits any product's assumptions, and the workarounds start eating hours and causing errors. This page is for that moment. [Book a fit call](#fit) and we'll tell you honestly which side of it you're on.\n\n[Trust bar: small-business clients · average payback period on delivered systems (if real) · reviews]\n\n## The Systems Small Businesses Actually Build\n\nRanges assume focused scope — which is the whole method. One system, one friction, measurable payback; then, if the math worked, the next one.\n\n## How the Economics Work\n\nSmall-business builds justify themselves with arithmetic you can check: *(hours/week the friction costs × loaded hourly rate) + (errors × cost per error) + (customers lost to the friction)* versus a fixed build cost. We do this math *with* you in the fit call, in your numbers — and if the payback runs past ~18–24 months, our recommendation is usually \"don't build this yet,\" in writing. Software that must be sold with vision instead of arithmetic is enterprise software cosplaying at small-business scale.\n\n## Built for a Business Without an IT Department\n\nRight-sized also means operationally honest: hosted and monitored by us under a [flat support plan](/services/software-maintenance-support/) (updates, backups, \"it's acting weird\" calls included) · training measured in an afternoon, not a curriculum · no jargon invoices · and your ownership absolute — code and accounts are yours, so if we ever stop earning the support fee, leaving is easy. That last clause is deliberate: it keeps us honest, and it's the question you should ask every vendor.\n\n## Recent Small-Business Work\n\n> ** 2–3 case studies with payback math: e.g., \"HVAC company quoting tool: quotes from 2 hours to 15 minutes, paid back in 5 months\" — real, checkable numbers; small-business buyers verify by calling]**\n\nEnterprise-*style* projects are. A focused $25K system that saves 15 hours a week pays back faster than most equipment purchases a small business already makes without flinching — the difference is scoping discipline, which is the service.\n\n**We already use QuickBooks/Jobber/Square. Do we start over?**\nNo — keep what works; we build the missing piece and [connect it](/services/api-development/). Replacing functioning tools is how projects bloat; the best small-business builds are surgical.\n\n**What does it cost to run after launch?**\nTypically **$150–$500/month** all-in: hosting, monitoring, backups, and support under a flat plan — quoted before you commit, so total cost of ownership is on the table from day one.\n\n**How long does a build take?**\nMost right-sized systems: 6–14 weeks. You'll see it working on a test link within the first 2–3 weeks and use it before it's \"done\" — feedback from your real workflow shapes the final product.\n\n**What if we grow? Will we outgrow it?**\nThe systems are built on the same [mainstream stack](/services/web-application-development/) as our startup and mid-market work — they extend rather than expire. Several clients' \"one small tool\" is now their operations platform, added to piece by profitable piece.\n\n**Can AI really answer our customers properly?**\nFor the repetitive 60–80% — hours, pricing basics, booking, status — yes, with your actual rules and a clean human handoff for the rest, [measured before you rely on it](/services/ai-agent-development/). It's the highest-ROI $15K in small-business software right now, *when* the underlying info is organized — which we'll assess honestly first.\n\n[Form] [Calendar embed]",
+        "# INDUSTRY 12 — Small Business\n\n# Custom Software for Small Businesses\n\n**Small-business software development is the art of right-sizing: building the one system that removes your operation's biggest daily friction — the quoting tool, the scheduling system, the customer portal, the spreadsheet that became load-bearing — at a cost the business recovers in months, not a five-year enterprise fantasy.** Clickmasters builds custom software for US small businesses that have outgrown off-the-shelf tools but have zero appetite for enterprise-project theater.\n\nLet's open with the sentence most development companies won't put on a page: **most small businesses shouldn't buy custom software yet — and the ones that should usually need one system, not a \"digital transformation.\"** If QuickBooks + a scheduling app + a CRM subscription covers your workflow, buy them and keep your capital; we'll tell you so on a free call and cost ourselves the project. The build case appears at a specific, recognizable moment: when your *particular way of working* — the thing that wins you customers — no longer fits any product's assumptions, and the workarounds start eating hours and causing errors. This page is for that moment. [Book a fit call](#fit) and we'll tell you honestly which side of it you're on.\n\n[Trust bar: small-business clients · average payback period on delivered systems (if real) · reviews]\n\n## The Systems Small Businesses Actually Build\n\nRanges assume focused scope — which is the whole method. One system, one friction, measurable payback; then, if the math worked, the next one.\n\n## How the Economics Work\n\nSmall-business builds justify themselves with arithmetic you can check: *(hours/week the friction costs × loaded hourly rate) + (errors × cost per error) + (customers lost to the friction)* versus a fixed build cost. We do this math *with* you in the fit call, in your numbers — and if the payback runs past ~18–24 months, our recommendation is usually \"don't build this yet,\" in writing. Software that must be sold with vision instead of arithmetic is enterprise software cosplaying at small-business scale.\n\n## Built for a Business Without an IT Department\n\nRight-sized also means operationally honest: hosted and monitored by us under a [flat support plan](/software-development/software-maintenance-support) (updates, backups, \"it's acting weird\" calls included) · training measured in an afternoon, not a curriculum · no jargon invoices · and your ownership absolute — code and accounts are yours, so if we ever stop earning the support fee, leaving is easy. That last clause is deliberate: it keeps us honest, and it's the question you should ask every vendor.\n\n## Recent Small-Business Work\n\n> ** 2–3 case studies with payback math: e.g., \"HVAC company quoting tool: quotes from 2 hours to 15 minutes, paid back in 5 months\" — real, checkable numbers; small-business buyers verify by calling]**\n\nEnterprise-*style* projects are. A focused $25K system that saves 15 hours a week pays back faster than most equipment purchases a small business already makes without flinching — the difference is scoping discipline, which is the service.\n\n**We already use QuickBooks/Jobber/Square. Do we start over?**\nNo — keep what works; we build the missing piece and [connect it](/services/api-development/). Replacing functioning tools is how projects bloat; the best small-business builds are surgical.\n\n**What does it cost to run after launch?**\nTypically **$150–$500/month** all-in: hosting, monitoring, backups, and support under a flat plan — quoted before you commit, so total cost of ownership is on the table from day one.\n\n**How long does a build take?**\nMost right-sized systems: 6–14 weeks. You'll see it working on a test link within the first 2–3 weeks and use it before it's \"done\" — feedback from your real workflow shapes the final product.\n\n**What if we grow? Will we outgrow it?**\nThe systems are built on the same [mainstream stack](/services/web-application-development/) as our startup and mid-market work — they extend rather than expire. Several clients' \"one small tool\" is now their operations platform, added to piece by profitable piece.\n\n**Can AI really answer our customers properly?**\nFor the repetitive 60–80% — hours, pricing basics, booking, status — yes, with your actual rules and a clean human handoff for the rest, [measured before you rely on it](/services/ai-agent-development/). It's the highest-ROI $15K in small-business software right now, *when* the underlying info is organized — which we'll assess honestly first.\n\n[Form] [Calendar embed]",
       metadata: {
         primaryKeyword: "software development for small business",
         secondaryKeywords: [
@@ -3467,7 +3467,7 @@ export const industriesData: IndustriesData = {
       internalLinks: [],
       related: {
         services: [
-          "/services/custom-software-development/",
+          "/software-development/custom-software-development",
           "/services/web-application-development/",
           "/services/api-development/",
           "/services/ai-application-development/",
@@ -3599,7 +3599,7 @@ export const industriesData: IndustriesData = {
           "Tier-3 generated draft. Per quality gates — enrich with 1+ real case study, verified proof points, and a section of original insight before indexing. Replace all [PLACEHOLDER] items.",
       },
       internalLinks: [
-        "/services/custom-software-development/",
+        "/software-development/custom-software-development",
         "/services/ai-application-development/",
       ],
       related: {
@@ -3677,8 +3677,8 @@ export const industriesData: IndustriesData = {
       internalLinks: [],
       related: {
         services: [
-          "/services/mvp-development/",
-          "/services/saas-development/",
+          "/software-development/mvp-development",
+          "/software-development/saas-development",
           "/services/software-product-development/",
           "/services/ai-application-development/",
           "/services/ui-ux-design/",
@@ -3738,7 +3738,7 @@ export const industriesData: IndustriesData = {
                 "What we do":
                   "Smallest sellable slice in 10–14 weeks, billing live at launch, instrumented from day one",
                 "Detail page":
-                  "[MVP development →](/services/mvp-development/)",
+                  "[MVP development →](/software-development/mvp-development)",
               },
               {
                 Stage: "**Post-launch**",
@@ -3754,7 +3754,7 @@ export const industriesData: IndustriesData = {
                 "What we do":
                   "Performance, multi-tenancy hardening, enterprise features, [SOC 2 path](/resources/security-compliance/soc-2-compliance-for-saas/)",
                 "Detail page":
-                  "[SaaS scale track →](/services/saas-development/)",
+                  "[SaaS scale track →](/software-development/saas-development)",
               },
               {
                 Stage: "**Team transition**",
@@ -3798,7 +3798,7 @@ export const industriesData: IndustriesData = {
           "Tier-2 generated draft. Per quality gates — enrich with 1+ real case study, verified proof points, and a section of original insight before indexing. Replace all [PLACEHOLDER] items.",
       },
       internalLinks: [
-        "/services/custom-software-development/",
+        "/software-development/custom-software-development",
         "/services/ai-application-development/",
       ],
       related: {
@@ -3873,7 +3873,7 @@ export const industriesData: IndustriesData = {
           "Tier-3 generated draft. Per quality gates — enrich with 1+ real case study, verified proof points, and a section of original insight before indexing. Replace all [PLACEHOLDER] items.",
       },
       internalLinks: [
-        "/services/custom-software-development/",
+        "/software-development/custom-software-development",
         "/services/ai-application-development/",
       ],
       related: {
@@ -3948,7 +3948,7 @@ export const industriesData: IndustriesData = {
           "Tier-2 generated draft. Per quality gates — enrich with 1+ real case study, verified proof points, and a section of original insight before indexing. Replace all [PLACEHOLDER] items.",
       },
       internalLinks: [
-        "/services/custom-software-development/",
+        "/software-development/custom-software-development",
         "/services/ai-application-development/",
       ],
       related: {
@@ -4023,7 +4023,7 @@ export const industriesData: IndustriesData = {
           "Tier-2 generated draft. Per quality gates — enrich with 1+ real case study, verified proof points, and a section of original insight before indexing. Replace all [PLACEHOLDER] items.",
       },
       internalLinks: [
-        "/services/custom-software-development/",
+        "/software-development/custom-software-development",
         "/services/ai-application-development/",
       ],
       related: {
@@ -4098,7 +4098,7 @@ export const industriesData: IndustriesData = {
           "Tier-2 generated draft. Per quality gates — enrich with 1+ real case study, verified proof points, and a section of original insight before indexing. Replace all [PLACEHOLDER] items.",
       },
       internalLinks: [
-        "/services/custom-software-development/",
+        "/software-development/custom-software-development",
         "/services/ai-application-development/",
       ],
       related: {
@@ -4173,7 +4173,7 @@ export const industriesData: IndustriesData = {
           "Tier-3 generated draft. Per quality gates — enrich with 1+ real case study, verified proof points, and a section of original insight before indexing. Replace all [PLACEHOLDER] items.",
       },
       internalLinks: [
-        "/services/custom-software-development/",
+        "/software-development/custom-software-development",
         "/services/ai-application-development/",
       ],
       related: {
@@ -4248,7 +4248,7 @@ export const industriesData: IndustriesData = {
           "Tier-3 generated draft. Per quality gates — enrich with 1+ real case study, verified proof points, and a section of original insight before indexing. Replace all [PLACEHOLDER] items.",
       },
       internalLinks: [
-        "/services/custom-software-development/",
+        "/software-development/custom-software-development",
         "/services/ai-application-development/",
       ],
       related: {

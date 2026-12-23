@@ -112,8 +112,8 @@ const CATEGORIES: PillarServiceSection[] = [
         <A href="/resources/product-management/the-mvp-trap/">the MVP trap</A> before scoping a first release. For
         SaaS products, see our guide to{" "}
         <A href="/resources/architecture/multi-tenant-saas-architecture/">multi-tenant SaaS architecture</A>. When
-        you are ready to build, our <A href="/services/custom-software-development/">custom software team</A> and{" "}
-        <A href="/services/software-architecture-consulting/">architecture consultants</A> can help.
+        you are ready to build, our <A href="/software-development/custom-software-development">custom software team</A> and{" "}
+        <A href="/software-development/software-architecture-consulting">architecture consultants</A> can help.
       </>
     ),
     useCases: [
@@ -266,7 +266,7 @@ const CATEGORIES: PillarServiceSection[] = [
         teams, compare <A href="/resources/hiring-developers/staff-augmentation-vs-dedicated-team-vs-outsourcing/">staff augmentation, dedicated teams and outsourcing</A>.
         Related services: <A href="/services/legacy-software-modernization/">legacy modernization</A>,{" "}
         <A href="/services/qa-software-testing/">QA and testing</A> and{" "}
-        <A href="/services/software-maintenance-support/">maintenance and support</A>.
+        <A href="/software-development/software-maintenance-support">maintenance and support</A>.
       </>
     ),
     useCases: [
@@ -315,7 +315,7 @@ const CATEGORIES: PillarServiceSection[] = [
 ];
 
 const TOPICS: IconCard[] = [
-  { icon: Code2, title: "Custom Software Development", body: <>Building software around your workflows: <A href="/services/custom-software-development/">custom software development</A>.</> },
+  { icon: Code2, title: "Custom Software Development", body: <>Building software around your workflows: <A href="/software-development/custom-software-development">custom software development</A>.</> },
   { icon: AppWindow, title: "Web Applications", body: <>Portals, dashboards and SaaS products: <A href="/services/web-application-development/">web application development</A>.</> },
   { icon: Smartphone, title: "Mobile Applications", body: <>iOS, Android and cross-platform apps: <A href="/services/mobile-app-development/">mobile app development</A>.</> },
   { icon: Bot, title: "Artificial Intelligence", body: <>AI features, agents and assistants: <A href="/services/ai-application-development/">AI application development</A>.</> },
@@ -326,7 +326,7 @@ const TOPICS: IconCard[] = [
   { icon: Plug, title: "API Integration", body: <>Connecting the systems you already run: <A href="/services/api-development/">API development and integration</A>.</> },
   { icon: TestTube2, title: "Software Testing", body: <>Manual and automated quality assurance: <A href="/services/qa-software-testing/">QA and software testing</A>.</> },
   { icon: RefreshCw, title: "Application Modernization", body: <>Updating ageing systems in safe stages: <A href="/services/legacy-software-modernization/">legacy software modernization</A>.</> },
-  { icon: Network, title: "Enterprise Architecture", body: <>Structures that scale with the business: <A href="/services/software-architecture-consulting/">software architecture consulting</A>.</> },
+  { icon: Network, title: "Enterprise Architecture", body: <>Structures that scale with the business: <A href="/software-development/software-architecture-consulting">software architecture consulting</A>.</> },
 ];
 
 const DECISION_MAKERS: IconCard[] = [
@@ -348,7 +348,7 @@ const DECISION_MAKERS: IconCard[] = [
       <>
         Validate first with <A href="/resources/product-management/product-discovery-validating/">product discovery</A>,
         price your first release with the <A href="/cost/mvp-development-cost/">MVP cost guide</A>, and see how{" "}
-        <A href="/services/mvp-development/">MVP development</A> works.
+        <A href="/software-development/mvp-development">MVP development</A> works.
       </>
     ),
   },
@@ -419,7 +419,7 @@ const REASONS = [
 ];
 
 const RELATED_SERVICES = [
-  { label: "Custom software development", href: "/services/custom-software-development/" },
+  { label: "Custom software development", href: "/software-development/custom-software-development" },
   { label: "Web application development", href: "/services/web-application-development/" },
   { label: "Mobile app development", href: "/services/mobile-app-development/" },
   { label: "AI application development", href: "/services/ai-application-development/" },

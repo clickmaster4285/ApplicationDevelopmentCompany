@@ -37,7 +37,7 @@ const capabilities = [
     body: "Browser-based products, customer portals and subscription software, built to handle more users and features over time.",
     links: [
       { label: "Web applications", href: "/services/web-application-development" },
-      { label: "SaaS development", href: "/services/saas-development" },
+      { label: "SaaS development", href: "/software-development/saas-development" },
       { label: "Progressive web apps", href: "/services/progressive-web-app-development" },
     ],
   },
@@ -74,7 +74,7 @@ const capabilities = [
     links: [
       { label: "UI/UX design", href: "/services/ui-ux-design" },
       { label: "QA & testing", href: "/services/qa-software-testing" },
-      { label: "Maintenance & support", href: "/services/software-maintenance-support" },
+      { label: "Maintenance & support", href: "/software-development/software-maintenance-support" },
     ],
   },
 ];

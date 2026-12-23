@@ -284,7 +284,7 @@ const SERVICES: PillarServiceSection[] = [
     id: "modernization-maintenance",
     icon: Wrench,
     title: "Website Modernization & Maintenance",
-    href: "/services/software-maintenance-support/",
+    href: "/software-development/software-maintenance-support",
     body: (
       <>
         Websites and web apps decline quietly: dependencies go out of date, pages slow down and
@@ -367,7 +367,7 @@ const SOLUTION_TYPES: IconCard[] = [
     body: (
       <>
         Subscription products delivered in the browser, with tenants, plans and billing. See our{" "}
-        <A href="/services/saas-development/">SaaS development</A> service and the{" "}
+        <A href="/software-development/saas-development">SaaS development</A> service and the{" "}
         <A href="/resources/architecture/multi-tenant-saas-architecture/">multi-tenant architecture guide</A>.
       </>
     ),
@@ -626,8 +626,8 @@ const REASONS = [
 ];
 
 const RELATED_SERVICES = [
-  { label: "Custom software development", href: "/services/custom-software-development/" },
-  { label: "SaaS product development", href: "/services/saas-development/" },
+  { label: "Custom software development", href: "/software-development/custom-software-development" },
+  { label: "SaaS product development", href: "/software-development/saas-development" },
   { label: "CMS development", href: "/services/cms-development/" },
   { label: "UI/UX design", href: "/services/ui-ux-design/" },
   { label: "Cloud application development", href: "/services/cloud-application-development/" },
@@ -701,7 +701,7 @@ const FAQS = [
   {
     question: "Do you provide ongoing website maintenance?",
     answer:
-      "Yes. Our [maintenance and support](/services/software-maintenance-support/) service covers security updates, dependency and framework upgrades, uptime and performance monitoring, backups, bug fixes and continued improvements, for sites we built and for sites we take over from other teams.",
+      "Yes. Our [maintenance and support](/software-development/software-maintenance-support) service covers security updates, dependency and framework upgrades, uptime and performance monitoring, backups, bug fixes and continued improvements, for sites we built and for sites we take over from other teams.",
   },
   {
     question: "Will my new website be optimized for search engines?",

@@ -44,7 +44,7 @@ const SERVICES: PillarServiceSection[] = [
     id: "custom-software",
     icon: Code2,
     title: "Custom Software Development",
-    href: "/services/custom-software-development/",
+    href: "/software-development/custom-software-development",
     body: (
       <>
         When a business process is the thing that sets you apart, forcing it into a generic tool
@@ -71,7 +71,7 @@ const SERVICES: PillarServiceSection[] = [
     id: "enterprise-software",
     icon: Building2,
     title: "Enterprise Software Development",
-    href: "/services/enterprise-software-development/",
+    href: "/software-development/enterprise-software-development",
     body: (
       <>
         Enterprise systems serve many departments at once, so they live or die on access control,
@@ -97,7 +97,7 @@ const SERVICES: PillarServiceSection[] = [
     id: "saas",
     icon: Cloud,
     title: "SaaS Development",
-    href: "/services/saas-development/",
+    href: "/software-development/saas-development",
     body: (
       <>
         Building a software product for many customers adds problems an internal tool never has:
@@ -118,13 +118,13 @@ const SERVICES: PillarServiceSection[] = [
       "Billing, onboarding and admin tooling included",
       "A foundation that scales with paying customers",
     ],
-    linkText: "Learn about SaaS product development",
+    linkText: "Explore SaaS development services",
   },
   {
     id: "mvp",
     icon: Rocket,
     title: "MVP Development",
-    href: "/services/mvp-development/",
+    href: "/software-development/mvp-development",
     body: (
       <>
         An MVP exists to answer the riskiest question about a new product with real users, as
@@ -149,7 +149,7 @@ const SERVICES: PillarServiceSection[] = [
     id: "desktop",
     icon: Monitor,
     title: "Desktop Application Development",
-    href: "/services/desktop-application-development/",
+    href: "/software-development/desktop-application-development",
     body: (
       <>
         Some work still belongs on the desktop: tools that must run offline, talk to local
@@ -175,7 +175,7 @@ const SERVICES: PillarServiceSection[] = [
     id: "architecture",
     icon: Layers,
     title: "Software Architecture & Consulting",
-    href: "/services/software-architecture-consulting/",
+    href: "/software-development/software-architecture-consulting",
     body: (
       <>
         The most expensive software decisions are the ones that are hard to reverse: how a system
@@ -201,7 +201,7 @@ const SERVICES: PillarServiceSection[] = [
     id: "maintenance",
     icon: LifeBuoy,
     title: "Software Maintenance & Support",
-    href: "/services/software-maintenance-support/",
+    href: "/software-development/software-maintenance-support",
     body: (
       <>
         Software starts ageing the day it launches. Frameworks release security patches, operating
@@ -556,7 +556,7 @@ const FAQS = [
   {
     question: "What is custom software development?",
     answer:
-      "Custom software development is the design, building and maintenance of software made for one organization's specific processes, users and systems. Unlike packaged products, it is shaped around how your business works, integrates with the tools you already use and is owned by you.",
+      "Custom software development is the design, building and maintenance of software made for one organization's specific processes, users and systems. Unlike packaged products, it is shaped around how your business works, integrates with the tools you already use and is owned by you. See our [custom software development services](/software-development/custom-software-development) for how we deliver it.",
   },
   {
     question: "How much does custom software development cost?",
@@ -586,12 +586,12 @@ const FAQS = [
   {
     question: "Is custom software suitable for small businesses?",
     answer:
-      "Yes, when the right problem is chosen. Small businesses usually benefit most from focused tools that remove a costly manual process or connect systems that do not talk to each other. Starting small, for example with an [MVP](/services/mvp-development/), keeps the investment proportionate.",
+      "Yes, when the right problem is chosen. Small businesses usually benefit most from focused tools that remove a costly manual process or connect systems that do not talk to each other. Starting small, for example with an [MVP](/software-development/mvp-development), keeps the investment proportionate.",
   },
   {
     question: "Do you provide ongoing software maintenance?",
     answer:
-      "Yes. We offer monitoring, bug fixes, security updates, dependency upgrades and planned improvements through our [software maintenance and support](/services/software-maintenance-support/) service, whether we built the software or are taking it over.",
+      "Yes. We offer monitoring, bug fixes, security updates, dependency upgrades and planned improvements through our [software maintenance and support](/software-development/software-maintenance-support) service, whether we built the software or are taking it over.",
   },
   {
     question: "Who owns the source code?",
@@ -611,7 +611,9 @@ const DATA: LongFormPillarData = {
   title: "Software Development Services for Businesses | ClickMasters",
   description:
     "Custom, enterprise, SaaS, MVP and desktop software development, plus architecture, modernization and support. Talk to ClickMasters about your project.",
-  h1: "Custom Software Development Services for Modern Businesses",
+  // Broad "software development services" intent; the commercial "custom software
+  // development company / services" intent belongs to the supporting page.
+  h1: "Software Development Services for Growing Businesses and Enterprises",
   hero: {
     kicker: "Software development company",
     intro:
@@ -642,7 +644,7 @@ const DATA: LongFormPillarData = {
     lead: "For most organizations, software is no longer a support function. It is how orders are taken, how work is assigned, how customers are served and how decisions are made. The quality of that software shapes how fast a business can move.",
     cards: [
       {
-        title: "Why businesses invest in custom software",
+        title: "Why businesses invest in their own software",
         body: "Packaged tools are built for the average customer. As a business grows, the gap between how the tool works and how the team works widens, and people fill it with spreadsheets, copy-and-paste and workarounds. Custom software closes that gap: it encodes your rules, connects your systems and grows with you, without licence fees that climb with every new hire.",
       },
       {
@@ -658,7 +660,7 @@ const DATA: LongFormPillarData = {
         ),
       },
       {
-        title: "Business challenges custom software solves",
+        title: "Business challenges better software removes",
         body: [
           "Data re-entered across several disconnected systems",
           "Approvals and hand-offs lost in email",
@@ -684,7 +686,7 @@ const DATA: LongFormPillarData = {
     {
       id: "outcomes",
       kicker: "Business solutions",
-      title: "How custom software improves your business",
+      title: "Where business software makes the biggest difference",
       lead: "The value of software shows up in day-to-day operations. These are the areas where custom systems usually make the biggest difference.",
       items: OUTCOMES,
     },

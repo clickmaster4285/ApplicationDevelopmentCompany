@@ -113,7 +113,7 @@ const MENU: MainNavItem[] = [
     href: "/services",
     intro: "Custom software, apps and AI products engineered for scale, security and long-term ownership.",
     features: [
-      { label: "Custom Software Development", href: "/services/custom-software-development/", description: "Bespoke platforms built around your workflows", icon: "code" },
+      { label: "Custom Software Development", href: "/software-development/custom-software-development", description: "Bespoke platforms built around your workflows", icon: "code" },
       { label: "AI Application Development", href: "/services/ai-application-development/", description: "LLM apps, agents and intelligent automation", icon: "brain" },
     ],
     columns: [

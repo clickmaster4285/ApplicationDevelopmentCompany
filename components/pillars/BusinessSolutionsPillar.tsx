@@ -213,7 +213,7 @@ const SOLUTIONS: PillarServiceSection[] = [
     id: "enterprise",
     icon: Layers,
     title: "Enterprise Software Solutions",
-    href: "/services/enterprise-software-development/",
+    href: "/software-development/enterprise-software-development",
     body: (
       <>
         Larger organizations need applications that serve many departments with strong access
@@ -267,7 +267,7 @@ const SOLUTIONS: PillarServiceSection[] = [
     id: "saas",
     icon: Cloud,
     title: "SaaS Business Solutions",
-    href: "/services/saas-development/",
+    href: "/software-development/saas-development",
     body: (
       <>
         If your business software could serve other companies, a SaaS product turns it into
@@ -376,7 +376,7 @@ const NEEDS: IconCard[] = [
     title: "Building custom internal tools",
     body: (
       <>
-        Our <A href="/services/custom-software-development/">custom software development services</A>{" "}
+        Our <A href="/software-development/custom-software-development">custom software development services</A>{" "}
         turn spreadsheet-based processes into secure, multi-user applications.
       </>
     ),
@@ -538,7 +538,7 @@ const CAPABILITIES: IconCard[] = [
     body: (
       <>
         Secure development backed by <A href="/services/cybersecurity-services/">cybersecurity services</A>{" "}
-        and ongoing <A href="/services/software-maintenance-support/">maintenance and support</A>.
+        and ongoing <A href="/software-development/software-maintenance-support">maintenance and support</A>.
       </>
     ),
   },
@@ -613,9 +613,9 @@ const REASONS = [
 ];
 
 const RELATED_SERVICES = [
-  { label: "Custom software development", href: "/services/custom-software-development/" },
-  { label: "Enterprise software development", href: "/services/enterprise-software-development/" },
-  { label: "SaaS development", href: "/services/saas-development/" },
+  { label: "Custom software development", href: "/software-development/custom-software-development" },
+  { label: "Enterprise software development", href: "/software-development/enterprise-software-development" },
+  { label: "SaaS development", href: "/software-development/saas-development" },
   { label: "API development and integration", href: "/services/api-development/" },
   { label: "E-commerce development", href: "/services/ecommerce-development/" },
   { label: "UI/UX design", href: "/services/ui-ux-design/" },
@@ -683,7 +683,7 @@ const FAQS = [
   {
     question: "Do you provide ongoing maintenance and support?",
     answer:
-      "Yes. Our [software maintenance and support](/services/software-maintenance-support/) service covers monitoring, bug fixes, security updates, upgrades and planned improvements after launch.",
+      "Yes. Our [software maintenance and support](/software-development/software-maintenance-support) service covers monitoring, bug fixes, security updates, upgrades and planned improvements after launch.",
   },
   {
     question: "Can business software include AI and automation features?",
@@ -782,7 +782,7 @@ const DATA: LongFormPillarData = {
             A system that works for ten users and one location can buckle at a hundred users and
             five locations. We design for growth from the start: modular features, solid data
             models and cloud hosting, built with{" "}
-            <A href="/services/enterprise-software-development/">enterprise software development</A>{" "}
+            <A href="/software-development/enterprise-software-development">enterprise software development</A>{" "}
             practices even for smaller first releases.
           </>
         ),
