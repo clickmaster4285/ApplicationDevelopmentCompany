@@ -213,13 +213,13 @@ We built a comprehensive telehealth platform with:
       },
       internalLinks: [
         "/industries/healthcare/",
-        "/services/custom-software-development/",
+        "/software-development/custom-software-development",
         "/services/ai-application-development/",
         "/services/api-development/",
       ],
       related: {
         services: [
-          "/services/custom-software-development/",
+          "/software-development/custom-software-development",
           "/services/ai-application-development/",
           "/services/api-development/",
           "/services/mobile-app-development/",
@@ -464,13 +464,13 @@ A regional logistics company operating 200+ vehicles across 15 states. They mana
       },
       internalLinks: [
         "/industries/logistics/",
-        "/services/custom-software-development/",
+        "/software-development/custom-software-development",
         "/services/api-development/",
         "/services/mobile-app-development/",
       ],
       related: {
         services: [
-          "/services/custom-software-development/",
+          "/software-development/custom-software-development",
           "/services/api-development/",
           "/services/mobile-app-development/",
           "/services/iot-development/",
@@ -741,13 +741,13 @@ A D2C consumer goods brand selling through their Shopify store, Amazon, and reta
       },
       internalLinks: [
         "/industries/ecommerce/",
-        "/services/custom-software-development/",
+        "/software-development/custom-software-development",
         "/services/ai-application-development/",
         "/services/api-development/",
       ],
       related: {
         services: [
-          "/services/custom-software-development/",
+          "/software-development/custom-software-development",
           "/services/ai-application-development/",
           "/services/api-development/",
           "/services/ecommerce-development/",

@@ -159,7 +159,7 @@ const ctaPrimary =
 const ctaSecondary =
   "inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-7 py-3.5 text-sm font-medium text-white/85 transition-colors hover:border-cyan-300/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300";
 
-function SectionHeader({ id, copy }: { id: string; copy: SectionCopy }) {
+export function SectionHeader({ id, copy }: { id: string; copy: SectionCopy }) {
   return (
     <header>
       <p className={eyebrow}>{copy.kicker}</p>
@@ -171,7 +171,7 @@ function SectionHeader({ id, copy }: { id: string; copy: SectionCopy }) {
   );
 }
 
-function Bullets({ items, label, className = "" }: { items: string[]; label?: string; className?: string }) {
+export function Bullets({ items, label, className = "" }: { items: string[]; label?: string; className?: string }) {
   return (
     <ul aria-label={label} className={`space-y-2 leading-relaxed ${className}`}>
       {items.map((item) => (
@@ -184,7 +184,7 @@ function Bullets({ items, label, className = "" }: { items: string[]; label?: st
   );
 }
 
-function IconCardGrid({ items }: { items: IconCard[] }) {
+export function IconCardGrid({ items }: { items: IconCard[] }) {
   return (
     <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {items.map((c) => {
@@ -297,7 +297,7 @@ function ArticleGrid({ items }: { items: ArticleCard[] }) {
   );
 }
 
-function LinkList({ title, items }: { title: string; items: LinkItem[] }) {
+export function LinkList({ title, items }: { title: string; items: LinkItem[] }) {
   return (
     <div className={`${cardBase} p-7`}>
       <h3 className="text-lg font-medium tracking-tight">{title}</h3>
@@ -749,3 +749,15 @@ export function LongFormPillar({ d }: { d: LongFormPillarData }) {
   );
 }
 
+
+/** Shared class names so service pages built from these blocks match the pillars. */
+export const pillarStyles = {
+  container,
+  eyebrow,
+  h2,
+  lead,
+  cardBase,
+  sectionBase,
+  ctaPrimary,
+  ctaSecondary,
+} as const;

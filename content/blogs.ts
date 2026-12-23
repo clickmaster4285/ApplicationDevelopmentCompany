@@ -579,7 +579,7 @@ The best software fails if people don't use it.
       ],
       related: {
         services: [
-          "/services/custom-software-development/",
+          "/software-development/custom-software-development",
           "/services/data-migration/",
         ],
         solutions: [
@@ -917,9 +917,9 @@ The highest debt areas:
       ],
       related: {
         services: [
-          "/services/custom-software-development/",
+          "/software-development/custom-software-development",
           "/services/legacy-software-modernization/",
-          "/services/software-architecture-consulting/",
+          "/software-development/software-architecture-consulting",
         ],
         solutions: [
           "/solutions/workflow-automation/",

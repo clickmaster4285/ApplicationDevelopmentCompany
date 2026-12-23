@@ -55,7 +55,7 @@ const inquiryTypes = [
   {
     title: "Maintenance and support",
     body: "Need ongoing updates, bug fixes, monitoring, or help after launch? Describe the application, how it is hosted, and the issues you are seeing so we can point you to the right support option.",
-    link: { label: "Maintenance and support services", href: "/services/software-maintenance-support" },
+    link: { label: "Maintenance and support services", href: "/software-development/software-maintenance-support" },
   },
   {
     title: "Partnerships and general questions",

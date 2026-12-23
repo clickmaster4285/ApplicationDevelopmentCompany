@@ -44,7 +44,7 @@ export function USALocationSection() {
                 Android application development company
               </Link>
               , your{" "}
-              <Link href="/services/custom-software-development" className={LINK}>
+              <Link href="/software-development/custom-software-development" className={LINK}>
                 custom software development company
               </Link>{" "}
               for internal systems, or your{" "}

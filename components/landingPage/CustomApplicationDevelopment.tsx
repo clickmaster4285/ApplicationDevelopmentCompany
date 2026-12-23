@@ -270,7 +270,7 @@ const usaSupport = [
 ];
 
 const whyChoose = [
-  ["Custom Development Expertise", "We build applications around specific requirements instead of relying on generic software templates."],
+  ["Custom Development Expertise", "We build applications around specific requirements instead of relying on generic software templates. When a project spans several systems, departments and integrations, our custom software development services cover the wider build."],
   ["End-to-End Application Development", "Our capabilities span discovery, UI/UX, architecture, engineering, integration, testing, deployment and maintenance."],
   ["Application Development Services Across Platforms", "clickmasters supports web, mobile, desktop, enterprise and specialized application environments."],
   ["Business-First Approach", "We start with the problem and intended users before selecting the technology."],
@@ -295,7 +295,7 @@ const faqs = [
 ];
 
 const internalLinks: Record<string, string> = {
-  "Desktop Application Development": "/services/desktop-application-development/",
+  "Desktop Application Development": "/software-development/desktop-application-development",
   "IoT Development": "/services/iot-development/",
   "IoT Application Development": "/services/iot-development/",
   "IoT development services": "/services/iot-development/",
@@ -315,11 +315,12 @@ const internalLinks: Record<string, string> = {
   "legacy software modernization capabilities": "/services/legacy-software-modernization/",
   "UI/UX design services": "/services/ui-ux-design/",
   "QA and software testing services": "/services/qa-software-testing/",
-  "software maintenance and support services": "/services/software-maintenance-support/",
+  "software maintenance and support services": "/software-development/software-maintenance-support",
   "API development services": "/services/api-development/",
   "dedicated development teams": "/services/dedicated-development-teams/",
   "IT staff augmentation": "/services/it-staff-augmentation/",
   "software development outsourcing": "/services/software-development-outsourcing/",
+  "custom software development services": "/software-development/custom-software-development",
 };
 
 const faqSchema = {

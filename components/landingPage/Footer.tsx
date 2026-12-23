@@ -11,9 +11,9 @@ const defaultCols: FooterColumn[] = [
       { label: "Mobile Apps", href: "/services/mobile-app-development" },
       { label: "Web Apps", href: "/services/web-application-development" },
       { label: "UI/UX Design", href: "/services/ui-ux-design" },
-      { label: "SaaS", href: "/services/saas-development" },
+      { label: "SaaS", href: "/software-development/saas-development" },
       { label: "API Integration", href: "/services/api-development" },
-      { label: "Maintenance", href: "/services/software-maintenance-support" },
+      { label: "Maintenance", href: "/software-development/software-maintenance-support" },
     ],
   },
   {
@@ -69,7 +69,7 @@ export function Footer({ cmsColumns }: { cmsColumns?: FooterColumn[] } = {}) {
               applications.
             </p>
             <div className="mt-8">
-              <div className="text-[10px] uppercase tracking-[0.3em] text-white/40 mb-3">
+              <div className="text-[10px] uppercase tracking-[0.3em] text-white/60 mb-3">
                 Newsletter
               </div>
               <NewsletterForm />
@@ -78,7 +78,7 @@ export function Footer({ cmsColumns }: { cmsColumns?: FooterColumn[] } = {}) {
           <div className="lg:col-span-5 grid grid-cols-2 sm:grid-cols-3 gap-8">
             {cols.map((c) => (
               <div key={c.title}>
-                <div className="text-[10px] uppercase tracking-[0.3em] text-white/40 mb-5">
+                <div className="text-[10px] uppercase tracking-[0.3em] text-white/60 mb-5">
                   {c.title}
                 </div>
                 <ul className="space-y-3">
@@ -100,7 +100,7 @@ export function Footer({ cmsColumns }: { cmsColumns?: FooterColumn[] } = {}) {
             ))}
           </div>
           <div className="lg:col-span-3">
-            <div className="text-[10px] uppercase tracking-[0.3em] text-white/40 mb-5">
+            <div className="text-[10px] uppercase tracking-[0.3em] text-white/60 mb-5">
               Contact
             </div>
             <p className="text-sm leading-relaxed text-white/65">
@@ -117,7 +117,7 @@ export function Footer({ cmsColumns }: { cmsColumns?: FooterColumn[] } = {}) {
           </div>
         </div>
 
-        <div className="mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/40">
+        <div className="mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/60">
           <div>
             © {new Date().getFullYear()} ClickMasters Application Development.
             All rights reserved.

@@ -72,49 +72,49 @@ const softwareDevelopment: Pillar = {
   ],
   services: [
     {
-      href: "/services/custom-software-development/",
+      href: "/software-development/custom-software-development",
       label: "Custom Software Development",
       summary:
         "Software designed around your workflows, data and integrations instead of forcing your team into an off-the-shelf tool.",
       bestFor: "Unique processes that packaged software handles poorly",
     },
     {
-      href: "/services/enterprise-software-development/",
+      href: "/software-development/enterprise-software-development",
       label: "Enterprise Software Development",
       summary:
         "Multi-department platforms with role-based access, audit trails, compliance controls and integrations with ERP, CRM and identity systems.",
       bestFor: "Large organizations and regulated environments",
     },
     {
-      href: "/services/saas-development/",
+      href: "/software-development/saas-development",
       label: "SaaS Development",
       summary:
         "Multi-tenant products with subscription billing, onboarding, admin tooling and the architecture to grow from first customers to scale.",
       bestFor: "Founders and teams selling software as a product",
     },
     {
-      href: "/services/mvp-development/",
+      href: "/software-development/mvp-development",
       label: "MVP Development",
       summary:
         "A tightly scoped first release that tests your riskiest assumptions with real users before you commit a full build budget.",
       bestFor: "New products and startups validating demand",
     },
     {
-      href: "/services/desktop-application-development/",
+      href: "/software-development/desktop-application-development",
       label: "Desktop Application Development",
       summary:
         "Windows, macOS and Linux applications for offline work, hardware access, heavy processing or secure on-premise environments.",
       bestFor: "Workloads that need native performance or device access",
     },
     {
-      href: "/services/software-architecture-consulting/",
+      href: "/software-development/software-architecture-consulting",
       label: "Software Architecture",
       summary:
         "Independent architecture reviews and designs that set system boundaries, data models, scalability and security before code is written.",
       bestFor: "Major rebuilds, scaling problems and technical due diligence",
     },
     {
-      href: "/services/software-maintenance-support/",
+      href: "/software-development/software-maintenance-support",
       label: "Software Maintenance & Support",
       summary:
         "Monitoring, bug fixes, security patches, dependency upgrades and planned improvements that keep live software healthy.",
@@ -122,13 +122,13 @@ const softwareDevelopment: Pillar = {
     },
   ],
   chooser: [
-    { need: "I have an idea and need to prove it with real users quickly", service: { label: "MVP Development", href: "/services/mvp-development/" } },
-    { need: "I want to sell my software to many customers on subscription", service: { label: "SaaS Development", href: "/services/saas-development/" } },
-    { need: "Our processes don't fit off-the-shelf tools", service: { label: "Custom Software Development", href: "/services/custom-software-development/" } },
-    { need: "We need one platform across departments, with compliance", service: { label: "Enterprise Software Development", href: "/services/enterprise-software-development/" } },
-    { need: "The app must run offline or talk to local hardware", service: { label: "Desktop Application Development", href: "/services/desktop-application-development/" } },
-    { need: "Our system is slowing down or we're planning a rebuild", service: { label: "Software Architecture Consulting", href: "/services/software-architecture-consulting/" } },
-    { need: "Our software is live and needs a reliable team behind it", service: { label: "Software Maintenance & Support", href: "/services/software-maintenance-support/" } },
+    { need: "I have an idea and need to prove it with real users quickly", service: { label: "MVP Development", href: "/software-development/mvp-development" } },
+    { need: "I want to sell my software to many customers on subscription", service: { label: "SaaS Development", href: "/software-development/saas-development" } },
+    { need: "Our processes don't fit off-the-shelf tools", service: { label: "Custom Software Development", href: "/software-development/custom-software-development" } },
+    { need: "We need one platform across departments, with compliance", service: { label: "Enterprise Software Development", href: "/software-development/enterprise-software-development" } },
+    { need: "The app must run offline or talk to local hardware", service: { label: "Desktop Application Development", href: "/software-development/desktop-application-development" } },
+    { need: "Our system is slowing down or we're planning a rebuild", service: { label: "Software Architecture Consulting", href: "/software-development/software-architecture-consulting" } },
+    { need: "Our software is live and needs a reliable team behind it", service: { label: "Software Maintenance & Support", href: "/software-development/software-maintenance-support" } },
   ],
   capabilities: [
     { title: "Discovery and scoping", text: "Requirements, user journeys and a prioritized first release, with risks and integrations identified before estimates are final." },
@@ -799,7 +799,7 @@ const teamsModernization: Pillar = {
       bestFor: "Organization-wide change across several systems",
     },
     {
-      href: "/services/software-maintenance-support/",
+      href: "/software-development/software-maintenance-support",
       label: "Software Maintenance & Support",
       summary:
         "Monitoring, fixes, security patches and planned improvements that keep live software healthy over time.",
@@ -816,7 +816,7 @@ const teamsModernization: Pillar = {
     { need: "Releases keep breaking things", service: { label: "QA & Software Testing", href: "/services/qa-software-testing/" } },
     { need: "We need expert advice on one technology decision", service: { label: "IT Consulting", href: "/services/it-consulting/" } },
     { need: "We need a plan to modernize across the whole organization", service: { label: "Digital Transformation Consulting", href: "/services/digital-transformation-consulting/" } },
-    { need: "Our software is live and needs ongoing care", service: { label: "Software Maintenance & Support", href: "/services/software-maintenance-support/" } },
+    { need: "Our software is live and needs ongoing care", service: { label: "Software Maintenance & Support", href: "/software-development/software-maintenance-support" } },
   ],
   capabilities: [
     { title: "Senior engineers, vetted", text: "Engineers are assessed on real technical work and matched to your stack, domain and way of working." },
@@ -974,7 +974,7 @@ const businessSolutions: Pillar = {
       ],
     },
     {
-      href: "/services/enterprise-software-development/",
+      href: "/software-development/enterprise-software-development",
       label: "Enterprise Software Solutions",
       summary:
         "Platforms that serve several departments, with role-based access, audit trails and integrations with identity, ERP and CRM systems.",
@@ -1000,7 +1000,7 @@ const businessSolutions: Pillar = {
       ],
     },
     {
-      href: "/services/saas-development/",
+      href: "/software-development/saas-development",
       label: "SaaS Business Solutions",
       summary:
         "Turn your expertise or internal tool into a subscription product, with multi-tenancy, billing and onboarding built in.",
@@ -1026,9 +1026,9 @@ const businessSolutions: Pillar = {
     { need: "We never know exactly what stock we have", service: { label: "Inventory Management Solutions", href: "/solutions/inventory-management-system/" } },
     { need: "Customers book by phone and email, and no-shows cost us", service: { label: "Booking & Scheduling Solutions", href: "/solutions/booking-system/" } },
     { need: "We need to sell online, to consumers or other businesses", service: { label: "E-commerce Solutions", href: "/services/ecommerce-development/" } },
-    { need: "We need one platform across departments, with audit and access control", service: { label: "Enterprise Software Solutions", href: "/services/enterprise-software-development/" } },
+    { need: "We need one platform across departments, with audit and access control", service: { label: "Enterprise Software Solutions", href: "/software-development/enterprise-software-development" } },
     { need: "Approvals and hand-offs get lost in email", service: { label: "Workflow Automation Solutions", href: "/solutions/workflow-automation/" } },
-    { need: "We want to sell our software to other companies", service: { label: "SaaS Business Solutions", href: "/services/saas-development/" } },
+    { need: "We want to sell our software to other companies", service: { label: "SaaS Business Solutions", href: "/software-development/saas-development" } },
     { need: "Nothing on the market fits how we work", service: { label: "Custom Business Application Solutions", href: "/services/custom-application-development/" } },
   ],
   midCta: {

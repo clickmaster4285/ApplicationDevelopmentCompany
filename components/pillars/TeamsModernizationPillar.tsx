@@ -369,7 +369,7 @@ const MODERNIZATION: PillarServiceSection[] = [
     id: "architecture-modernization",
     icon: Compass,
     title: "Architecture Modernization",
-    href: "/services/software-architecture-consulting/",
+    href: "/software-development/software-architecture-consulting",
     body: (
       <>
         Architecture shapes how fast a system can change. We help organizations move from tightly
@@ -475,7 +475,7 @@ const QUALITY: IconCard[] = [
     title: "Software Architecture Consulting",
     body: (
       <>
-        Independent <A href="/services/software-architecture-consulting/">architecture reviews</A>{" "}
+        Independent <A href="/software-development/software-architecture-consulting">architecture reviews</A>{" "}
         for new platforms, scaling problems and technical due diligence.
       </>
     ),
@@ -495,7 +495,7 @@ const QUALITY: IconCard[] = [
     title: "Software Maintenance & Support",
     body: (
       <>
-        <A href="/services/software-maintenance-support/">Ongoing maintenance</A> covering
+        <A href="/software-development/software-maintenance-support">Ongoing maintenance</A> covering
         monitoring, patching, dependency upgrades, bug fixes and a planned improvement backlog.
       </>
     ),
@@ -763,7 +763,7 @@ const RELATED_SERVICES = [
   { label: "Cybersecurity services", href: "/services/cybersecurity-services/" },
   { label: "Automation testing", href: "/services/automation-testing/" },
   { label: "Software development outsourcing", href: "/services/software-development-outsourcing/" },
-  { label: "Custom software development", href: "/services/custom-software-development/" },
+  { label: "Custom software development", href: "/software-development/custom-software-development" },
   { label: "Database development", href: "/services/database-development/" },
 ];
 
@@ -834,7 +834,7 @@ const FAQS = [
   {
     question: "Do you provide ongoing software maintenance?",
     answer:
-      "Yes. Our [software maintenance and support](/services/software-maintenance-support/) service includes monitoring, bug fixes, security patches, dependency and framework upgrades and planned improvements, for software we built and for systems we take over.",
+      "Yes. Our [software maintenance and support](/software-development/software-maintenance-support) service includes monitoring, bug fixes, security patches, dependency and framework upgrades and planned improvements, for software we built and for systems we take over.",
   },
   {
     question: "How can businesses improve application performance?",

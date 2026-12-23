@@ -277,7 +277,7 @@ const SERVICES: PillarServiceSection[] = [
     id: "maintenance",
     icon: Wrench,
     title: "Mobile App Maintenance & Support",
-    href: "/services/software-maintenance-support/",
+    href: "/software-development/software-maintenance-support",
     body: (
       <>
         Apple and Google release major OS versions every year and regularly tighten store policies,
@@ -596,7 +596,7 @@ const REASONS = [
 ];
 
 const RELATED_SERVICES = [
-  { label: "Custom software development", href: "/services/custom-software-development/" },
+  { label: "Custom software development", href: "/software-development/custom-software-development" },
   { label: "Progressive web apps", href: "/services/progressive-web-app-development/" },
   { label: "Wearable app development", href: "/services/wearable-app-development/" },
   { label: "IoT development", href: "/services/iot-development/" },
@@ -671,7 +671,7 @@ const FAQS = [
   {
     question: "Do you provide app maintenance after launch?",
     answer:
-      "Yes. Our [maintenance and support](/services/software-maintenance-support/) service covers OS and SDK upgrades, crash monitoring and fixes, store policy compliance, security updates and planned feature improvements.",
+      "Yes. Our [maintenance and support](/software-development/software-maintenance-support) service covers OS and SDK upgrades, crash monitoring and fixes, store policy compliance, security updates and planned feature improvements.",
   },
   {
     question: "Can an existing mobile application be upgraded?",

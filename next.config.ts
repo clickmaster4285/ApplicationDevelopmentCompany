@@ -113,6 +113,141 @@ const nextConfig: NextConfig = {
         destination: "/about/security",
         permanent: true,
       },
+      // Custom software development moved under the Software Development
+      // pillar (Dec 2026). 301 as requested for the migration; query strings
+      // pass through automatically. The www rule comes first so a www request
+      // for the old URL reaches the final apex URL in one hop, not two.
+      {
+        source: "/services/custom-software-development",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/software-development/custom-software-development",
+        statusCode: 301,
+      },
+      {
+        source: "/services/custom-software-development",
+        destination: "/software-development/custom-software-development",
+        statusCode: 301,
+      },
+      // Enterprise software development moved under the same pillar (Dec 2026).
+      // Same pattern: www rule first so www requests reach the apex in one hop.
+      {
+        source: "/services/enterprise-software-development",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/software-development/enterprise-software-development",
+        statusCode: 301,
+      },
+      {
+        source: "/services/enterprise-software-development",
+        destination: "/software-development/enterprise-software-development",
+        statusCode: 301,
+      },
+      // SaaS development moved under the same pillar (Dec 2026). Same pattern.
+      {
+        source: "/services/saas-development",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/software-development/saas-development",
+        statusCode: 301,
+      },
+      {
+        source: "/services/saas-development",
+        destination: "/software-development/saas-development",
+        statusCode: 301,
+      },
+      // MVP development moved under the same pillar (Dec 2026). Same pattern.
+      {
+        source: "/services/mvp-development",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/software-development/mvp-development",
+        statusCode: 301,
+      },
+      {
+        source: "/services/mvp-development",
+        destination: "/software-development/mvp-development",
+        statusCode: 301,
+      },
+      // Desktop application development moved under the same pillar (Dec 2026).
+      {
+        source: "/services/desktop-application-development",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/software-development/desktop-application-development",
+        statusCode: 301,
+      },
+      {
+        source: "/services/desktop-application-development",
+        destination: "/software-development/desktop-application-development",
+        statusCode: 301,
+      },
+      // Software architecture consulting moved under the same pillar (Dec 2026).
+      {
+        source: "/services/software-architecture-consulting",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/software-development/software-architecture-consulting",
+        statusCode: 301,
+      },
+      {
+        source: "/services/software-architecture-consulting",
+        destination: "/software-development/software-architecture-consulting",
+        statusCode: 301,
+      },
+      // Software maintenance and support moved under the same pillar (Dec 2026).
+      {
+        source: "/services/software-maintenance-support",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/software-development/software-maintenance-support",
+        statusCode: 301,
+      },
+      {
+        source: "/services/software-maintenance-support",
+        destination: "/software-development/software-maintenance-support",
+        statusCode: 301,
+      },
+      // Note: the old URLs with a trailing slash (e.g.
+      // /services/custom-software-development/) first
+      // gets Next's built-in slash-strip 308, which runs before these rules,
+      // so it takes two hops. A one-hop rule for it has to live in nginx; see
+      // docs/SEO-CUSTOM-SOFTWARE-DEVELOPMENT-2026-12.md.
       {
         source: "/images/logo-app.png",
         destination: "/images/logo-app.webp",

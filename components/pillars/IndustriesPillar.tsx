@@ -82,7 +82,7 @@ const INDUSTRIES: PillarServiceSection[] = [
         assessments and communication with students and parents. We build{" "}
         <A href="/solutions/lms-development/">learning management systems</A>, student management
         platforms and online course apps, often as{" "}
-        <A href="/services/saas-development/">SaaS products</A> for training businesses that sell
+        <A href="/software-development/saas-development">SaaS products</A> for training businesses that sell
         courses to many organizations. See also our{" "}
         <A href="/industries/elearning/">e-learning platform</A> work.
       </>
@@ -226,7 +226,7 @@ const INDUSTRIES: PillarServiceSection[] = [
         <A href="/solutions/erp-development/">ERP applications</A>,{" "}
         <A href="/solutions/inventory-management-system/">inventory</A> and{" "}
         <A href="/solutions/warehouse-management-system/">warehouse software</A> and operations
-        dashboards, using <A href="/services/enterprise-software-development/">enterprise software</A>{" "}
+        dashboards, using <A href="/software-development/enterprise-software-development">enterprise software</A>{" "}
         practices to connect them with the business systems you already run.
       </>
     ),
@@ -307,8 +307,8 @@ const INDUSTRIES: PillarServiceSection[] = [
       <>
         Startups need to learn quickly what customers value without building something they must
         throw away. We help founders scope and build an{" "}
-        <A href="/services/mvp-development/">MVP</A>, then grow it into a{" "}
-        <A href="/services/saas-development/">SaaS platform</A>, web or mobile product, with{" "}
+        <A href="/software-development/mvp-development">MVP</A>, then grow it into a{" "}
+        <A href="/software-development/saas-development">SaaS platform</A>, web or mobile product, with{" "}
         <A href="/ai-data-cloud-development">AI-powered features</A> where they add real value and
         an architecture planned to scale. Explore our broader{" "}
         <A href="/software-development">software development practice</A>.
@@ -335,7 +335,7 @@ const CAPABILITIES: IconCard[] = [
     body: (
       <>
         Software built around your sector&apos;s workflows by our{" "}
-        <A href="/services/custom-software-development/">custom software development</A> team.
+        <A href="/software-development/custom-software-development">custom software development</A> team.
       </>
     ),
   },
@@ -426,7 +426,7 @@ const CAPABILITIES: IconCard[] = [
     title: "Maintenance and Technical Support",
     body: (
       <>
-        Ongoing <A href="/services/software-maintenance-support/">maintenance and support</A> to
+        Ongoing <A href="/software-development/software-maintenance-support">maintenance and support</A> to
         keep systems secure, current and improving.
       </>
     ),
@@ -516,10 +516,10 @@ const REASONS = [
 ];
 
 const RELATED_SERVICES = [
-  { label: "Custom software development", href: "/services/custom-software-development/" },
+  { label: "Custom software development", href: "/software-development/custom-software-development" },
   { label: "Web application development", href: "/services/web-application-development/" },
   { label: "Mobile app development", href: "/services/mobile-app-development/" },
-  { label: "SaaS development", href: "/services/saas-development/" },
+  { label: "SaaS development", href: "/software-development/saas-development" },
   { label: "AI application development", href: "/services/ai-application-development/" },
   { label: "API development and integration", href: "/services/api-development/" },
 ];
@@ -657,7 +657,7 @@ const DATA: LongFormPillarData = {
           <>
             Custom applications encode the steps, approvals, terminology and exceptions of your
             industry, so staff follow one clear process instead of several spreadsheets. Our{" "}
-            <A href="/services/custom-software-development/">custom software development</A>{" "}
+            <A href="/software-development/custom-software-development">custom software development</A>{" "}
             approach shapes each system around those workflows.
           </>
         ),

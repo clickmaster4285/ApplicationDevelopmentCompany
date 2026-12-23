@@ -58,7 +58,7 @@ export function PostLaunchSection() {
             </p>
 
             <Link
-              href="/services/software-maintenance-support/"
+              href="/software-development/software-maintenance-support"
               className="group mt-8 inline-flex items-center gap-3 rounded-full border border-chrome/40 bg-white/[0.03] px-8 py-4 text-xs uppercase tracking-[0.25em] text-white/80 backdrop-blur transition-colors hover:text-white hover:bg-white/5"
             >
               Explore Application Maintenance &amp; Support
