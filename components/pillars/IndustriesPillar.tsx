@@ -108,7 +108,7 @@ const INDUSTRIES: PillarServiceSection[] = [
       <>
         Retailers need stock, orders and customer data to agree across stores, websites and
         marketplaces. We build custom{" "}
-        <A href="/services/ecommerce-development/">e-commerce platforms</A>,{" "}
+        <A href="/web-development/ecommerce-development">e-commerce platforms</A>,{" "}
         <A href="/solutions/inventory-management-system/">inventory management systems</A> and{" "}
         <A href="/solutions/pos-system/">point-of-sale software</A>, plus a{" "}
         <A href="/solutions/crm-development/">customer CRM</A> for loyalty and service, with
@@ -281,7 +281,7 @@ const INDUSTRIES: PillarServiceSection[] = [
         communication. We build reservation and{" "}
         <A href="/solutions/booking-system/">online booking platforms</A>, scheduling apps,
         guest and customer portals and management dashboards, connected through{" "}
-        <A href="/services/api-development/">third-party API integrations</A> to channel managers,
+        <A href="/web-development/api-development">third-party API integrations</A> to channel managers,
         payment providers and other suppliers. Hotels and venues can also see our{" "}
         <A href="/industries/hospitality/">hospitality software</A> page.
       </>
@@ -322,7 +322,7 @@ const INDUSTRIES: PillarServiceSection[] = [
     benefits: [
       "Faster route to customer feedback",
       "Code that grows with the product",
-      "Senior engineering without a full in-house team",
+      "Experienced engineering without a full in-house team",
     ],
     linkText: "See software development for startups",
   },
@@ -406,7 +406,7 @@ const CAPABILITIES: IconCard[] = [
     title: "API and System Integration",
     body: (
       <>
-        <A href="/services/api-development/">APIs and integrations</A> that connect new software
+        <A href="/web-development/api-development">APIs and integrations</A> that connect new software
         with the systems your industry already uses.
       </>
     ),
@@ -517,11 +517,11 @@ const REASONS = [
 
 const RELATED_SERVICES = [
   { label: "Custom software development", href: "/software-development/custom-software-development" },
-  { label: "Web application development", href: "/services/web-application-development/" },
+  { label: "Web application development", href: "/web-development/web-application-development" },
   { label: "Mobile app development", href: "/services/mobile-app-development/" },
   { label: "SaaS development", href: "/software-development/saas-development" },
   { label: "AI application development", href: "/services/ai-application-development/" },
-  { label: "API development and integration", href: "/services/api-development/" },
+  { label: "API development and integration", href: "/web-development/api-development" },
 ];
 
 const RELATED_SOLUTIONS = [
@@ -598,7 +598,7 @@ const FAQS = [
   {
     question: "How can a business start an industry-specific software development project?",
     answer:
-      "[Contact us](/contact) with a short description of your business, the process you want to improve and the systems you use today. A senior engineer will review it and suggest a first step, usually a short discovery phase that produces a clear scope, plan and estimate.",
+      "[Contact us](/contact) with a short description of your business, the process you want to improve and the systems you use today. We will review it and suggest a first step, usually a short discovery phase that produces a clear scope, plan and estimate.",
   },
 ];
 
@@ -743,7 +743,7 @@ const DATA: LongFormPillarData = {
   faq: { title: "Industry software questions, answered", items: FAQS },
   finalCta: {
     title: "Let's Build the Right Technology for Your Industry",
-    text: `Tell us about your business, the workflows that slow you down and the systems you rely on. A senior engineer will reply within ${REPLY_TIME_HOURS} hours with practical, honest advice on the software that would make the biggest difference.`,
+    text: `Tell us about your business, the workflows that slow you down and the systems you rely on. We aim to reply within ${REPLY_TIME_HOURS} hours with practical, honest advice on the software that would make the biggest difference.`,
   },
 };
 

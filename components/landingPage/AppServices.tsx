@@ -29,6 +29,7 @@ import {
   Sparkles,
   TrendingUp,
 } from "lucide-react";
+import { HeroFormCard } from "@/components/shared/HeroFormCard";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -332,23 +333,23 @@ const internalLinks: Record<string, string> = {
   "Cross-Platform App Development": "/services/cross-platform-app-development/",
   "Wearable App Development": "/services/wearable-app-development/",
   "Progressive Web App Development": "/services/progressive-web-app-development/",
-  "Web Application Development": "/services/web-application-development/",
-  "Web Development": "/services/web-development/",
-  "Frontend Development": "/services/frontend-development/",
-  "Backend Development": "/services/backend-development/",
-  "Full Stack Development": "/services/full-stack-development/",
-  "API Development": "/services/api-development/",
+  "Web Application Development": "/web-development/web-application-development",
+  "Web Development": "/web-development/custom-web-development",
+  "Frontend Development": "/web-development/frontend-development",
+  "Backend Development": "/web-development/backend-development",
+  "Full Stack Development": "/web-development/full-stack-development",
+  "API Development": "/web-development/api-development",
   "Database Development": "/services/database-development/",
   "Microservices Development": "/services/microservices-development/",
   "CMS development": "/services/cms-development/",
-  "ecommerce development": "/services/ecommerce-development/",
+  "ecommerce development": "/web-development/ecommerce-development",
   "AI Aptaplication Development": "/services/ai-application-development/",
   "AI Application Development": "/services/ai-application-development/",
   "AI Agent Development": "/services/ai-agent-development/",
   "Generative AI Development": "/services/generative-ai-development/",
   "Machine Learning Development": "/services/machine-learning-development/",
   "Chatbot Development": "/services/chatbot-development/",
-  "Enterprise Application Development": "/services/enterprise-application-development/",
+  "Enterprise Application Development": "/web-development/enterprise-web-development",
   "Enterprise Software Development": "/software-development/enterprise-software-development",
   "ERP Software Development": "/services/erp-software-development/",
   "Software Product Development": "/services/software-product-development/",
@@ -379,10 +380,10 @@ const internalLinks: Record<string, string> = {
   "Dedicated Development Team": "/services/dedicated-development-teams/",
   "IT Staff Augmentation": "/services/it-staff-augmentation/",
   "Software Development Outsourcing": "/services/software-development-outsourcing/",
-  "Web Applications": "/services/web-application-development/",
+  "Web Applications": "/web-development/web-application-development",
   "Mobile Applications": "/services/mobile-app-development/",
   "Desktop Applications": "/software-development/desktop-application-development",
-  "Enterprise Applications": "/services/enterprise-application-development/",
+  "Enterprise Applications": "/web-development/enterprise-web-development",
   "Cloud Applications": "/services/cloud-application-development/",
   "SaaS Applications": "/software-development/saas-development",
   "AI-Powered Applications": "/services/ai-application-development/",
@@ -746,24 +747,9 @@ export default function AppServices() {
                   <p key={p}>{p}</p>
                 ))}
               </div>
-              <div className="mt-9 flex flex-wrap items-center gap-3">
-                <CTASolid>Discuss Your Application Project</CTASolid>
-              </div>
             </div>
 
-            <PremiumCard className="min-h-[520px] p-3" reveal={false}>
-              <div className="relative h-[496px] overflow-hidden rounded-md">
-                <Image
-                  src="/images/application.webp"
-                  alt="Application development workspace"
-                  fill
-                  priority
-                  sizes="(min-width: 1024px) 48vw, 92vw"
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/45 to-transparent" />
-              </div>
-            </PremiumCard>
+            <HeroFormCard formId="services_hero" title="Have an application in mind?" />
           </div>
         </div>
       </section>

@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { ArrowRight, LoaderCircle } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import { leadSource } from "@/lib/lead-source";
 
 type SubmissionState = "idle" | "sending" | "success" | "error";
 
@@ -37,7 +38,7 @@ export function ContactForm({
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, ...leadSource() }),
       });
       const result = (await response.json()) as { ok?: boolean; error?: string };
 
@@ -87,7 +88,7 @@ export function ContactForm({
 
       <div aria-live="polite" className={compact ? "text-sm" : "min-h-5 text-sm"}>
         {status === "success" && <p className="text-emerald-300">Thanks for reaching out. Your message has been sent.</p>}
-        {status === "error" && <p className="text-rose-300">We couldn&rsquo;t send your message. Please try again or email us directly.</p>}
+        {status === "error" && <p className="text-rose-300">We couldn&rsquo;t send your message. Please try again or email <a href="mailto:sales@clickmastersapplicationdevelopment.com" className="underline underline-offset-4">sales@clickmastersapplicationdevelopment.com</a>.</p>}
       </div>
 
       <button

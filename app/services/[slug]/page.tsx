@@ -174,7 +174,6 @@ export default async function ServicePage({
       <HeroHeader
         pageData={pageData}
         type="Service"
-        useContactForm={slug === "web-application-development"}
       />
       <MainContent pageData={pageData} />
       <FAQSection pageData={pageData} />

@@ -317,7 +317,7 @@ const MENU: MainNavItem[] = [
   {
     label: "About ClickMasters",
     href: "/about",
-    intro: "A senior engineering partner for startups and enterprises across the USA and beyond.",
+    intro: "A software development partner for startups and enterprises across the USA and beyond.",
     features: [
       { label: "Our Company", href: "/about", description: "Who we are and how we partner", icon: "info" },
       { label: "Case Studies", href: "/case-studies", description: "Outcomes delivered for our clients", icon: "briefcase" },

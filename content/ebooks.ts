@@ -478,7 +478,7 @@ Yes—we encourage internal sharing to help your team align on AI strategy.
 
 **One of the most common questions we hear: "How much does custom software cost?" This eBook gives you the answer—and the context to make the right decisions.**
 
-Software projects are complex, and pricing varies widely. This eBook demystifies the cost drivers, provides realistic ranges, and gives you the tools to evaluate quotes and budget effectively.
+Software projects are complex, and pricing varies widely. This eBook demystifies the cost drivers, explains what each project type involves, and gives you the tools to evaluate quotes and budget effectively.
 
 ## What You'll Learn
 
@@ -501,16 +501,16 @@ Software projects are complex, and pricing varies widely. This eBook demystifies
 - Dedicated team: Scaling your capacity
 - How to evaluate each model
 
-### Chapter 4: Project Ranges by Type
-- MVP: $40K-$120K
-- Web applications: $60K-$200K
-- Mobile apps: $80K-$250K
-- Enterprise platforms: $150K-$500K+
-- AI/ML projects: $50K-$300K
-- Industry-specific systems: $60K-$400K
+### Chapter 4: Cost Drivers by Project Type
+- MVP: scope and speed to market
+- Web applications: complexity and integrations
+- Mobile apps: platforms (iOS/Android) and features
+- Enterprise platforms: scale, integrations and security
+- AI/ML projects: model complexity and data quality
+- Industry-specific systems: compliance and integrations
 
 ### Chapter 5: The Hidden Costs
-- Maintenance and support (15-20% of build cost per year)
+- Maintenance and support
 - Hosting and infrastructure
 - Third-party services and APIs
 - Team growth and knowledge transfer
@@ -552,7 +552,7 @@ Software projects are complex, and pricing varies widely. This eBook demystifies
 ## Key Takeaways
 
 ✅ A clear understanding of what drives software costs
-✅ Realistic budget ranges for different project types
+✅ What drives the budget for different project types
 ✅ A framework for evaluating vendor quotes
 ✅ Knowledge of hidden costs and how to plan for them
 ✅ Confidence to make informed software decisions
@@ -569,7 +569,7 @@ Software projects are complex, and pricing varies widely. This eBook demystifies
 
 ## What Readers Are Saying
 
-> "Finally, an honest guide to software costs. It saved me from a $100K mistake."
+> "Finally, an honest guide to software costs."
 
 > "The evaluation framework helped me spot red flags in vendor proposals I would have missed."
 
@@ -618,7 +618,7 @@ Get instant access to the complete guide:
       related: {
         services: [
           "/software-development/custom-software-development",
-          "/services/web-application-development/",
+          "/web-development/web-application-development",
           "/services/mobile-app-development/",
         ],
         solutions: [],
@@ -639,7 +639,7 @@ Get instant access to the complete guide:
           {
             question: "How much does custom software cost?",
             answer:
-              "The cost ranges from $40K for a simple MVP to $500K+ for enterprise platforms. This eBook breaks down the ranges by project type.",
+              "It depends on the scope, integrations and compliance needs. This eBook explains the cost drivers for each project type. For a price, [contact us](/contact).",
           },
           {
             question: "What's the biggest cost driver?",
@@ -654,31 +654,26 @@ Get instant access to the complete guide:
         ],
         tables: [
           {
-            headers: ["Project Type", "Typical Range", "Key Cost Drivers"],
+            headers: ["Project Type", "Key Cost Drivers"],
             rows: [
               {
                 "Project Type": "MVP",
-                "Typical Range": "$40K-$120K",
                 "Key Cost Drivers": "Scope, speed to market",
               },
               {
                 "Project Type": "Web Application",
-                "Typical Range": "$60K-$200K",
                 "Key Cost Drivers": "Complexity, integrations",
               },
               {
                 "Project Type": "Mobile App",
-                "Typical Range": "$80K-$250K",
                 "Key Cost Drivers": "Platform (iOS/Android), features",
               },
               {
                 "Project Type": "Enterprise Platform",
-                "Typical Range": "$150K-$500K+",
                 "Key Cost Drivers": "Scale, integrations, security",
               },
               {
                 "Project Type": "AI/ML Project",
-                "Typical Range": "$50K-$300K",
                 "Key Cost Drivers": "Model complexity, data quality",
               },
             ],
@@ -740,20 +735,20 @@ Get instant access to the complete guide:
             ],
           },
           {
-            chapter: "Project Ranges by Type",
+            chapter: "Cost Drivers by Project Type",
             sections: [
-              "MVP: $40K-$120K",
-              "Web applications: $60K-$200K",
-              "Mobile apps: $80K-$250K",
-              "Enterprise platforms: $150K-$500K+",
-              "AI/ML projects: $50K-$300K",
-              "Industry-specific systems: $60K-$400K",
+              "MVP: scope and speed to market",
+              "Web applications: complexity and integrations",
+              "Mobile apps: platforms (iOS/Android) and features",
+              "Enterprise platforms: scale, integrations and security",
+              "AI/ML projects: model complexity and data quality",
+              "Industry-specific systems: compliance and integrations",
             ],
           },
           {
             chapter: "The Hidden Costs",
             sections: [
-              "Maintenance and support (15-20% of build cost per year)",
+              "Maintenance and support",
               "Hosting and infrastructure",
               "Third-party services and APIs",
               "Team growth and knowledge transfer",
@@ -800,7 +795,7 @@ Get instant access to the complete guide:
         ],
         keyTakeaways: [
           "A clear understanding of what drives software costs",
-          "Realistic budget ranges for different project types",
+          "What drives the budget for different project types",
           "A framework for evaluating vendor quotes",
           "Knowledge of hidden costs and how to plan for them",
           "Confidence to make informed software decisions",
@@ -903,7 +898,7 @@ Every startup goes through the same journey: build something fast, validate, the
 
 ## What Readers Are Saying
 
-> "This guide saved me from making a $200K architecture mistake. I would have over-engineered way too early."
+> "I would have over-engineered way too early."
 
 > "The due diligence checklist was exactly what we needed to prepare for our Series A."
 

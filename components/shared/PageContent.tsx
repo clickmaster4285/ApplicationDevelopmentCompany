@@ -298,26 +298,24 @@ export function PageContent({
   };
 
   const codeComponents = {
-    code: ({ inline, children, ...props }: any) => {
-      if (inline) {
-        return (
-          <code
-            className="rounded-md bg-white/10 px-1.5 py-0.5 font-mono text-[0.9em] text-white/85"
-            {...omitNode(props)}
-          >
-            {children}
-          </code>
-        );
-      }
-      return (
-        <pre
-          className="my-4 overflow-x-auto rounded-xl border border-white/[0.07] bg-white/[0.03] p-4"
-          {...omitNode(props)}
-        >
-          <code className="font-mono text-sm text-white/80">{children}</code>
-        </pre>
-      );
-    },
+    // react-markdown 10 no longer passes `inline`; fenced blocks arrive inside <pre>.
+    // A <pre> rendered for inline code is invalid inside <p> and breaks hydration.
+    code: ({ children, ...props }: any) => (
+      <code
+        className="rounded-md bg-white/10 px-1.5 py-0.5 font-mono text-[0.9em] text-white/85"
+        {...omitNode(props)}
+      >
+        {children}
+      </code>
+    ),
+    pre: ({ children, ...props }: any) => (
+      <pre
+        className="my-4 overflow-x-auto rounded-xl border border-white/[0.07] bg-white/[0.03] p-4 text-sm [&_code]:bg-transparent [&_code]:p-0 [&_code]:text-white/80"
+        {...omitNode(props)}
+      >
+        {children}
+      </pre>
+    ),
   };
 
   const blockComponents = {

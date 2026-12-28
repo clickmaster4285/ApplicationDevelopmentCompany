@@ -243,6 +243,151 @@ const nextConfig: NextConfig = {
         destination: "/software-development/software-maintenance-support",
         statusCode: 301,
       },
+      // Web application development moved under the Web Development pillar
+      // (Dec 2026). Same pattern: www rule first, one hop to the apex URL.
+      {
+        source: "/services/web-application-development",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/web-development/web-application-development",
+        statusCode: 301,
+      },
+      {
+        source: "/services/web-application-development",
+        destination: "/web-development/web-application-development",
+        statusCode: 301,
+      },
+      // Frontend development moved under the Web Development pillar (Dec 2026).
+      {
+        source: "/services/frontend-development",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/web-development/frontend-development",
+        statusCode: 301,
+      },
+      {
+        source: "/services/frontend-development",
+        destination: "/web-development/frontend-development",
+        statusCode: 301,
+      },
+      // Backend development moved under the Web Development pillar (Dec 2026).
+      {
+        source: "/services/backend-development",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/web-development/backend-development",
+        statusCode: 301,
+      },
+      {
+        source: "/services/backend-development",
+        destination: "/web-development/backend-development",
+        statusCode: 301,
+      },
+      {
+        source: "/services/full-stack-development",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/web-development/full-stack-development",
+        statusCode: 301,
+      },
+      {
+        source: "/services/full-stack-development",
+        destination: "/web-development/full-stack-development",
+        statusCode: 301,
+      },
+      // Enterprise application development became enterprise web development (Dec 2026).
+      {
+        source: "/services/enterprise-application-development",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/web-development/enterprise-web-development",
+        statusCode: 301,
+      },
+      {
+        source: "/services/enterprise-application-development",
+        destination: "/web-development/enterprise-web-development",
+        statusCode: 301,
+      },
+      // API development moved under the Web Development pillar (Dec 2026).
+      {
+        source: "/services/api-development",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/web-development/api-development",
+        statusCode: 301,
+      },
+      {
+        source: "/services/api-development",
+        destination: "/web-development/api-development",
+        statusCode: 301,
+      },
+      // The old "Web Development" service page became Custom Web Development
+      // under the same pillar (Dec 2026). /web-development stays the overview.
+      {
+        source: "/services/web-development",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/web-development/custom-web-development",
+        statusCode: 301,
+      },
+      {
+        source: "/services/web-development",
+        destination: "/web-development/custom-web-development",
+        statusCode: 301,
+      },
+      // E-commerce development moved under the Web Development pillar (Dec 2026).
+      {
+        source: "/services/ecommerce-development",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/web-development/ecommerce-development",
+        statusCode: 301,
+      },
+      {
+        source: "/services/ecommerce-development",
+        destination: "/web-development/ecommerce-development",
+        statusCode: 301,
+      },
       // Note: the old URLs with a trailing slash (e.g.
       // /services/custom-software-development/) first
       // gets Next's built-in slash-strip 308, which runs before these rules,

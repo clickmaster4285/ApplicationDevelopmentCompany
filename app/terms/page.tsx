@@ -38,7 +38,7 @@ export default function TermsPage() {
       <section>
         <h2>Website content</h2>
         <p>
-          The articles, guides, cost ranges, comparisons, and other content on
+          The articles, cost guides, comparisons, and other content on
           this site are general information, not professional, legal, or
           financial advice. Prices, timelines, and estimates are indicative only
           and are not a quote or an offer. A binding price is only provided in a

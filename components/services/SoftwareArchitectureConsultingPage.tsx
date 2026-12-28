@@ -52,6 +52,8 @@ import { ContactForm } from "@/app/contact/contact-form";
 import { OnThisPage, type TocItem } from "./OnThisPage";
 import { Header as SectionHeader, Section, Table, h2Class, rowHead, td, th, wrap, SoftwareDevelopmentSiblings } from "./ServicePageParts";
 import { A, Bullets, IconCardGrid, LinkList, pillarStyles as s, type IconCard, type LinkItem } from "@/components/pillars/LongFormPillar";
+import { HeroFormCard } from "@/components/shared/HeroFormCard";
+import { HoverPrefetchLink } from "@/components/shared/HoverPrefetchLink";
 
 export const ARCHITECTURE_PATH = "/software-development/software-architecture-consulting";
 const CUSTOM_SOFTWARE_PATH = "/software-development/custom-software-development";
@@ -807,7 +809,7 @@ const FAQS = [
   {
     question: "How much does software architecture consulting cost, and how long does it take?",
     answer:
-      "Both depend on scope: the number of systems and integrations, the depth of assessment, the documentation that exists and the deliverables you need. We do not publish fixed prices. [Tell us about your system](#plan) and you receive a free written quote that sets out what is included, the milestones and the expected timeline.",
+      "Both depend on scope: the number of systems and integrations, the depth of assessment, the documentation that exists and the deliverables you need. [Contact us](/contact) and you receive a free written quote that sets out what is included, the milestones and the expected timeline.",
   },
   {
     question: "Do you provide technical due diligence?",
@@ -828,7 +830,7 @@ const RELATED_SERVICES: LinkItem[] = [
   { label: "Enterprise software development", href: ENTERPRISE_SOFTWARE_PATH },
   { label: "Cloud-native development", href: "/services/cloud-native-development/" },
   { label: "Cloud migration", href: "/services/cloud-migration/" },
-  { label: "API development and integration", href: "/services/api-development/" },
+  { label: "API development and integration", href: "/web-development/api-development" },
   { label: "Cybersecurity services", href: "/services/cybersecurity-services/" },
   { label: "DevOps services", href: "/services/devops-services/" },
   { label: "Software maintenance and support", href: "/software-development/software-maintenance-support" },
@@ -963,9 +965,9 @@ export function SoftwareArchitectureConsultingPage() {
                     </span>
                   ) : (
                     <>
-                      <Link href={crumb.path} className="transition-colors hover:text-white">
+                      <HoverPrefetchLink href={crumb.path} className="transition-colors hover:text-white">
                         {crumb.name}
-                      </Link>
+                      </HoverPrefetchLink>
                       <ChevronRight aria-hidden="true" className="h-3 w-3 text-white/25" />
                     </>
                   )}
@@ -1012,41 +1014,48 @@ export function SoftwareArchitectureConsultingPage() {
                 </div>
               </dl>
               <p className="mt-4 text-xs text-white/55">
-                Last updated <time dateTime={LAST_UPDATED}>23 December 2026</time>
+                Last updated <time dateTime={LAST_UPDATED}>December 23, 2026</time>
               </p>
             </div>
 
-            <aside aria-labelledby="next-steps-heading" className={`${s.cardBase} relative p-7 shadow-[0_40px_120px_-50px_rgba(14,165,233,0.45)] before:absolute before:inset-x-8 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-cyan-300/60 before:to-transparent md:p-8`}>
-              <h2 id="next-steps-heading" className="text-lg font-medium tracking-tight">
-                What happens when you get in touch
-              </h2>
-              <ol className="mt-6 space-y-5">
-                {[
-                  ["A reply from our team", `We aim to reply within ${REPLY_TIME_HOURS} hours, with questions about the system and the decision you face.`],
-                  ["A conversation about scope", "What needs reviewing or designing, what access is possible, and whether you need an engagement at all."],
-                  ["A written quote", "Once the scope is clear: the deliverables, the milestones and the expected timeline."],
-                ].map(([title, text], i) => (
-                  <li key={title} className="flex gap-4">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-cyan-400/30 font-mono text-xs text-cyan-200">
-                      {i + 1}
-                    </span>
-                    <div>
-                      <p className="font-medium text-white/90">{title}</p>
-                      <p className="mt-1 text-sm leading-relaxed text-white/55">{text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-              <ul className="mt-7 space-y-2 border-t border-white/10 pt-6 text-sm text-white/70">
-                {["NDA before you share code", "Free written quote with deliverables and milestones", "Code and IP assigned to you on payment"].map((p) => (
-                  <li key={p} className="flex items-center gap-2.5">
-                    <ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0 text-cyan-300" />
-                    {p}
-                  </li>
-                ))}
-              </ul>
-            </aside>
+            <HeroFormCard
+              formId="architecture_assessment_hero"
+              title="Tell us about your system"
+              messageLabel="What system or decision do you need reviewed?"
+              messagePlaceholder="What the system does, the decision you face, and any deadline..."
+            />
           </div>
+
+          <aside aria-labelledby="next-steps-heading" className={`${s.cardBase} mt-12 p-7 md:p-8`}>
+            <h2 id="next-steps-heading" className="text-lg font-medium tracking-tight">
+              What happens when you get in touch
+            </h2>
+            <ol className="mt-6 grid gap-6 md:grid-cols-3">
+              {[
+                ["A reply from our team", `We aim to reply within ${REPLY_TIME_HOURS} hours, with questions about the system and the decision you face.`],
+                ["A conversation about scope", "What needs reviewing or designing, what access is possible, and whether you need an engagement at all."],
+                ["A written quote", "Once the scope is clear: the deliverables, the milestones and the expected timeline."],
+              ].map(([title, text], i) => (
+                <li key={title} className="flex gap-4">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-cyan-400/30 font-mono text-xs text-cyan-200">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <p className="font-medium text-white/90">{title}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-white/55">{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <ul className="mt-7 flex flex-wrap gap-x-8 gap-y-2 border-t border-white/10 pt-6 text-sm text-white/70">
+              {["NDA before you share code", "Free written quote with deliverables and milestones", "Code and IP assigned to you on payment"].map((p) => (
+                <li key={p} className="flex items-center gap-2.5">
+                  <ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0 text-cyan-300" />
+                  {p}
+                </li>
+              ))}
+            </ul>
+          </aside>
         </div>
       </section>
 
@@ -1424,7 +1433,7 @@ export function SoftwareArchitectureConsultingPage() {
             <p className="mt-6 max-w-3xl text-sm leading-relaxed text-white/55">
               Choosing between styles? See <A href="/compare/graphql-vs-rest/">GraphQL vs REST</A> and{" "}
               <A href="/resources/best-practices/api-design-best-practices/">API design best practices</A>.
-              Building the APIs is covered by <A href="/services/api-development/">API development and integration</A>.
+              Building the APIs is covered by <A href="/web-development/api-development">API development and integration</A>.
             </p>
           </Section>
 
@@ -1710,7 +1719,7 @@ export function SoftwareArchitectureConsultingPage() {
               copy={{
                 kicker: "Budgeting",
                 title: "Software architecture consulting cost and duration",
-                lead: "We do not publish fixed prices or standard durations, because both follow the confirmed scope. A focused review of one risk is a much smaller engagement than a full assessment with a target architecture and roadmap. These factors decide where yours sits.",
+                lead: "Cost and timeline follow the confirmed scope, so contact us for a free written quote. A focused review of one risk is a much smaller engagement than a full assessment with a target architecture and roadmap. These factors decide where yours sits.",
               }}
             />
             <Table caption="What affects the cost and duration of software architecture consulting" minWidth="min-w-[560px]" head={["Factor", "How it affects cost and duration"]}>
@@ -1846,7 +1855,7 @@ export function SoftwareArchitectureConsultingPage() {
                   submitLabel="Send assessment request"
                 />
                 <p className="mt-4 text-xs leading-relaxed text-white/60">
-                  We use these details only to reply to your inquiry. See our <A href="/privacy">privacy policy</A>.
+                  We use these details to respond to your inquiry and discuss your project. See our <A href="/privacy">privacy policy</A>.
                 </p>
               </div>
             </div>

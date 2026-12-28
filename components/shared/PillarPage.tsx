@@ -12,6 +12,7 @@ import {
   type Crumb,
 } from "@/lib/structured-data";
 import { FAQAccordion } from "@/components/shared/FAQAccordion";
+import { HoverPrefetchLink } from "@/components/shared/HoverPrefetchLink";
 
 export function pillarMetadata(pillar: Pillar): Metadata {
   const url = canonicalUrl(pillar.path);
@@ -119,9 +120,9 @@ function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
                 </span>
               ) : (
                 <>
-                  <Link href={crumb.path} className="transition-colors hover:text-white">
+                  <HoverPrefetchLink href={crumb.path} className="transition-colors hover:text-white">
                     {crumb.name}
-                  </Link>
+                  </HoverPrefetchLink>
                   <ChevronRight aria-hidden="true" className="h-3 w-3 text-white/25" />
                 </>
               )}
@@ -378,8 +379,8 @@ export function PillarPage({ pillar }: { pillar: Pillar }) {
               Ready to scope your {pillarPhrase(pillar)} project?
             </h2>
             <p className="mt-4 max-w-xl text-white/60">
-              Tell us what you want to build. A senior engineer will review it and reply with a
-              recommended approach, timeline and estimate.
+              Tell us what you want to build. We will review it and reply with a
+              recommended approach, then a written quote with milestones and an expected timeline.
             </p>
             <Link
               href="/contact"

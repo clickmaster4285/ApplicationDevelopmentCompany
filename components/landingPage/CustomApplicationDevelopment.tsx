@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Check, ChevronRight, Code, Database, Link2, Monitor, Network, Palette, Rocket, Shield } from "lucide-react";
 import { ScopedHeading, SingleH2Scope } from "@/components/landingPage/heading-level";
+import { HeroFormCard } from "@/components/shared/HeroFormCard";
 
 const SITE = "https://clickmastersapplicationdevelopment.com";
 
@@ -305,18 +305,18 @@ const internalLinks: Record<string, string> = {
   "AR/VR development services": "/services/ar-vr-development/",
   "Blockchain Application Development": "/services/blockchain-development/",
   "blockchain development services": "/services/blockchain-development/",
-  "web application development services": "/services/web-application-development/",
-  "Web Application Development": "/services/web-application-development/",
+  "web application development services": "/web-development/web-application-development",
+  "Web Application Development": "/web-development/web-application-development",
   "mobile app development services": "/services/mobile-app-development/",
   "Mobile App Development": "/services/mobile-app-development/",
-  "enterprise application development services": "/services/enterprise-application-development/",
-  "Enterprise Application Development": "/services/enterprise-application-development/",
+  "enterprise application development services": "/web-development/enterprise-web-development",
+  "Enterprise Application Development": "/web-development/enterprise-web-development",
   "application development services": "/services/",
   "legacy software modernization capabilities": "/services/legacy-software-modernization/",
   "UI/UX design services": "/services/ui-ux-design/",
   "QA and software testing services": "/services/qa-software-testing/",
   "software maintenance and support services": "/software-development/software-maintenance-support",
-  "API development services": "/services/api-development/",
+  "API development services": "/web-development/api-development",
   "dedicated development teams": "/services/dedicated-development-teams/",
   "IT staff augmentation": "/services/it-staff-augmentation/",
   "software development outsourcing": "/services/software-development-outsourcing/",
@@ -509,12 +509,7 @@ export default function CustomApplicationDevelopment() {
               </div>
             </div>
 
-            <PremiumCard className="min-h-[520px] p-3">
-              <div className="relative h-[496px] overflow-hidden rounded-md">
-                <Image src="/images/application.webp" alt="Custom application development" fill priority sizes="(min-width: 1024px) 48vw, 92vw" className="object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/45 to-transparent" />
-              </div>
-            </PremiumCard>
+            <HeroFormCard formId="custom_application_hero" title="Tell us about your application" />
           </div>
         </div>
       </section>

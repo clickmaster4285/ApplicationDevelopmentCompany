@@ -450,7 +450,7 @@ const TECH: IconCard[] = [
         Well-documented <A href="/technologies/rest-api/">REST</A> and{" "}
         <A href="/technologies/graphql/">GraphQL</A> APIs connect your software to payment,
         accounting, CRM and identity providers. See our{" "}
-        <A href="/services/api-development/">API development and integration</A> service.
+        <A href="/web-development/api-development">API development and integration</A> service.
       </>
     ),
   },
@@ -631,6 +631,7 @@ const DATA: LongFormPillarData = {
       alt: "Software operations dashboard showing system uptime graphs, latency, CPU and memory metrics and a system health monitor",
       caption: "Example of the monitoring and reporting we build into production software.",
     },
+    form: { formId: "software_development_pillar_hero", title: "Tell us what you want to build" },
     exploreLabel: "Explore Our Services",
   },
   schema: {
@@ -752,7 +753,7 @@ const DATA: LongFormPillarData = {
   faq: { title: "Software development questions, answered", items: FAQS },
   finalCta: {
     title: "Ready to Build Software That Moves Your Business Forward?",
-    text: `Tell us what is slowing your business down or what you want to launch. A senior engineer will review it and reply within ${REPLY_TIME_HOURS} hours with an honest recommendation, including when an existing product would serve you better.`,
+    text: `Tell us what is slowing your business down or what you want to launch. We will review it and aim to reply within ${REPLY_TIME_HOURS} hours with an honest recommendation, including when an existing product would serve you better.`,
   },
 };
 

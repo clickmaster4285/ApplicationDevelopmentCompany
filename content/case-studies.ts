@@ -215,13 +215,13 @@ We built a comprehensive telehealth platform with:
         "/industries/healthcare/",
         "/software-development/custom-software-development",
         "/services/ai-application-development/",
-        "/services/api-development/",
+        "/web-development/api-development",
       ],
       related: {
         services: [
           "/software-development/custom-software-development",
           "/services/ai-application-development/",
-          "/services/api-development/",
+          "/web-development/api-development",
           "/services/mobile-app-development/",
         ],
         solutions: [
@@ -465,13 +465,13 @@ A regional logistics company operating 200+ vehicles across 15 states. They mana
       internalLinks: [
         "/industries/logistics/",
         "/software-development/custom-software-development",
-        "/services/api-development/",
+        "/web-development/api-development",
         "/services/mobile-app-development/",
       ],
       related: {
         services: [
           "/software-development/custom-software-development",
-          "/services/api-development/",
+          "/web-development/api-development",
           "/services/mobile-app-development/",
           "/services/iot-development/",
         ],
@@ -743,14 +743,14 @@ A D2C consumer goods brand selling through their Shopify store, Amazon, and reta
         "/industries/ecommerce/",
         "/software-development/custom-software-development",
         "/services/ai-application-development/",
-        "/services/api-development/",
+        "/web-development/api-development",
       ],
       related: {
         services: [
           "/software-development/custom-software-development",
           "/services/ai-application-development/",
-          "/services/api-development/",
-          "/services/ecommerce-development/",
+          "/web-development/api-development",
+          "/web-development/ecommerce-development",
         ],
         solutions: [
           "/solutions/inventory-management-system/",

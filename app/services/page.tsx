@@ -103,10 +103,10 @@ const serviceSchema = {
     itemListElement: [
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Custom Application Development", url: `${SITE}/services/custom-application-development` } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Mobile App Development", url: `${SITE}/services/mobile-app-development` } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Web Application Development", url: `${SITE}/services/web-application-development` } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Web Application Development", url: `${SITE}/web-development/web-application-development` } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Desktop Application Development", url: `${SITE}/software-development/desktop-application-development` } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "AI Application Development", url: `${SITE}/services/ai-application-development` } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Enterprise Application Development", url: `${SITE}/services/enterprise-application-development` } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Enterprise Web Development", url: `${SITE}/web-development/enterprise-web-development` } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Cloud Application Development", url: `${SITE}/services/cloud-application-development` } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Software Product Development", url: `${SITE}/services/software-product-development` } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Legacy Software Modernization", url: `${SITE}/services/legacy-software-modernization` } },

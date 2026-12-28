@@ -36,7 +36,7 @@ const capabilities = [
     title: "Web applications & SaaS",
     body: "Browser-based products, customer portals and subscription software, built to handle more users and features over time.",
     links: [
-      { label: "Web applications", href: "/services/web-application-development" },
+      { label: "Web applications", href: "/web-development/web-application-development" },
       { label: "SaaS development", href: "/software-development/saas-development" },
       { label: "Progressive web apps", href: "/services/progressive-web-app-development" },
     ],
@@ -46,7 +46,7 @@ const capabilities = [
     body: "Internal systems for operations, workflows and reporting — including tools that replace spreadsheets and manual processes.",
     links: [
       { label: "Custom applications", href: "/services/custom-application-development" },
-      { label: "Enterprise applications", href: "/services/enterprise-application-development" },
+      { label: "Enterprise web development", href: "/web-development/enterprise-web-development" },
       { label: "ERP software", href: "/services/erp-software-development" },
     ],
   },
@@ -63,7 +63,7 @@ const capabilities = [
     title: "Integration, cloud & modernization",
     body: "Connecting the tools you already use, moving applications to the cloud, and rebuilding aging systems without losing what works.",
     links: [
-      { label: "API development", href: "/services/api-development" },
+      { label: "API development", href: "/web-development/api-development" },
       { label: "Cloud applications", href: "/services/cloud-application-development" },
       { label: "Legacy modernization", href: "/services/legacy-software-modernization" },
     ],

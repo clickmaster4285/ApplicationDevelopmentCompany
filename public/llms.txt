@@ -15,10 +15,17 @@ Contact: sales@clickmastersapplicationdevelopment.com · +1 325 202 4074 · +44 
 
 - [All services](https://clickmastersapplicationdevelopment.com/services)
 - [Mobile app development](https://clickmastersapplicationdevelopment.com/services/mobile-app-development)
-- [Web application development](https://clickmastersapplicationdevelopment.com/services/web-application-development)
+- [Web development services](https://clickmastersapplicationdevelopment.com/web-development)
+- [Custom web development](https://clickmastersapplicationdevelopment.com/web-development/custom-web-development)
+- [Web application development](https://clickmastersapplicationdevelopment.com/web-development/web-application-development)
+- [Enterprise web development](https://clickmastersapplicationdevelopment.com/web-development/enterprise-web-development)
+- [Frontend development](https://clickmastersapplicationdevelopment.com/web-development/frontend-development)
+- [Backend development](https://clickmastersapplicationdevelopment.com/web-development/backend-development)
+- [Full-stack development](https://clickmastersapplicationdevelopment.com/web-development/full-stack-development)
+- [E-commerce development](https://clickmastersapplicationdevelopment.com/web-development/ecommerce-development)
 - [SaaS development](https://clickmastersapplicationdevelopment.com/services/saas-development)
 - [UI/UX design](https://clickmastersapplicationdevelopment.com/services/ui-ux-design)
-- [API development](https://clickmastersapplicationdevelopment.com/services/api-development)
+- [API development](https://clickmastersapplicationdevelopment.com/web-development/api-development)
 - [Software maintenance and support](https://clickmastersapplicationdevelopment.com/services/software-maintenance-support)
 
 ## Guides and comparisons

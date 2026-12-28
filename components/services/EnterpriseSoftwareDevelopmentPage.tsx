@@ -7,11 +7,12 @@
 //                   and the multi-department concerns: architecture, identity,
 //                   audit, reliability, integration, governance, adoption.
 // - custom page:    "custom software development company", bespoke software.
-// - EAD page:       "enterprise application development company / services".
+// - enterprise web: "enterprise web development" (portals, intranets).
 // - pillar:         "software development services".
 //
-// Claims policy: figures come from lib/company.ts (confirmed by the business),
-// the published cost guide (content/cost.ts) or published case studies
+// Claims policy: figures come from lib/company.ts (confirmed by the business)
+// or published case studies. No prices are shown (business decision
+// 2026-12-23: quote CTA only)
 // (content/case-studies.ts). No certification, rating, retention figure or
 // uptime promise is made on the company's behalf. NFR values in the
 // requirements table are labelled as example wording, not commitments.
@@ -73,10 +74,12 @@ import {
   type IconCard,
   type LinkItem,
 } from "@/components/pillars/LongFormPillar";
+import { HeroFormCard } from "@/components/shared/HeroFormCard";
+import { HoverPrefetchLink } from "@/components/shared/HoverPrefetchLink";
 
 export const ENTERPRISE_SOFTWARE_PATH = "/software-development/enterprise-software-development";
 const CUSTOM_SOFTWARE_PATH = "/software-development/custom-software-development";
-const EAD_PATH = "/services/enterprise-application-development/";
+const EAD_PATH = "/web-development/enterprise-web-development";
 
 const TITLE = "Enterprise Software Development Company | ClickMasters";
 const DESCRIPTION =
@@ -229,7 +232,7 @@ const SERVICES: ServiceItem[] = [
   {
     icon: Plug,
     title: "Enterprise system integration and APIs",
-    href: "/services/api-development/",
+    href: "/web-development/api-development",
     linkText: "See API development and integration",
     body: "An integration layer that replaces point-to-point scripts between ERP, CRM, HRIS, WMS and identity systems, with versioned APIs, retries, monitoring and a named owner for every data field.",
     deliverables: ["Integration map and data-ownership rules", "Versioned, documented APIs", "Dead-letter handling and alerts", "Integration runbooks"],
@@ -276,7 +279,7 @@ const SERVICES: ServiceItem[] = [
     icon: Users,
     title: "Employee, partner and customer portals",
     href: EAD_PATH,
-    linkText: "See enterprise application development",
+    linkText: "See enterprise web development",
     body: (
       <>
         Portals and line-of-business applications that sit on the enterprise platform: an{" "}
@@ -652,7 +655,7 @@ const PROCESS: Phase[] = [
   {
     title: "Architecture and phase plan",
     text: "We choose the structure, data model, hosting and identity approach, and record each significant choice and its trade-offs. The scope is then split into phases that each deliver value on their own.",
-    outputs: ["Architecture decision records", "Security and access model", "Phase plan with milestone gates", "Fixed price for the first phase"],
+    outputs: ["Architecture decision records", "Security and access model", "Phase plan with milestone gates", "Written quote for the first phase"],
     risk: "Big-bang scope, and decisions nobody can explain in year three.",
   },
   {
@@ -735,8 +738,8 @@ const GOVERNANCE: IconCard[] = [
 const ENGAGEMENT: IconCard[] = [
   {
     icon: ClipboardList,
-    title: "Fixed price per phase",
-    body: "Each phase is specified and then priced, so you fund one increment of value at a time instead of committing to the whole program upfront.",
+    title: "Quoted phase by phase",
+    body: "Each phase is specified and then quoted, so you fund one increment of value at a time instead of committing to the whole program upfront.",
   },
   {
     icon: RefreshCw,
@@ -809,11 +812,11 @@ const INDUSTRIES: (LinkItem & { text: ReactNode })[] = [
   },
 ];
 
-// Tiers as published in the custom software development cost guide
+// Typical program scopes. No prices: each phase is quoted in writing.
 // (content/cost.ts, /cost/custom-software-development-cost). Keep in step.
 const COST_TIERS = [
-  { scope: "Company platform", range: "$150K–$400K", example: "Cross-department system with portals and reporting" },
-  { scope: "Enterprise program", range: "$400K–$600K+", example: "Phased, multi-module delivery with compliance scope" },
+  { scope: "Company platform", example: "Cross-department system with portals and reporting" },
+  { scope: "Enterprise program", example: "Phased, multi-module delivery with compliance scope" },
 ];
 
 const COST_DRIVERS = [
@@ -953,14 +956,14 @@ const FAQS = [
       "Both build software for one organization. Enterprise software development is custom development at organizational scale: several departments share the system, it connects to ERP, CRM and identity platforms, and it needs single sign-on, audit trails, written recovery targets and a phased rollout. A focused business tool for one team rarely needs all of that. For single-team or single-process projects, see our [custom software development](/software-development/custom-software-development) page.",
   },
   {
-    question: "What is the difference between enterprise software development and enterprise application development?",
+    question: "What is the difference between enterprise software development and enterprise web development?",
     answer:
-      "We use enterprise software development for the whole program: architecture, integration, security, governance and rollout across departments. [Enterprise application development](/services/enterprise-application-development/) covers individual applications built on that foundation, such as staff mobile apps, portals and line-of-business tools. Many programs include both.",
+      "We use enterprise software development for the whole program: architecture, integration, security, governance and rollout across departments. [Enterprise web development](/web-development/enterprise-web-development) covers the browser-based platforms built on that foundation, such as portals, intranets and approval tools. Many programs include both.",
   },
   {
     question: "How long does enterprise software development take?",
     answer:
-      "Enterprise programs are delivered in phases, and the first phase is scoped so that one department or workflow gets usable software as early as possible. The full timeline depends on the number of departments, integrations and migrations, and on how quickly decisions are made. That is why the timeline is one of the outputs of discovery, along with the phase plan and a fixed price for the first phase.",
+      "Enterprise programs are delivered in phases, and the first phase is scoped so that one department or workflow gets usable software as early as possible. The full timeline depends on the number of departments, integrations and migrations, and on how quickly decisions are made. That is why the timeline is one of the outputs of discovery, along with the phase plan and a written quote for the first phase.",
   },
   {
     question: "Are you SOC 2, HIPAA or ISO 27001 certified?",
@@ -990,7 +993,7 @@ const FAQS = [
 ];
 
 const RELATED_SERVICES: LinkItem[] = [
-  { label: "Enterprise application development", href: EAD_PATH },
+  { label: "Enterprise web development", href: EAD_PATH },
   { label: "Custom software development", href: CUSTOM_SOFTWARE_PATH },
   { label: "Software architecture consulting", href: "/software-development/software-architecture-consulting" },
   { label: "Microservices development", href: "/services/microservices-development/" },
@@ -1074,7 +1077,7 @@ function JsonLd() {
         isRelatedTo: [
           { "@type": "Service", name: "Software Development Services", url: canonicalUrl("/software-development") },
           { "@type": "Service", name: "Custom Software Development", url: canonicalUrl(CUSTOM_SOFTWARE_PATH) },
-          { "@type": "Service", name: "Enterprise Application Development", url: canonicalUrl(EAD_PATH) },
+          { "@type": "Service", name: "Enterprise Web Development", url: canonicalUrl(EAD_PATH) },
         ],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
@@ -1117,9 +1120,9 @@ export function EnterpriseSoftwareDevelopmentPage() {
                     </span>
                   ) : (
                     <>
-                      <Link href={crumb.path} className="transition-colors hover:text-white">
+                      <HoverPrefetchLink href={crumb.path} className="transition-colors hover:text-white">
                         {crumb.name}
-                      </Link>
+                      </HoverPrefetchLink>
                       <ChevronRight aria-hidden="true" className="h-3 w-3 text-white/25" />
                     </>
                   )}
@@ -1165,41 +1168,43 @@ export function EnterpriseSoftwareDevelopmentPage() {
                 </div>
               </dl>
               <p className="mt-4 text-xs text-white/55">
-                Last updated <time dateTime={LAST_UPDATED}>23 December 2026</time>
+                Last updated <time dateTime={LAST_UPDATED}>December 23, 2026</time>
               </p>
             </div>
 
-            <aside aria-labelledby="next-steps-heading" className={`${s.cardBase} relative p-7 shadow-[0_40px_120px_-50px_rgba(14,165,233,0.45)] before:absolute before:inset-x-8 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-cyan-300/60 before:to-transparent md:p-8`}>
-              <h2 id="next-steps-heading" className="text-lg font-medium tracking-tight">
-                What an architecture consultation covers
-              </h2>
-              <ol className="mt-6 space-y-5">
-                {[
-                  ["A senior engineer reviews your brief", `A reply within ${REPLY_TIME_HOURS} hours, with questions and an honest first view, including when a package would serve you better.`],
-                  ["A working session on your landscape", "Current systems, the integration points that worry you, constraints from security and procurement, and what success looks like."],
-                  ["A proposal for discovery", "A defined discovery phase that ends in an integration audit, written requirements, a phase plan and a fixed price for phase one."],
-                ].map(([title, text], i) => (
-                  <li key={title} className="flex gap-4">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-cyan-400/30 font-mono text-xs text-cyan-200">
-                      {i + 1}
-                    </span>
-                    <div>
-                      <p className="font-medium text-white/90">{title}</p>
-                      <p className="mt-1 text-sm leading-relaxed text-white/55">{text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-              <ul className="mt-7 space-y-2 border-t border-white/10 pt-6 text-sm text-white/70">
-                {["Integration audit before any fixed price", "Written load, recovery and audit requirements", "Your repositories and cloud accounts"].map((p) => (
-                  <li key={p} className="flex items-center gap-2.5">
-                    <ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0 text-cyan-300" />
-                    {p}
-                  </li>
-                ))}
-              </ul>
-            </aside>
+            <HeroFormCard formId="enterprise_software_hero" title="Tell us about your enterprise project" />
           </div>
+
+          <aside aria-labelledby="next-steps-heading" className={`${s.cardBase} mt-12 p-7 md:p-8`}>
+            <h2 id="next-steps-heading" className="text-lg font-medium tracking-tight">
+              What an architecture consultation covers
+            </h2>
+            <ol className="mt-6 grid gap-6 md:grid-cols-3">
+              {[
+                ["Our team reviews your brief", `A reply within ${REPLY_TIME_HOURS} hours, with questions and an honest first view, including when a package would serve you better.`],
+                ["A working session on your landscape", "Current systems, the integration points that worry you, constraints from security and procurement, and what success looks like."],
+                ["A proposal for discovery", "A defined discovery phase that ends in an integration audit, written requirements, a phase plan and a written quote for phase one."],
+              ].map(([title, text], i) => (
+                <li key={title} className="flex gap-4">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-cyan-400/30 font-mono text-xs text-cyan-200">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <p className="font-medium text-white/90">{title}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-white/55">{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <ul className="mt-7 flex flex-wrap gap-x-8 gap-y-2 border-t border-white/10 pt-6 text-sm text-white/70">
+              {["Integration audit before phase one is quoted", "Written load, recovery and audit requirements", "Your repositories and cloud accounts"].map((p) => (
+                <li key={p} className="flex items-center gap-2.5">
+                  <ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0 text-cyan-300" />
+                  {p}
+                </li>
+              ))}
+            </ul>
+          </aside>
         </div>
       </section>
 
@@ -1460,6 +1465,11 @@ export function EnterpriseSoftwareDevelopmentPage() {
                 </tr>
               ))}
             </Table>
+            <p className="mt-6 max-w-3xl text-sm leading-relaxed text-white/60">
+              For a fuller explanation of integration architectures, ERP and CRM data ownership and
+              legacy integration, read our guide to{" "}
+              <A href="/blog/enterprise-software-integration">enterprise software integration</A>.
+            </p>
 
             <h3 className="mt-14 text-lg font-medium tracking-tight">Systems enterprise programs typically connect to</h3>
             <dl className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -1569,7 +1579,7 @@ export function EnterpriseSoftwareDevelopmentPage() {
               copy={{
                 kicker: "Commercial terms",
                 title: "Enterprise engagement models",
-                lead: "Choose the model that fits how settled the scope is. Programs often change model between phases, for example fixed price for a defined first phase and a dedicated team afterwards.",
+                lead: "Choose the model that fits how settled the scope is. Programs often change model between phases, for example a quoted first phase and a dedicated team afterwards.",
               }}
             />
             <IconCardGrid items={ENGAGEMENT} />
@@ -1617,11 +1627,9 @@ export function EnterpriseSoftwareDevelopmentPage() {
                 title: "Enterprise software development cost, and when to build",
                 lead: (
                   <>
-                    These planning ranges are the upper tiers of our{" "}
-                    <A href="/cost/custom-software-development-cost/">custom software development cost guide</A>.
-                    Your figure comes from discovery and is priced phase by phase, because the
-                    number of departments, integrations and migrations moves it far more than
-                    hourly rates.
+                    <A href="/contact">Contact us</A> for a free written quote. Programs are quoted phase by
+                    phase, with what is included, the milestones and the expected timeline. The number of
+                    departments, integrations and migrations has the biggest effect.
                   </>
                 ),
               }}
@@ -1631,11 +1639,10 @@ export function EnterpriseSoftwareDevelopmentPage() {
               <div className="min-w-0">
                 <div className="overflow-x-auto rounded-2xl border border-white/10">
                   <table className="w-full min-w-[520px] border-collapse">
-                    <caption className="sr-only">Typical enterprise software development cost ranges by scope</caption>
+                    <caption className="sr-only">Typical enterprise program scopes and what they include</caption>
                     <thead className="bg-white/[0.03]">
                       <tr>
                         <th scope="col" className={th}>Scope</th>
-                        <th scope="col" className={th}>Typical range</th>
                         <th scope="col" className={th}>What it usually includes</th>
                       </tr>
                     </thead>
@@ -1643,7 +1650,6 @@ export function EnterpriseSoftwareDevelopmentPage() {
                       {COST_TIERS.map((t) => (
                         <tr key={t.scope}>
                           <th scope="row" className={`${td} whitespace-nowrap text-left font-medium text-white/85`}>{t.scope}</th>
-                          <td className={`${td} whitespace-nowrap font-medium text-cyan-200`}>{t.range}</td>
                           <td className={td}>{t.example}</td>
                         </tr>
                       ))}
@@ -1651,8 +1657,8 @@ export function EnterpriseSoftwareDevelopmentPage() {
                   </table>
                 </div>
                 <p className="mt-4 text-sm leading-relaxed text-white/55">
-                  After launch, budget roughly 15–20% of the build cost per year for support,
-                  security patching and steady improvement. Related guides:{" "}
+                  After launch, plan an annual budget for support, security patching and steady
+                  improvement. Related guides:{" "}
                   {COST_GUIDES.slice(1).map((g, i, arr) => (
                     <span key={g.href}>
                       <A href={g.href}>{g.label}</A>
@@ -1771,7 +1777,7 @@ export function EnterpriseSoftwareDevelopmentPage() {
                   Book an architecture consultation
                 </h2>
                 <p className={s.lead}>
-                  Describe the program in your own words. A senior engineer will reply within{" "}
+                  Describe the program in your own words. We aim to reply within{" "}
                   {REPLY_TIME_HOURS} hours to arrange a working session on your systems, risks and
                   options. The session is useful whether or not you go on to work with us.
                 </p>
@@ -1785,7 +1791,7 @@ export function EnterpriseSoftwareDevelopmentPage() {
               <div className={`${s.cardBase} p-6 md:p-8`}>
                 <ContactForm compact formId="enterprise_software_consultation" />
                 <p className="mt-4 text-xs leading-relaxed text-white/60">
-                  We use these details only to reply to your enquiry. See our <A href="/privacy">privacy policy</A>.
+                  We use these details to respond to your inquiry and discuss your project. See our <A href="/privacy">privacy policy</A>.
                 </p>
               </div>
             </div>

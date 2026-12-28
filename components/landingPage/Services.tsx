@@ -36,7 +36,7 @@ const services = [
     title: "Web Application Development",
     desc: "We build custom web applications that help businesses manage operations, serve customers, automate work, and deliver digital services through a browser.",
     cta: "Explore Web Application Development",
-    href: "/services/web-application-development/",
+    href: "/web-development/web-application-development",
     img: svcWeb,
     large: false,
   },

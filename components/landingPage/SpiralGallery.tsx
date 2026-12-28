@@ -7,7 +7,7 @@ import type { GalleryItem } from "@/components/ui/circular-gallery";
 // full framer-motion bundle.
 import { LazyMotion, domAnimation, m as motion } from "framer-motion";
 import { MousePointer2, Sparkles } from "lucide-react";
-import { PROJECTS_LABEL, YEARS_LABEL } from "@/lib/company";
+import { CLIENTS_LABEL, PROJECTS_LABEL, REPLY_TIME_HOURS, YEARS_LABEL } from "@/lib/company";
 import { PROCESS_STEPS as processSteps } from "@/lib/process-steps";
 
 const p1 = "/images/p1.webp";
@@ -186,8 +186,8 @@ export default function SpiralGallery() {
           <StatItem value="6" label="Phases" />
           <StatItem value={YEARS_LABEL} label="Years Experience" />
           <StatItem value={PROJECTS_LABEL} label="Projects Delivered" />
-          <StatItem value="98%" label="Client Satisfaction" />
-          <StatItem value="24/7" label="Support Available" />
+          <StatItem value={CLIENTS_LABEL} label="Clients Served" />
+          <StatItem value={`${REPLY_TIME_HOURS}h`} label="Target Reply Time" />
         </div>
       </motion.div>
 

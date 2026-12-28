@@ -25,9 +25,9 @@ export const metadata: Metadata = {
   description:
     "ClickMasters is a US application development company building digital products, improving business systems, and supporting growth.",
   icons: {
-    icon: "/images/logo-app.webp",
-    shortcut: "/images/logo-app.webp",
-    apple: "/images/logo-app.webp",
+    icon: "/images/logo-app-180.webp",
+    shortcut: "/images/logo-app-180.webp",
+    apple: "/images/logo-app-180.webp",
   },
   openGraph: {
     images: [DEFAULT_OG_IMAGE],
@@ -113,8 +113,8 @@ export default async function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(organizationJsonLd()) }}
         />
-        <link rel="icon" href="/images/logo-app.webp" sizes="any" />
-        <link rel="apple-touch-icon" href="/images/logo-app.webp" />
+        <link rel="icon" href="/images/logo-app-180.webp" sizes="any" />
+        <link rel="apple-touch-icon" href="/images/logo-app-180.webp" />
         <meta name="theme-color" content="#000000" />
         
         {/* Google Site Verification */}

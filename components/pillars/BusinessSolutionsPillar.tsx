@@ -186,7 +186,7 @@ const SOLUTIONS: PillarServiceSection[] = [
     id: "ecommerce",
     icon: ShoppingCart,
     title: "E-commerce Solutions",
-    href: "/services/ecommerce-development/",
+    href: "/web-development/ecommerce-development",
     body: (
       <>
         Online selling depends on accurate catalogues, smooth checkout and orders that flow into
@@ -351,7 +351,7 @@ const NEEDS: IconCard[] = [
     body: (
       <>
         Link accounting, CRM, e-commerce and operations tools through{" "}
-        <A href="/services/api-development/">API development and integration</A>, so data is
+        <A href="/web-development/api-development">API development and integration</A>, so data is
         entered once and shared everywhere.
       </>
     ),
@@ -466,7 +466,7 @@ const CAPABILITIES: IconCard[] = [
       <>
         Clear, responsive interfaces built with <A href="/technologies/react/">React</A> and{" "}
         <A href="/technologies/nextjs/">Next.js</A> through our{" "}
-        <A href="/services/frontend-development/">frontend development</A> team.
+        <A href="/web-development/frontend-development">frontend development</A> team.
       </>
     ),
   },
@@ -477,7 +477,7 @@ const CAPABILITIES: IconCard[] = [
       <>
         Business logic, permissions and integrations in <A href="/technologies/nodejs/">Node.js</A>{" "}
         or <A href="/technologies/python/">Python</A>, delivered by our{" "}
-        <A href="/services/backend-development/">backend developers</A>.
+        <A href="/web-development/backend-development">backend developers</A>.
       </>
     ),
   },
@@ -616,8 +616,8 @@ const RELATED_SERVICES = [
   { label: "Custom software development", href: "/software-development/custom-software-development" },
   { label: "Enterprise software development", href: "/software-development/enterprise-software-development" },
   { label: "SaaS development", href: "/software-development/saas-development" },
-  { label: "API development and integration", href: "/services/api-development/" },
-  { label: "E-commerce development", href: "/services/ecommerce-development/" },
+  { label: "API development and integration", href: "/web-development/api-development" },
+  { label: "E-commerce development", href: "/web-development/ecommerce-development" },
   { label: "UI/UX design", href: "/services/ui-ux-design/" },
 ];
 
@@ -668,7 +668,7 @@ const FAQS = [
   {
     question: "Can custom business software integrate with existing systems?",
     answer:
-      "Yes. We integrate with accounting packages, CRMs, payment providers, e-commerce platforms, identity systems and internal databases through APIs, webhooks or, where necessary, scheduled data exchange. See our [API development and integration](/services/api-development/) service.",
+      "Yes. We integrate with accounting packages, CRMs, payment providers, e-commerce platforms, identity systems and internal databases through APIs, webhooks or, where necessary, scheduled data exchange. See our [API development and integration](/web-development/api-development) service.",
   },
   {
     question: "How long does custom business software development take?",
@@ -693,7 +693,7 @@ const FAQS = [
   {
     question: "How can we start a business software development project?",
     answer:
-      "[Contact us](/contact) with a short description of the process or system you want to improve. A senior engineer will review it, ask clarifying questions and recommend a sensible first step, which is usually a short discovery phase that produces a clear scope, plan and estimate.",
+      "[Contact us](/contact) with a short description of the process or system you want to improve. We will review it, ask clarifying questions and recommend a sensible first step, which is usually a short discovery phase that produces a clear scope, plan and estimate.",
   },
 ];
 
@@ -869,7 +869,7 @@ const DATA: LongFormPillarData = {
   faq: { title: "Business software questions, answered", items: FAQS },
   finalCta: {
     title: "Ready to Build a Smarter Business with Custom Software?",
-    text: `Tell us which process is slowing you down or which system you have outgrown. A senior engineer will reply within ${REPLY_TIME_HOURS} hours with practical next steps, including an honest view of whether custom software is the right answer.`,
+    text: `Tell us which process is slowing you down or which system you have outgrown. We aim to reply within ${REPLY_TIME_HOURS} hours with practical next steps, including an honest view of whether custom software is the right answer.`,
   },
 };
 

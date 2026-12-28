@@ -61,7 +61,7 @@ const TEAMS: PillarServiceSection[] = [
         product owner decides what gets built; our delivery lead runs standups, code review and
         day-to-day flow. Teams combine developers with QA, DevOps and design skills that flex as the
         roadmap changes. See the <A href="/cost/dedicated-team-cost/">dedicated team cost guide</A>{" "}
-        for how pricing works.
+        for what affects the cost, or <A href="/contact">contact us</A> for a free written quote.
       </>
     ),
     useCases: [
@@ -83,7 +83,7 @@ const TEAMS: PillarServiceSection[] = [
     href: "/services/it-staff-augmentation/",
     body: (
       <>
-        Staff augmentation places our vetted engineers directly inside your existing team, working in
+        Staff augmentation places our engineers directly inside your existing team, working in
         your sprints, repositories and review process under your management. It fills a capacity gap
         or a missing specialism, such as DevOps, QA automation or AI engineering, without a full
         hiring process, and if someone is not the right fit we replace them with a proper handover.
@@ -161,7 +161,7 @@ const TEAMS: PillarServiceSection[] = [
     id: "full-stack-teams",
     icon: Network,
     title: "Full-Stack Development Teams",
-    href: "/services/full-stack-development/",
+    href: "/web-development/full-stack-development",
     body: (
       <>
         Full-stack teams own features from database to interface, which removes hand-offs between
@@ -394,7 +394,7 @@ const MODERNIZATION: PillarServiceSection[] = [
     id: "api-modernization",
     icon: Plug,
     title: "API Modernization",
-    href: "/services/api-development/",
+    href: "/web-development/api-development",
     body: (
       <>
         Older systems often expose data through file drops, direct database access or brittle
@@ -867,6 +867,7 @@ const DATA: LongFormPillarData = {
       alt: "Desktop monitor showing a delivery dashboard with project workflow timeline, velocity trends, resource allocation and team status panels",
       caption: "A delivery dashboard tracking team workflow, velocity and status.",
     },
+    form: { formId: "teams_modernization_pillar_hero", title: "Tell us what your team needs" },
     exploreLabel: "Explore Our Services",
   },
   schema: {
@@ -1025,7 +1026,7 @@ const DATA: LongFormPillarData = {
   faq: { title: "Engineering teams and modernization questions, answered", items: FAQS },
   finalCta: {
     title: "Strengthen Your Engineering Capabilities and Modernize Your Software.",
-    text: `Tell us about the system you need to improve or the capacity your team is missing. A senior engineer will reply within ${REPLY_TIME_HOURS} hours with a practical recommendation on the right model and first step.`,
+    text: `Tell us about the system you need to improve or the capacity your team is missing. We aim to reply within ${REPLY_TIME_HOURS} hours with a practical recommendation on the right model and first step.`,
   },
 };
 

@@ -3,37 +3,15 @@
 import React, { useId, useState, useRef } from "react";
 import { 
   Zap, Users, Sparkles, Check, MapPin, GitCompare, 
-  ArrowRight, Shield, Clock, Star, Mail, Phone, 
-  Send, Award, TrendingUp,
+  ArrowRight, Shield, Clock, Mail, Phone, 
+  Send, Award,
 } from "lucide-react";
 import { MagneticButton } from "../landingPage/MagneticButton";
-import { submitLeadToCrm } from "@/lib/crm";
+import { leadSource } from "@/lib/lead-source";
 import { ContactForm } from "@/app/contact/contact-form";
-import { CLIENTS_LABEL } from "@/lib/company";
+import { CLIENTS_LABEL, FOUNDED_YEAR, PROJECTS_LABEL } from "@/lib/company";
 import { normalizePageMarkdown } from "@/lib/markdown";
 import { trackEvent } from "@/lib/analytics";
-
-const Badge = ({ 
-  children, 
-  variant = "default", 
-  className = "" 
-}: { 
-  children: React.ReactNode; 
-  variant?: "default" | "primary" | "success";
-  className?: string;
-}) => {
-  const variantClasses = {
-    default: "bg-white/5 border-white/10 text-white/60",
-    primary: "bg-primary/20 border-primary/30 text-primary",
-    success: "bg-green-500/20 border-green-500/30 text-green-400"
-  };
-
-  return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] ${variantClasses[variant]} ${className}`}>
-      {children}
-    </span>
-  );
-};
 
 export interface PageMetadata {
   primaryKeyword: string;
@@ -112,17 +90,6 @@ function NoiseOverlay() {
         mixBlendMode: 'overlay',
       }}
     />
-  );
-}
-
-function ScrollIndicator() {
-  return (
-    <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 pointer-events-none">
-      <span className="text-[10px] uppercase tracking-[0.3em] text-white/30">Scroll to explore</span>
-      <div className="relative w-6 h-10 rounded-full border border-white/20 flex items-start justify-center pt-2">
-        <div className="w-1.5 h-1.5 rounded-full bg-white/40 animate-[scroll-wheel_2s_ease-in-out_infinite]" />
-      </div>
-    </div>
   );
 }
 
@@ -257,21 +224,12 @@ export function HeroHeader({
     setIsSubmitting(true);
     setSubmitStatus('idle');
 
-    // Push the lead to the central ClickMasters CRM. This runs in the
-    // background and never blocks or fails the contact form itself.
-    submitLeadToCrm({
-      name,
-      email,
-      phone: formData.phone.trim(),
-      company: formData.company.trim(),
-      message,
-    });
-
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          ...leadSource(),
           ...formData,
           name,
           email,
@@ -338,15 +296,6 @@ export function HeroHeader({
                   {iconMap[type] || iconMap.Service}
                   {type}
                 </span>
-                {pageData.metadata.tier && (
-                  <Badge variant="primary" className="backdrop-blur-sm">
-                    Tier {pageData.metadata.tier}
-                  </Badge>
-                )}
-                <Badge variant="primary" className="backdrop-blur-sm">
-                  <Star className="h-3.5 w-3.5 fill-current" />
-                  4.9/5 Rating
-                </Badge>
               </div>
             </div>
 
@@ -385,12 +334,8 @@ export function HeroHeader({
             <div className="animate-[fade-slide-up_0.8s_ease-out_forwards]" style={{ animationDelay: '0.4s' }}>
               <div className="flex flex-wrap items-center gap-4 md:gap-6">
                 <div className="flex items-center gap-2 text-white/50 text-sm">
-                  <Shield className="h-4 w-4 text-primary" />
-                  <span>Enterprise Security</span>
-                </div>
-                <div className="flex items-center gap-2 text-white/50 text-sm">
                   <Clock className="h-4 w-4 text-primary" />
-                  <span>24/7 Support</span>
+                  <span>Since {FOUNDED_YEAR}</span>
                 </div>
                 <div className="flex items-center gap-2 text-white/50 text-sm">
                   <Users className="h-4 w-4 text-primary" />
@@ -398,21 +343,8 @@ export function HeroHeader({
                 </div>
                 <div className="flex items-center gap-2 text-white/50 text-sm">
                   <Award className="h-4 w-4 text-primary" />
-                  <span>98% Retention</span>
+                  <span>{PROJECTS_LABEL} Projects</span>
                 </div>
-              </div>
-            </div>
-
-            <div className="animate-[fade-slide-up_0.8s_ease-out_forwards]" style={{ animationDelay: '0.5s' }}>
-              <div className="flex flex-wrap gap-2.5">
-                {pageData.metadata.intent && (
-                  <Badge>{pageData.metadata.intent}</Badge>
-                )}
-                {pageData.metadata.primaryKeyword && (
-                  <Badge variant="primary">
-                    {pageData.metadata.primaryKeyword}
-                  </Badge>
-                )}
               </div>
             </div>
 
@@ -577,42 +509,15 @@ export function HeroHeader({
                   <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
                     <p className="text-white/40 flex items-center gap-1.5">
                       <Shield className="h-3.5 w-3.5" />
-                      No spam. Unsubscribe anytime. GDPR compliant.
+                      We use your details to respond to your inquiry and discuss your project.
                     </p>
-                    <div className="flex items-center gap-3 text-white/40">
-                      <span className="flex items-center gap-1.5">
-                        <Award className="h-3.5 w-3.5 text-primary" />
-                        Trusted by {CLIENTS_LABEL} clients
-                      </span>
-                      <span className="flex items-center gap-1.5">
-                        <Star className="h-3.5 w-3.5 text-yellow-500 fill-yellow-500" />
-                        4.9/5 Rating
-                      </span>
-                    </div>
                   </div>
-                </div>
-
-                {/* Social proof mini section */}
-                <div className="mt-6 flex items-center justify-center gap-6 text-white/40 text-xs">
-                  <span className="flex items-center gap-1.5">
-                    <Star className="h-3.5 w-3.5 text-yellow-500 fill-yellow-500" />
-                    4.9/5
-                  </span>
-                  <span className="w-px h-4 bg-white/10" />
-                  <span>{CLIENTS_LABEL} Happy Clients</span>
-                  <span className="w-px h-4 bg-white/10" />
-                  <span className="flex items-center gap-1">
-                    <TrendingUp className="h-3.5 w-3.5 text-primary" />
-                    98% Satisfaction
-                  </span>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Scroll indicator */}
-        <ScrollIndicator />
       </div>
 
       <style jsx global>{`
@@ -628,11 +533,6 @@ export function HeroHeader({
           0%, 100% { transform: translate(0, 0) scale(1); }
           33% { transform: translate(30px, -30px) scale(1.05); }
           66% { transform: translate(-20px, 20px) scale(0.95); }
-        }
-        @keyframes scroll-wheel {
-          0% { transform: translateY(0); opacity: 0.4; }
-          50% { transform: translateY(6px); opacity: 0.8; }
-          100% { transform: translateY(0); opacity: 0.4; }
         }
       `}</style>
     </section>

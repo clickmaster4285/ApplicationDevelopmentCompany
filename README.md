@@ -59,6 +59,17 @@ every page renders exactly as before.
 
 In production, set `PUBLIC_CACHE_SECONDS=60` in the ERP backend's `.env`.
 
+## Inquiries (ERP leads)
+
+Every form posts to `/api/contact`, which sends the lead to the ERP from the server
+(`lib/crm.ts`), so the website key never reaches the browser.
+
+| Env var | Purpose |
+| --- | --- |
+| `Email_Configuration` | Website key from the ERP (`wl_…`). Required, or inquiries are not delivered. |
+| `CRM_LEAD_ENDPOINT` | Optional. Overrides the ERP address, for example when testing. |
+| `CONTACT_RECEIVER_EMAIL` | Optional. Also sends a copy by email. |
+
 ## Analytics (Google Tag Manager) and conversion events
 
 GTM is loaded **once**, from `app/layout.tsx`. GA4 and Microsoft Clarity are

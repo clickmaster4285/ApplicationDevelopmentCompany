@@ -28,6 +28,7 @@ import {
   Video,
   type LucideIcon,
 } from "lucide-react";
+import { HeroFormCard } from "@/components/shared/HeroFormCard";
 
 const SITE = "https://clickmastersapplicationdevelopment.com";
 
@@ -644,7 +645,7 @@ const faqs = [
 const internalLinks: Record<string, string> = {
   "custom application development services": "/services/custom-application-development/",
   "mobile app development services": "/services/mobile-app-development/",
-  "API development services": "/services/api-development/",
+  "API development services": "/web-development/api-development",
   "QA and software testing services": "/services/qa-software-testing/",
   "UI/UX design services": "/services/ui-ux-design/",
   "IoT development services": "/services/iot-development/",
@@ -702,7 +703,7 @@ const serviceSchema = {
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "VR Training and Simulation Development" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "AR Product Visualization Development" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "3D Application Development" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "AR VR Application Integration", url: `${SITE}/services/api-development` } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "AR VR Application Integration", url: `${SITE}/web-development/api-development` } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "AR VR QA and Testing", url: `${SITE}/services/qa-software-testing` } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "AR VR Application Maintenance" } },
     ],
@@ -868,72 +869,6 @@ function StepCards({ items }: { items: readonly StepItem[] }) {
   );
 }
 
-function HeroVisual() {
-  return (
-    <div className="relative h-[496px] overflow-hidden rounded-md bg-[#0a0a0a]">
-      <div className="pointer-events-none absolute inset-0 opacity-[0.5] [background-image:linear-gradient(rgba(255,255,255,.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.06)_1px,transparent_1px)] [background-size:40px_40px]" />
-      <svg viewBox="0 0 520 496" className="relative h-full w-full" aria-hidden="true">
-        <g fill="none" stroke="rgba(255,255,255,0.14)" strokeWidth="1">
-          <path d="M260 64 L260 40" />
-          <path d="M60 248 L20 248" />
-          <path d="M460 248 L500 248" />
-          <path d="M260 432 L260 456" />
-          <path d="M80 90 L180 90 L180 190" />
-          <path d="M440 90 L340 90 L340 190" />
-          <path d="M80 406 L180 406 L180 288" />
-          <path d="M440 406 L340 406 L340 288" />
-          <path d="M260 90 L260 190" />
-          <path d="M260 406 L260 288" />
-          <path d="M180 190 L340 190 L340 288 L180 288 L180 190" />
-        </g>
-        {["L", "R", "T", "B"].map((side) =>
-          Array.from({ length: 6 }).map((_, i) => {
-            const y = 210 + i * 16;
-            const x = 256 + i * 6;
-            return side === "T" ? (
-              <rect key={`T${i}`} x={x} y={66} width="3" height="14" fill="rgba(255,255,255,0.25)" />
-            ) : side === "B" ? (
-              <rect key={`B${i}`} x={x} y={416} width="3" height="14" fill="rgba(255,255,255,0.25)" />
-            ) : side === "L" ? (
-              <rect key={`L${i}`} x="66" y={y} width="14" height="3" fill="rgba(255,255,255,0.25)" />
-            ) : (
-              <rect key={`R${i}`} x="440" y={y} width="14" height="3" fill="rgba(255,255,255,0.25)" />
-            );
-          }),
-        )}
-        <g fontFamily="ui-sans-serif, system-ui, sans-serif" fontSize="12" fill="rgba(255,255,255,0.42)">
-          <text x="72" y="80" textAnchor="start">3D Assets</text>
-          <text x="370" y="80" textAnchor="start">Spatial UX</text>
-          <text x="261" y="52" textAnchor="middle">AR / VR · XR</text>
-          <text x="261" y="476" textAnchor="middle">Hand Tracking</text>
-          <text x="28" y="244" textAnchor="start">Headsets</text>
-          <text x="468" y="244" textAnchor="start">Mobile AR</text>
-          <text x="192" y="396" textAnchor="middle">Unity · Unreal</text>
-          <text x="330" y="396" textAnchor="middle">ARKit · WebXR</text>
-        </g>
-        <g>
-          <rect x="200" y="198" width="120" height="100" rx="10" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.3)" strokeWidth="1.25" />
-          <line x1="234" y1="248" x2="286" y2="248" stroke="rgba(255,255,255,0.3)" strokeWidth="1.25" />
-          <rect x="214" y="232" width="48" height="32" rx="10" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.35)" strokeWidth="1" />
-          <rect x="262" y="232" width="48" height="32" rx="10" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.35)" strokeWidth="1" />
-          <rect x="236" y="274" width="52" height="8" rx="4" fill="rgba(255,255,255,0.14)" />
-        </g>
-        <g fontFamily="ui-sans-serif, system-ui, sans-serif" textAnchor="middle">
-          <text x="260" y="220" fontSize="13" fill="rgba(255,255,255,0.82)">IMMERSIVE</text>
-          <text x="260" y="312" fontSize="11" fill="rgba(255,255,255,0.5)">Spatial · 3D · XR</text>
-        </g>
-        <g fill="rgba(255,255,255,0.3)">
-          <rect x="222" y="196" width="3" height="3" />
-          <rect x="296" y="196" width="3" height="3" />
-          <rect x="222" y="299" width="3" height="3" />
-          <rect x="296" y="299" width="3" height="3" />
-        </g>
-      </svg>
-      <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent" />
-    </div>
-  );
-}
-
 export default function ARVRDevelopment() {
   return (
     <SingleH2Scope>
@@ -962,9 +897,7 @@ export default function ARVRDevelopment() {
               </div>
             </div>
 
-            <PremiumCard className="min-h-[520px] p-3">
-              <HeroVisual />
-            </PremiumCard>
+            <HeroFormCard formId="ar_vr_development_hero" title="Tell us about your AR/VR project" />
           </div>
         </div>
       </section>
