@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState, type FormEvent } from "react";
+import { leadSource } from "@/lib/lead-source";
 
 type Status = "idle" | "sending" | "success" | "error";
 
@@ -13,9 +14,8 @@ const FOOTER_STYLE = {
 
 /**
  * Email signup (footer newsletter, blog digest, ebook early access). There is
- * no separate mailing-list service, so a signup is sent to the sales inbox
- * through the contact endpoint (the same email pipeline as the contact
- * forms). Previously these forms had no handler: the button did nothing or
+ * no separate mailing-list service, so a signup is sent to the
+ * ERP through the contact endpoint, like the contact forms. Previously these forms had no handler: the button did nothing or
  * reloaded the page, and the address was lost.
  */
 export function NewsletterForm({
@@ -51,6 +51,7 @@ export function NewsletterForm({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          ...leadSource(),
           name: "Newsletter subscriber",
           email,
           message: `Signup for ${list} from ${window.location.pathname}. Please add ${email}.`,

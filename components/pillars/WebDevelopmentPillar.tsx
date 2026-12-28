@@ -1,7 +1,7 @@
 // Web Development pillar page (/web-development): content only.
 // Layout, metadata and structured data come from LongFormPillar. Every href is
 // an existing route (checked against content/*.ts); nothing here invents a URL.
-import { REPLY_TIME_HOURS } from "@/lib/company";
+import { CLIENTS_LABEL, FOUNDED_YEAR, PROJECTS_LABEL, REPLY_TIME_HOURS } from "@/lib/company";
 import {
   AppWindow,
   Boxes,
@@ -47,7 +47,7 @@ const SERVICES: PillarServiceSection[] = [
     id: "custom-web",
     icon: Globe,
     title: "Custom Web Development",
-    href: "/services/web-development/",
+    href: "/web-development/custom-web-development",
     body: (
       <>
         A company website is often the first conversation a buyer has with you, long before they
@@ -64,17 +64,17 @@ const SERVICES: PillarServiceSection[] = [
       "Multi-language and multi-location sites",
     ],
     benefits: [
-      "Fast pages that support search rankings",
+      "Fast pages that support search visibility",
       "A site your team can update without developers",
       "Design that reflects your brand, not a template",
     ],
-    linkText: "See our custom website development service",
+    linkText: "Explore custom web development",
   },
   {
     id: "web-applications",
     icon: AppWindow,
     title: "Web Application Development",
-    href: "/services/web-application-development/",
+    href: "/web-development/web-application-development",
     body: (
       <>
         A web application does real work in the browser: it signs people in, stores their data,
@@ -101,14 +101,14 @@ const SERVICES: PillarServiceSection[] = [
     id: "frontend",
     icon: MonitorSmartphone,
     title: "Frontend Development",
-    href: "/services/frontend-development/",
+    href: "/web-development/frontend-development",
     body: (
       <>
         The frontend is the part of your product people see and judge. Our frontend engineers turn
         designs into accessible, responsive interfaces built from reusable components, measure them
         against{" "}
         <A href="/resources/best-practices/web-performance-core-web-vitals/">Core Web Vitals</A>{" "}
-        and keep them fast as features grow. We regularly take over interfaces that have become slow
+        and keep them fast as features grow. We also take over interfaces that have become slow
         or fragile and rebuild them screen by screen.
       </>
     ),
@@ -128,7 +128,7 @@ const SERVICES: PillarServiceSection[] = [
     id: "backend",
     icon: Server,
     title: "Backend Development",
-    href: "/services/backend-development/",
+    href: "/web-development/backend-development",
     body: (
       <>
         Behind every useful web product sits a backend that stores data safely, applies business
@@ -145,8 +145,8 @@ const SERVICES: PillarServiceSection[] = [
       "Scheduled jobs, imports and data processing",
     ],
     benefits: [
-      "Reliable data and fewer production incidents",
-      "Room to grow without re-architecting",
+      "Consistent data and easier troubleshooting",
+      "An architecture with room to grow",
       "Clear, documented services your team can extend",
     ],
     linkText: "Find out about backend development",
@@ -155,7 +155,7 @@ const SERVICES: PillarServiceSection[] = [
     id: "full-stack",
     icon: Layers,
     title: "Full-Stack Development",
-    href: "/services/full-stack-development/",
+    href: "/web-development/full-stack-development",
     body: (
       <>
         When one team owns the database, the server and the interface, features move from idea to
@@ -180,7 +180,7 @@ const SERVICES: PillarServiceSection[] = [
     id: "ecommerce",
     icon: ShoppingCart,
     title: "E-commerce Development",
-    href: "/services/ecommerce-development/",
+    href: "/web-development/ecommerce-development",
     body: (
       <>
         Online selling depends on speed, trust and accurate stock. We build custom and headless
@@ -193,7 +193,7 @@ const SERVICES: PillarServiceSection[] = [
     useCases: [
       "Headless storefronts for content-led brands",
       "B2B ordering with account-specific pricing",
-      "Stores connected to ERP, inventory and fulfilment",
+      "Stores connected to ERP, inventory and fulfillment",
     ],
     benefits: [
       "Faster pages and a smoother checkout",
@@ -206,7 +206,7 @@ const SERVICES: PillarServiceSection[] = [
     id: "enterprise-web",
     icon: Building2,
     title: "Enterprise Web Development",
-    href: "/services/enterprise-application-development/",
+    href: "/web-development/enterprise-web-development",
     body: (
       <>
         Large organizations need web platforms that serve thousands of users across departments and
@@ -223,16 +223,16 @@ const SERVICES: PillarServiceSection[] = [
     ],
     benefits: [
       "Single sign-on and centralized access control",
-      "Audit trails that satisfy compliance reviews",
+      "Audit trails that support compliance reviews",
       "A platform designed to last for years",
     ],
-    linkText: "See enterprise application development",
+    linkText: "Explore enterprise web development",
   },
   {
     id: "api-integration",
     icon: Plug,
     title: "API Development & Integration",
-    href: "/services/api-development/",
+    href: "/web-development/api-development",
     body: (
       <>
         Most web projects succeed or fail on their integrations with payment providers, CRMs,
@@ -263,7 +263,7 @@ const SERVICES: PillarServiceSection[] = [
     body: (
       <>
         A progressive web app is a website that behaves like an installed app: it can be added to
-        the home screen, open instantly, keep working on a poor connection and send notifications on
+        the home screen, open quickly, keep working on a poor connection and send notifications on
         supported devices. For many businesses a PWA delivers most of what a mobile app would, from
         one codebase and without app store approval.
       </>
@@ -275,8 +275,8 @@ const SERVICES: PillarServiceSection[] = [
     ],
     benefits: [
       "App-like experience from a single web codebase",
-      "No app store review or install friction",
-      "Works offline and loads instantly on return",
+      "No app store review",
+      "Can work offline and load quickly on return",
     ],
     linkText: "Explore progressive web app development",
   },
@@ -302,8 +302,8 @@ const SERVICES: PillarServiceSection[] = [
       "Taking over a site from a previous agency",
     ],
     benefits: [
-      "Security patches and upgrades applied on schedule",
-      "Faster pages and fewer outages",
+      "Security patches and upgrades planned, not improvised",
+      "Slow pages and recurring errors addressed at the cause",
       "A clear plan instead of an emergency rebuild",
     ],
     linkText: "See website maintenance and support",
@@ -314,7 +314,7 @@ const SOLUTION_TYPES: IconCard[] = [
   {
     icon: Globe,
     title: "Business websites",
-    body: "Fast, search-friendly sites that explain what you do, earn trust and turn visitors into enquiries, with content your team controls.",
+    body: "Fast, search-friendly sites that explain what you do, earn trust and turn visitors into inquiries, with content your team controls.",
   },
   {
     icon: Users,
@@ -357,7 +357,7 @@ const SOLUTION_TYPES: IconCard[] = [
       <>
         Single-brand stores, B2B ordering and multi-vendor{" "}
         <A href="/solutions/marketplace-development/">marketplaces</A>, connected to payments,
-        inventory and fulfilment.
+        inventory and fulfillment.
       </>
     ),
   },
@@ -394,6 +394,26 @@ const SOLUTION_TYPES: IconCard[] = [
       </>
     ),
   },
+  {
+    icon: LifeBuoy,
+    title: "Self-service web applications",
+    body: (
+      <>
+        Guided forms, status pages and <A href="/solutions/ticketing-system/">ticketing systems</A>{" "}
+        that let customers and staff solve routine requests without a phone call.
+      </>
+    ),
+  },
+  {
+    icon: Database,
+    title: "Data-driven web platforms",
+    body: (
+      <>
+        Directories, catalogs and reporting tools built on large or changing datasets, supported by{" "}
+        <A href="/services/data-engineering/">data engineering</A> where sources need cleaning first.
+      </>
+    ),
+  },
 ];
 
 const INDUSTRIES: IndustryCard[] = [
@@ -415,7 +435,7 @@ const INDUSTRIES: IndustryCard[] = [
   {
     icon: ShoppingCart,
     name: "E-commerce and Retail",
-    text: "Storefronts, product catalogues and order tracking built for speed on mobile, where every second of load time affects sales.",
+    text: "Storefronts, product catalogs and order tracking built for speed on mobile, where slow pages cost sales.",
     links: [
       { label: "E-commerce web development", href: "/industries/ecommerce/" },
       { label: "Retail web solutions", href: "/industries/retail/" },
@@ -424,13 +444,13 @@ const INDUSTRIES: IndustryCard[] = [
   {
     icon: GraduationCap,
     name: "Education",
-    text: "Learning portals, course catalogues and enrolment systems for students, teachers and administrators across devices.",
+    text: "Learning portals, course catalogs and enrollment systems for students, teachers and administrators across devices.",
     links: [{ label: "Education web platforms", href: "/industries/education/" }],
   },
   {
     icon: Home,
     name: "Real Estate",
-    text: "Property search, listing management and tenant or owner portals with maps, rich media and enquiry tracking.",
+    text: "Property search, listing management and tenant or owner portals with maps, rich media and inquiry tracking.",
     links: [{ label: "Real estate web development", href: "/industries/real-estate/" }],
   },
   {
@@ -558,24 +578,28 @@ const PROCESS = [
     text: "We learn who the site or application is for, what they need to accomplish and how success will be measured, then review your existing site, analytics and systems.",
   },
   {
-    title: "Technical Planning",
+    title: "Technical Planning & Architecture",
     text: "We choose the rendering approach, stack, hosting and integrations, define the data model and agree performance, accessibility and security targets.",
   },
   {
     title: "UI/UX Design",
-    text: "Information architecture, wireframes and responsive designs are tested with real users, starting from the smallest screen, and handed off as a reusable design system.",
+    text: "Information architecture, wireframes and responsive designs are reviewed with you, starting from the smallest screen, and become a reusable set of components.",
   },
   {
     title: "Frontend Engineering",
-    text: "Designs become accessible, component-based interfaces, checked on real devices and measured against Core Web Vitals as each feature is built.",
+    text: "Designs become accessible, component-based interfaces, checked across screen sizes and measured against Core Web Vitals as each feature is built.",
   },
   {
     title: "Backend Engineering",
-    text: "APIs, databases, authentication and integrations are built alongside the frontend, with automated tests around the business rules that matter most.",
+    text: "Databases, authentication and business logic are built alongside the frontend, with automated tests around the rules that matter most.",
+  },
+  {
+    title: "Integration & Data Management",
+    text: "CRM, ERP, payment and content systems are connected and existing data is migrated, checked and reconciled before anyone relies on it.",
   },
   {
     title: "Quality Assurance",
-    text: "Cross-browser and device testing, accessibility checks, load testing and a security review run before every significant release.",
+    text: "Cross-browser and device testing, accessibility checks and a security review run before release, with load testing where traffic or features call for it.",
   },
   {
     title: "Deployment & Launch",
@@ -591,22 +615,22 @@ const REASONS = [
   {
     icon: Briefcase,
     title: "Business-focused development",
-    text: "Every page and feature is tied to a goal such as enquiries, sales or time saved, so the budget goes where it moves the business.",
+    text: "Every page and feature is tied to a goal such as inquiries, sales or time saved, so the budget goes where it moves the business.",
   },
   {
     icon: MonitorSmartphone,
     title: "Responsive, mobile-first architecture",
-    text: "We design for the smallest screen first and scale up, so your site works as well on a phone in a warehouse as on a desktop in an office.",
+    text: "We design for the smallest screen first and scale up, so pages stay readable and usable on phones, tablets and desktops.",
   },
   {
     icon: Layers,
     title: "Web solutions that scale",
-    text: "Clean architecture, caching and cloud hosting let your platform handle more users, content and features without a rebuild.",
+    text: "Clean architecture, caching and cloud hosting leave room for more users, content and features.",
   },
   {
     icon: Gauge,
     title: "Performance-focused engineering",
-    text: "Page speed is treated as a feature: we set performance budgets, measure real-user metrics and fix regressions before they reach customers.",
+    text: "Page speed is treated as a feature: we set performance budgets, test against them before release and monitor real visits afterwards.",
   },
   {
     icon: Lock,
@@ -616,7 +640,7 @@ const REASONS = [
   {
     icon: MessageSquare,
     title: "Transparent communication",
-    text: "You get a named lead, regular demos on a staging site and written progress updates, so there are no surprises at launch.",
+    text: "You see working pages on a staging site during the build, and scope, milestones and expected timeline are written down before it starts.",
   },
   {
     icon: LifeBuoy,
@@ -659,24 +683,24 @@ const CASE_STUDIES = [
 
 const FAQS = [
   {
-    question: "What is custom web development?",
+    question: "What do web development services include?",
     answer:
-      "Custom web development means designing and coding a website or web application specifically for your business rather than adapting a pre-made theme or template. It gives you full control over design, performance, features and integrations, and the result is built around your users and goals instead of a theme's limitations.",
+      "They cover planning, design, frontend and backend development, databases, integrations, testing, launch and maintenance, for websites as well as web applications. You can commission a complete project or one part. If you mainly need a company website, start with [custom web development](/web-development/custom-web-development).",
   },
   {
     question: "How much does web development cost?",
     answer:
-      "It depends mainly on the number of page types and features, custom design work, integrations with other systems and how much content needs migrating. A marketing website costs considerably less than a web application with user accounts, payments and dashboards. Our [web application development cost guide](/cost/web-application-development-cost/) and [e-commerce cost guide](/cost/ecommerce-development-cost/) break down the main drivers, and after a short discovery we provide an itemized estimate.",
+      "It depends mainly on the number of page types and features, custom design work, integrations with other systems and how much content needs migrating. A web application with user accounts, payments and dashboards involves more work than a marketing website. [Contact us](/contact) for a free written quote.",
   },
   {
     question: "How long does website development take?",
     answer:
-      "A focused business website typically takes a matter of weeks, while a web application or large e-commerce build is delivered in phases over several months. Content readiness and integration work are usually the biggest factors. Discovery gives you a milestone plan with dates before development begins.",
+      "It depends on scope, content readiness and the number of integrations. Larger web applications and stores are usually delivered in phases. Your written quote sets out the milestones and expected timeline before development begins.",
   },
   {
     question: "What is the difference between web development and web application development?",
     answer:
-      "Website development focuses on presenting information: pages, content, search visibility and enquiries. Web application development builds interactive software in the browser, with user accounts, stored data, business rules and integrations. Many projects combine both, for example a marketing site with a customer portal behind a login.",
+      "Website development focuses on presenting information: pages, content, search visibility and inquiries. Web application development builds interactive software in the browser, with user accounts, stored data, business rules and integrations. Many projects combine both, for example a marketing site with a customer portal behind a login.",
   },
   {
     question: "Why choose a custom web application over an off-the-shelf tool?",
@@ -691,12 +715,12 @@ const FAQS = [
   {
     question: "Is responsive web development important?",
     answer:
-      "Yes. A large share of visitors browse on phones, and search engines evaluate the mobile version of a site first. Responsive, mobile-first development ensures layouts, navigation, forms and images work on every screen size, which directly affects rankings, conversions and accessibility.",
+      "Yes. A large share of visitors browse on phones, and search engines evaluate the mobile version of a site first. Responsive development keeps layouts, navigation, forms and images usable on every screen size, which matters for search visibility, inquiries and accessibility.",
   },
   {
     question: "Can an existing website be modernized instead of rebuilt?",
     answer:
-      "Often it can. We audit the code, performance, security and content, then recommend the least disruptive option: upgrading the framework, redesigning the frontend on top of the existing backend, or rebuilding in stages while the current site stays live. Redirects are mapped so search rankings are preserved.",
+      "Often it can. We audit the code, performance, security and content, then recommend the least disruptive option: upgrading the framework, redesigning the frontend on top of the existing backend, or rebuilding in stages while the current site stays live. Old addresses are redirected to their closest new page to protect search visibility.",
   },
   {
     question: "Do you provide ongoing website maintenance?",
@@ -706,21 +730,21 @@ const FAQS = [
   {
     question: "Will my new website be optimized for search engines?",
     answer:
-      "Technical SEO is built in: fast loading, clean URLs, correct headings, metadata, structured data, XML sitemaps and redirects from old URLs. We make sure search engines can crawl and understand your site, while the content strategy itself stays with you or your marketing partner.",
+      "Technical SEO is built in: fast loading, clean URLs, correct headings, metadata, structured data, XML sitemaps and redirects from old URLs. We make sure search engines can crawl and understand your site, while the content strategy itself stays with you or your marketing partner. No development work can guarantee rankings.",
   },
 ];
 
 const DATA: LongFormPillarData = {
   path: "/web-development",
   crumb: "Web Development",
-  title: "Web Development Services | Custom Web Apps | ClickMasters",
+  title: "Web Development Services: Sites, Apps & APIs | ClickMasters",
   description:
-    "Custom websites, web applications, e-commerce, APIs and PWAs built for speed, security and growth. Work with ClickMasters, a full-stack web development company.",
-  h1: "Custom Web Development Services for Growing Businesses",
+    "Compare web development services from ClickMasters: custom websites, web applications, frontend, backend, e-commerce, APIs, PWAs and ongoing maintenance.",
+  h1: "Web Development Services for Websites, Apps and Online Platforms",
   hero: {
     kicker: "Web development company",
     intro:
-      "ClickMasters is a web development company that designs and builds fast, secure websites and web applications for businesses that have outgrown templates. Our full-stack teams handle everything from the interface your customers use to the servers, data and integrations behind it, so your web platform can grow as quickly as your business does.",
+      "ClickMasters is a web development company for US businesses. We build company websites, web applications, customer portals, online stores and enterprise web systems, along with the servers and integrations behind them. Use this page to compare our services and find the one that fits your project.",
     points: [
       "Fast, search-friendly builds",
       "Responsive on every device",
@@ -734,7 +758,12 @@ const DATA: LongFormPillarData = {
       alt: "Web platform console with project analytics, build pipeline status and performance metrics, shown beside React code and a responsive desktop and mobile layout grid",
       caption: "A web application dashboard alongside its code and responsive layouts.",
     },
+    form: { formId: "web_development_pillar_hero", title: "Tell us about your web project" },
     exploreLabel: "Explore Our Services",
+    ctas: {
+      primary: { label: "Discuss Your Web Development Project", href: "#hero-form" },
+      secondary: { label: "Explore Our Services", href: "#services" },
+    },
   },
   schema: {
     serviceName: "Web Development Services",
@@ -760,11 +789,11 @@ const DATA: LongFormPillarData = {
         title: "Custom web applications versus traditional websites",
         body: (
           <>
-            A traditional website informs: it presents your services and captures enquiries. A web
+            A traditional website informs: it presents your services and captures inquiries. A web
             application works: it lets people sign in, place orders, book time or manage data. Many
             businesses need both, and building them on a shared foundation avoids paying twice. Our{" "}
-            <A href="/services/web-application-development/">web application team</A> and website
-            specialists work from the same design system and codebase.
+            <A href="/web-development/web-application-development">web application team</A> and website
+            specialists can share a design system and codebase where that suits the project.
           </>
         ),
       },
@@ -774,8 +803,7 @@ const DATA: LongFormPillarData = {
           <>
             Performance is designed in. We choose the right rendering approach for each page,
             cache aggressively at the edge, optimize images and keep JavaScript lean. Behind the
-            interface, stateless services and managed databases let traffic grow without a
-            rebuild. It is the same engineering discipline that runs through our wider{" "}
+            interface, stateless services and managed databases leave room for traffic to grow. It is the same engineering discipline that runs through our wider{" "}
             <A href="/software-development">software development practice</A>.
           </>
         ),
@@ -787,7 +815,7 @@ const DATA: LongFormPillarData = {
             Secure authentication, encrypted data and protection against common attacks are
             standard, as is accessible, mobile-first design shaped by{" "}
             <A href="/services/ui-ux-design/">UI/UX research</A>. We deliver in short milestones
-            on a staging site you can review, so you see progress every week and approve each
+            on a staging site you can review, so you see working pages and approve each
             stage before launch.
           </>
         ),
@@ -797,7 +825,7 @@ const DATA: LongFormPillarData = {
   services: {
     kicker: "Core services",
     title: "Our web development services",
-    lead: "Ten services cover websites, web applications and the systems behind them, from the first design to long-term care. Each one links to a dedicated page with more detail.",
+    lead: "Ten services cover websites, web applications and the systems behind them, from the first design to long-term care. Each one links to the most relevant page for more detail.",
     navLabel: "Web development services on this page",
     items: SERVICES,
   },
@@ -806,7 +834,7 @@ const DATA: LongFormPillarData = {
       id: "solution-types",
       kicker: "What we build",
       title: "Types of web solutions we build",
-      lead: "Web technology now powers far more than marketing sites. These are the kinds of web solutions businesses most often ask us to build.",
+      lead: "Web technology now powers far more than marketing sites. These are the main kinds, with links to the ones we cover in detail.",
       items: SOLUTION_TYPES,
     },
   ],
@@ -838,7 +866,7 @@ const DATA: LongFormPillarData = {
     title: "Our web development process",
     lead: (
       <>
-        Eight stages take your project from first conversation to a site that keeps improving
+        Nine stages take your project from first conversation to a site that keeps improving
         after launch. Launch itself follows our{" "}
         <A href="/resources/checklists/website-launch-checklist/">website launch checklist</A>,
         and you can read more about our wider <A href="/process">delivery process</A>.
@@ -849,7 +877,7 @@ const DATA: LongFormPillarData = {
   reasons: {
     kicker: "Why ClickMasters",
     title: "Why choose ClickMasters as your web development company",
-    lead: "A web platform is a long-term investment. These are the commitments we make on every project.",
+    lead: `Building software since ${FOUNDED_YEAR}, with ${PROJECTS_LABEL} projects delivered for ${CLIENTS_LABEL} clients. This is how we approach a web project.`,
     items: REASONS,
   },
   related: {
@@ -871,7 +899,7 @@ const DATA: LongFormPillarData = {
   faq: { title: "Web development questions, answered", items: FAQS },
   finalCta: {
     title: "Let's Build a Powerful Web Experience for Your Business.",
-    text: `Share your goals, your current site or a rough idea. A senior web engineer will review it and reply within ${REPLY_TIME_HOURS} hours with practical next steps and an honest view of scope, timeline and budget.`,
+    text: `Share your goals, your current site or a rough idea. We aim to reply within ${REPLY_TIME_HOURS} hours with practical next steps towards a free written quote.`,
   },
 };
 

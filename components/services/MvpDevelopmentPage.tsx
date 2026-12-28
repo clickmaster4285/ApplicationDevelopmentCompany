@@ -50,6 +50,8 @@ import { ContactForm } from "@/app/contact/contact-form";
 import { OnThisPage, type TocItem } from "./OnThisPage";
 import { Header as SectionHeader, Section, Table, h2Class, rowHead, td, th, wrap, SoftwareDevelopmentSiblings } from "./ServicePageParts";
 import { A, Bullets, IconCardGrid, LinkList, pillarStyles as s, type IconCard, type LinkItem } from "@/components/pillars/LongFormPillar";
+import { HeroFormCard } from "@/components/shared/HeroFormCard";
+import { HoverPrefetchLink } from "@/components/shared/HoverPrefetchLink";
 
 export const MVP_PATH = "/software-development/mvp-development";
 const SAAS_PATH = "/software-development/saas-development";
@@ -271,7 +273,7 @@ const PROJECT_TYPES: ProjectType[] = [
     icon: Globe,
     title: "Web application MVPs",
     body: "Many MVPs start as a responsive web app. One codebase reaches desktop and mobile browsers, releases do not wait for app store review, and changes can ship the same day.",
-    href: "/services/web-application-development/",
+    href: "/web-development/web-application-development",
     linkText: "See web application development",
   },
   {
@@ -615,7 +617,7 @@ const FAQS = [
   {
     question: "How much does MVP development cost?",
     answer:
-      "Cost follows scope: workflows, roles, platforms, integrations, design and compliance needs, so we do not publish fixed prices. [Tell us about your MVP](#plan) and you receive a free written quote that sets out what is included, the milestones and the expected timeline.",
+      "Cost follows scope: workflows, roles, platforms, integrations, design and compliance needs, so every MVP is quoted individually. [Contact us](/contact) and you receive a free written quote that sets out what is included, the milestones and the expected timeline.",
   },
   {
     question: "Should we use no-code or custom development for our MVP?",
@@ -648,7 +650,7 @@ const RELATED_SERVICES: LinkItem[] = [
   { label: "Software product development", href: "/services/software-product-development/" },
   { label: "SaaS development", href: SAAS_PATH },
   { label: "UI/UX design", href: "/services/ui-ux-design/" },
-  { label: "Web application development", href: "/services/web-application-development/" },
+  { label: "Web application development", href: "/web-development/web-application-development" },
   { label: "Mobile app development", href: "/services/mobile-app-development/" },
   { label: "AI application development", href: "/services/ai-application-development/" },
   { label: "QA and software testing", href: "/services/qa-software-testing/" },
@@ -775,9 +777,9 @@ export function MvpDevelopmentPage() {
                     </span>
                   ) : (
                     <>
-                      <Link href={crumb.path} className="transition-colors hover:text-white">
+                      <HoverPrefetchLink href={crumb.path} className="transition-colors hover:text-white">
                         {crumb.name}
-                      </Link>
+                      </HoverPrefetchLink>
                       <ChevronRight aria-hidden="true" className="h-3 w-3 text-white/25" />
                     </>
                   )}
@@ -823,41 +825,43 @@ export function MvpDevelopmentPage() {
                 </div>
               </dl>
               <p className="mt-4 text-xs text-white/55">
-                Last updated <time dateTime={LAST_UPDATED}>23 December 2026</time>
+                Last updated <time dateTime={LAST_UPDATED}>December 23, 2026</time>
               </p>
             </div>
 
-            <aside aria-labelledby="next-steps-heading" className={`${s.cardBase} relative p-7 shadow-[0_40px_120px_-50px_rgba(14,165,233,0.45)] before:absolute before:inset-x-8 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-cyan-300/60 before:to-transparent md:p-8`}>
-              <h2 id="next-steps-heading" className="text-lg font-medium tracking-tight">
-                What happens when you get in touch
-              </h2>
-              <ol className="mt-6 space-y-5">
-                {[
-                  ["A reply from our team", `Within ${REPLY_TIME_HOURS} hours, with questions about your idea and the next step.`],
-                  ["A conversation about the riskiest assumption", "Who the users are, what the first release must prove and what can wait."],
-                  ["A written quote", "Once the scope is clear: what is included, the milestones and the expected timeline."],
-                ].map(([title, text], i) => (
-                  <li key={title} className="flex gap-4">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-cyan-400/30 font-mono text-xs text-cyan-200">
-                      {i + 1}
-                    </span>
-                    <div>
-                      <p className="font-medium text-white/90">{title}</p>
-                      <p className="mt-1 text-sm leading-relaxed text-white/55">{text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-              <ul className="mt-7 space-y-2 border-t border-white/10 pt-6 text-sm text-white/70">
-                {["NDA before detailed requirements", "Free written quote with milestones", "Code and IP assigned to you on payment"].map((p) => (
-                  <li key={p} className="flex items-center gap-2.5">
-                    <ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0 text-cyan-300" />
-                    {p}
-                  </li>
-                ))}
-              </ul>
-            </aside>
+            <HeroFormCard formId="mvp_development_hero" title="Tell us about your MVP" />
           </div>
+
+          <aside aria-labelledby="next-steps-heading" className={`${s.cardBase} mt-12 p-7 md:p-8`}>
+            <h2 id="next-steps-heading" className="text-lg font-medium tracking-tight">
+              What happens when you get in touch
+            </h2>
+            <ol className="mt-6 grid gap-6 md:grid-cols-3">
+              {[
+                ["A reply from our team", `Within ${REPLY_TIME_HOURS} hours, with questions about your idea and the next step.`],
+                ["A conversation about the riskiest assumption", "Who the users are, what the first release must prove and what can wait."],
+                ["A written quote", "Once the scope is clear: what is included, the milestones and the expected timeline."],
+              ].map(([title, text], i) => (
+                <li key={title} className="flex gap-4">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-cyan-400/30 font-mono text-xs text-cyan-200">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <p className="font-medium text-white/90">{title}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-white/55">{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <ul className="mt-7 flex flex-wrap gap-x-8 gap-y-2 border-t border-white/10 pt-6 text-sm text-white/70">
+              {["NDA before detailed requirements", "Free written quote with milestones", "Code and IP assigned to you on payment"].map((p) => (
+                <li key={p} className="flex items-center gap-2.5">
+                  <ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0 text-cyan-300" />
+                  {p}
+                </li>
+              ))}
+            </ul>
+          </aside>
         </div>
       </section>
 
@@ -1144,8 +1148,8 @@ export function MvpDevelopmentPage() {
                 title: "MVP development cost and timeline",
                 lead: (
                   <>
-                    We do not publish fixed prices, because cost and timeline follow scope. Tell us
-                    about your MVP and you receive a free written quote that sets out what is included,
+                    Cost and timeline follow scope. <A href="/contact">Contact us</A> about your MVP and
+                    you receive a free written quote that sets out what is included,
                     the milestones and the expected timeline.
                   </>
                 ),
@@ -1286,7 +1290,7 @@ export function MvpDevelopmentPage() {
               <div className={`${s.cardBase} p-6 md:p-8`}>
                 <ContactForm compact formId="mvp_development_scoping" />
                 <p className="mt-4 text-xs leading-relaxed text-white/60">
-                  We use these details only to reply to your enquiry. See our <A href="/privacy">privacy policy</A>.
+                  We use these details to respond to your inquiry and discuss your project. See our <A href="/privacy">privacy policy</A>.
                 </p>
               </div>
             </div>

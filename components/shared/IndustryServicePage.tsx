@@ -15,7 +15,6 @@ import {
   Zap,
   Clock,
   Users,
-  TrendingUp,
   Award,
   MapPin,
   GitCompare,
@@ -26,7 +25,7 @@ import {
 } from "lucide-react";
 import { FAQAccordion } from "./FAQAccordion";
 import { PageContent } from "./PageContent";
-import { PROJECTS_LABEL } from "@/lib/company";
+import { CLIENTS_LABEL, FOUNDED_YEAR, PROJECTS_LABEL } from "@/lib/company";
 import {
   markdownToPlainText,
   normalizeFaqs,
@@ -593,7 +592,7 @@ export function CTASection({
           >
             <span className="flex items-center gap-1.5">
               <Shield className="h-3.5 w-3.5 text-primary" />
-              Enterprise Security
+              Since {FOUNDED_YEAR}
             </span>
             <span className="w-px h-5 bg-white/10" />
             <span className="flex items-center gap-1.5">
@@ -602,13 +601,8 @@ export function CTASection({
             </span>
             <span className="w-px h-5 bg-white/10" />
             <span className="flex items-center gap-1.5">
-              <Star className="h-3.5 w-3.5 text-yellow-500 fill-yellow-500" />
-              4.9/5 Rating
-            </span>
-            <span className="w-px h-5 bg-white/10" />
-            <span className="flex items-center gap-1.5">
-              <TrendingUp className="h-3.5 w-3.5 text-primary" />
-              98% Success Rate
+              <Users className="h-3.5 w-3.5 text-primary" />
+              {CLIENTS_LABEL} Clients
             </span>
           </motion.div>
         </div>
@@ -681,16 +675,6 @@ export function RelatedServices({
                     <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-white/45 flex-1">
                       {service.meta.description}
                     </p>
-                    <div className="mt-4 flex items-center gap-2 text-white/30 text-xs">
-                      <span className="flex items-center gap-1">
-                        <Star className="h-3 w-3 text-yellow-500 fill-yellow-500" />
-                        4.9
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <Users className="h-3 w-3" />
-                        100+
-                      </span>
-                    </div>
                   </div>
                 </Link>
               </motion.article>

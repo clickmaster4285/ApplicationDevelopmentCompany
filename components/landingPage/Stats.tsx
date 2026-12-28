@@ -3,15 +3,15 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { PROJECTS_DELIVERED } from "@/lib/company";
+import { HAPPY_CLIENTS, PROJECTS_DELIVERED, REPLY_TIME_HOURS, YEARS_EXPERIENCE } from "@/lib/company";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const stats = [
   { value: PROJECTS_DELIVERED, label: "Projects Delivered", suffix: "+" },
-  { value: 98, label: "Client Satisfaction", suffix: "%" },
-  { value: 40, label: "Enterprise Clients", suffix: "+" },
-  { value: 10, label: "Users Impacted", suffix: "M+" },
+  { value: HAPPY_CLIENTS, label: "Clients Served", suffix: "+" },
+  { value: YEARS_EXPERIENCE, label: "Years Experience", suffix: "+" },
+  { value: REPLY_TIME_HOURS, label: "Target Reply Time", suffix: "h" },
 ];
 
 const animateToTarget = (

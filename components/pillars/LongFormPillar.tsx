@@ -20,6 +20,8 @@ import {
   type Crumb,
 } from "@/lib/structured-data";
 import { FAQAccordion } from "@/components/shared/FAQAccordion";
+import { HeroFormCard } from "@/components/shared/HeroFormCard";
+import { HoverPrefetchLink } from "@/components/shared/HoverPrefetchLink";
 
 /* ------------------------------------------------------------------ */
 /* Types                                                               */
@@ -76,6 +78,8 @@ export type LongFormPillarData = {
     intro: ReactNode;
     points: string[];
     image: { src: string; width: number; height: number; alt: string; caption: string };
+    /** Puts an enquiry form on the right of the hero; the image moves to the introduction. */
+    form?: { formId: string; title: string };
     /** In-page anchor for the secondary CTA. */
     exploreLabel: string;
     /** Override the default hero CTAs (Start Your Project + #services anchor). */
@@ -218,7 +222,7 @@ function ServiceGrid({
               <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-gradient-to-br from-sky-500/20 to-cyan-400/5 text-cyan-300">
                 <Icon aria-hidden="true" className="h-5 w-5" />
               </span>
-              <span aria-hidden="true" className="font-mono text-xs text-white/25">
+              <span aria-hidden="true" className="font-mono text-xs text-white/60">
                 {String(i + 1).padStart(2, "0")}
               </span>
             </div>
@@ -228,11 +232,11 @@ function ServiceGrid({
             <p className="mt-4 leading-relaxed text-white/60">{s.body}</p>
             <div className="mt-6 grid gap-6 sm:grid-cols-2">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/40">{labels[0]}</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/60">{labels[0]}</p>
                 <Bullets items={s.useCases} label={`${s.title} use cases`} className="mt-3 text-sm text-white/60" />
               </div>
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/40">{labels[1]}</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/60">{labels[1]}</p>
                 <Bullets items={s.benefits} label={`${s.title} benefits`} className="mt-3 text-sm text-white/60" />
               </div>
             </div>
@@ -276,7 +280,7 @@ function ArticleGrid({ items }: { items: ArticleCard[] }) {
                   </Link>
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-white/60">{a.excerpt}</p>
-                <p className="mt-auto flex flex-wrap items-center gap-x-2 pt-5 text-xs text-white/45">
+                <p className="mt-auto flex flex-wrap items-center gap-x-2 pt-5 text-xs text-white/60">
                   <span>
                     {a.dateLabel ? `${a.dateLabel} ` : ""}
                     <time dateTime={a.date}>{dateFormat.format(new Date(`${a.date}T00:00:00Z`))}</time>
@@ -384,7 +388,7 @@ function JsonLd({ d }: { d: LongFormPillarData }) {
   const img = d.hero.image;
   const offers = [...d.services.items, ...d.featureSections.flatMap((f) => f.services ?? [])]
     // Only offerings belong in the catalog, not guides or industry pages a card may link to.
-    .filter((s) => /^\/(services|solutions|technologies)\//.test(s.href))
+    .filter((s) => /^\/(services|solutions|technologies|software-development|web-development)\//.test(s.href))
     .map((s) => ({
       "@type": "Offer",
       itemOffered: { "@type": "Service", name: s.title, url: canonicalUrl(s.href) },
@@ -461,6 +465,29 @@ function JsonLd({ d }: { d: LongFormPillarData }) {
 /* Page                                                                */
 /* ------------------------------------------------------------------ */
 
+function HeroFigure({ img, priority = false }: { img: LongFormPillarData["hero"]["image"]; priority?: boolean }) {
+  return (
+    <figure className={`${priority ? "reveal-scale stagger-2 " : ""}relative`}>
+      <div
+        aria-hidden="true"
+        className="absolute -inset-4 rounded-[2rem] bg-[radial-gradient(60%_60%_at_50%_50%,rgba(34,211,238,0.18),transparent_70%)] blur-2xl"
+      />
+      <div className="relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-white/[0.03] p-2 shadow-[0_40px_120px_-40px_rgba(14,165,233,0.45)]">
+        <Image
+          src={img.src}
+          alt={img.alt}
+          width={img.width}
+          height={img.height}
+          priority={priority}
+          sizes="(min-width: 1024px) 520px, 92vw"
+          className="h-auto w-full rounded-[1.35rem]"
+        />
+      </div>
+      <figcaption className="sr-only">{img.caption}</figcaption>
+    </figure>
+  );
+}
+
 export function LongFormPillar({ d }: { d: LongFormPillarData }) {
   const crumbs = crumbsOf(d);
   const img = d.hero.image;
@@ -476,7 +503,7 @@ export function LongFormPillar({ d }: { d: LongFormPillarData }) {
 
         <div className={`${container} relative`}>
           <nav aria-label="Breadcrumb" className="mb-10">
-            <ol className="flex flex-wrap items-center gap-1.5 text-xs text-white/45">
+            <ol className="flex flex-wrap items-center gap-1.5 text-xs text-white/60">
               {crumbs.map((crumb, i) => (
                 <li key={crumb.path} className="flex items-center gap-1.5">
                   {i === crumbs.length - 1 ? (
@@ -485,9 +512,9 @@ export function LongFormPillar({ d }: { d: LongFormPillarData }) {
                     </span>
                   ) : (
                     <>
-                      <Link href={crumb.path} className="transition-colors hover:text-white">
+                      <HoverPrefetchLink href={crumb.path} className="transition-colors hover:text-white">
                         {crumb.name}
-                      </Link>
+                      </HoverPrefetchLink>
                       <ChevronRight aria-hidden="true" className="h-3 w-3 text-white/25" />
                     </>
                   )}
@@ -528,24 +555,7 @@ export function LongFormPillar({ d }: { d: LongFormPillarData }) {
               </div>
             </div>
 
-            <figure className="reveal-scale stagger-2 relative">
-              <div
-                aria-hidden="true"
-                className="absolute -inset-4 rounded-[2rem] bg-[radial-gradient(60%_60%_at_50%_50%,rgba(34,211,238,0.18),transparent_70%)] blur-2xl"
-              />
-              <div className="relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-white/[0.03] p-2 shadow-[0_40px_120px_-40px_rgba(14,165,233,0.45)]">
-                <Image
-                  src={img.src}
-                  alt={img.alt}
-                  width={img.width}
-                  height={img.height}
-                  priority
-                  sizes="(min-width: 1024px) 520px, 92vw"
-                  className="h-auto w-full rounded-[1.35rem]"
-                />
-              </div>
-              <figcaption className="sr-only">{img.caption}</figcaption>
-            </figure>
+            {d.hero.form ? <HeroFormCard {...d.hero.form} /> : <HeroFigure img={img} priority />}
           </div>
         </div>
       </section>
@@ -553,7 +563,14 @@ export function LongFormPillar({ d }: { d: LongFormPillarData }) {
       {/* Introduction */}
       <section aria-labelledby="intro-heading" className={sectionBase}>
         <div className={container}>
-          <SectionHeader id="intro-heading" copy={d.intro} />
+          {d.hero.form ? (
+            <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
+              <SectionHeader id="intro-heading" copy={d.intro} />
+              <HeroFigure img={img} />
+            </div>
+          ) : (
+            <SectionHeader id="intro-heading" copy={d.intro} />
+          )}
           <div className="mt-14 grid gap-6 md:grid-cols-2">
             {d.intro.cards.map((card) => (
               <article key={card.title} className={`${cardBase} p-7 md:p-8`}>
@@ -609,7 +626,7 @@ export function LongFormPillar({ d }: { d: LongFormPillarData }) {
                         {l.label}
                         <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-white/30 group-hover:text-cyan-300" />
                       </span>
-                      {l.text && <span className="mt-2 text-sm leading-relaxed text-white/50">{l.text}</span>}
+                      {l.text && <span className="mt-2 text-sm leading-relaxed text-white/60">{l.text}</span>}
                     </Link>
                   </li>
                 ))}
@@ -687,7 +704,7 @@ export function LongFormPillar({ d }: { d: LongFormPillarData }) {
                     {p.title}
                     <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-white/35 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-cyan-300" />
                   </span>
-                  <span className="mt-2 text-xs leading-relaxed text-white/50">{p.text}</span>
+                  <span className="mt-2 text-xs leading-relaxed text-white/60">{p.text}</span>
                 </Link>
               </li>
             ))}
@@ -704,7 +721,7 @@ export function LongFormPillar({ d }: { d: LongFormPillarData }) {
               </li>
             ))}
           </ul>
-          <p className="mt-5 text-sm text-white/50">
+          <p className="mt-5 text-sm text-white/60">
             Browse all <A href="/case-studies">{d.related.caseStudiesAnchor}</A>.
           </p>
         </div>

@@ -29,6 +29,7 @@ import {
   Zap,
   type LucideIcon,
 } from "lucide-react";
+import { HeroFormCard } from "@/components/shared/HeroFormCard";
 
 const SITE = "https://clickmastersapplicationdevelopment.com";
 
@@ -672,11 +673,11 @@ const internalLinks: Record<string, string> = {
   "custom application development services": "/services/custom-application-development/",
   "IoT development services": "/services/iot-development/",
   "IoT Development": "/services/iot-development/",
-  "API development services": "/services/api-development/",
+  "API development services": "/web-development/api-development",
   "QA and software testing services": "/services/qa-software-testing/",
   "legacy software modernization services": "/services/legacy-software-modernization/",
   "mobile app development services": "/services/mobile-app-development/",
-  "web application development services": "/services/web-application-development/",
+  "web application development services": "/web-development/web-application-development",
   "AI application development services": "/services/ai-application-development/",
 };
 
@@ -1012,88 +1013,6 @@ function DataTable({
   );
 }
 
-function HeroVisual() {
-  return (
-    <div className="relative h-[496px] overflow-hidden rounded-md bg-[#0a0a0a]">
-      <div className="pointer-events-none absolute inset-0 opacity-[0.5] [background-image:linear-gradient(rgba(255,255,255,.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.06)_1px,transparent_1px)] [background-size:40px_40px]" />
-      <div className="animate-float pointer-events-none absolute right-5 top-4 z-10 rounded-md border border-white/12 bg-[#0e0e0e] px-3 py-2 text-[10px] uppercase tracking-[0.14em] text-white/60">
-        firmware · boot verified
-      </div>
-      <svg viewBox="0 0 520 496" className="relative h-full w-full" aria-hidden="true">
-        <defs>
-          <linearGradient id="emBoard" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.1" />
-            <stop offset="100%" stopColor="#ffffff" stopOpacity="0.02" />
-          </linearGradient>
-          <linearGradient id="emChip" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#e8edf2" stopOpacity="0.6" />
-            <stop offset="55%" stopColor="#c9cdd2" stopOpacity="0.24" />
-            <stop offset="100%" stopColor="#8a8f98" stopOpacity="0.1" />
-          </linearGradient>
-          <radialGradient id="emGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#e8edf2" stopOpacity="0.15" />
-            <stop offset="100%" stopColor="#e8edf2" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-
-        <circle cx="260" cy="248" r="180" fill="url(#emGlow)" />
-
-        <g stroke="rgba(255,255,255,0.16)" strokeWidth="1" fill="none">
-          <path d="M216 206 L150 150" strokeDasharray="4 4" />
-          <path d="M304 206 L380 150" strokeDasharray="4 4" />
-          <path d="M236 290 L150 360" strokeDasharray="4 4" />
-          <path d="M284 290 L380 360" strokeDasharray="4 4" />
-          <path d="M216 248 L120 248" strokeDasharray="4 4" />
-          <path d="M304 248 L410 248" strokeDasharray="4 4" />
-          <path d="M260 206 L260 90" strokeDasharray="4 4" />
-          <path d="M260 290 L260 420" strokeDasharray="4 4" />
-        </g>
-
-        <rect x="192" y="184" width="136" height="128" rx="14" fill="url(#emBoard)" stroke="rgba(255,255,255,0.35)" strokeWidth="1.25" />
-        <rect x="200" y="192" width="120" height="112" rx="10" fill="url(#emChip)" />
-        <rect x="206" y="198" width="3" height="3" fill="rgba(255,255,255,0.5)" />
-        <rect x="311" y="198" width="3" height="3" fill="rgba(255,255,255,0.5)" />
-        <rect x="206" y="297" width="3" height="3" fill="rgba(255,255,255,0.5)" />
-        <rect x="311" y="297" width="3" height="3" fill="rgba(255,255,255,0.5)" />
-
-        <g fill="rgba(255,255,255,0.4)">
-          {[216, 232, 248, 264, 280, 296].map((x, i) => (
-            <rect key={`t${i}`} x={x} y="176" width="5" height="12" rx="1" />
-          ))}
-          {[216, 232, 248, 264, 280, 296].map((x, i) => (
-            <rect key={`b${i}`} x={x} y="308" width="5" height="12" rx="1" />
-          ))}
-          {[204, 217, 230, 243, 256, 269].map((y, i) => (
-            <rect key={`l${i}`} x="182" y={y} width="12" height="5" rx="1" />
-          ))}
-          {[204, 217, 230, 243, 256, 269].map((y, i) => (
-            <rect key={`r${i}`} x="326" y={y} width="12" height="5" rx="1" />
-          ))}
-        </g>
-
-        <rect x="230" y="216" width="60" height="26" rx="6" fill="rgba(255,255,255,0.12)" />
-        <text x="260" y="233" textAnchor="middle" fontSize="13" fontWeight="600" letterSpacing="2" fill="#ffffff" opacity="0.95">MCU</text>
-        <rect x="230" y="250" width="80" height="8" rx="4" fill="rgba(255,255,255,0.22)" />
-        <rect x="230" y="264" width="62" height="8" rx="4" fill="rgba(255,255,255,0.14)" />
-        <rect x="230" y="278" width="70" height="8" rx="4" fill="rgba(255,255,255,0.18)" />
-        <text x="230" y="303" fontFamily="ui-monospace,monospace" fontSize="10" fill="rgba(255,255,255,0.55)">arm cortex · rtos ready</text>
-
-        <g fontFamily="ui-sans-serif, system-ui, sans-serif" fontSize="11" fill="rgba(255,255,255,0.5)">
-          <text x="120" y="242" textAnchor="middle">DRIVERS</text>
-          <text x="396" y="242" textAnchor="middle">FIRMWARE</text>
-          <text x="260" y="80" textAnchor="middle">BOOTLOADER</text>
-          <text x="260" y="440" textAnchor="middle">RTOS · LINUX</text>
-          <text x="132" y="144" textAnchor="middle">BLE / WI-FI</text>
-          <text x="384" y="144" textAnchor="middle">SENSORS</text>
-          <text x="132" y="376" textAnchor="middle">HAL / BSP</text>
-          <text x="384" y="376" textAnchor="middle">IoT CLOUD</text>
-        </g>
-      </svg>
-      <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent" />
-    </div>
-  );
-}
-
 export default function EmbeddedSoftwareDevelopment() {
   return (
     <SingleH2Scope>
@@ -1122,11 +1041,7 @@ export default function EmbeddedSoftwareDevelopment() {
               </div>
             </div>
 
-            <Reveal delay={0.1}>
-              <PremiumCard className="min-h-[520px] p-3">
-                <HeroVisual />
-              </PremiumCard>
-            </Reveal>
+            <HeroFormCard formId="embedded_software_hero" title="Tell us about your embedded project" />
           </div>
         </div>
       </section>
@@ -1238,7 +1153,7 @@ export default function EmbeddedSoftwareDevelopment() {
 
       <section className="relative border-t border-white/5 py-16 md:py-24">
         <div className="mx-auto w-[min(92vw,1240px)] px-4">
-          <SectionHeading kicker="Pricing" title="Embedded Software Development Cost in the USA" text="The cost of embedded development depends heavily on hardware and system complexity." />
+          <SectionHeading kicker="Budgeting" title="Embedded Software Development Cost in the USA" text="The cost of embedded development depends heavily on hardware and system complexity." />
           <p className="mb-6 max-w-3xl text-sm leading-relaxed text-white/55">Important cost factors include:</p>
           <DataTable headers={["Cost Factor", "Why It Matters"]} rows={costFactorRows} />
           <p className="mt-6 max-w-3xl text-sm leading-relaxed text-white/55">A reliable estimate requires understanding both the software requirements and the target hardware.</p>

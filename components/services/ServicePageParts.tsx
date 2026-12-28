@@ -55,7 +55,8 @@ export function Header({
 export function Table({ caption, minWidth, head, children }: { caption: string; minWidth: string; head: string[]; children: ReactNode }) {
   return (
     // Focusable, labelled scroll region so keyboard users can scroll wide tables.
-    <div className="mt-12 overflow-x-auto rounded-2xl border border-white/10" tabIndex={0} role="region" aria-label={caption}>
+    // `relative` clips sr-only text in cells; without it the page itself overflows.
+    <div className="relative mt-12 overflow-x-auto rounded-2xl border border-white/10" tabIndex={0} role="region" aria-label={caption}>
       <table className={`w-full ${minWidth} border-collapse`}>
         <caption className="sr-only">{caption}</caption>
         <thead className="bg-white/[0.03]">
@@ -70,6 +71,22 @@ export function Table({ caption, minWidth, head, children }: { caption: string; 
         <tbody className="divide-y divide-white/[0.06]">{children}</tbody>
       </table>
     </div>
+  );
+}
+
+/**
+ * A single contextual call to action placed mid-page, after the section that
+ * usually prompts the question. It links to the page's own enquiry form.
+ */
+export function InlineCta({ text, label, href = "#estimate" }: { text: ReactNode; label: string; href?: string }) {
+  return (
+    <aside aria-label={label} className="mt-12 flex flex-col gap-5 rounded-2xl border border-cyan-400/20 bg-cyan-400/[0.04] p-6 sm:flex-row sm:items-center sm:justify-between md:p-7">
+      <p className="max-w-2xl text-base leading-relaxed text-white/75">{text}</p>
+      <a href={href} className={`${s.ctaPrimary} shrink-0 justify-center`}>
+        {label}
+        <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover/cta:translate-x-0.5" />
+      </a>
+    </aside>
   );
 }
 

@@ -199,7 +199,7 @@ const SERVICES: PillarServiceSection[] = [
     id: "enterprise-mobile",
     icon: Building2,
     title: "Enterprise Mobile App Development",
-    href: "/services/enterprise-application-development/",
+    href: "/software-development/enterprise-software-development",
     body: (
       <>
         Enterprise apps put company systems into the hands of employees in the field, on the shop
@@ -252,7 +252,7 @@ const SERVICES: PillarServiceSection[] = [
     id: "mobile-api",
     icon: Plug,
     title: "Mobile App API Integration",
-    href: "/services/api-development/",
+    href: "/web-development/api-development",
     body: (
       <>
         A mobile app is only as useful as the data behind it. We design mobile-friendly APIs that
@@ -318,7 +318,7 @@ const APP_TYPES: IconCard[] = [
       <>
         Shopping apps with saved carts, wallet payments and personalized offers, built on the same
         catalogue as your store through our{" "}
-        <A href="/services/ecommerce-development/">e-commerce development</A> team.
+        <A href="/web-development/ecommerce-development">e-commerce development</A> team.
       </>
     ),
   },
@@ -704,6 +704,7 @@ const DATA: LongFormPillarData = {
       alt: "Three smartphones displaying a mobile app's project overview, dashboard and analytics insights screens with floating notification cards",
       caption: "Mobile app screens showing dashboards, analytics and notifications.",
     },
+    form: { formId: "mobile_app_development_pillar_hero", title: "Tell us about your app" },
     exploreLabel: "Explore Our Services",
   },
   schema: {

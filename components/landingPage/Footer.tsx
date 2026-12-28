@@ -2,17 +2,17 @@ import Link from "next/link";
 import type { FooterColumn } from "@/lib/cms/navigation";
 import { NewsletterForm } from "./NewsletterForm";
 
-const logo = "/images/logo-white.webp";
+const logo = "/images/logo-white-432.webp";
 
 const defaultCols: FooterColumn[] = [
   {
     title: "Services",
     links: [
       { label: "Mobile Apps", href: "/services/mobile-app-development" },
-      { label: "Web Apps", href: "/services/web-application-development" },
+      { label: "Web Apps", href: "/web-development/web-application-development" },
       { label: "UI/UX Design", href: "/services/ui-ux-design" },
       { label: "SaaS", href: "/software-development/saas-development" },
-      { label: "API Integration", href: "/services/api-development" },
+      { label: "API Integration", href: "/web-development/api-development" },
       { label: "Maintenance", href: "/software-development/software-maintenance-support" },
     ],
   },
@@ -57,8 +57,9 @@ export function Footer({ cmsColumns }: { cmsColumns?: FooterColumn[] } = {}) {
               <img
                 src={logo}
                 alt="ClickMasters"
-                width={1074}
-                height={232}
+                width={432}
+                height={93}
+                loading="lazy"
                 className="h-12 w-auto object-contain"
               />
             </div>

@@ -58,6 +58,8 @@ import { ContactForm } from "@/app/contact/contact-form";
 import { OnThisPage, type TocItem } from "./OnThisPage";
 import { Header as SectionHeader, Section, Table, h2Class, rowHead, td, th, wrap, SoftwareDevelopmentSiblings } from "./ServicePageParts";
 import { A, Bullets, IconCardGrid, LinkList, pillarStyles as s, type IconCard, type LinkItem } from "@/components/pillars/LongFormPillar";
+import { HeroFormCard } from "@/components/shared/HeroFormCard";
+import { HoverPrefetchLink } from "@/components/shared/HoverPrefetchLink";
 
 export const MAINTENANCE_PATH = "/software-development/software-maintenance-support";
 const CUSTOM_SOFTWARE_PATH = "/software-development/custom-software-development";
@@ -526,7 +528,7 @@ const FAQS = [
   {
     question: "How much do software maintenance and support services cost?",
     answer:
-      "It depends on the application's complexity, criticality, integrations, coverage hours and the backlog of work needed. Maintenance costs are separate from hosting, third-party licences and infrastructure. We do not publish fixed prices. [Tell us about your application](#plan) and you receive a free written quote after we understand the scope.",
+      "It depends on the application's complexity, criticality, integrations, coverage hours and the backlog of work needed. Maintenance costs are separate from hosting, third-party licences and infrastructure. [Contact us](/contact) and you receive a free written quote after we understand the scope.",
   },
   {
     question: "Will you sign an NDA, and who owns the code?",
@@ -710,9 +712,9 @@ export function SoftwareMaintenanceSupportPage() {
                     </span>
                   ) : (
                     <>
-                      <Link href={crumb.path} className="transition-colors hover:text-white">
+                      <HoverPrefetchLink href={crumb.path} className="transition-colors hover:text-white">
                         {crumb.name}
-                      </Link>
+                      </HoverPrefetchLink>
                       <ChevronRight aria-hidden="true" className="h-3 w-3 text-white/25" />
                     </>
                   )}
@@ -758,41 +760,48 @@ export function SoftwareMaintenanceSupportPage() {
                 </div>
               </dl>
               <p className="mt-4 text-xs text-white/55">
-                Last updated <time dateTime={LAST_UPDATED}>23 December 2026</time>
+                Last updated <time dateTime={LAST_UPDATED}>December 23, 2026</time>
               </p>
             </div>
 
-            <aside aria-labelledby="next-steps-heading" className={`${s.cardBase} relative p-7 shadow-[0_40px_120px_-50px_rgba(14,165,233,0.45)] before:absolute before:inset-x-8 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-cyan-300/60 before:to-transparent md:p-8`}>
-              <h2 id="next-steps-heading" className="text-lg font-medium tracking-tight">
-                What happens when you get in touch
-              </h2>
-              <ol className="mt-6 space-y-5">
-                {[
-                  ["A reply from our team", `We aim to reply within ${REPLY_TIME_HOURS} hours, with questions about the application and what is going wrong.`],
-                  ["A look at the application", "Questions about the code, environments and integrations, and an assessment where needed, before any coverage is agreed."],
-                  ["A written quote", "The agreed scope, service levels and reporting, in writing."],
-                ].map(([title, text], i) => (
-                  <li key={title} className="flex gap-4">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-cyan-400/30 font-mono text-xs text-cyan-200">
-                      {i + 1}
-                    </span>
-                    <div>
-                      <p className="font-medium text-white/90">{title}</p>
-                      <p className="mt-1 text-sm leading-relaxed text-white/55">{text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-              <ul className="mt-7 space-y-2 border-t border-white/10 pt-6 text-sm text-white/70">
-                {["NDA before you share code", "Free written quote with the agreed scope", "Code and IP assigned to you on payment"].map((p) => (
-                  <li key={p} className="flex items-center gap-2.5">
-                    <ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0 text-cyan-300" />
-                    {p}
-                  </li>
-                ))}
-              </ul>
-            </aside>
+            <HeroFormCard
+              formId="maintenance_support_hero"
+              title="Tell us about your software"
+              messageLabel="What application needs support, and what is happening?"
+              messagePlaceholder="What it does, who built it, current problems and the support you need..."
+            />
           </div>
+
+          <aside aria-labelledby="next-steps-heading" className={`${s.cardBase} mt-12 p-7 md:p-8`}>
+            <h2 id="next-steps-heading" className="text-lg font-medium tracking-tight">
+              What happens when you get in touch
+            </h2>
+            <ol className="mt-6 grid gap-6 md:grid-cols-3">
+              {[
+                ["A reply from our team", `We aim to reply within ${REPLY_TIME_HOURS} hours, with questions about the application and what is going wrong.`],
+                ["A look at the application", "Questions about the code, environments and integrations, and an assessment where needed, before any coverage is agreed."],
+                ["A written quote", "The agreed scope, service levels and reporting, in writing."],
+              ].map(([title, text], i) => (
+                <li key={title} className="flex gap-4">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-cyan-400/30 font-mono text-xs text-cyan-200">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <p className="font-medium text-white/90">{title}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-white/55">{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <ul className="mt-7 flex flex-wrap gap-x-8 gap-y-2 border-t border-white/10 pt-6 text-sm text-white/70">
+              {["NDA before you share code", "Free written quote with the agreed scope", "Code and IP assigned to you on payment"].map((p) => (
+                <li key={p} className="flex items-center gap-2.5">
+                  <ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0 text-cyan-300" />
+                  {p}
+                </li>
+              ))}
+            </ul>
+          </aside>
         </div>
       </section>
 
@@ -1105,7 +1114,7 @@ export function SoftwareMaintenanceSupportPage() {
             </Table>
             <p className="mt-6 max-w-3xl text-sm leading-relaxed text-white/55">
               See <A href="/resources/software-engineering/api-versioning-strategies/">API versioning strategies</A>. New
-              integrations are built by our <A href="/services/api-development/">API development and integration</A> service.
+              integrations are built by our <A href="/web-development/api-development">API development and integration</A> service.
             </p>
           </Section>
 
@@ -1314,7 +1323,7 @@ export function SoftwareMaintenanceSupportPage() {
               copy={{
                 kicker: "Budgeting",
                 title: "What software maintenance services cost",
-                lead: "We do not publish fixed prices or an average monthly fee. The estimate depends on the application assessment and the support coverage you agree. Maintenance costs are separate from hosting, third-party licences and infrastructure, which you pay to those providers.",
+                lead: "Contact us for a free written quote. The estimate depends on the application assessment and the support coverage you agree. Maintenance costs are separate from hosting, third-party licences and infrastructure, which you pay to those providers.",
               }}
             />
             <Table caption="What affects the cost of software maintenance and support" minWidth="min-w-[560px]" head={["Factor", "How it affects cost"]}>
@@ -1446,7 +1455,7 @@ export function SoftwareMaintenanceSupportPage() {
                   submitLabel="Send support request"
                 />
                 <p className="mt-4 text-xs leading-relaxed text-white/60">
-                  We use these details only to reply to your inquiry. See our <A href="/privacy">privacy policy</A>.
+                  We use these details to respond to your inquiry and discuss your project. See our <A href="/privacy">privacy policy</A>.
                 </p>
               </div>
             </div>

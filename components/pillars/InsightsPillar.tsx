@@ -142,8 +142,8 @@ const CATEGORIES: PillarServiceSection[] = [
         compare <A href="/compare/react-vs-angular-vs-vue/">React, Angular and Vue</A>, and follow{" "}
         <A href="/resources/best-practices/api-design-best-practices/">API design best practices</A>. Security
         starts with <A href="/resources/security-compliance/owasp-top-10-business-applications/">the OWASP Top 10 for business applications</A>.
-        Related services include <A href="/services/web-application-development/">web application development</A> and{" "}
-        <A href="/services/ecommerce-development/">e-commerce development</A>.
+        Related services include <A href="/web-development/web-application-development">web application development</A> and{" "}
+        <A href="/web-development/ecommerce-development">e-commerce development</A>.
       </>
     ),
     useCases: [
@@ -316,14 +316,14 @@ const CATEGORIES: PillarServiceSection[] = [
 
 const TOPICS: IconCard[] = [
   { icon: Code2, title: "Custom Software Development", body: <>Building software around your workflows: <A href="/software-development/custom-software-development">custom software development</A>.</> },
-  { icon: AppWindow, title: "Web Applications", body: <>Portals, dashboards and SaaS products: <A href="/services/web-application-development/">web application development</A>.</> },
+  { icon: AppWindow, title: "Web Applications", body: <>Portals, dashboards and SaaS products: <A href="/web-development/web-application-development">web application development</A>.</> },
   { icon: Smartphone, title: "Mobile Applications", body: <>iOS, Android and cross-platform apps: <A href="/services/mobile-app-development/">mobile app development</A>.</> },
   { icon: Bot, title: "Artificial Intelligence", body: <>AI features, agents and assistants: <A href="/services/ai-application-development/">AI application development</A>.</> },
   { icon: Brain, title: "Machine Learning", body: <>Prediction, classification and forecasting: <A href="/services/machine-learning-development/">machine learning development</A>.</> },
   { icon: Cloud, title: "Cloud Computing", body: <>Scalable, secure cloud platforms: <A href="/services/cloud-application-development/">cloud application development</A>.</> },
   { icon: Database, title: "Data Engineering", body: <>Pipelines and warehouses analytics can trust: <A href="/services/data-engineering/">data engineering</A>.</> },
   { icon: Workflow, title: "Business Automation", body: <>Removing repetitive manual work: <A href="/solutions/business-process-automation/">business process automation</A>.</> },
-  { icon: Plug, title: "API Integration", body: <>Connecting the systems you already run: <A href="/services/api-development/">API development and integration</A>.</> },
+  { icon: Plug, title: "API Integration", body: <>Connecting the systems you already run: <A href="/web-development/api-development">API development and integration</A>.</> },
   { icon: TestTube2, title: "Software Testing", body: <>Manual and automated quality assurance: <A href="/services/qa-software-testing/">QA and software testing</A>.</> },
   { icon: RefreshCw, title: "Application Modernization", body: <>Updating ageing systems in safe stages: <A href="/services/legacy-software-modernization/">legacy software modernization</A>.</> },
   { icon: Network, title: "Enterprise Architecture", body: <>Structures that scale with the business: <A href="/software-development/software-architecture-consulting">software architecture consulting</A>.</> },
@@ -420,7 +420,7 @@ const REASONS = [
 
 const RELATED_SERVICES = [
   { label: "Custom software development", href: "/software-development/custom-software-development" },
-  { label: "Web application development", href: "/services/web-application-development/" },
+  { label: "Web application development", href: "/web-development/web-application-development" },
   { label: "Mobile app development", href: "/services/mobile-app-development/" },
   { label: "AI application development", href: "/services/ai-application-development/" },
   { label: "Digital transformation consulting", href: "/services/digital-transformation-consulting/" },
@@ -490,7 +490,7 @@ const FAQS = [
   {
     question: "How can I discuss a software project with ClickMasters?",
     answer:
-      "[Contact us](/contact) with a short description of your idea or challenge. A senior engineer will reply with practical next steps, usually a short discovery conversation to clarify scope, options and budget.",
+      "[Contact us](/contact) with a short description of your idea or challenge. We will reply with practical next steps, usually a short discovery conversation to clarify scope, options and budget.",
   },
 ];
 
@@ -647,7 +647,7 @@ const DATA: LongFormPillarData = {
   faq: { title: "Insights & Resources FAQs", items: FAQS },
   finalCta: {
     title: "Have a Technology Challenge? Let's Find the Right Solution.",
-    text: `Whether you have a product idea, a process that needs automating or a question about the right technology, tell us about it. A senior engineer will reply within ${REPLY_TIME_HOURS} hours with practical, honest advice.`,
+    text: `Whether you have a product idea, a process that needs automating or a question about the right technology, tell us about it. We aim to reply within ${REPLY_TIME_HOURS} hours with practical, honest advice.`,
     secondary: { label: "Explore Our Services", href: "/services" },
   },
 };

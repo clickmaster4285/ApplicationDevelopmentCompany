@@ -219,54 +219,60 @@ const webDevelopment: Pillar = {
   ],
   services: [
     {
-      href: "/services/web-application-development/",
+      href: "/web-development/web-application-development",
       label: "Web Application Development",
       summary:
         "Browser-based software such as portals, dashboards, internal tools and SaaS products, built for many users and real workflows.",
       bestFor: "Interactive products and business tools that run in the browser",
       more: [
-        { href: "/services/enterprise-application-development/", label: "Enterprise Web Development" },
         { href: "/services/progressive-web-app-development/", label: "Progressive Web Apps" },
       ],
     },
     {
-      href: "/services/frontend-development/",
+      href: "/web-development/enterprise-web-development",
+      label: "Enterprise Web Development",
+      summary:
+        "Portals, intranets and web platforms shared by several departments, with single sign-on, detailed roles and an audit history.",
+      bestFor: "Organizations whose departments or partners need one shared platform",
+    },
+    {
+      href: "/web-development/frontend-development",
       label: "Frontend Development",
       summary:
         "Fast, accessible interfaces in React, Next.js, Vue or Angular, built from your designs with a maintainable component system.",
       bestFor: "New interfaces, redesigns and performance improvements",
     },
     {
-      href: "/services/backend-development/",
+      href: "/web-development/backend-development",
       label: "Backend Development",
       summary:
         "Server logic, databases, authentication, background jobs and the infrastructure that keeps a web product secure and reliable.",
       bestFor: "Data-heavy products and systems that must scale",
     },
     {
-      href: "/services/full-stack-development/",
+      href: "/web-development/full-stack-development",
       label: "Full-Stack Development",
       summary:
         "One team that owns the interface, server and database together, so features ship end to end without hand-offs.",
       bestFor: "Product teams that want a single accountable team",
     },
     {
-      href: "/services/ecommerce-development/",
+      href: "/web-development/ecommerce-development",
       label: "E-commerce Development",
       summary:
         "Custom, headless and platform-based storefronts with checkout, inventory, ERP integration and B2B ordering built for conversion.",
       bestFor: "Online retail, B2B ordering and marketplaces",
     },
     {
-      href: "/services/web-development/",
-      label: "Custom Website Development",
+      href: "/web-development/custom-web-development",
+      label: "Custom Web Development",
       summary:
         "Marketing and corporate websites engineered for speed, search visibility and conversion, with a CMS your team can update.",
       bestFor: "Company websites, landing pages and content platforms",
       more: [{ href: "/services/cms-development/", label: "CMS Development" }],
     },
     {
-      href: "/services/api-development/",
+      href: "/web-development/api-development",
       label: "API Development & Integration",
       summary:
         "REST and GraphQL APIs and the integrations that connect your web product to payment, CRM, ERP and third-party services.",
@@ -274,13 +280,14 @@ const webDevelopment: Pillar = {
     },
   ],
   chooser: [
-    { need: "We need a website that ranks, loads fast and converts", service: { label: "Custom Website Development", href: "/services/web-development/" } },
-    { need: "We're building a portal, dashboard or browser-based product", service: { label: "Web Application Development", href: "/services/web-application-development/" } },
-    { need: "Our interface is slow, dated or hard to maintain", service: { label: "Frontend Development", href: "/services/frontend-development/" } },
-    { need: "Our server, database or performance can't keep up", service: { label: "Backend Development", href: "/services/backend-development/" } },
-    { need: "We want one team to own the whole product", service: { label: "Full-Stack Development", href: "/services/full-stack-development/" } },
-    { need: "We sell online, to consumers or other businesses", service: { label: "E-commerce Development", href: "/services/ecommerce-development/" } },
-    { need: "Our systems need to share data or expose an API", service: { label: "API Development & Integration", href: "/services/api-development/" } },
+    { need: "We need a website that ranks, loads fast and converts", service: { label: "Custom Web Development", href: "/web-development/custom-web-development" } },
+    { need: "We're building a portal, dashboard or browser-based product", service: { label: "Web Application Development", href: "/web-development/web-application-development" } },
+    { need: "Several departments or partner companies need one secure platform", service: { label: "Enterprise Web Development", href: "/web-development/enterprise-web-development" } },
+    { need: "Our interface is slow, dated or hard to maintain", service: { label: "Frontend Development", href: "/web-development/frontend-development" } },
+    { need: "Our server, database or performance can't keep up", service: { label: "Backend Development", href: "/web-development/backend-development" } },
+    { need: "We want one team to own the whole product", service: { label: "Full-Stack Development", href: "/web-development/full-stack-development" } },
+    { need: "We sell online, to consumers or other businesses", service: { label: "E-commerce Development", href: "/web-development/ecommerce-development" } },
+    { need: "Our systems need to share data or expose an API", service: { label: "API Development & Integration", href: "/web-development/api-development" } },
   ],
   capabilities: [
     { title: "Performance by default", text: "Server rendering, code splitting, image optimization and caching that keep Core Web Vitals healthy as the product grows." },
@@ -730,7 +737,7 @@ const teamsModernization: Pillar = {
   h1: "Software Engineering Teams and Modernization Services",
   intro: [
     "Most organizations are not starting from zero. They have software that works but is ageing, a roadmap bigger than their team, and systems that need to talk to each other. ClickMasters provides the engineering capacity and the modernization expertise to move all of that forward without disrupting the business.",
-    "This page brings those services together. Compare ways to add senior engineers, renew legacy systems, raise quality and keep software healthy, then go to the service that fits your situation.",
+    "This page brings those services together. Compare ways to add engineers, renew legacy systems, raise quality and keep software healthy, then go to the service that fits your situation.",
   ],
   services: [
     {
@@ -770,7 +777,7 @@ const teamsModernization: Pillar = {
       bestFor: "Slow software and infrastructure bills that keep growing",
     },
     {
-      href: "/services/api-development/",
+      href: "/web-development/api-development",
       label: "API Development & Integration",
       summary:
         "APIs and integrations that connect old and new systems, often the first step in a gradual modernization.",
@@ -812,14 +819,14 @@ const teamsModernization: Pillar = {
     { need: "A critical system is outdated and risky to change", service: { label: "Legacy Software Modernization", href: "/services/legacy-software-modernization/" } },
     { need: "The code works, but every change takes too long", service: { label: "Software Reengineering", href: "/services/application-reengineering/" } },
     { need: "Our application is slow or costs too much to run", service: { label: "Application Performance Optimization", href: "/services/application-performance-optimization/" } },
-    { need: "Our systems don't share data", service: { label: "API Development & Integration", href: "/services/api-development/" } },
+    { need: "Our systems don't share data", service: { label: "API Development & Integration", href: "/web-development/api-development" } },
     { need: "Releases keep breaking things", service: { label: "QA & Software Testing", href: "/services/qa-software-testing/" } },
     { need: "We need expert advice on one technology decision", service: { label: "IT Consulting", href: "/services/it-consulting/" } },
     { need: "We need a plan to modernize across the whole organization", service: { label: "Digital Transformation Consulting", href: "/services/digital-transformation-consulting/" } },
     { need: "Our software is live and needs ongoing care", service: { label: "Software Maintenance & Support", href: "/software-development/software-maintenance-support" } },
   ],
   capabilities: [
-    { title: "Senior engineers, vetted", text: "Engineers are assessed on real technical work and matched to your stack, domain and way of working." },
+    { title: "Engineers matched to the role", text: "We agree the stack, domain and way of working with you first, and you meet the engineers before you decide." },
     { title: "Fast, structured onboarding", text: "Access, documentation and a first deliverable are planned before day one, so new team members contribute quickly." },
     { title: "Assessment before change", text: "Code, architecture, data and dependencies are reviewed first, so modernization plans are based on evidence." },
     { title: "Incremental, low-risk delivery", text: "Systems are modernized in phases, often with the strangler-fig pattern, so the business keeps running throughout." },
@@ -962,7 +969,7 @@ const businessSolutions: Pillar = {
       more: [{ label: "Appointment Scheduling", href: "/solutions/appointment-scheduling/" }],
     },
     {
-      href: "/services/ecommerce-development/",
+      href: "/web-development/ecommerce-development",
       label: "E-commerce Solutions",
       summary:
         "Storefronts, B2B ordering and marketplaces connected to your inventory, ERP and payment systems.",
@@ -1025,7 +1032,7 @@ const businessSolutions: Pillar = {
     { need: "Our clinic or hospital needs software that fits clinical work", service: { label: "Healthcare Management Solutions", href: "/solutions/hospital-management-system/" } },
     { need: "We never know exactly what stock we have", service: { label: "Inventory Management Solutions", href: "/solutions/inventory-management-system/" } },
     { need: "Customers book by phone and email, and no-shows cost us", service: { label: "Booking & Scheduling Solutions", href: "/solutions/booking-system/" } },
-    { need: "We need to sell online, to consumers or other businesses", service: { label: "E-commerce Solutions", href: "/services/ecommerce-development/" } },
+    { need: "We need to sell online, to consumers or other businesses", service: { label: "E-commerce Solutions", href: "/web-development/ecommerce-development" } },
     { need: "We need one platform across departments, with audit and access control", service: { label: "Enterprise Software Solutions", href: "/software-development/enterprise-software-development" } },
     { need: "Approvals and hand-offs get lost in email", service: { label: "Workflow Automation Solutions", href: "/solutions/workflow-automation/" } },
     { need: "We want to sell our software to other companies", service: { label: "SaaS Business Solutions", href: "/software-development/saas-development" } },
@@ -1033,7 +1040,7 @@ const businessSolutions: Pillar = {
   ],
   midCta: {
     title: "Not sure which solution fits?",
-    text: "Describe the process that is costing you time or money. A senior engineer will tell you whether to build, buy or adapt what you have, and what it would take.",
+    text: "Describe the process that is costing you time or money. We will tell you whether to build, buy or adapt what you have, and what it would take.",
     label: "Get an honest recommendation",
   },
   capabilities: [

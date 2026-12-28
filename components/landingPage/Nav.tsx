@@ -13,8 +13,10 @@ import {
 import type { NavGroup } from "@/lib/cms/navigation";
 import { cn } from "@/lib/utils";
 import type { MainNavItem, MegaLink, NavIcon } from "@/lib/nav-items";
+import { HoverPrefetchLink } from "@/components/shared/HoverPrefetchLink";
 
-const logo = "/images/logo-white.webp";
+// 432 px wide copy of logo-white.webp: sharp at the 36 px menu height on 3x screens.
+const logo = "/images/logo-white-432.webp";
 
 const ICONS: Record<NavIcon, LucideIcon> = {
   code: Code2, smartphone: Smartphone, brain: Brain, cloud: Cloud, database: Database,
@@ -289,7 +291,7 @@ export function Nav({
         }`}
       >
         {/* Logo */}
-        <Link
+        <HoverPrefetchLink
           href="/"
           aria-label="ClickMasters home"
           className={`group flex shrink-0 items-center rounded-md ${focusRing}`}
@@ -298,11 +300,11 @@ export function Nav({
           <img
             src={logo}
             alt="ClickMasters"
-            width={1074}
-            height={232}
+            width={432}
+            height={93}
             className="h-7 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.025] sm:h-8 min-[1440px]:h-9"
           />
-        </Link>
+        </HoverPrefetchLink>
 
         {/* Desktop navigation */}
         <nav aria-label="Main" className="hidden xl:block">

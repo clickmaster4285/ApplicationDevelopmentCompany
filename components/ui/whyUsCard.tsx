@@ -29,6 +29,8 @@ export function TravelRouteCard({
             alt={title}
             width={1200}
             height={896}
+            loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover"
           />
         </div>

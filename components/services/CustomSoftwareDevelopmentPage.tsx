@@ -7,8 +7,9 @@
 // Design comes from the pillar building blocks in LongFormPillar so the two
 // pages look like one practice. Every href is an existing route; every figure
 // is either a published company figure (lib/company.ts, confirmed by the
-// business) or quoted from a published page on this site (cost guide, case
-// studies). Nothing here invents a client, statistic or certification.
+// business) or quoted from a published page on this site (case studies). No
+// prices are shown (business decision 2026-12-23: quote CTA only). Nothing here
+// invents a client, statistic or certification.
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -72,6 +73,8 @@ import {
   type IconCard,
   type LinkItem,
 } from "@/components/pillars/LongFormPillar";
+import { HeroFormCard } from "@/components/shared/HeroFormCard";
+import { HoverPrefetchLink } from "@/components/shared/HoverPrefetchLink";
 
 export const CUSTOM_SOFTWARE_PATH = "/software-development/custom-software-development";
 
@@ -226,13 +229,13 @@ const SERVICES: ServiceItem[] = [
       "Requirements and user-role matrix",
       "Clickable prototype of key screens",
       "Architecture outline and integration list",
-      "Phased roadmap with a fixed quote",
+      "Phased roadmap with a written quote",
     ],
   },
   {
     icon: Layers,
     title: "Custom business application development",
-    href: "/services/web-application-development/",
+    href: "/web-development/web-application-development",
     linkText: "Explore web application development",
     body: "Browser-based applications for operations, sales, finance and service teams, engineered with a typed frontend, a tested backend and a database designed around your data rather than a generic schema.",
     deliverables: [
@@ -245,7 +248,7 @@ const SERVICES: ServiceItem[] = [
   {
     icon: Plug,
     title: "API development and system integration",
-    href: "/services/api-development/",
+    href: "/web-development/api-development",
     linkText: "See API development and integration",
     body: "Connecting your software to accounting, CRM, e-commerce, payment, logistics and identity platforms through documented APIs, with retries, monitoring and clear ownership of each data field.",
     deliverables: [
@@ -417,7 +420,7 @@ const PROCESS: Phase[] = [
     title: "Discovery and requirements",
     duration: "Typically 1–3 weeks",
     text: "We interview the people who will use, run and pay for the software, map today's workflow, review existing systems and data, and agree how success will be measured.",
-    outputs: ["Requirements document", "User roles and permissions", "Clickable prototype", "Fixed quote for the build"],
+    outputs: ["Requirements document", "User roles and permissions", "Clickable prototype", "Written quote for the build"],
     you: "A decision-maker for 2–4 hours a week, plus access to the people who do the work.",
   },
   {
@@ -628,13 +631,12 @@ const COMPARISON: { factor: string; offTheShelf: string; custom: string }[] = [
   { factor: "Main risk", offTheShelf: "Lock-in, price rises, discontinued features", custom: "Scope and delivery risk, managed through discovery" },
 ];
 
-// Tiers as published in the custom software development cost guide
-// (content/cost.ts, /cost/custom-software-development-cost). Keep in step.
+// Typical project scopes. No prices: each project is quoted in writing.
 const COST_TIERS = [
-  { scope: "Focused tool", range: "$25K–$60K", example: "One workflow and one team, with few integrations" },
-  { scope: "Departmental system", range: "$60K–$150K", example: "Several workflows with 2–4 integrations" },
-  { scope: "Company platform", range: "$150K–$400K", example: "Cross-department system with portals and reporting" },
-  { scope: "Enterprise program", range: "$400K–$600K+", example: "Phased multi-module delivery with compliance scope" },
+  { scope: "Focused tool", example: "One workflow and one team, with few integrations" },
+  { scope: "Departmental system", example: "Several workflows with 2–4 integrations" },
+  { scope: "Company platform", example: "Cross-department system with portals and reporting" },
+  { scope: "Enterprise program", example: "Phased multi-module delivery with compliance scope" },
 ];
 
 const COST_DRIVERS = [
@@ -649,8 +651,8 @@ const COST_DRIVERS = [
 const ENGAGEMENT: IconCard[] = [
   {
     icon: ClipboardList,
-    title: "Fixed scope after discovery",
-    body: "Discovery produces a specification; the quote prices that specification. Changes are estimated in writing before work starts, so a fixed price stays fixed. Best when the goal is clear.",
+    title: "Quoted after discovery",
+    body: "Discovery produces a specification, and your written quote covers exactly that. Changes are estimated in writing before work starts. Best when the goal is clear.",
   },
   {
     icon: RefreshCw,
@@ -704,7 +706,7 @@ const CASE_STUDIES = [
 const VENDOR_QUESTIONS: { q: string; why: ReactNode; ours: string }[] = [
   {
     q: "What exactly will discovery produce, and can we keep it?",
-    why: "A vendor that quotes a fixed price from one call is pricing guesses.",
+    why: "A vendor that quotes the whole project from one call is guessing.",
     ours: "A written specification, prototype and quote that are yours whether or not you continue with us.",
   },
   {
@@ -771,12 +773,12 @@ const FAQS = [
   {
     question: "What do we get from the discovery phase, and do we have to continue with you?",
     answer:
-      "Discovery produces a requirements document, user roles and permissions, a clickable prototype of the key screens, an architecture outline, an integration list and a fixed quote for the build. The documents are yours whether or not you continue with us, so you can use them to compare vendors or brief an internal team.",
+      "Discovery produces a requirements document, user roles and permissions, a clickable prototype of the key screens, an architecture outline, an integration list and a written quote for the build. The documents are yours whether or not you continue with us, so you can use them to compare vendors or brief an internal team.",
   },
   {
-    question: "How do you keep a fixed-price project from going over budget?",
+    question: "How do you keep a project from going over budget?",
     answer:
-      "By not fixing a price before the scope is specified. Discovery removes the ambiguity that causes overruns; the quote prices the specification; any change is estimated in writing and approved before work starts. You see working software every two weeks, so problems surface early instead of at the end.",
+      "By specifying the scope before we quote. Discovery removes the ambiguity that causes overruns; the quote covers the specification; any change is estimated in writing and approved before work starts. You see working software every two weeks, so problems surface early instead of at the end.",
   },
   {
     question: "How long does a custom software project take?",
@@ -796,7 +798,7 @@ const FAQS = [
   {
     question: "How much should we budget after launch?",
     answer:
-      "Plan roughly 15–20% of the original build cost per year for hosting support, security patching, dependency upgrades and steady improvement. Software that stops being maintained becomes harder and more expensive to change, which is the hidden cost described in our guide to [the true cost of technical debt](/resources/software-cost-guides/true-cost-of-technical-debt/).",
+      "Plan an ongoing annual budget for hosting support, security patching, dependency upgrades and steady improvement. Software that stops being maintained becomes harder and more expensive to change, which is the hidden cost described in our guide to [the true cost of technical debt](/resources/software-cost-guides/true-cost-of-technical-debt/).",
   },
   {
     question: "Can you complete our security questionnaire and sign our contracts?",
@@ -964,9 +966,9 @@ export function CustomSoftwareDevelopmentPage() {
                     </span>
                   ) : (
                     <>
-                      <Link href={crumb.path} className="transition-colors hover:text-white">
+                      <HoverPrefetchLink href={crumb.path} className="transition-colors hover:text-white">
                         {crumb.name}
-                      </Link>
+                      </HoverPrefetchLink>
                       <ChevronRight aria-hidden="true" className="h-3 w-3 text-white/25" />
                     </>
                   )}
@@ -984,7 +986,7 @@ export function CustomSoftwareDevelopmentPage() {
               <p className="mt-7 max-w-2xl text-lg leading-relaxed text-white/65">
                 ClickMasters provides custom software development for US businesses that have
                 outgrown off-the-shelf tools: operations platforms, system integrations and customer
-                portals, designed, built and supported by one team. Discovery ends in a written spec and a fixed quote; you review working software
+                portals, designed, built and supported by one team. Discovery ends in a written spec and a written quote; you review working software
                 throughout the build and own all of the code.
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
@@ -1012,37 +1014,39 @@ export function CustomSoftwareDevelopmentPage() {
               </dl>
             </div>
 
-            <aside aria-labelledby="next-steps-heading" className={`${s.cardBase} relative p-7 shadow-[0_40px_120px_-50px_rgba(14,165,233,0.45)] before:absolute before:inset-x-8 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-cyan-300/60 before:to-transparent md:p-8`}>
-              <h2 id="next-steps-heading" className="text-lg font-medium tracking-tight">
-                What happens after you get in touch
-              </h2>
-              <ol className="mt-6 space-y-5">
-                {[
-                  ["A senior engineer reads your brief", `You get a reply within ${REPLY_TIME_HOURS} hours, with questions or an honest view on whether custom software is the right fit.`],
-                  ["A 30-minute call about the problem", "We talk through the workflow, the systems involved and your constraints. No slide deck."],
-                  ["A discovery proposal", "A short, fixed-fee discovery phase that ends in a specification, a prototype and a fixed quote for the build."],
-                ].map(([title, text], i) => (
-                  <li key={title} className="flex gap-4">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-cyan-400/30 font-mono text-xs text-cyan-200">
-                      {i + 1}
-                    </span>
-                    <div>
-                      <p className="font-medium text-white/90">{title}</p>
-                      <p className="mt-1 text-sm leading-relaxed text-white/55">{text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-              <ul className="mt-7 space-y-2 border-t border-white/10 pt-6 text-sm text-white/70">
-                {["You own the code, data and cloud accounts", "Written scope before any fixed price", "Live demos of working software"].map((p) => (
-                  <li key={p} className="flex items-center gap-2.5">
-                    <ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0 text-cyan-300" />
-                    {p}
-                  </li>
-                ))}
-              </ul>
-            </aside>
+            <HeroFormCard formId="custom_software_hero" title="Tell us what you want to build" />
           </div>
+
+          <aside aria-labelledby="next-steps-heading" className={`${s.cardBase} mt-12 p-7 md:p-8`}>
+            <h2 id="next-steps-heading" className="text-lg font-medium tracking-tight">
+              What happens after you get in touch
+            </h2>
+            <ol className="mt-6 grid gap-6 md:grid-cols-3">
+              {[
+                ["Our team reads your brief", `You get a reply within ${REPLY_TIME_HOURS} hours, with questions or an honest view on whether custom software is the right fit.`],
+                ["A 30-minute call about the problem", "We talk through the workflow, the systems involved and your constraints. No slide deck."],
+                ["A discovery proposal", "A defined discovery phase that ends in a specification, a prototype and a written quote for the build."],
+              ].map(([title, text], i) => (
+                <li key={title} className="flex gap-4">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-cyan-400/30 font-mono text-xs text-cyan-200">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <p className="font-medium text-white/90">{title}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-white/55">{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <ul className="mt-7 flex flex-wrap gap-x-8 gap-y-2 border-t border-white/10 pt-6 text-sm text-white/70">
+              {["You own the code, data and cloud accounts", "Written scope before the build is quoted", "Live demos of working software"].map((p) => (
+                <li key={p} className="flex items-center gap-2.5">
+                  <ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0 text-cyan-300" />
+                  {p}
+                </li>
+              ))}
+            </ul>
+          </aside>
         </div>
       </section>
 
@@ -1378,7 +1382,9 @@ export function CustomSoftwareDevelopmentPage() {
         </div>
         <p className="mt-6 max-w-3xl text-sm leading-relaxed text-white/55">
           A worked example: our <A href="/compare/salesforce-vs-custom-crm/">Salesforce vs custom CRM comparison</A>{" "}
-          shows where the crossover point usually falls as seat counts grow.
+          shows where the crossover point usually falls as seat counts grow. For the full comparison, with a
+          build-or-buy checklist, read{" "}
+          <A href="/blog/custom-software-vs-off-the-shelf-software">custom software vs off-the-shelf software: how to choose</A>.
         </p>
       </Section>
 
@@ -1391,10 +1397,8 @@ export function CustomSoftwareDevelopmentPage() {
             title: "Custom software development cost and engagement models",
             lead: (
               <>
-                These planning ranges come from our{" "}
-                <A href="/cost/custom-software-development-cost/">custom software development cost guide</A>.
-                Your exact figure comes from discovery, because scope, not hourly rate, is what
-                moves the number.
+                Cost follows scope. <A href="/contact">Contact us</A> with what you need and you receive a
+                free written quote that sets out what is included, the milestones and the expected timeline.
               </>
             ),
           }}
@@ -1402,11 +1406,10 @@ export function CustomSoftwareDevelopmentPage() {
         <div className="mt-12 grid gap-8 items-start lg:grid-cols-[1.35fr_0.65fr]">
           <div className="overflow-x-auto rounded-2xl border border-white/10">
             <table className="w-full min-w-[520px] border-collapse">
-              <caption className="sr-only">Typical custom software development cost ranges by project scope</caption>
+              <caption className="sr-only">Typical custom software project scopes and what they include</caption>
               <thead className="bg-white/[0.03]">
                 <tr>
                   <th scope="col" className={th}>Scope</th>
-                  <th scope="col" className={th}>Typical range</th>
                   <th scope="col" className={th}>What it usually includes</th>
                 </tr>
               </thead>
@@ -1414,7 +1417,6 @@ export function CustomSoftwareDevelopmentPage() {
                 {COST_TIERS.map((t) => (
                   <tr key={t.scope}>
                     <th scope="row" className={`${td} whitespace-nowrap text-left font-medium text-white/85`}>{t.scope}</th>
-                    <td className={`${td} whitespace-nowrap font-medium text-cyan-200`}>{t.range}</td>
                     <td className={td}>{t.example}</td>
                   </tr>
                 ))}
@@ -1425,8 +1427,9 @@ export function CustomSoftwareDevelopmentPage() {
             <h3 className="text-lg font-medium tracking-tight">What drives the cost</h3>
             <Bullets items={COST_DRIVERS} className="mt-4 text-sm text-white/60" />
             <p className="mt-5 text-sm leading-relaxed text-white/55">
-              After launch, budget roughly 15–20% of the build cost per year for maintenance and
-              improvement. Starting smaller? See the <A href="/cost/mvp-development-cost/">MVP development cost guide</A>.
+              After launch, plan an annual budget for maintenance and improvement; how much depends on
+              how often the software and its dependencies change. Starting smaller? See{" "}
+              <A href="/software-development/mvp-development">MVP development</A>.
             </p>
           </div>
         </div>
@@ -1540,7 +1543,7 @@ export function CustomSoftwareDevelopmentPage() {
               Tell us what you need to build
             </h2>
             <p className={s.lead}>
-              Describe the problem in your own words. A senior engineer will reply within{" "}
+              Describe the problem in your own words. We aim to reply within{" "}
               {REPLY_TIME_HOURS} hours with questions, a view on whether custom software is the
               right answer, and the next step towards an estimate.
             </p>
@@ -1553,7 +1556,7 @@ export function CustomSoftwareDevelopmentPage() {
           <div className={`${s.cardBase} p-6 md:p-8`}>
             <ContactForm compact formId="custom_software_estimate" />
             <p className="mt-4 text-xs leading-relaxed text-white/60">
-              We use these details only to reply to your enquiry. See our <A href="/privacy">privacy policy</A>.
+              We use these details to respond to your inquiry and discuss your project. See our <A href="/privacy">privacy policy</A>.
             </p>
           </div>
         </div>

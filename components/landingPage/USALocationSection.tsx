@@ -48,7 +48,7 @@ export function USALocationSection() {
                 custom software development company
               </Link>{" "}
               for internal systems, or your{" "}
-              <Link href="/services/web-application-development" className={LINK}>
+              <Link href="/web-development/web-application-development" className={LINK}>
                 website and application development company
               </Link>{" "}
               for browser-based products. We also provide{" "}

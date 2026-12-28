@@ -30,6 +30,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
+import { HeroFormCard } from "@/components/shared/HeroFormCard";
 
 const SITE = "https://clickmastersapplicationdevelopment.com";
 
@@ -740,9 +741,9 @@ const faqs = [
 
 const internalLinks: Record<string, string> = {
   "custom application development services": "/services/custom-application-development/",
-  "web application development services": "/services/web-application-development/",
+  "web application development services": "/web-development/web-application-development",
   "mobile app development services": "/services/mobile-app-development/",
-  "API development services": "/services/api-development/",
+  "API development services": "/web-development/api-development",
   "cybersecurity services": "/services/cybersecurity-services/",
   "UI/UX design services": "/services/ui-ux-design/",
 };
@@ -813,7 +814,7 @@ const serviceSchema = {
         itemOffered: {
           "@type": "Service",
           name: "Blockchain Integration Services",
-          url: `${SITE}/services/api-development`,
+          url: `${SITE}/web-development/api-development`,
         },
       },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Blockchain Wallet Integration" } },
@@ -1071,122 +1072,6 @@ function ProcessStep({ item, index }: { item: StepItem; index: number }) {
   );
 }
 
-function HeroVisual() {
-  return (
-    <div className="relative h-[496px] overflow-hidden rounded-md bg-[#0a0a0a]">
-      <div className="pointer-events-none absolute inset-0 opacity-[0.5] [background-image:linear-gradient(rgba(255,255,255,.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.06)_1px,transparent_1px)] [background-size:40px_40px]" />
-      <div className="animate-float pointer-events-none absolute right-5 top-4 z-10 rounded-md border border-white/12 bg-[#0e0e0e] px-3 py-2 text-[10px] uppercase tracking-[0.14em] text-white/60">
-        tx · verified
-      </div>
-      <svg viewBox="0 0 520 496" className="relative h-full w-full" aria-hidden="true">
-        <defs>
-          <linearGradient id="bcBlock" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.16" />
-            <stop offset="100%" stopColor="#ffffff" stopOpacity="0.04" />
-          </linearGradient>
-          <linearGradient id="bcCenter" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#e8edf2" stopOpacity="0.55" />
-            <stop offset="55%" stopColor="#c9cdd2" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#8a8f98" stopOpacity="0.1" />
-          </linearGradient>
-          <radialGradient id="bcGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#e8edf2" stopOpacity="0.16" />
-            <stop offset="100%" stopColor="#e8edf2" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-
-        <circle cx="260" cy="252" r="190" fill="url(#bcGlow)" />
-
-        <g stroke="rgba(255,255,255,0.14)" strokeWidth="1">
-          <path d="M120 96 L196 208" strokeDasharray="4 4" />
-          <path d="M430 76 L348 200" strokeDasharray="4 4" />
-          <path d="M62 398 L196 300" strokeDasharray="4 4" />
-          <path d="M460 316 L356 300" strokeDasharray="4 4" />
-          <path d="M144 246 H176" />
-          <path d="M344 246 H376" />
-        </g>
-
-        <g fill="rgba(255,255,255,0.28)">
-          <rect x="154" y="241" width="12" height="10" rx="2" />
-          <rect x="362" y="241" width="12" height="10" rx="2" />
-        </g>
-
-        <g>
-          <rect x="48" y="222" width="96" height="60" rx="8" fill="url(#bcBlock)" stroke="rgba(255,255,255,0.2)" strokeWidth="1" />
-          <text x="96" y="246" textAnchor="middle" fontFamily="ui-monospace,monospace" fontSize="10" fill="rgba(255,255,255,0.5)">0x3f9a…2c11</text>
-          <rect x="60" y="256" width="72" height="5" rx="2.5" fill="rgba(255,255,255,0.16)" />
-          <rect x="60" y="266" width="54" height="5" rx="2.5" fill="rgba(255,255,255,0.12)" />
-          <rect x="138" y="226" width="3" height="3" fill="rgba(255,255,255,0.4)" />
-        </g>
-
-        <g>
-          <rect x="376" y="222" width="96" height="60" rx="8" fill="url(#bcBlock)" stroke="rgba(255,255,255,0.2)" strokeWidth="1" />
-          <text x="424" y="246" textAnchor="middle" fontFamily="ui-monospace,monospace" fontSize="10" fill="rgba(255,255,255,0.5)">0xa4c8…e1f9</text>
-          <rect x="388" y="256" width="64" height="5" rx="2.5" fill="rgba(255,255,255,0.16)" />
-          <rect x="388" y="266" width="72" height="5" rx="2.5" fill="rgba(255,255,255,0.12)" />
-          <rect x="378" y="226" width="3" height="3" fill="rgba(255,255,255,0.4)" />
-        </g>
-
-        <g>
-          <rect x="176" y="196" width="168" height="112" rx="10" fill="url(#bcCenter)" stroke="rgba(255,255,255,0.45)" strokeWidth="1.25" />
-          <rect x="182" y="202" width="3" height="3" fill="rgba(255,255,255,0.5)" />
-          <rect x="335" y="202" width="3" height="3" fill="rgba(255,255,255,0.5)" />
-          <rect x="182" y="300" width="3" height="3" fill="rgba(255,255,255,0.5)" />
-          <rect x="335" y="300" width="3" height="3" fill="rgba(255,255,255,0.5)" />
-          <text x="260" y="228" textAnchor="middle" fontSize="14" fontWeight="600" letterSpacing="3" fill="#ffffff" opacity="0.94">BLOCKCHAIN</text>
-          <rect x="196" y="240" width="128" height="6" rx="3" fill="rgba(255,255,255,0.22)" />
-          <rect x="196" y="252" width="104" height="6" rx="3" fill="rgba(255,255,255,0.14)" />
-          <rect x="196" y="264" width="118" height="6" rx="3" fill="rgba(255,255,255,0.18)" />
-          <text x="196" y="292" fontFamily="ui-monospace,monospace" fontSize="10" fill="rgba(255,255,255,0.55)">0x7f1b…d04e · H#21233</text>
-          <rect x="256" y="282" width="76" height="20" rx="4" fill="rgba(255,255,255,0.09)" />
-          <text x="294" y="295" textAnchor="middle" fontSize="8" letterSpacing="1" fill="rgba(255,255,255,0.65)">SMART CONTRACT</text>
-        </g>
-
-        <g fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.4)" strokeWidth="1">
-          <circle cx="62" cy="70" r="10" />
-          <circle cx="120" cy="96" r="12" />
-          <circle cx="92" cy="132" r="9" />
-          <circle cx="156" cy="86" r="9" />
-        </g>
-        <text x="62" y="70" textAnchor="middle" fontSize="8" fill="rgba(255,255,255,0.5)">1</text>
-        <text x="120" y="100" textAnchor="middle" fontSize="8" fill="rgba(255,255,255,0.7)">PEER</text>
-        <text x="92" y="136" textAnchor="middle" fontSize="8" fill="rgba(255,255,255,0.5)">3</text>
-        <text x="156" y="90" textAnchor="middle" fontSize="8" fill="rgba(255,255,255,0.5)">2</text>
-
-        <g>
-          <rect x="388" y="52" width="64" height="22" rx="6" fill="rgba(255,255,255,0.06)" />
-          <text x="420" y="67" textAnchor="middle" fontSize="9" letterSpacing="1" fill="rgba(255,255,255,0.6)">DAPP</text>
-          <rect x="356" y="84" width="96" height="22" rx="6" fill="rgba(255,255,255,0.06)" />
-          <text x="404" y="99" textAnchor="middle" fontSize="9" letterSpacing="1" fill="rgba(255,255,255,0.6)">WALLET SIGNING</text>
-        </g>
-
-        <text x="56" y="350" fontSize="9" letterSpacing="2" fill="rgba(255,255,255,0.45)">DISTRIBUTED LEDGER</text>
-        <g>
-          <rect x="56" y="392" width="10" height="34" rx="2" fill="rgba(255,255,255,0.16)" />
-          <rect x="72" y="376" width="10" height="50" rx="2" fill="rgba(255,255,255,0.22)" />
-          <rect x="88" y="384" width="10" height="42" rx="2" fill="rgba(255,255,255,0.16)" />
-          <rect x="104" y="366" width="10" height="60" rx="2" fill="rgba(255,255,255,0.26)" />
-          <rect x="120" y="388" width="10" height="38" rx="2" fill="rgba(255,255,255,0.18)" />
-          <rect x="136" y="378" width="10" height="48" rx="2" fill="rgba(255,255,255,0.16)" />
-          <rect x="152" y="398" width="10" height="28" rx="2" fill="rgba(255,255,255,0.14)" />
-        </g>
-
-        <g fontFamily="ui-monospace,monospace" fontSize="9" fill="rgba(255,255,255,0.45)">
-          <text x="296" y="404">0x…7d0b</text>
-          <text x="372" y="404">0x…9a1e</text>
-          <text x="448" y="404">0x…e2c3</text>
-        </g>
-        <g fill="rgba(255,255,255,0.22)">
-          <circle cx="284" cy="400" r="2.5" />
-          <circle cx="360" cy="400" r="2.5" />
-          <circle cx="436" cy="400" r="2.5" />
-        </g>
-      </svg>
-      <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent" />
-    </div>
-  );
-}
-
 export default function BlockchainDevelopment() {
   return (
     <SingleH2Scope>
@@ -1215,11 +1100,7 @@ export default function BlockchainDevelopment() {
               </div>
             </div>
 
-            <Reveal delay={0.1}>
-              <PremiumCard className="min-h-[520px] p-3">
-                <HeroVisual />
-              </PremiumCard>
-            </Reveal>
+            <HeroFormCard formId="blockchain_development_hero" title="Tell us about your blockchain project" />
           </div>
         </div>
       </section>

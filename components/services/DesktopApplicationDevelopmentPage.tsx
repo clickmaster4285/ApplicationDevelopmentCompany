@@ -54,6 +54,8 @@ import { ContactForm } from "@/app/contact/contact-form";
 import { OnThisPage, type TocItem } from "./OnThisPage";
 import { Header as SectionHeader, Section, Table, h2Class, rowHead, td, th, wrap, SoftwareDevelopmentSiblings } from "./ServicePageParts";
 import { A, Bullets, IconCardGrid, LinkList, pillarStyles as s, type IconCard, type LinkItem } from "@/components/pillars/LongFormPillar";
+import { HeroFormCard } from "@/components/shared/HeroFormCard";
+import { HoverPrefetchLink } from "@/components/shared/HoverPrefetchLink";
 
 export const DESKTOP_PATH = "/software-development/desktop-application-development";
 const CUSTOM_SOFTWARE_PATH = "/software-development/custom-software-development";
@@ -209,7 +211,7 @@ const SERVICES: ServiceItem[] = [
     body: (
       <>
         Connecting desktop software to printers, scanners, instruments and line-of-business systems
-        through drivers, SDKs and <A href="/services/api-development/">APIs</A>.
+        through drivers, SDKs and <A href="/web-development/api-development">APIs</A>.
       </>
     ),
   },
@@ -572,7 +574,7 @@ const FAQS = [
   {
     question: "What is the difference between a desktop application and a web application?",
     answer:
-      "A desktop application is installed on a computer and runs as its own program, so it can use local processing, files, hardware and offline storage. A web application runs in a browser, so it needs no installation and is updated for everyone at once. Neither is better in general. Desktop suits offline, hardware and heavy local work; web suits broad access and central deployment. See [web application development](/services/web-application-development/) if browser access matters most.",
+      "A desktop application is installed on a computer and runs as its own program, so it can use local processing, files, hardware and offline storage. A web application runs in a browser, so it needs no installation and is updated for everyone at once. Neither is better in general. Desktop suits offline, hardware and heavy local work; web suits broad access and central deployment. See [web application development](/web-development/web-application-development) if browser access matters most.",
   },
   {
     question: "Should we build a native or a cross-platform desktop application?",
@@ -607,7 +609,7 @@ const FAQS = [
   {
     question: "How much does desktop application development cost, and how long does it take?",
     answer:
-      "Both depend on scope: features, supported operating systems, hardware, offline needs, integrations and testing. We do not publish fixed prices. [Tell us about your application](#plan) and you receive a free written quote that sets out what is included, the milestones and the expected timeline.",
+      "Both depend on scope: features, supported operating systems, hardware, offline needs, integrations and testing. [Contact us](/contact) and you receive a free written quote that sets out what is included, the milestones and the expected timeline.",
   },
   {
     question: "Will you sign an NDA, and who owns the code?",
@@ -619,7 +621,7 @@ const FAQS = [
 const RELATED_SERVICES: LinkItem[] = [
   { label: "Custom software development", href: CUSTOM_SOFTWARE_PATH },
   { label: "Custom application development", href: "/services/custom-application-development/" },
-  { label: "Web application development", href: "/services/web-application-development/" },
+  { label: "Web application development", href: "/web-development/web-application-development" },
   { label: "Mobile app development", href: "/services/mobile-app-development/" },
   { label: "Embedded software development", href: "/services/embedded-software-development/" },
   { label: "IoT development", href: "/services/iot-development/" },
@@ -700,7 +702,7 @@ function JsonLd() {
         areaServed: { "@type": "Country", name: "United States" },
         isRelatedTo: [
           { "@type": "Service", name: "Software Development Services", url: canonicalUrl("/software-development") },
-          { "@type": "Service", name: "Web Application Development", url: canonicalUrl("/services/web-application-development/") },
+          { "@type": "Service", name: "Web Application Development", url: canonicalUrl("/web-development/web-application-development") },
         ],
         hasOfferCatalog: { "@type": "OfferCatalog", name: "Desktop application development services", itemListElement: offers },
       },
@@ -747,9 +749,9 @@ export function DesktopApplicationDevelopmentPage() {
                     </span>
                   ) : (
                     <>
-                      <Link href={crumb.path} className="transition-colors hover:text-white">
+                      <HoverPrefetchLink href={crumb.path} className="transition-colors hover:text-white">
                         {crumb.name}
-                      </Link>
+                      </HoverPrefetchLink>
                       <ChevronRight aria-hidden="true" className="h-3 w-3 text-white/25" />
                     </>
                   )}
@@ -795,41 +797,43 @@ export function DesktopApplicationDevelopmentPage() {
                 </div>
               </dl>
               <p className="mt-4 text-xs text-white/55">
-                Last updated <time dateTime={LAST_UPDATED}>23 December 2026</time>
+                Last updated <time dateTime={LAST_UPDATED}>December 23, 2026</time>
               </p>
             </div>
 
-            <aside aria-labelledby="next-steps-heading" className={`${s.cardBase} relative p-7 shadow-[0_40px_120px_-50px_rgba(14,165,233,0.45)] before:absolute before:inset-x-8 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-cyan-300/60 before:to-transparent md:p-8`}>
-              <h2 id="next-steps-heading" className="text-lg font-medium tracking-tight">
-                What happens when you get in touch
-              </h2>
-              <ol className="mt-6 space-y-5">
-                {[
-                  ["A reply from our team", `We aim to reply within ${REPLY_TIME_HOURS} hours, with questions about your users, platforms and devices.`],
-                  ["A conversation about the environment", "Which operating systems, which hardware, offline needs and the systems the app must connect to."],
-                  ["A written quote", "Once the scope is clear: what is included, the milestones and the expected timeline."],
-                ].map(([title, text], i) => (
-                  <li key={title} className="flex gap-4">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-cyan-400/30 font-mono text-xs text-cyan-200">
-                      {i + 1}
-                    </span>
-                    <div>
-                      <p className="font-medium text-white/90">{title}</p>
-                      <p className="mt-1 text-sm leading-relaxed text-white/55">{text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-              <ul className="mt-7 space-y-2 border-t border-white/10 pt-6 text-sm text-white/70">
-                {["NDA before detailed requirements", "Free written quote with milestones", "Code and IP assigned to you on payment"].map((p) => (
-                  <li key={p} className="flex items-center gap-2.5">
-                    <ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0 text-cyan-300" />
-                    {p}
-                  </li>
-                ))}
-              </ul>
-            </aside>
+            <HeroFormCard formId="desktop_application_hero" title="Tell us about your desktop application" />
           </div>
+
+          <aside aria-labelledby="next-steps-heading" className={`${s.cardBase} mt-12 p-7 md:p-8`}>
+            <h2 id="next-steps-heading" className="text-lg font-medium tracking-tight">
+              What happens when you get in touch
+            </h2>
+            <ol className="mt-6 grid gap-6 md:grid-cols-3">
+              {[
+                ["A reply from our team", `We aim to reply within ${REPLY_TIME_HOURS} hours, with questions about your users, platforms and devices.`],
+                ["A conversation about the environment", "Which operating systems, which hardware, offline needs and the systems the app must connect to."],
+                ["A written quote", "Once the scope is clear: what is included, the milestones and the expected timeline."],
+              ].map(([title, text], i) => (
+                <li key={title} className="flex gap-4">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-cyan-400/30 font-mono text-xs text-cyan-200">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <p className="font-medium text-white/90">{title}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-white/55">{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <ul className="mt-7 flex flex-wrap gap-x-8 gap-y-2 border-t border-white/10 pt-6 text-sm text-white/70">
+              {["NDA before detailed requirements", "Free written quote with milestones", "Code and IP assigned to you on payment"].map((p) => (
+                <li key={p} className="flex items-center gap-2.5">
+                  <ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0 text-cyan-300" />
+                  {p}
+                </li>
+              ))}
+            </ul>
+          </aside>
         </div>
       </section>
 
@@ -898,7 +902,7 @@ export function DesktopApplicationDevelopmentPage() {
                     Desktop is not automatically better than web. The right choice depends on where users
                     work, what the software must touch and how you want to deploy it. When browser access
                     and central deployment matter most, see{" "}
-                    <A href="/services/web-application-development/">web application development</A>.
+                    <A href="/web-development/web-application-development">web application development</A>.
                   </>
                 ),
               }}
@@ -1088,7 +1092,7 @@ export function DesktopApplicationDevelopmentPage() {
             </Table>
             <p className="mt-6 max-w-3xl text-sm leading-relaxed text-white/55">
               Where the app needs a new backend or database, we build it through our{" "}
-              <A href="/services/api-development/">API development</A> and{" "}
+              <A href="/web-development/api-development">API development</A> and{" "}
               <A href="/services/database-development/">database development</A> services. For a desktop
               app that is one part of a wider system, our{" "}
               <A href="/software-development/software-architecture-consulting">software architecture consulting</A>{" "}
@@ -1321,7 +1325,7 @@ export function DesktopApplicationDevelopmentPage() {
               copy={{
                 kicker: "Budgeting",
                 title: "Desktop application development cost and timeline",
-                lead: "We do not publish fixed prices or standard timelines, because both follow the confirmed scope. Tell us about your application and you receive a free written quote that sets out what is included, the milestones and the expected timeline.",
+                lead: "Cost and timeline follow the confirmed scope. Contact us about your application and you receive a free written quote that sets out what is included, the milestones and the expected timeline.",
               }}
             />
             <Table caption="What affects desktop application development cost and timeline" minWidth="min-w-[560px]" head={["Factor", "How it affects cost and time"]}>
@@ -1451,7 +1455,7 @@ export function DesktopApplicationDevelopmentPage() {
               <div className={`${s.cardBase} p-6 md:p-8`}>
                 <ContactForm compact formId="desktop_application_assessment" />
                 <p className="mt-4 text-xs leading-relaxed text-white/60">
-                  We use these details only to reply to your enquiry. See our <A href="/privacy">privacy policy</A>.
+                  We use these details to respond to your inquiry and discuss your project. See our <A href="/privacy">privacy policy</A>.
                 </p>
               </div>
             </div>

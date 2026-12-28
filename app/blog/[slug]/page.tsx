@@ -1,4 +1,6 @@
 // app/blog/[slug]/page.tsx
+import { existsSync } from "node:fs";
+import path from "node:path";
 import blogsData from "@/content/blogs";
 import { ContentIndex, toContentIndexItems } from "@/components/shared/ContentIndex";
 import { Metadata } from "next";
@@ -15,13 +17,19 @@ import { extractFAQs } from "@/components/shared/IndustryServicePageUtils";
 import { HeroHeader } from "@/components/shared/HeroHeader";
 import { cmsMetadataOr, renderCmsPageOrNotFound } from "@/components/cms/CmsRoute";
 import { withEditedSeo } from "@/lib/cms/metadata";
-// Generate static params
+// Generate static params. Posts with their own static route
+// (app/blog/<slug>/page.tsx, e.g. long-form articles with a dedicated
+// component) are skipped: that route is what gets served, so prerendering the
+// generic template for the same path would only produce unused HTML.
 export async function generateStaticParams() {
-  return blogsData.pages.map((page: any) => ({
-    slug: page.url
-      .replace(/^\/+|\/+$/g, "") // Remove leading/trailing slashes
-      .replace("blog/", ""), // Remove the blog/ prefix
-  }));
+  return blogsData.pages
+    .map((page: any) =>
+      page.url
+        .replace(/^\/+|\/+$/g, "") // Remove leading/trailing slashes
+        .replace("blog/", ""), // Remove the blog/ prefix
+    )
+    .filter((slug: string) => !existsSync(path.join(process.cwd(), "app", "blog", slug, "page.tsx")))
+    .map((slug: string) => ({ slug }));
 }
 
 // Generate metadata

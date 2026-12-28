@@ -9,8 +9,8 @@
 //                multi-department systems; product page: "software product
 //                development company".
 //
-// Claims policy: company figures from lib/company.ts; prices from the SaaS
-// cost guide (content/cost.ts, /cost/saas-development-cost); project facts
+// Claims policy: company figures from lib/company.ts; no prices (business
+// decision 2026-12-23: quote CTA only); project facts
 // verbatim from content/case-studies.ts. There is no published SaaS case
 // study, and the page says so. No certification, uptime or delivery-time
 // promise is made.
@@ -49,6 +49,8 @@ import { ContactForm } from "@/app/contact/contact-form";
 import { OnThisPage, type TocItem } from "./OnThisPage";
 import { Header as SectionHeader, Section, Table, h2Class, rowHead, td, th, wrap, SoftwareDevelopmentSiblings } from "./ServicePageParts";
 import { A, Bullets, IconCardGrid, LinkList, pillarStyles as s, type IconCard, type LinkItem } from "@/components/pillars/LongFormPillar";
+import { HeroFormCard } from "@/components/shared/HeroFormCard";
+import { HoverPrefetchLink } from "@/components/shared/HoverPrefetchLink";
 
 export const SAAS_PATH = "/software-development/saas-development";
 const CUSTOM_SOFTWARE_PATH = "/software-development/custom-software-development";
@@ -132,7 +134,7 @@ const SERVICES: ServiceItem[] = [
   {
     icon: Layers,
     title: "Custom SaaS platform development",
-    href: "/services/web-application-development/",
+    href: "/web-development/web-application-development",
     linkText: "See web application development",
     body: "Full multi-tenant products with workspaces, roles, admin tools, integrations and a public API, for teams past the MVP stage or building a new product line.",
     deliverables: ["Multi-tenant web application", "Customer and internal admin consoles", "Automated test suite and CI/CD", "Architecture documentation"],
@@ -153,7 +155,7 @@ const SERVICES: ServiceItem[] = [
   {
     icon: Plug,
     title: "SaaS integrations and public APIs",
-    href: "/services/api-development/",
+    href: "/web-development/api-development",
     linkText: "See API development and integration",
     body: "Integrations your customers expect, such as CRM, accounting, identity and messaging, plus a versioned API and webhooks so customers can build on your product.",
     deliverables: ["Versioned REST or GraphQL API", "Outbound webhooks", "Rate limits per tenant", "Developer documentation"],
@@ -424,7 +426,7 @@ const PROCESS: Phase[] = [
   {
     title: "Requirements and MVP scope",
     text: "User roles, journeys and the feature map, split into what the first paying customer needs and what can wait. This is where most budget is saved.",
-    outputs: ["Prioritized feature map", "MVP scope document", "Fixed quote for the first release"],
+    outputs: ["Prioritized feature map", "MVP scope document", "Written quote for the first release"],
   },
   {
     title: "UX and UI design",
@@ -556,11 +558,11 @@ const INDUSTRIES: LinkItem[] = [
   { label: "Logistics SaaS", href: "/industries/logistics/" },
 ];
 
-// Tiers exactly as published in the SaaS development cost guide (content/cost.ts).
+// Typical stages. No prices: each release is quoted in writing.
 const COST_TIERS = [
-  { scope: "SaaS MVP", range: "$50K–$120K", includes: "Core value loop, subscriptions, single-plan billing" },
-  { scope: "Growth-stage platform", range: "$120K–$250K", includes: "Plans and seats, admin, integrations, SOC 2 posture" },
-  { scope: "Scale platform", range: "$250K–$350K+", includes: "Enterprise features: SSO, audit, white-label" },
+  { scope: "SaaS MVP", includes: "Core value loop, subscriptions, single-plan billing" },
+  { scope: "Growth-stage platform", includes: "Plans and seats, admin, integrations, groundwork for security reviews such as SOC 2" },
+  { scope: "Scale platform", includes: "Enterprise features: SSO, audit, white-label" },
 ];
 
 const COST_DRIVERS = [
@@ -643,7 +645,7 @@ const FAQS = [
   {
     question: "How long does it take to build a SaaS MVP?",
     answer:
-      "It depends on how many workflows, integrations and roles the first paying customer needs. The timeline is set in discovery, alongside the scope and a fixed quote. Billing is included in the first release, so you can charge customers at launch.",
+      "It depends on how many workflows, integrations and roles the first paying customer needs. The timeline is set in discovery, alongside the scope and a written quote. Billing is included in the first release, so you can charge customers at launch.",
   },
   {
     question: "Should we charge per seat, flat or by usage?",
@@ -805,9 +807,9 @@ export function SaasDevelopmentPage() {
                     </span>
                   ) : (
                     <>
-                      <Link href={crumb.path} className="transition-colors hover:text-white">
+                      <HoverPrefetchLink href={crumb.path} className="transition-colors hover:text-white">
                         {crumb.name}
-                      </Link>
+                      </HoverPrefetchLink>
                       <ChevronRight aria-hidden="true" className="h-3 w-3 text-white/25" />
                     </>
                   )}
@@ -853,41 +855,43 @@ export function SaasDevelopmentPage() {
                 </div>
               </dl>
               <p className="mt-4 text-xs text-white/55">
-                Last updated <time dateTime={LAST_UPDATED}>23 December 2026</time>
+                Last updated <time dateTime={LAST_UPDATED}>December 23, 2026</time>
               </p>
             </div>
 
-            <aside aria-labelledby="next-steps-heading" className={`${s.cardBase} relative p-7 shadow-[0_40px_120px_-50px_rgba(14,165,233,0.45)] before:absolute before:inset-x-8 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-cyan-300/60 before:to-transparent md:p-8`}>
-              <h2 id="next-steps-heading" className="text-lg font-medium tracking-tight">
-                What a scoping call gives you
-              </h2>
-              <ol className="mt-6 space-y-5">
-                {[
-                  ["A senior engineer reads your idea", `A reply within ${REPLY_TIME_HOURS} hours, with questions and an honest first view, including whether a white-label or no-code test would be smarter first.`],
-                  ["A call about customers and scope", "Who pays, what the first release must do, the pricing model and the riskiest assumptions."],
-                  ["A discovery proposal", "A defined discovery phase ending in an MVP scope, an architecture outline and a fixed quote for the first release."],
-                ].map(([title, text], i) => (
-                  <li key={title} className="flex gap-4">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-cyan-400/30 font-mono text-xs text-cyan-200">
-                      {i + 1}
-                    </span>
-                    <div>
-                      <p className="font-medium text-white/90">{title}</p>
-                      <p className="mt-1 text-sm leading-relaxed text-white/55">{text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-              <ul className="mt-7 space-y-2 border-t border-white/10 pt-6 text-sm text-white/70">
-                {["Billing in the first release", "Cross-tenant access tests in the pipeline", "Your code, cloud and payment accounts"].map((p) => (
-                  <li key={p} className="flex items-center gap-2.5">
-                    <ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0 text-cyan-300" />
-                    {p}
-                  </li>
-                ))}
-              </ul>
-            </aside>
+            <HeroFormCard formId="saas_development_hero" title="Tell us about your SaaS product" />
           </div>
+
+          <aside aria-labelledby="next-steps-heading" className={`${s.cardBase} mt-12 p-7 md:p-8`}>
+            <h2 id="next-steps-heading" className="text-lg font-medium tracking-tight">
+              What a scoping call gives you
+            </h2>
+            <ol className="mt-6 grid gap-6 md:grid-cols-3">
+              {[
+                ["Our team reads your idea", `A reply within ${REPLY_TIME_HOURS} hours, with questions and an honest first view, including whether a white-label or no-code test would be smarter first.`],
+                ["A call about customers and scope", "Who pays, what the first release must do, the pricing model and the riskiest assumptions."],
+                ["A discovery proposal", "A defined discovery phase ending in an MVP scope, an architecture outline and a written quote for the first release."],
+              ].map(([title, text], i) => (
+                <li key={title} className="flex gap-4">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-cyan-400/30 font-mono text-xs text-cyan-200">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <p className="font-medium text-white/90">{title}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-white/55">{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <ul className="mt-7 flex flex-wrap gap-x-8 gap-y-2 border-t border-white/10 pt-6 text-sm text-white/70">
+              {["Billing in the first release", "Cross-tenant access tests in the pipeline", "Your code, cloud and payment accounts"].map((p) => (
+                <li key={p} className="flex items-center gap-2.5">
+                  <ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0 text-cyan-300" />
+                  {p}
+                </li>
+              ))}
+            </ul>
+          </aside>
         </div>
       </section>
 
@@ -1190,10 +1194,9 @@ export function SaasDevelopmentPage() {
                 title: "SaaS development cost, and custom vs white-label",
                 lead: (
                   <>
-                    These ranges come from our{" "}
-                    <A href="/cost/saas-development-cost/">SaaS development cost guide</A>. Your figure comes
-                    from discovery, because scope and billing complexity move it more than hourly rates.
-                    For a first release only, see the <A href="/cost/mvp-development-cost/">MVP development cost guide</A>.
+                    Cost follows scope and billing complexity. <A href="/contact">Contact us</A> and you
+                    receive a free written quote that sets out what is included, the milestones and the expected timeline. For a first release only, see{" "}
+                    <A href="/software-development/mvp-development">MVP development</A>.
                   </>
                 ),
               }}
@@ -1201,11 +1204,10 @@ export function SaasDevelopmentPage() {
             <div className="mt-12 grid items-start gap-8 lg:grid-cols-[1.35fr_0.65fr]">
               <div className="min-w-0 overflow-x-auto rounded-2xl border border-white/10">
                 <table className="w-full min-w-[520px] border-collapse">
-                  <caption className="sr-only">Typical SaaS development cost ranges by stage</caption>
+                  <caption className="sr-only">Typical SaaS product stages and what they include</caption>
                   <thead className="bg-white/[0.03]">
                     <tr>
                       <th scope="col" className={th}>Stage</th>
-                      <th scope="col" className={th}>Typical range</th>
                       <th scope="col" className={th}>What it includes</th>
                     </tr>
                   </thead>
@@ -1213,7 +1215,6 @@ export function SaasDevelopmentPage() {
                     {COST_TIERS.map((t) => (
                       <tr key={t.scope}>
                         <th scope="row" className={`${td} whitespace-nowrap text-left font-medium text-white/85`}>{t.scope}</th>
-                        <td className={`${td} whitespace-nowrap font-medium text-cyan-200`}>{t.range}</td>
                         <td className={td}>{t.includes}</td>
                       </tr>
                     ))}
@@ -1350,9 +1351,9 @@ export function SaasDevelopmentPage() {
                   Book a SaaS scoping call
                 </h2>
                 <p className={s.lead}>
-                  Tell us about the product and who it is for. A senior engineer will reply within{" "}
+                  Tell us about the product and who it is for. We aim to reply within{" "}
                   {REPLY_TIME_HOURS} hours with questions and the next step towards a scope and a
-                  fixed quote for your first release.
+                  written quote for your first release.
                 </p>
                 <h3 className="mt-8 text-base font-medium text-white/85">Helpful to include</h3>
                 <Bullets
@@ -1366,7 +1367,7 @@ export function SaasDevelopmentPage() {
               <div className={`${s.cardBase} p-6 md:p-8`}>
                 <ContactForm compact formId="saas_development_scoping" />
                 <p className="mt-4 text-xs leading-relaxed text-white/60">
-                  We use these details only to reply to your enquiry. See our <A href="/privacy">privacy policy</A>.
+                  We use these details to respond to your inquiry and discuss your project. See our <A href="/privacy">privacy policy</A>.
                 </p>
               </div>
             </div>
