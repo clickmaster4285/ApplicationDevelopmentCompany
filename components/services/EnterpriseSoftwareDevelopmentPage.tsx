@@ -158,7 +158,8 @@ const CHALLENGES: IconCard[] = [
         A system that holds twenty years of business rules but cannot be changed safely or
         staffed easily. Start with a{" "}
         <A href="/resources/digital-transformation/legacy-system-assessment/">legacy system assessment</A>, then
-        replace it in stages instead of in one weekend.
+        replace it in stages instead of in one weekend. Our guide on{" "}
+        <A href="/blog/how-to-modernize-legacy-systems">how to modernize legacy systems</A> explains what to move first.
       </>
     ),
   },

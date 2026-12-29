@@ -233,6 +233,7 @@ const FAQS = [
 
 const RELATED_READING: LinkItem[] = [
   { label: "iPaaS vs custom integration", href: "/resources/digital-transformation/integration-middleware-ipaas-vs-custom" },
+  { label: "API-first development for web apps", href: "/blog/api-first-development" },
   { label: "API versioning strategies", href: "/resources/software-engineering/api-versioning-strategies" },
   { label: "Background jobs and queues", href: "/resources/software-engineering/background-jobs-queues" },
   { label: "HL7 and FHIR integration primer", href: "/resources/industry-insights/hl7-fhir-integration-primer" },

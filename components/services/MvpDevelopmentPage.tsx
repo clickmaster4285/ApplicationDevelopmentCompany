@@ -462,7 +462,9 @@ const AFTER_LAUNCH: IconCard[] = [
     body: (
       <>
         Harden what works, rewrite what was deliberately temporary and track the shortcuts in a{" "}
-        <A href="/resources/software-engineering/technical-debt-registers/">technical debt register</A>. Longer-term
+        <A href="/resources/software-engineering/technical-debt-registers/">technical debt register</A>. Our guide to going from{" "}
+        <A href="/blog/mvp-to-full-product">MVP to full product</A> helps you decide what to invest in next. If you
+        plan to sell it by subscription, read <A href="/blog/mvp-to-saas">how to go from MVP to SaaS</A>. Longer-term
         product work continues as <A href="/services/software-product-development/">software product development</A>.
       </>
     ),

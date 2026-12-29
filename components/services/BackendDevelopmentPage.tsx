@@ -1025,7 +1025,8 @@ export function BackendDevelopmentPage() {
                 lead: (
                   <>
                     The API is the contract your web app, mobile app and partners build against, so it is
-                    designed before it is coded. See also{" "}
+                    designed before it is coded. See our guide to{" "}
+                    <A href="/blog/api-first-development">API-first development</A>, and also{" "}
                     <A href="/resources/best-practices/api-design-best-practices/">API design best practices</A>{" "}
                     and <A href="/compare/graphql-vs-rest/">GraphQL vs REST</A>.
                   </>

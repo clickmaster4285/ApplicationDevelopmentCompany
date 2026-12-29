@@ -840,6 +840,7 @@ const RELATED_GUIDES: LinkItem[] = [
   { label: "Architecture guides", href: "/resources/architecture/" },
   { label: "Architecture decision records", href: "/resources/architecture/architecture-decision-records/" },
   { label: "Modular monoliths", href: "/resources/architecture/modular-monoliths/" },
+  { label: "How to modernize legacy systems", href: "/blog/how-to-modernize-legacy-systems" },
   { label: "Evolutionary architecture", href: "/resources/architecture/evolutionary-architecture/" },
   { label: "SLOs and error budgets", href: "/resources/cloud-devops/sre-error-budgets-slos/" },
   { label: "The true cost of technical debt", href: "/resources/software-cost-guides/true-cost-of-technical-debt/" },

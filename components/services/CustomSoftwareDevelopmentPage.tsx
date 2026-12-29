@@ -824,6 +824,7 @@ const RELATED_GUIDES: LinkItem[] = [
   { label: "Planning UAT and stakeholder sign-off", href: "/resources/qa-testing/uat-planning-stakeholder-signoff/" },
   { label: "Evolutionary architecture", href: "/resources/architecture/evolutionary-architecture/" },
   { label: "Technical debt: why startups should care", href: "/blog/technical-debt-why-startups-should-care/" },
+  { label: "From MVP to SaaS", href: "/blog/mvp-to-saas" },
   { label: "Custom software cost ebook", href: "/ebooks/custom-software-cost-guide/" },
 ];
 

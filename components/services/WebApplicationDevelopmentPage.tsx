@@ -510,6 +510,7 @@ const RELATED_SERVICES: LinkItem[] = [
 ];
 
 const RELATED_GUIDES: LinkItem[] = [
+  { label: "API-first development for web apps", href: "/blog/api-first-development" },
   { label: "Monolith vs microservices", href: "/compare/monolith-vs-microservices/" },
   { label: "React vs Angular vs Vue", href: "/compare/react-vs-angular-vs-vue/" },
   { label: "Node.js vs Python", href: "/compare/nodejs-vs-python/" },

@@ -65,9 +65,443 @@ export interface BlogsData {
 }
 
 export const blogsData: BlogsData = {
-  totalPages: 5,
+  totalPages: 10,
   generatedAt: "2026-07-28T10:29:45.982265",
   pages: [
+    {
+      // Rendered by app/blog/mvp-to-full-product (a static route
+      // with its own component). Keep meta in step with
+      // components/blog/MvpToFullProductArticle.tsx.
+      url: "/blog/mvp-to-full-product/",
+      meta: {
+        title: "MVP to Full Product: How to Grow Without a Rewrite",
+        description:
+          "Go from MVP to full product using evidence: what to build first, when it is ready to grow, and whether to extend, refactor or rewrite. With a checklist.",
+      },
+      content: `# MVP to Full Product: How to Build a First Version That Can Grow
+
+**An MVP should be minimal in scope, not careless in engineering. Evidence from real use then decides whether to validate more, add features, fix the structure, add capacity or replace a part.**
+
+## What this guide covers
+
+What belongs in an MVP, ten stages to a first release, architecture and technology choices, engineering safeguards, validation after launch, a seven-area readiness framework, scaling step by step, technical debt, extend vs refactor vs rewrite, common mistakes and a seven-phase roadmap.
+`,
+      metadata: {
+        primaryKeyword: "MVP to full product",
+        secondaryKeywords: [
+          "MVP vs full product",
+          "what happens after an MVP",
+          "MVP architecture",
+          "MVP feature prioritization",
+          "MVP technical debt",
+          "refactor vs rewrite",
+          "post-MVP roadmap",
+          "how to validate an MVP",
+        ],
+        intent: "Informational",
+        funnel: "Middle",
+        schema: ["BlogPosting", "BreadcrumbList"],
+        cta: "Discuss your product",
+        wordCount: 6300,
+        tier: 1,
+      },
+      internalLinks: [
+        "/software-development/mvp-development",
+        "/software-development/saas-development",
+        "/software-development/software-architecture-consulting",
+        "/software-development/custom-software-development",
+        "/software-development/enterprise-software-development",
+      ],
+      related: {
+        services: [
+          "/software-development/mvp-development",
+          "/software-development/saas-development",
+          "/software-development/software-architecture-consulting",
+          "/software-development/custom-software-development",
+          "/software-development/enterprise-software-development",
+        ],
+        solutions: [],
+        platforms: [],
+        technologies: [],
+        industries: [],
+        compare: [
+          "/compare/monolith-vs-microservices",
+        ],
+        resources: [
+          "/resources/architecture/modular-monoliths",
+          "/resources/product-management/prioritization-frameworks",
+          "/resources/software-engineering/technical-debt-registers",
+        ],
+        parent: "/blog",
+        siblings: [
+            "/blog/mvp-to-saas",
+            "/blog/how-to-build-multi-tenant-saas-application",
+            "/blog/api-first-development",
+          ],
+        children: [],
+      },
+      structured: {
+        faqs: [],
+        tables: [],
+        cta: null,
+        sourceFile: null,
+      },
+      blog: {
+        author: "ClickMasters",
+        authorTitle: "Software development team",
+        publishDate: "2026-12-29",
+        readTime: "26 min",
+        category: "Software Development",
+        tags: ["MVP", "Product Development", "Software Architecture", "Technical Debt", "Scalability"],
+        featured: true,
+        excerpt:
+          "How to build a first version that can grow, read the evidence after launch, and decide whether to validate more, add features, fix the structure, add capacity or replace a part.",
+      },
+    },
+    {
+      // Rendered by app/blog/how-to-build-multi-tenant-saas-application (a static route
+      // with its own component). Keep meta in step with
+      // components/blog/MultiTenantSaasArticle.tsx.
+      url: "/blog/how-to-build-multi-tenant-saas-application/",
+      meta: {
+        title: "How to Build a Secure Multi-Tenant SaaS Application",
+        description:
+          "How to build a multi-tenant SaaS application: choose a database model, isolate each customer's data, handle noisy neighbors and test it all. With checklists.",
+      },
+      content: `# How to Build a Multi-Tenant SaaS Application: Architecture for Many Customers
+
+**A multi-tenant SaaS application is one running product that serves many customer organizations, each of which sees only its own people, data and settings.**
+
+## What this guide covers
+
+Single-tenant vs multi-tenant, three database models, a nine-factor decision framework, preventing data leaks between tenants, backend design, noisy neighbors and scaling, onboarding and offboarding, customization without separate code, common mistakes and a 10-step roadmap.
+`,
+      metadata: {
+        primaryKeyword: "how to build a multi-tenant SaaS application",
+        secondaryKeywords: [
+          "multi-tenant SaaS application architecture",
+          "multi-tenant database design",
+          "tenant isolation",
+          "tenant data isolation",
+          "single-tenant vs multi-tenant SaaS",
+          "schema per tenant",
+          "row-level security multi-tenant",
+          "multi-tenant backend architecture",
+          "tenant isolation testing",
+        ],
+        intent: "Informational",
+        funnel: "Middle",
+        schema: ["BlogPosting", "BreadcrumbList"],
+        cta: "Discuss your SaaS product",
+        wordCount: 5590,
+        tier: 1,
+      },
+      internalLinks: [
+        "/software-development/saas-development",
+        "/web-development/backend-development",
+        "/software-development/software-architecture-consulting",
+        "/software-development/enterprise-software-development",
+        "/software-development/custom-software-development",
+      ],
+      related: {
+        services: [
+          "/software-development/saas-development",
+          "/web-development/backend-development",
+          "/software-development/software-architecture-consulting",
+          "/software-development/enterprise-software-development",
+          "/software-development/custom-software-development",
+        ],
+        solutions: [],
+        platforms: [],
+        technologies: [],
+        industries: [],
+        compare: [],
+        resources: [
+          "/resources/architecture/multi-tenant-saas-architecture",
+          "/resources/security-compliance/soc-2-compliance-for-saas",
+        ],
+        parent: "/blog",
+        siblings: [
+            "/blog/mvp-to-saas",
+            "/blog/api-first-development",
+          ],
+        children: [],
+      },
+      structured: {
+        faqs: [],
+        tables: [],
+        cta: null,
+        sourceFile: null,
+      },
+      blog: {
+        author: "ClickMasters",
+        authorTitle: "Software development team",
+        publishDate: "2026-12-29",
+        readTime: "23 min",
+        category: "Software Development",
+        tags: ["SaaS", "Multi-Tenancy", "Software Architecture", "Database Design", "Security"],
+        featured: true,
+        excerpt:
+          "How to serve many customers from one SaaS product: choose between shared and dedicated databases, prevent data leaks between tenants, keep one customer from slowing down the rest, and test isolation layer by layer.",
+      },
+    },
+    {
+      // Rendered by app/blog/api-first-development (a static route
+      // with its own component). Keep meta in step with
+      // components/blog/ApiFirstDevelopmentArticle.tsx.
+      url: "/blog/api-first-development/",
+      meta: {
+        title: "API-First Development for Web Apps: A Practical Guide",
+        description:
+          "What API-first development is, when it is worth it, and how to design, secure, version and test APIs that connect your web app, backend and other systems.",
+      },
+      content: `# API-First Development: How to Build Web Applications That Connect to Your Other Systems
+
+**API-first development means agreeing on the contract between systems before building them, so that web apps, mobile apps and partners can all rely on one backend.**
+
+## What this guide covers
+
+API-first vs code-first, how the browser, API, backend, database and outside systems work together, designing and reviewing a contract, REST vs GraphQL, backend architecture, security, changing an API safely, third-party integrations, performance, testing and a 10-step process.
+`,
+      metadata: {
+        primaryKeyword: "API-first development",
+        secondaryKeywords: [
+          "API-first approach",
+          "API-first vs code-first",
+          "API-first architecture",
+          "API-first design",
+          "API contract",
+          "API contract between frontend and backend",
+          "third-party API integration best practices",
+          "API breaking changes",
+        ],
+        intent: "Informational",
+        funnel: "Middle",
+        schema: ["BlogPosting", "BreadcrumbList"],
+        cta: "Discuss your application",
+        wordCount: 5280,
+        tier: 1,
+      },
+      internalLinks: [
+        "/web-development/api-development",
+        "/web-development/backend-development",
+        "/web-development/web-application-development",
+        "/web-development/frontend-development",
+        "/web-development/full-stack-development",
+      ],
+      related: {
+        services: [
+          "/web-development/api-development",
+          "/web-development/backend-development",
+          "/web-development/web-application-development",
+          "/web-development/frontend-development",
+          "/web-development/full-stack-development",
+        ],
+        solutions: [],
+        platforms: [],
+        technologies: [],
+        industries: [],
+        compare: ["/compare/graphql-vs-rest", "/compare/monolith-vs-microservices"],
+        resources: [
+          "/resources/software-engineering/api-versioning-strategies",
+          "/resources/software-engineering/webhooks-done-right",
+        ],
+        parent: "/blog",
+        siblings: [
+            "/blog/enterprise-software-integration",
+            "/blog/how-to-modernize-legacy-systems",
+          ],
+        children: [],
+      },
+      structured: {
+        faqs: [],
+        tables: [],
+        cta: null,
+        sourceFile: null,
+      },
+      blog: {
+        author: "ClickMasters",
+        authorTitle: "Software development team",
+        publishDate: "2026-12-29",
+        readTime: "21 min",
+        category: "Software Development",
+        tags: ["APIs", "Backend Development", "Web Applications", "Integration", "API Security"],
+        featured: true,
+        excerpt:
+          "What API-first development means, when it is worth the effort, and how to design, secure, change and test an API that serves your web application, partners and other systems, following one booking through every layer.",
+      },
+    },
+    {
+      // Rendered by app/blog/how-to-modernize-legacy-systems (a static route
+      // with its own component). Keep meta in step with
+      // components/blog/ModernizeLegacySystemsArticle.tsx.
+      url: "/blog/how-to-modernize-legacy-systems/",
+      meta: {
+        title: "How to Modernize Legacy Systems: A Practical Roadmap",
+        description:
+          "How to modernize legacy systems without starting from scratch: what to change first, rewrite vs refactor, data ownership, rollback and a 10-step roadmap.",
+      },
+      content: `# How to Modernize Legacy Systems Without Starting From Scratch
+
+**Modernize a legacy system part by part: learn what it does, prove the approach on a low-risk module, give every record one owner while old and new run together, and finish each phase by switching the old part off.**
+
+## What this guide covers
+
+How to tell whether a system needs modernizing, how to assess it, seven strategies compared, rewrite vs refactor, what to modernize first, how to avoid disruption, who owns the data during the change, architecture decisions, a 10-step roadmap, cost factors and what happens afterwards.
+`,
+      metadata: {
+        primaryKeyword: "how to modernize legacy systems",
+        secondaryKeywords: [
+          "legacy system modernization strategies",
+          "modernize legacy applications",
+          "rewrite vs refactor",
+          "modernization vs migration",
+          "legacy data migration strategy",
+          "legacy system modernization risks",
+          "AI legacy code modernization",
+        ],
+        intent: "Informational",
+        funnel: "Middle",
+        schema: ["BlogPosting", "BreadcrumbList"],
+        cta: "Discuss your legacy system",
+        wordCount: 4850,
+        tier: 1,
+      },
+      internalLinks: [
+        "/software-development/enterprise-software-development",
+        "/software-development/software-architecture-consulting",
+        "/software-development/software-maintenance-support",
+        "/web-development/api-development",
+        "/services/legacy-software-modernization",
+      ],
+      related: {
+        services: [
+          "/software-development/enterprise-software-development",
+          "/software-development/software-architecture-consulting",
+          "/software-development/software-maintenance-support",
+          "/web-development/api-development",
+          "/services/legacy-software-modernization",
+        ],
+        solutions: [],
+        platforms: [],
+        technologies: [],
+        industries: [],
+        compare: ["/compare/monolith-vs-microservices"],
+        resources: [
+          "/resources/architecture/strangler-fig-legacy-replacement",
+          "/resources/digital-transformation/data-migration-planning",
+        ],
+        parent: "/blog",
+        siblings: [
+            "/blog/enterprise-software-integration",
+            "/blog/custom-software-vs-off-the-shelf-software",
+          ],
+        children: [],
+      },
+      structured: {
+        faqs: [],
+        tables: [],
+        cta: null,
+        sourceFile: null,
+      },
+      blog: {
+        author: "ClickMasters",
+        authorTitle: "Software development team",
+        publishDate: "2026-12-29",
+        readTime: "19 min",
+        category: "Digital Transformation",
+        tags: ["Legacy Systems", "Modernization", "Technical Debt", "Software Architecture", "Data Migration"],
+        featured: true,
+        excerpt:
+          "How to modernize a legacy system part by part: assess it, choose between refactoring and rewriting, decide what moves first, keep data correct while old and new run together, and switch the old system off.",
+      },
+    },
+    {
+      // Rendered by app/blog/mvp-to-saas (a static route with its own
+      // component); this entry lists the post in the blog index, the blog
+      // sitemap and "More articles". Keep meta in step with
+      // components/blog/MvpToSaasArticle.tsx.
+      url: "/blog/mvp-to-saas/",
+      meta: {
+        title: "MVP to SaaS: How to Turn an MVP Into a Subscription Product",
+        description:
+          "How to go from MVP to SaaS: what to build first, when to move on, whether to refactor or rebuild, and how to add accounts, roles and billing safely.",
+      },
+      content: `# MVP to SaaS: How to Turn a Working MVP Into a Subscription Product
+
+**Going from MVP to SaaS means replacing manual effort with a product that new customers can join, pay for and trust, without discarding what the MVP has already proved.**
+
+## What this guide covers
+
+How MVPs, custom software and SaaS differ, what to build first, which shortcuts are safe, when to move beyond the MVP, whether to refactor or rebuild, how to add organizations, permissions and billing, how to migrate live data, what to add as you grow, and a five-stage roadmap.
+`,
+      metadata: {
+        primaryKeyword: "MVP to SaaS",
+        secondaryKeywords: [
+          "turn an MVP into a SaaS product",
+          "what comes after an MVP",
+          "MVP vs MMP",
+          "single-tenant to multi-tenant migration",
+          "vibe-coded MVP to production",
+          "scale an MVP",
+          "MVP vs SaaS",
+          "refactor or rebuild MVP",
+          "MVP to SaaS roadmap",
+        ],
+        intent: "Informational",
+        funnel: "Middle",
+        schema: ["BlogPosting", "BreadcrumbList"],
+        cta: "Discuss your software product",
+        wordCount: 4990,
+        tier: 1,
+      },
+      internalLinks: [
+        "/software-development/custom-software-development",
+        "/software-development/mvp-development",
+        "/software-development/saas-development",
+        "/software-development/software-architecture-consulting",
+      ],
+      related: {
+        services: [
+          "/software-development/custom-software-development",
+          "/software-development/mvp-development",
+          "/software-development/saas-development",
+          "/software-development/software-architecture-consulting",
+        ],
+        solutions: [],
+        platforms: [],
+        technologies: [],
+        industries: [],
+        compare: [],
+        resources: [
+          "/resources/architecture/multi-tenant-saas-architecture",
+          "/resources/how-to/how-to-implement-subscription-billing",
+        ],
+        parent: "/blog",
+        siblings: [
+          "/blog/custom-software-vs-off-the-shelf-software",
+          "/blog/technical-debt-why-startups-should-care",
+        ],
+        children: [],
+      },
+      structured: {
+        faqs: [],
+        tables: [],
+        cta: null,
+        sourceFile: null,
+      },
+      blog: {
+        author: "ClickMasters",
+        authorTitle: "Software development team",
+        publishDate: "2026-12-29",
+        readTime: "20 min",
+        category: "Startups",
+        tags: ["MVP", "SaaS", "Custom Software", "Product Development", "Software Architecture"],
+        featured: true,
+        excerpt:
+          "How to turn a working MVP into a SaaS product: what to build first, when to move on, refactor or rebuild, and how to add organizations, permissions and billing to a live product.",
+      },
+    },
     {
       // Rendered by app/blog/enterprise-software-integration (a static route
       // with its own component); this entry lists the post in the blog index,
@@ -820,6 +1254,7 @@ Consider outside help when you see these signs:
 
 ## Related Reading
 
+- [MVP to Full Product: How to Grow Without a Rewrite](/blog/mvp-to-full-product)
 - [The True Cost of Technical Debt](/resources/software-cost-guides/true-cost-of-technical-debt)
 - [Technical Debt Registers: Managing Debt Like the Liability It Is](/resources/software-engineering/technical-debt-registers)
 - [Legacy System Assessment: Deciding What Deserves to Survive](/resources/digital-transformation/legacy-system-assessment)
@@ -844,6 +1279,7 @@ Consider outside help when you see these signs:
           "Testimonial, 'real data' claim and unsourced percentages removed 2026-12-23: none were verifiable.",
       },
       internalLinks: [
+        "/blog/mvp-to-full-product",
         "/resources/software-cost-guides/true-cost-of-technical-debt",
         "/resources/software-engineering/technical-debt-registers",
         "/resources/digital-transformation/legacy-system-assessment",

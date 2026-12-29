@@ -524,6 +524,7 @@ const RELATED_SERVICES: LinkItem[] = [
 ];
 
 const RELATED_GUIDES: LinkItem[] = [
+  { label: "API-first development guide", href: "/blog/api-first-development" },
   { label: "API design best practices", href: DESIGN_GUIDE },
   { label: "GraphQL vs REST", href: COMPARE_PATH },
   { label: "Rate limiting and throttling", href: "/resources/software-engineering/rate-limiting-throttling/" },
