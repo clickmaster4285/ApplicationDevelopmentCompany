@@ -21,7 +21,7 @@ export default function Page() {
   return (
     <>
       <BreadcrumbJsonLd
-        path="/blog"
+        path="/blogs"
         name="Blog"
         pageType="CollectionPage"
         description={layoutMetadata.description ?? undefined}

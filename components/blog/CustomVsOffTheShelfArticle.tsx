@@ -1,5 +1,5 @@
 // Blog article: Custom Software vs. Off-the-Shelf Software
-// (/blog/custom-software-vs-off-the-shelf-software).
+// (/blogs/custom-software-vs-off-the-shelf-software).
 //
 // A dedicated component rather than the generic markdown blog template: that
 // renderer drops paragraphs that follow a list inside a section, renders most
@@ -23,43 +23,38 @@ import { Header as SectionHeader, Section, Table, rowHead, td, wrap } from "@/co
 import { A, LinkList, pillarStyles as s, type LinkItem } from "@/components/pillars/LongFormPillar";
 import { HoverPrefetchLink } from "@/components/shared/HoverPrefetchLink";
 
-export const ARTICLE_PATH = "/blog/custom-software-vs-off-the-shelf-software";
+export const ARTICLE_PATH = "/blogs/custom-software-vs-off-the-shelf-software";
 const SERVICE_PATH = "/software-development/custom-software-development";
 const FRAMEWORK_PATH = "/frameworks/build-vs-buy";
 
-const TITLE = "Custom Software vs Off-the-Shelf Software: How to Choose | ClickMasters";
+const TITLE = "Custom Software vs Off-the-Shelf Software: Pros and Cons";
 const DESCRIPTION =
-  "Custom software vs off-the-shelf software compared on cost, fit, integration, security and ownership, with examples and a checklist to help you choose.";
-const H1 = "Custom Software vs. Off-the-Shelf Software: How to Choose the Right Solution for Your Business";
+  "Custom software vs off-the-shelf software: pros, cons, costs and risks compared, what to buy or build by business function, and an 8-question checklist.";
+const H1 = "Custom Software vs. Off-the-Shelf Software: Pros, Cons and When to Build or Buy";
 export const PUBLISHED = "2026-12-23";
-const MODIFIED = "2026-12-23";
-const READ_TIME = "17 min read";
+const MODIFIED = "2026-12-29";
+const READ_TIME = "18 min read";
 
 const CRUMBS: Crumb[] = [
   { name: "Home", path: "/" },
-  { name: "Blog", path: "/blog" },
+  { name: "Blog", path: "/blogs" },
   { name: "Custom Software vs Off-the-Shelf Software", path: ARTICLE_PATH },
 ];
 
 const TOC: TocItem[] = [
   { id: "answer", label: "The short answer" },
-  { id: "custom", label: "What custom software is" },
-  { id: "off-the-shelf", label: "What off-the-shelf software is" },
-  { id: "hybrid", label: "The third option" },
   { id: "differences", label: "Key differences" },
-  { id: "custom-pros", label: "Advantages of custom software" },
-  { id: "custom-cons", label: "Disadvantages of custom software" },
-  { id: "ots-pros", label: "Advantages of off-the-shelf" },
-  { id: "ots-limits", label: "Limitations of off-the-shelf" },
-  { id: "cost", label: "Cost considerations" },
-  { id: "security", label: "Security and compliance" },
-  { id: "ownership", label: "Ownership and lock-in" },
-  { id: "examples", label: "Five examples" },
-  { id: "when-custom", label: "When to choose custom" },
-  { id: "when-buy", label: "When to buy instead" },
+  { id: "definitions", label: "What each one means" },
+  { id: "custom-pros", label: "Custom: pros and cons" },
+  { id: "ots-pros", label: "Off-the-shelf: pros and cons" },
+  { id: "hybrid", label: "The middle route" },
+  { id: "cost", label: "Which costs less" },
+  { id: "when-custom", label: "When to build or buy" },
+  { id: "examples", label: "One problem, three routes" },
+  { id: "ai", label: "Does AI change the answer?" },
+  { id: "security", label: "Security and ownership" },
   { id: "checklist", label: "Build-or-buy checklist" },
   { id: "before", label: "Before a custom project" },
-  { id: "process", label: "How development works" },
   { id: "faq", label: "FAQs" },
   { id: "next", label: "Next steps" },
 ];
@@ -80,12 +75,9 @@ const SPECTRUM: { step: string; title: string; body: string }[] = [
 ];
 
 const DIFFERENCES: { factor: string; ots: string; custom: string }[] = [
-  { factor: "Initial investment", ots: "Low: a subscription, licence or setup fee", custom: "Higher: you fund discovery, design, development and testing" },
-  { factor: "Long-term costs", ots: "Recurring fees that often scale with users, usage or plan tier, plus add-ons and integrations", custom: "Hosting, maintenance, security updates and enhancements; no per-user licence for your own code" },
+  { factor: "Cost pattern", ots: "Low at the start; recurring fees that often rise with users, usage or plan tier", custom: "High at the start; then hosting, maintenance and improvements, with no per-user licence for your own code" },
   { factor: "Time to start", ots: "Days or weeks for standard use; longer for configured enterprise rollouts", custom: "Usually months for a first release, after a discovery phase" },
-  { factor: "Workflow fit", ots: "You adapt your process to the product; strong for standard processes", custom: "The software follows your process; strong for processes that differ from the norm" },
-  { factor: "Customization", ots: "Limited to what the vendor exposes", custom: "Limited by budget and design, not by a vendor" },
-  { factor: "Implementation", ots: "Configuration, data import and training", custom: "Requirements, build, data migration and training" },
+  { factor: "Workflow fit", ots: "You adapt your process to the product, within the changes the vendor allows", custom: "The software follows your process, within your budget and the quality of the requirements" },
   { factor: "Scalability", ots: "The vendor runs the infrastructure; limits come from plan tiers and the product's design", custom: "Designed for your expected load; you pay for the capacity and the engineering" },
   { factor: "Integrations", ots: "Whatever the vendor's APIs, connectors and marketplace support", custom: "Built for the systems you run, though still dependent on their APIs" },
   { factor: "Security responsibilities", ots: "The vendor secures the platform; you own accounts, access, data and configuration", custom: "You and your development team also own the application's security" },
@@ -94,40 +86,44 @@ const DIFFERENCES: { factor: string; ots: string; custom: string }[] = [
   { factor: "Vendor dependency", ots: "Pricing, roadmap and product lifetime are the vendor's decisions", custom: "Dependency on the team that built it, reduced by documentation and access to the code" },
 ];
 
+const FUNCTIONS: { work: string; start: string; why: string }[] = [
+  { work: "Accounting, payroll and tax", start: "Buy", why: "The rules are shared by many companies and change often; the vendor keeps up with them" },
+  { work: "Email, documents, video calls and help desk", start: "Buy", why: "Mature products, and nothing about your version would win a customer" },
+  { work: "CRM and sales pipeline", start: "Buy and configure", why: "Fields, stages and automations cover most sales processes" },
+  { work: "Customer, supplier or partner portal", start: "Buy the core, build the portal if needed", why: "Outside users see only their own data, while records stay in the main system" },
+  { work: "Pricing, quoting, scheduling or matching", start: "Trial products, then build if they fail", why: "This is often where companies really differ" },
+  { work: "Moving data between systems", start: "Native connector, then platform, then custom", why: "Many system complaints are really about data that does not move" },
+  { work: "Software you will sell to customers", start: "Build", why: "The software is the product, so you need control of it" },
+];
+
 const CUSTOM_PROS: [string, string][] = [
-  ["Fits how you work", "Screens, rules and approvals follow your process, so people stop maintaining workarounds next to the system."],
-  ["One connected flow instead of several tools", "Data can move between your systems without re-keying, because the integrations are part of the design."],
+  ["Fits how you work", "Screens, rules and approvals follow your process, so people can stop maintaining workarounds next to the system."],
+  ["One connected flow", "Data can move between your systems without re-keying, because the integrations are part of the design."],
   ["You set the roadmap", "Features are built in the order your business needs them, not when a vendor schedules them."],
-  ["No per-user licence for your own software", "Adding users does not add licence fees for the code you own. Hosting and third-party services still cost money."],
-  ["Ownership and portability", "With an IP assignment and access to the repository and cloud accounts, you can move the software to another team."],
-  ["Capabilities competitors cannot buy", "If the software encodes how you price, schedule or serve customers, rivals cannot subscribe to the same thing."],
+  ["Adding users adds no licence fee", "Growth does not raise the price of code you own. Hosting and third-party services still cost money."],
+  ["Something rivals cannot subscribe to", "Software that encodes how you price, schedule or serve customers is not on sale to your competitors."],
 ];
 
 const CUSTOM_CONS: [string, string][] = [
-  ["Higher upfront cost", "You pay for discovery, design, development, testing and deployment before the software is in use."],
-  ["Time before it is useful", "A first release normally takes months. A phased or MVP approach shortens the wait for the first usable part."],
-  ["Requirements risk", "Software built on unclear requirements is built twice. Discovery and early prototypes exist to reduce this risk."],
-  ["You own the maintenance", "Bug fixes, security patches, dependency upgrades and compatibility work continue for as long as the software is used."],
+  ["Higher upfront cost, later benefit", "You pay for discovery, design, development and testing before anyone uses it. A phased release shortens the wait."],
+  ["Requirements risk", "Software built on unclear requirements is built twice. Discovery and early prototypes reduce this risk."],
+  ["You own the maintenance", "Fixes, security patches and dependency upgrades continue for as long as the software is used."],
   ["Dependence on the people who built it", "Without documentation, tests and repository access, changing teams later is slow and expensive."],
-  ["Security is your responsibility", "No vendor is patching the application for you, so secure development and ongoing updates need an owner."],
 ];
 
 const OTS_PROS: [string, string][] = [
-  ["Available now", "Standard functionality can be in use within days or weeks."],
-  ["Proven features", "Mature products reflect years of feedback from many customers in the same function."],
-  ["Predictable starting cost", "Subscriptions make the first year easy to budget, especially for small teams."],
-  ["Vendor-run hosting, updates and support", "Depending on the plan, the vendor operates the infrastructure and ships fixes and new features."],
-  ["An ecosystem around the product", "Documentation, integrations, implementation partners and staff who already know the tool."],
-  ["Lower risk for standard processes", "For accounting, payroll, email or ticketing, a proven product is usually the safer choice."],
+  ["Available now", "You can see it working before you pay, and standard functions can be in use within days or weeks."],
+  ["Proven by other customers", "Mature products reflect years of feedback, and other companies have already found many of the faults."],
+  ["The vendor runs it", "With SaaS, the vendor handles hosting, updates and much of the security work. Support depends on your plan."],
+  ["People already know it", "Documentation, training, integration partners and experienced staff are easier to find."],
 ];
 
 const OTS_LIMITS: [string, string][] = [
   ["Workflow compromises", "When the product cannot express a rule, the work moves into spreadsheets, email and manual checks."],
-  ["Costs that grow with you", "Per-user, per-usage and tier-based pricing rises as the team and volume grow, and some features sit behind higher plans."],
-  ["Restricted customization", "You can change what the vendor allows. Deeper changes can be unsupported or break when the product updates."],
-  ["Integration constraints", "Available APIs, rate limits, missing data fields or connectors only on higher tiers can block the integration you need."],
-  ["Vendor dependency", "Price changes, roadmap decisions, acquisitions or a product's end of life are outside your control."],
-  ["Paying for unused features", "Packaged products are built for a broad market, so you may pay for and train people around features you never use."],
+  ["Costs that grow with you", "Fees rise with users, usage or plan tier, and the feature you need may sit in a higher plan."],
+  ["Limits on change and integration", "You can change what the vendor allows. Rate limits, missing fields or paid connectors can block an integration."],
+  ["Decisions you do not control", "Price rises, roadmap changes, acquisitions and end of life are the vendor's choice, not yours."],
+  ["Features you pay for and never use", "Packaged products serve a broad market, so your staff also learn to look past the parts that do not apply."],
 ];
 
 const COSTS: { item: string; ots: string; custom: string }[] = [
@@ -135,10 +131,17 @@ const COSTS: { item: string; ots: string; custom: string }[] = [
   { item: "Subscriptions and per-user fees", ots: "Per user, per usage or per tier, growing with headcount (including occasional users); renewal terms set by contract", custom: "None for your own code; third-party services such as payments, email or maps may charge" },
   { item: "Integration", ots: "Connectors, middleware subscriptions or custom integration work", custom: "Part of the build, plus changes when connected systems change" },
   { item: "Data migration", ots: "Import and clean-up from current systems", custom: "The same, often with more mapping because the data model is new" },
-  { item: "Training and change", ots: "Training on the product, and changing processes to match it", custom: "Training on a system designed around the existing process" },
   { item: "Hosting and operations", ots: "Included in the subscription", custom: "Cloud hosting, monitoring and backups that you pay for" },
   { item: "Maintenance and upgrades", ots: "Included, though your configuration and integrations still need upkeep after vendor releases", custom: "An ongoing budget for fixes, security and dependency updates and improvements" },
   { item: "Leaving", ots: "Data export, migration and overlapping subscriptions during a switch", custom: "Handover effort if you change development partner" },
+];
+
+const ROUTES: { q: string; replace: string; extend: string; build: string }[] = [
+  { q: "What changes", replace: "A new order system that supports contract pricing", extend: "A small pricing tool works out the price; the current product still takes the order", build: "Orders, pricing and stock all move into new software" },
+  { q: "Wait before it helps", replace: "Moving data and training staff", extend: "One narrow build and one connection", build: "The longest, even when released in stages" },
+  { q: "What you look after", replace: "Settings, users and data", extend: "One small application and its connection", build: "Everything, including the parts products already do well" },
+  { q: "What usually goes wrong", replace: "The new product cannot hold the oddest contracts either", extend: "The connection breaks when the product changes", build: "Budget goes on rebuilding standard functions" },
+  { q: "Right choice when", replace: "It prices your real contracts correctly in a trial", extend: "Only pricing fails, and the product accepts a price from outside", build: "Several core parts fail, and you can maintain the result" },
 ];
 
 const CHECKLIST: { q: string; buy: string; build: string }[] = [
@@ -153,27 +156,29 @@ const CHECKLIST: { q: string; buy: string; build: string }[] = [
 ];
 
 const BEFORE: [string, string][] = [
-  ["Requirements and success measures", "What the software must do, for whom, and how you will know it worked: hours saved, errors removed or orders processed."],
-  ["Stakeholders and users", "Who approves the scope, who uses the software every day and who will own it after launch."],
-  ["Existing systems and data", "Which systems hold the data today, how clean that data is and who owns each source."],
-  ["Integrations", "What each connected system's APIs allow, including limits and the plan tier needed for access."],
-  ["Architecture", "How the system is divided, where data lives and how it will grow, decided deliberately and written down."],
-  ["Security and compliance", "Access control, audit trails and data protection requirements that apply to your industry, data and jurisdiction."],
-  ["Budget for building and running", "The build is the first cost; hosting, maintenance and improvements continue every year."],
-  ["Maintenance and ownership", "Who fixes, patches and improves the software, and how knowledge is documented."],
-  ["Future needs", "Growth, new markets or products that affect today's design, without building for every possibility now."],
+  ["Outcome", "What must improve, and how you will measure it: hours saved, errors removed or orders processed."],
+  ["People", "Who approves the scope, who uses the software every day and who owns it after launch."],
+  ["Systems and data", "Where the data lives today, how clean it is, and what each connected system's API allows on your plan."],
+  ["Rules that cannot be broken", "Access control, audit trails and data protection requirements for your industry and location."],
+  ["Money for the years after launch", "The build is the first cost. Agree the yearly budget for hosting, maintenance and changes at the same time."],
+  ["Growth", "The new markets, products or volumes that affect today's design, without building for all of them now."],
 ];
 
 const FAQS = [
   {
     question: "Is custom software better than off-the-shelf software?",
     answer:
-      "Neither is better in general. Off-the-shelf software is usually the better choice for standard processes such as accounting, payroll, email and collaboration. Custom software is worth evaluating when a process sets your business apart, when products leave critical gaps or when connecting several systems is the main requirement.",
+      "Neither is better in general. Off-the-shelf software is usually the better choice for standard processes such as accounting, payroll and email. Custom software is worth evaluating when a process sets your business apart and tested products leave critical gaps in it.",
   },
   {
     question: "Is custom software more expensive than off-the-shelf software?",
     answer:
-      "Upfront, almost always. Over several years it depends on how per-user or usage fees grow, how much manual work the product leaves behind and what maintaining custom software costs. Compare total cost of ownership over the period you expect to use the software; the [build vs buy framework](/frameworks/build-vs-buy) shows how to model where the two cost lines cross.",
+      "Upfront, almost always. Over several years it depends on how fees grow with users or usage, how much manual work the product leaves behind and what maintenance costs. The [build vs buy framework](/frameworks/build-vs-buy) shows how to find the point where the two cost lines cross.",
+  },
+  {
+    question: "What is an example of custom software and off-the-shelf software?",
+    answer:
+      "Off-the-shelf examples are QuickBooks for accounting, Microsoft 365 for documents and email, and Salesforce for CRM. Custom examples are a quoting tool that applies one company's contract prices, or a scheduling system that matches its own technicians, parts and time windows.",
   },
   {
     question: "How long does custom software development take?",
@@ -188,17 +193,12 @@ const FAQS = [
   {
     question: "Who owns custom-developed software?",
     answer:
-      "The contract decides. In the US, software written by an outside contractor is generally not a work made for hire (see the [US Copyright Office's circular on works made for hire](https://www.copyright.gov/circs/circ30.pdf)), so the contractor owns the copyright unless a signed written assignment transfers it ([17 U.S.C. § 204](https://www.law.cornell.edu/uscode/text/17/204)). Check that the contract assigns the code and IP to you and that you hold the repository, cloud accounts and documentation. At ClickMasters, code and IP are assigned to the client on payment.",
+      "The contract decides. In the US, code written by an outside contractor generally belongs to the contractor until a signed written assignment transfers it. Check that the contract assigns the code to you and that you hold the repository, cloud accounts and documentation. At ClickMasters, code and IP are assigned to the client on payment.",
   },
   {
     question: "Is custom software suitable for small businesses?",
     answer:
       "Sometimes. Most small-business functions are better served by existing products. Custom software can make sense when one specific process drives revenue or consumes many hours a week, and it usually works best as a small, focused application that integrates with the products already in use.",
-  },
-  {
-    question: "When should a company replace its existing software?",
-    answer:
-      "Common signals are growing workarounds, a product or version that no longer receives security updates, costs rising faster than the value delivered and integrations that keep failing. Replacement does not always mean custom software; another product may fit better. A [legacy system assessment](/resources/digital-transformation/legacy-system-assessment) helps decide whether to keep, replace or modernize.",
   },
   {
     question: "Can a business start with an MVP instead of a complete system?",
@@ -208,14 +208,11 @@ const FAQS = [
 ];
 
 const RELATED_READING: LinkItem[] = [
+  { label: "How to choose the right business software", href: "/blogs/how-to-choose-business-software" },
   { label: "Build vs buy: the cost crossover framework", href: FRAMEWORK_PATH },
   { label: "Custom software development cost guide", href: "/cost/custom-software-development-cost" },
-  { label: "Low-code vs custom development", href: "/compare/low-code-vs-custom-development" },
   { label: "Salesforce vs a custom CRM", href: "/compare/salesforce-vs-custom-crm" },
-  { label: "Integration middleware (iPaaS) vs custom integration", href: "/resources/digital-transformation/integration-middleware-ipaas-vs-custom" },
-  { label: "Migrating from spreadsheets to custom software", href: "/blog/migrating-spreadsheets-to-custom-software" },
-  { label: "Enterprise software integration guide", href: "/blog/enterprise-software-integration" },
-  { label: "Legacy system assessment", href: "/resources/digital-transformation/legacy-system-assessment" },
+  { label: "How to modernize legacy systems", href: "/blogs/how-to-modernize-legacy-systems" },
   { label: "Vendor scorecards for choosing a partner", href: "/resources/hiring-developers/vendor-scorecards" },
 ];
 
@@ -293,6 +290,17 @@ function JsonLd() {
 /* ------------------------------------------------------------------ */
 
 const prose = "mt-5 max-w-3xl text-base leading-relaxed text-white/65";
+const strong = "font-medium text-white/85";
+const h3 = "mt-12 max-w-3xl text-xl font-medium tracking-tight text-white/90";
+
+/** External link with the article's link styling. */
+function X({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a href={href} className="text-cyan-200 underline decoration-cyan-300/30 underline-offset-4 hover:text-white" target="_blank" rel="noopener noreferrer">
+      {children}
+    </a>
+  );
+}
 
 function Points({ items }: { items: [string, string][] }) {
   return (
@@ -319,19 +327,8 @@ function List({ items }: { items: ReactNode[] }) {
     </ul>
   );
 }
-
-function Example({ n, title, situation, options }: { n: number; title: string; situation: ReactNode; options: ReactNode }) {
-  return (
-    <article className={`${s.cardBase} p-6 md:p-7`}>
-      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-300/80">Example {n} · illustrative</p>
-      <h3 className="mt-3 text-lg font-medium tracking-tight text-white">{title}</h3>
-      <p className="mt-3 text-sm leading-relaxed text-white/60">{situation}</p>
-      <p className="mt-3 text-sm leading-relaxed text-white/70">
-        <span className="font-medium text-white/85">What usually makes sense: </span>
-        {options}
-      </p>
-    </article>
-  );
+function ScrollHint() {
+  return <p className="mt-3 text-xs text-white/50 md:hidden">Scroll the table sideways to see all columns.</p>;
 }
 
 /* ------------------------------------------------------------------ */
@@ -371,10 +368,10 @@ export function CustomVsOffTheShelfArticle() {
           <p className={s.eyebrow}>Blog · Software development</p>
           <h1 className="mt-5 max-w-4xl text-4xl font-medium leading-[1.1] tracking-tight md:text-[3.2rem]">{H1}</h1>
           <p className="mt-7 max-w-3xl text-lg leading-relaxed text-white/65">
-            Every business eventually asks whether to buy a product that already exists or build software around how it
-            works. This guide compares custom software vs off-the-shelf software on cost, workflow fit, integration,
-            security, ownership and risk. It also covers the middle route of configuring and extending a product, and ends
-            with a checklist you can use on your own decision.
+            Custom software is built for one organization; off-the-shelf software is a ready-made product sold to many. For
+            most standard work, buying is the better choice. Building makes sense for the few parts of your business that
+            products handle badly and that are worth owning. This guide compares both on cost, fit, risk and ownership, and
+            shows the middle route that many companies miss.
           </p>
           <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-white/55">
             <span>By the ClickMasters team</span>
@@ -383,15 +380,19 @@ export function CustomVsOffTheShelfArticle() {
               Published <time dateTime={PUBLISHED}>23 December 2026</time>
             </span>
             <span aria-hidden="true">·</span>
+            <span>
+              Updated <time dateTime={MODIFIED}>29 December 2026</time>
+            </span>
+            <span aria-hidden="true">·</span>
             <span>{READ_TIME}</span>
           </p>
         </div>
       </header>
 
       {/* Body */}
-      <div className={`${wrap} xl:grid xl:grid-cols-[minmax(0,1fr)_15rem] xl:gap-12`}>
+      <div className={`${wrap} xl:grid xl:grid-cols-[minmax(0,1fr)_17rem] xl:gap-12`}>
         <aside aria-label="Table of contents" className="hidden pt-20 xl:order-2 xl:block">
-          <div className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto pb-6 [scrollbar-width:thin]">
+          <div className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <OnThisPage items={TOC} />
           </div>
         </aside>
@@ -416,57 +417,122 @@ export function CustomVsOffTheShelfArticle() {
             <Header
               id="answer-heading"
               copy={{
-                kicker: "Summary",
-                title: "The short answer",
-                lead: "Buy off-the-shelf software when your process is standard and an existing product covers it at a cost that still works as you grow. Choose custom software when the process is what sets you apart, when every product leaves critical gaps, or when connecting your systems matters more than any single tool. Many businesses end up with both.",
+                kicker: "The short answer",
+                title: "Custom or off-the-shelf software: which should you choose?",
+                lead: "Buy off-the-shelf software when the work is standard and a product passes a trial with your real cases. Build custom software when a process sets you apart, tested products fail on it, and someone will own the software for years. If a good product has one important gap, extend it instead of replacing it.",
               }}
             />
             <p className={prose}>
-              If you already know the process you are deciding on, the{" "}
+              Decide for each part of the work, not once for the whole company. This is a sensible starting point for common
+              business functions:
+            </p>
+            <Table caption="Where to start for common business functions: buy, extend or build" minWidth="min-w-[640px]" head={["Business function", "Start with", "Why"]}>
+              {FUNCTIONS.map((r) => (
+                <tr key={r.work}>
+                  <th scope="row" className={rowHead}>{r.work}</th>
+                  <td className={td}>{r.start}</td>
+                  <td className={td}>{r.why}</td>
+                </tr>
+              ))}
+            </Table>
+            <ScrollHint />
+            <p className={prose}>
+              If you already know the process you are deciding on, go straight to the{" "}
               <a href="#checklist" className="text-cyan-200 underline decoration-cyan-300/30 underline-offset-4 hover:text-white">
                 build-or-buy checklist
-              </a>{" "}
-              is the fastest route to an answer. The sections before it explain each factor.
-            </p>
-          </Section>
-
-          {/* Custom */}
-          <Section id="custom">
-            <Header id="custom-heading" copy={{ kicker: "Definition", title: "What is custom software?" }} />
-            <p className={prose}>
-              Custom software, also called bespoke software, is designed and built for one organization&rsquo;s
-              processes, users and systems. It can be an internal operations platform that replaces a chain of
-              spreadsheets, a customer or partner portal, a quoting engine with company-specific pricing rules, or an
-              integration layer that keeps ERP, CRM, inventory and finance data in step.
-            </p>
-            <p className={prose}>
-              Custom does not mean writing everything from scratch. Modern custom business software is assembled from
-              open-source frameworks, cloud services and third-party APIs for payments, email or identity. What is custom
-              is the business logic, the data model and the way the parts fit your operation. It can be built by an
-              in-house team or a development partner and is usually hosted in cloud accounts you control.
-            </p>
-          </Section>
-
-          {/* Off-the-shelf */}
-          <Section id="off-the-shelf">
-            <Header id="off-the-shelf-heading" copy={{ kicker: "Definition", title: "What is off-the-shelf software?" }} />
-            <p className={prose}>
-              Off-the-shelf software, also called packaged, ready-made or commercial off-the-shelf (COTS) software, is
-              built once and sold to many customers. Accounting, payroll, email and collaboration suites, CRM, help desk
-              and ecommerce platforms are common examples. Much of it is now sold as software as a service (SaaS). In{" "}
-              <a href="https://csrc.nist.gov/pubs/sp/800/145/final" className="text-cyan-200 underline decoration-cyan-300/30 underline-offset-4 hover:text-white" target="_blank" rel="noopener noreferrer">
-                NIST&rsquo;s definition of cloud computing
               </a>
-              , a SaaS customer uses the provider&rsquo;s application but does not manage the underlying infrastructure
-              or the application&rsquo;s capabilities, apart from limited user-specific configuration settings.
+              .
+            </p>
+          </Section>
+
+          {/* Differences */}
+          <Section id="differences">
+            <Header
+              id="differences-heading"
+              copy={{
+                kicker: "Comparison",
+                title: "Custom software vs. off-the-shelf software: key differences",
+                lead: "The main difference is who adapts to whom. With off-the-shelf software, you adapt your process and accept the vendor's limits, prices and schedule. With custom software, the software adapts to you, but you pay for the build and stay responsible for it. The table shows what that means in practice.",
+              }}
+            />
+            <Table caption="Custom software vs off-the-shelf software compared factor by factor" minWidth="min-w-[720px]" head={["Factor", "Off-the-shelf software", "Custom software"]}>
+              {DIFFERENCES.map((r) => (
+                <tr key={r.factor}>
+                  <th scope="row" className={rowHead}>{r.factor}</th>
+                  <td className={td}>{r.ots}</td>
+                  <td className={td}>{r.custom}</td>
+                </tr>
+              ))}
+            </Table>
+            <ScrollHint />
+          </Section>
+
+          {/* Definitions */}
+          <Section id="definitions">
+            <Header
+              id="definitions-heading"
+              copy={{
+                kicker: "Definitions",
+                title: "What do custom and off-the-shelf software mean?",
+                lead: "The terms describe who the software was made for, not how it is hosted or how good it is. Both kinds can run in the cloud, and both can be excellent or poor.",
+              }}
+            />
+            <h3 id="custom" className={`${h3} scroll-mt-24`}>What is custom software?</h3>
+            <p className={prose}>
+              Custom software, also called bespoke software, is designed and built for one organization&rsquo;s processes,
+              users and systems. Examples are an operations platform that replaces a chain of spreadsheets, a partner portal,
+              or a quoting engine with company-specific pricing rules.
             </p>
             <p className={prose}>
-              The difference between <strong className="font-medium text-white/85">configuration</strong> and{" "}
-              <strong className="font-medium text-white/85">customization</strong> matters. Configuration uses settings
-              the vendor supports, such as fields, workflows, permissions and reports, and generally survives product
-              updates. Customization adds code or scripts on top of the product, and may need retesting or rework each
-              time the vendor releases a new version.
+              Custom does not mean writing everything from scratch. Most of it is assembled from open-source frameworks,
+              cloud services and third-party APIs for payments, email or sign-in. What is custom is the business logic, the
+              data model and the way the parts fit your operation.
             </p>
+            <h3 id="off-the-shelf" className={`${h3} scroll-mt-24`}>What is off-the-shelf software?</h3>
+            <p className={prose}>
+              Off-the-shelf software, also called packaged, ready-made or commercial off-the-shelf (COTS) software, is built
+              once and sold to many customers. Much of it is now sold as software as a service (SaaS). In{" "}
+              <X href="https://csrc.nist.gov/pubs/sp/800/145/final">NIST&rsquo;s definition of cloud computing</X>, a SaaS
+              customer uses the provider&rsquo;s application but does not manage the infrastructure or the
+              application&rsquo;s capabilities, apart from limited user-specific settings.
+            </p>
+          </Section>
+
+          {/* Custom pros and cons */}
+          <Section id="custom-pros">
+            <Header
+              id="custom-pros-heading"
+              copy={{
+                kicker: "Custom software",
+                title: "What are the pros and cons of custom software?",
+                lead: "Custom software gives you a close fit, control over changes and no per-user licence for your own code. In exchange you pay more at the start, wait longer and take on maintenance and security. The advantages only appear if the software is well specified, well built and looked after.",
+              }}
+            />
+            <h3 className={h3}>Advantages of custom software</h3>
+            <Points items={CUSTOM_PROS} />
+            <h3 id="custom-cons" className={`${h3} scroll-mt-24`}>Disadvantages of custom software</h3>
+            <Points items={CUSTOM_CONS} />
+            <p className={prose}>
+              Upkeep is the cost that surprises people most. See what{" "}
+              <A href="/software-development/software-maintenance-support">software maintenance and support</A> involves after
+              launch.
+            </p>
+          </Section>
+
+          {/* Off-the-shelf pros and cons */}
+          <Section id="ots-pros">
+            <Header
+              id="ots-pros-heading"
+              copy={{
+                kicker: "Off-the-shelf software",
+                title: "What are the pros and cons of off-the-shelf software?",
+                lead: "Off-the-shelf software is quicker to start, cheaper at first and already tested by other customers. The price is less control: over features, integrations, fees and timing. Those limits rarely matter for standard work. They matter a great deal when they land on the workflow that earns your money.",
+              }}
+            />
+            <h3 className={h3}>Advantages of off-the-shelf software</h3>
+            <Points items={OTS_PROS} />
+            <h3 id="ots-limits" className={`${h3} scroll-mt-24`}>Disadvantages of off-the-shelf software</h3>
+            <Points items={OTS_LIMITS} />
           </Section>
 
           {/* Hybrid */}
@@ -475,8 +541,8 @@ export function CustomVsOffTheShelfArticle() {
               id="hybrid-heading"
               copy={{
                 kicker: "The middle route",
-                title: "The middle route: configure and extend off-the-shelf software",
-                lead: "The choice is rarely binary. Think of it as four steps, each giving more fit and control in exchange for more cost and more to maintain.",
+                title: "Can you customize off-the-shelf software instead?",
+                lead: "Usually, yes. Most business products can be configured, and many can be extended through an API or a small custom application. There are four steps between buying and building. Start at the first one and move on only when it fails a real requirement.",
               }}
             />
             <figure className="mt-10">
@@ -497,88 +563,21 @@ export function CustomVsOffTheShelfArticle() {
                 <span className="text-right">More fit and control, more to maintain</span>
               </figcaption>
             </figure>
+            <h3 className={h3}>Configuration is safer than customization</h3>
             <p className={prose}>
-              A sensible default is to start on the left and move right only where a step fails a real requirement. Step
-              three solves many &ldquo;the software doesn&rsquo;t work for us&rdquo; complaints, because the problem is
-              often data moving between systems rather than the product itself. The options there range from the
-              vendor&rsquo;s own connectors to an{" "}
-              <A href="/resources/digital-transformation/integration-middleware-ipaas-vs-custom">integration platform or a custom integration layer</A>{" "}
-              built through <A href="/web-development/api-development">API development</A>. A related variant is adopting a
-              self-hosted open-source product: no licence fees, but you take on hosting, upgrades and security, much as
-              with custom software.
+              <strong className={strong}>Configuration</strong> uses settings the vendor supports, such as fields, workflows,
+              permissions and reports, and generally survives updates. <strong className={strong}>Customization</strong> adds
+              code or scripts on top, and may need retesting each time the vendor releases a new version. If a product needs
+              heavy customization to do its main job, it is the wrong product.
             </p>
-          </Section>
-
-          {/* Differences */}
-          <Section id="differences">
-            <Header
-              id="differences-heading"
-              copy={{
-                kicker: "Comparison",
-                title: "Custom software vs. off-the-shelf software: key differences",
-                lead: "The factors that decide total cost and risk over several years, not just the first invoice.",
-              }}
-            />
-            <Table caption="Custom software vs off-the-shelf software compared factor by factor" minWidth="min-w-[720px]" head={["Factor", "Off-the-shelf software", "Custom software"]}>
-              {DIFFERENCES.map((r) => (
-                <tr key={r.factor}>
-                  <th scope="row" className={rowHead}>{r.factor}</th>
-                  <td className={td}>{r.ots}</td>
-                  <td className={td}>{r.custom}</td>
-                </tr>
-              ))}
-            </Table>
-            <p className="mt-3 text-xs text-white/50 md:hidden">Scroll the table sideways to see both columns.</p>
-          </Section>
-
-          {/* Custom pros */}
-          <Section id="custom-pros">
-            <Header
-              id="custom-pros-heading"
-              copy={{
-                kicker: "Custom software",
-                title: "Advantages of custom software",
-                lead: "The benefits are real, but each depends on the software being well specified, well built and maintained.",
-              }}
-            />
-            <Points items={CUSTOM_PROS} />
-          </Section>
-
-          {/* Custom cons */}
-          <Section id="custom-cons">
-            <Header
-              id="custom-cons-heading"
-              copy={{
-                kicker: "Custom software",
-                title: "Disadvantages of custom software",
-                lead: "These are the reasons custom projects disappoint. Most can be managed, but none disappears on its own.",
-              }}
-            />
-            <Points items={CUSTOM_CONS} />
             <p className={prose}>
-              Ongoing upkeep is a service in its own right; see{" "}
-              <A href="/software-development/software-maintenance-support">software maintenance and support</A> for what
-              it involves after launch.
+              Step three solves many &ldquo;the software doesn&rsquo;t work for us&rdquo; complaints, because the fault is often
+              in how data moves between systems. The options range from the vendor&rsquo;s own connectors to an{" "}
+              <A href="/resources/digital-transformation/integration-middleware-ipaas-vs-custom">integration platform or a custom integration layer</A>
+              . Two related choices are <A href="/compare/low-code-vs-custom-development">low-code tools</A>, which trade some
+              control for speed, and self-hosted open-source products, which have no licence fee but leave hosting, upgrades
+              and security to you.
             </p>
-          </Section>
-
-          {/* OTS pros */}
-          <Section id="ots-pros">
-            <Header id="ots-pros-heading" copy={{ kicker: "Off-the-shelf software", title: "Advantages of off-the-shelf software" }} />
-            <Points items={OTS_PROS} />
-          </Section>
-
-          {/* OTS limits */}
-          <Section id="ots-limits">
-            <Header
-              id="ots-limits-heading"
-              copy={{
-                kicker: "Off-the-shelf software",
-                title: "Limitations of off-the-shelf software",
-                lead: "None of these is a reason to avoid products in general. They become a problem when they land on a workflow that matters.",
-              }}
-            />
-            <Points items={OTS_LIMITS} />
           </Section>
 
           {/* Cost */}
@@ -587,8 +586,8 @@ export function CustomVsOffTheShelfArticle() {
               id="cost-heading"
               copy={{
                 kicker: "Total cost of ownership",
-                title: "Custom software vs. off-the-shelf software: cost considerations",
-                lead: "Custom software is not always cheaper, and a subscription is not always the low-cost option. Compare the total cost of ownership over the years you expect to use the software, on both sides.",
+                title: "Is custom software cheaper than off-the-shelf in the long run?",
+                lead: "Sometimes. Off-the-shelf software is almost always cheaper to start and often stays cheaper for standard work. Custom software can cost less over several years when many people need access, fees rise with growth and the product still leaves manual work. Compare the same items for both sides:",
               }}
             />
             <Table caption="Cost items to include for off-the-shelf and custom software" minWidth="min-w-[720px]" head={["Cost item", "Off-the-shelf software", "Custom software"]}>
@@ -600,97 +599,194 @@ export function CustomVsOffTheShelfArticle() {
                 </tr>
               ))}
             </Table>
-            <h3 className="mt-12 text-lg font-medium tracking-tight">How to compare the two fairly</h3>
-            <ol className="mt-5 max-w-3xl list-decimal space-y-3 pl-5 text-base leading-relaxed text-white/65 marker:text-cyan-300/80">
-              <li>Estimate users and usage for each year, including people who only need occasional access.</li>
-              <li>Price the plan tier that includes every feature and API you need, not the entry tier.</li>
-              <li>Add integration work and the staff time spent on workarounds that would remain.</li>
-              <li>For custom software, add hosting and an annual maintenance budget, not only the build.</li>
-              <li>Compare cumulative cost and risk year by year, and note when the lines cross, if they do.</li>
-            </ol>
+            <ScrollHint />
             <p className={prose}>
-              Per-user pricing deserves particular attention. A fee that looks small for ten people becomes a major line
-              item at a few hundred, especially when most of them use one or two screens. The{" "}
-              <A href={FRAMEWORK_PATH}>build vs buy framework</A> walks through the crossover arithmetic, and the{" "}
-              <A href="/cost/custom-software-development-cost">custom software development cost guide</A> explains what
-              drives the cost of a build.
+              Three mistakes tilt the result. Pricing the entry plan instead of the plan with the features and API you need
+              makes buying look too cheap. Leaving out yearly maintenance makes building look too cheap. Counting only
+              today&rsquo;s users hides how both sides grow.
+            </p>
+            <p className={prose}>
+              For the numbers, use the{" "}
+              <A href="/blogs/how-to-choose-business-software#tco">total cost of ownership worksheet</A> in our selection guide.
+              The <A href={FRAMEWORK_PATH}>build vs buy framework</A> covers the crossover arithmetic, and the{" "}
+              <A href="/cost/custom-software-development-cost">custom software development cost guide</A> explains what drives
+              the cost of a build.
             </p>
           </Section>
 
-          {/* Security */}
+          {/* When to build or buy */}
+          <Section id="when-custom">
+            <Header
+              id="when-custom-heading"
+              copy={{
+                kicker: "Decision criteria",
+                title: "When should you build custom software, and when should you buy?",
+                lead: "Build when the process matters to customers or revenue, tested products fail on it, and you can fund and own the software after launch. All three should be true. Buy in every other case, including when requirements are still unclear, because using a product shows you what you really need.",
+              }}
+            />
+            <div className="mt-10 grid gap-4 md:grid-cols-2">
+              <div className={`${s.cardBase} p-6`}>
+                <h3 className="font-medium text-white/90">Build custom software when</h3>
+                <List
+                  items={[
+                    "The process is part of why customers choose you, such as pricing, matching, scheduling or service rules.",
+                    "You tested real products, and the gaps sit in critical work and cost measurable time or errors.",
+                    "Fees grow with the business in a way you can model, and the model favours building.",
+                    "A named person will own the software, with a yearly budget.",
+                  ]}
+                />
+              </div>
+              <div id="when-buy" className={`${s.cardBase} scroll-mt-24 p-6`}>
+                <h3 className="font-medium text-white/90">Buy off-the-shelf software when</h3>
+                <List
+                  items={[
+                    "Most companies do the work in much the same way.",
+                    "A product meets the critical requirements through settings, and the remaining gaps are minor.",
+                    "You need it within weeks, or nobody can maintain software after launch.",
+                    "The process still changes often, so building now would fix the wrong rules in code.",
+                  ]}
+                />
+              </div>
+            </div>
+            <h3 className={h3}>Signs that you have outgrown an off-the-shelf product</h3>
+            <List
+              items={[
+                "Staff export data to finish the job somewhere else, every day.",
+                "New hires learn the workarounds before they learn the product.",
+                "You pay for full licences so that people can look at one screen.",
+                "The feature you need has been on the vendor's roadmap for years.",
+              ]}
+            />
+            <p className={prose}>
+              One sign is a reason to review the setup, not to build. Another product may fit better, and a{" "}
+              <A href="/resources/digital-transformation/legacy-system-assessment">legacy system assessment</A> helps you
+              decide whether to keep, replace or modernize what you have.
+            </p>
+            <h3 className={h3}>Can you change your mind later?</h3>
+            <p className={prose}>
+              Yes, if you plan for it. Going from bought to custom is the easier direction: the product has taught you the
+              requirements, and you need only a clean export of the data. Going from custom to a product means giving up some
+              rules, so write down which ones still matter. In both directions the hard part is moving data and habits, not
+              code.
+            </p>
+          </Section>
+
+          {/* Examples */}
+          <Section id="examples">
+            <Header
+              id="examples-heading"
+              copy={{
+                kicker: "Worked example",
+                title: "Build vs buy example: one problem solved three ways",
+                lead: "An invented wholesaler agrees different prices with each customer. Its order product knows only one price list, so staff look prices up in a spreadsheet and correct orders by hand. The company could switch products, add a small tool or replace everything.",
+              }}
+            />
+            <Table caption="Three ways to solve the same pricing problem, compared" minWidth="min-w-[860px]" head={["", "Switch to a better product", "Keep it and add a custom tool", "Build a full replacement"]}>
+              {ROUTES.map((r) => (
+                <tr key={r.q}>
+                  <th scope="row" className={rowHead}>{r.q}</th>
+                  <td className={td}>{r.replace}</td>
+                  <td className={td}>{r.extend}</td>
+                  <td className={td}>{r.build}</td>
+                </tr>
+              ))}
+            </Table>
+            <ScrollHint />
+            <p className={prose}>
+              The cheapest next step is the same for all three: take the ten most awkward contracts and try to price them in two
+              or three products. If one product handles them, switch. If none does, the small tool comes next. A full
+              replacement is justified only if the trial shows that stock and orders fail too.
+            </p>
+            <h3 className={h3}>Three more situations</h3>
+            <List
+              items={[
+                <><strong className={strong}>Spreadsheets run the operation.</strong> Check products first. If the steps follow rules that no product supports, see{" "}<A href="/blogs/migrating-spreadsheets-to-custom-software">migrating from spreadsheets to custom software</A>.</>,
+                <><strong className={strong}>ERP, CRM and finance disagree.</strong> The need is a connection, not a new system. Our guide to{" "}<A href="/blogs/enterprise-software-integration">enterprise software integration</A> covers the methods.</>,
+                <><strong className={strong}>Seat fees grow for occasional users.</strong> Review licence types first. A small portal connected to the product may replace the light seats, but check the vendor&rsquo;s terms: some require licences for people who reach the data through another application.</>,
+              ]}
+            />
+          </Section>
+
+          {/* AI */}
+          <Section id="ai">
+            <Header
+              id="ai-heading"
+              copy={{
+                kicker: "AI-assisted development",
+                title: "Does AI make building software better than buying it?",
+                lead: "AI coding tools make a first version faster to produce, so small internal tools are worth considering more often. They do not remove testing, security, data migration, support or years of changes. Standard systems such as accounting are still better bought. Judge who will own the software, not how quickly a demo appears.",
+              }}
+            />
+            <p className={prose}>
+              Google&rsquo;s 2025 DORA research, based on nearly 5,000 technology professionals, found that AI adoption goes with
+              higher software delivery throughput but{" "}
+              <X href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report">still has a negative relationship with delivery stability</X>
+              . Its authors point to strong automated testing and version control as the safeguards. A team without them gets
+              more change and more breakage.
+            </p>
+            <p className={prose}>
+              Interest in replacing products is real. In{" "}
+              <X href="https://retool.com/blog/ai-build-vs-buy-report-2026">Retool&rsquo;s survey of 817 builders</X>, 35% said
+              they had replaced at least one SaaS tool with a custom build. Read that with care: Retool sells a platform for
+              building internal tools, and its customers were among those asked. In the same survey, 60% had built something
+              outside IT oversight in the past year.
+            </p>
+            <h3 className={h3}>Before you replace a product with an AI-built tool</h3>
+            <List
+              items={[
+                "A named person can explain what the code does and will fix it when it breaks.",
+                "A developer has reviewed sign-in, permissions and how data is stored.",
+                "The code is in your company's repository, with automated tests for the rules that matter.",
+                "The old product's quiet duties are covered: backups, audit history, exports and access for leavers.",
+              ]}
+            />
+            <p className={prose}>
+              If you cannot tick all four, treat the result as a prototype. That is still useful: a working prototype is one of
+              the clearest ways to describe what you need, whether you then build it properly or buy.
+            </p>
+          </Section>
+
+          {/* Security and ownership */}
           <Section id="security">
             <Header
               id="security-heading"
               copy={{
-                kicker: "Security and compliance",
-                title: "Security and access control: who is responsible for what",
-                lead: "Neither option is automatically more secure. What changes is who is responsible for which controls.",
+                kicker: "Security and ownership",
+                title: "Is custom software more secure, and who owns it?",
+                lead: "Neither option is safer by default. With SaaS, the vendor secures most of the platform and you control access and settings. With custom software, you answer for the application too. Ownership is similar: you license a product, and you own custom code only if the contract says so.",
               }}
             />
             <List
               items={[
                 <>
-                  <strong className="font-medium text-white/85">With SaaS,</strong> the vendor secures the infrastructure
-                  and most of the application stack, while configuration and settings are yours. Your data, devices,
-                  accounts and access management stay with you in every cloud model, as{" "}
-                  <a href="https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility" className="text-cyan-200 underline decoration-cyan-300/30 underline-offset-4 hover:text-white" target="_blank" rel="noopener noreferrer">
-                    Microsoft&rsquo;s shared responsibility model
-                  </a>{" "}
+                  <strong className={strong}>With SaaS,</strong> your data, devices, accounts and access management stay your
+                  responsibility in every cloud model, as{" "}
+                  <X href="https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility">Microsoft&rsquo;s shared responsibility model</X>{" "}
                   sets out. Weak passwords, missing MFA or over-broad permissions remain your risk.
                 </>,
                 <>
-                  <strong className="font-medium text-white/85">With custom software,</strong> you also own the
-                  application&rsquo;s security: secure development practices such as those in{" "}
-                  <a href="https://csrc.nist.gov/pubs/sp/800/218/final" className="text-cyan-200 underline decoration-cyan-300/30 underline-offset-4 hover:text-white" target="_blank" rel="noopener noreferrer">
-                    NIST&rsquo;s Secure Software Development Framework (SP 800-218)
-                  </a>
-                  , testable requirements such as the{" "}
-                  <a href="https://asvs.owasp.org/" className="text-cyan-200 underline decoration-cyan-300/30 underline-offset-4 hover:text-white" target="_blank" rel="noopener noreferrer">
-                    OWASP Application Security Verification Standard
-                  </a>
-                  , and patching after launch.
+                  <strong className={strong}>With custom software,</strong> ask for secure development practices such as{" "}
+                  <X href="https://csrc.nist.gov/pubs/sp/800/218/final">NIST&rsquo;s Secure Software Development Framework</X>, tests
+                  against the <X href="https://asvs.owasp.org/">OWASP Application Security Verification Standard</X>, and a plan
+                  for patching after launch.
                 </>,
                 <>
-                  <strong className="font-medium text-white/85">Both depend on third-party code.</strong> Custom
-                  software uses open-source libraries and products depend on their own suppliers.{" "}
-                  <a href="https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures" className="text-cyan-200 underline decoration-cyan-300/30 underline-offset-4 hover:text-white" target="_blank" rel="noopener noreferrer">
-                    Software supply chain failures
-                  </a>{" "}
-                  are a category in the OWASP Top 10:2025, and{" "}
-                  <a href="https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final" className="text-cyan-200 underline decoration-cyan-300/30 underline-offset-4 hover:text-white" target="_blank" rel="noopener noreferrer">
-                    NIST SP 800-161
-                  </a>{" "}
-                  covers managing that risk when you acquire software.
+                  <strong className={strong}>Both depend on third-party code.</strong>{" "}
+                  <X href="https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/">Software supply chain failures</X>{" "}
+                  are a category in the OWASP Top 10:2025, so ask either supplier how they track and update components.
                 </>,
                 <>
-                  <strong className="font-medium text-white/85">When buying,</strong> ask for security documentation,
-                  independent audit reports where they exist, SSO and MFA support, audit logs, data location options and
-                  breach notification terms.
+                  <strong className={strong}>Neither makes you compliant.</strong>{" "}A vendor&rsquo;s certificate covers the
+                  vendor&rsquo;s controls, not your settings and processes. In custom software, the controls have to be
+                  specified, built, tested and operated.
                 </>,
               ]}
             />
-            <div role="note" aria-label="A note on compliance" className="mt-8 max-w-3xl rounded-2xl border border-cyan-400/20 bg-cyan-300/[0.04] p-5 text-sm leading-relaxed text-white/70">
-              <p className="font-medium text-white/90">A note on compliance</p>
-              <p className="mt-2">
-                Compliance depends on your industry, the data you handle, your jurisdiction and how the software is
-                configured and operated. Buying a product with certifications does not make your organization compliant,
-                because those reports cover the vendor&rsquo;s controls, not your configuration and processes. Building
-                custom software does not make you compliant either; the controls have to be specified, built, tested and
-                operated.
-              </p>
-            </div>
-          </Section>
-
-          {/* Ownership */}
-          <Section id="ownership">
-            <Header
-              id="ownership-heading"
-              copy={{
-                kicker: "Control",
-                title: "Ownership, data and vendor dependency",
-                lead: "Lock-in exists on both sides. The question is which kind you can manage.",
-              }}
-            />
+            <h3 id="ownership" className={`${h3} scroll-mt-24`}>Ownership, lock-in and leaving</h3>
+            <p className={prose}>
+              Lock-in exists on both sides. With a product it sits in your data, settings and habits. With custom software it
+              sits in the people who know the code. Check these points before you sign either contract:
+            </p>
             <div className="mt-10 grid gap-4 md:grid-cols-2">
               <div className={`${s.cardBase} p-6`}>
                 <h3 className="font-medium text-white/90">Before buying, check</h3>
@@ -716,131 +812,12 @@ export function CustomVsOffTheShelfArticle() {
               </div>
             </div>
             <p className={prose}>
-              Owning custom software is a contract matter, not an assumption. In the US, code written by an outside
-              contractor is generally not a work made for hire (see the{" "}
-              <a href="https://www.copyright.gov/circs/circ30.pdf" className="text-cyan-200 underline decoration-cyan-300/30 underline-offset-4 hover:text-white" target="_blank" rel="noopener noreferrer">
-                US Copyright Office&rsquo;s circular on works made for hire
-              </a>
+              In the US, code written by an outside contractor is generally not a work made for hire (see the{" "}
+              <X href="https://www.copyright.gov/circs/circ30.pdf">US Copyright Office&rsquo;s circular on works made for hire</X>
               ), so the copyright stays with the contractor unless a signed written{" "}
-              <a href="https://www.law.cornell.edu/uscode/text/17/204" className="text-cyan-200 underline decoration-cyan-300/30 underline-offset-4 hover:text-white" target="_blank" rel="noopener noreferrer">
-                assignment
-              </a>{" "}
-              transfers it. If you ever need to change partners, a guide to{" "}
-              <A href="/resources/hiring-developers/switching-development-vendors">switching development vendors</A> covers
-              the handover.
-            </p>
-          </Section>
-
-          {/* Examples */}
-          <Section id="examples">
-            <Header
-              id="examples-heading"
-              copy={{
-                kicker: "Scenarios",
-                title: "Five examples of the decision in practice",
-                lead: "These are illustrative scenarios, not ClickMasters client projects. They show how the same questions lead to different answers.",
-              }}
-            />
-            <div className="mt-10 grid gap-5 lg:grid-cols-2">
-              <Example
-                n={1}
-                title="Operations run on disconnected spreadsheets"
-                situation="Orders, scheduling and invoicing live in separate spreadsheets that staff copy between every day. Errors surface at month end."
-                options={
-                  <>
-                    First check whether a product for that operation fits. If the process is standard, buy it. If it carries
-                    company-specific rules across several steps, a focused custom app can replace the spreadsheet chain; see{" "}
-                    <A href="/blog/migrating-spreadsheets-to-custom-software">migrating from spreadsheets to custom software</A>.
-                  </>
-                }
-              />
-              <Example
-                n={2}
-                title="Per-user licensing grows with the team"
-                situation="A growing company pays seat fees for a platform where most users only submit or view one type of record."
-                options="Review licence types and who really needs a full seat first. If costs still outpace value, a small custom portal for occasional users, connected through the product's API, can sit alongside the product while power users keep it. Check the vendor's terms on indirect access first: some require licences for users who reach the data through another application."
-              />
-              <Example
-                n={3}
-                title="ERP, CRM, inventory and finance are out of step"
-                situation="Each system works on its own, but stock levels, orders and invoices disagree and staff reconcile them by hand."
-                options={
-                  <>
-                    The need is integration, not new systems. Options range from native connectors to an integration platform
-                    to a custom integration layer; replacing every system is rarely necessary. Larger estates are covered by{" "}
-                    <A href="/software-development/enterprise-software-development">enterprise software development</A>.
-                  </>
-                }
-              />
-              <Example
-                n={4}
-                title="Approval rules the product cannot express"
-                situation="Approvals depend on amount, region and customer type, with exceptions. The product's workflow engine cannot model them, so approvals happen in email."
-                options={
-                  <>
-                    Confirm with the vendor that configuration truly cannot do it. If it cannot, a custom{" "}
-                    <A href="/solutions/workflow-automation">workflow application</A> that reads and writes to the system of
-                    record keeps the product in place and moves the approvals out of email.
-                  </>
-                }
-              />
-              <Example
-                n={5}
-                title="A business that needs standard accounting and collaboration"
-                situation="A small firm needs bookkeeping, payroll, email, shared documents and video calls."
-                options="Buy. These are mature product categories, and custom software would cost more and add maintenance without any advantage."
-              />
-            </div>
-          </Section>
-
-          {/* When custom */}
-          <Section id="when-custom">
-            <Header
-              id="when-custom-heading"
-              copy={{
-                kicker: "Decision criteria",
-                title: "When should a business choose custom software?",
-                lead: "Custom development is justified when several of these are true, and especially when the first one is.",
-              }}
-            />
-            <List
-              items={[
-                "The process is a source of competitive advantage or revenue, such as pricing, matching, scheduling or service logic.",
-                "You have tested products and the gaps sit in critical workflows, causing workarounds that cost measurable time or errors.",
-                "Licence or usage costs grow with the business in a way you can model, and the model favours building.",
-                "Someone will own the software after launch, with a budget for maintaining it.",
-              ]}
-            />
-            <div className="mt-10 rounded-2xl border border-cyan-400/25 bg-gradient-to-br from-cyan-400/[0.07] to-transparent p-6 md:p-8">
-              <p className="text-lg font-medium leading-snug text-white">Need software that fits the way your business operates?</p>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/65">
-                Explore our <A href={SERVICE_PATH}>custom software development services</A> to see how a solution can be
-                planned around your workflows, integrations and long-term requirements.
-              </p>
-            </div>
-          </Section>
-
-          {/* When buy */}
-          <Section id="when-buy">
-            <Header
-              id="when-buy-heading"
-              copy={{
-                kicker: "Decision criteria",
-                title: "When is off-the-shelf software the better choice?",
-                lead: "For many business functions, buying is the right answer.",
-              }}
-            />
-            <List
-              items={[
-                "The process is standard: accounting, payroll, email, document sharing or ticketing.",
-                "A product meets the critical requirements through configuration, and the remaining gaps are minor.",
-                "You need the capability working within weeks, or there is no one to maintain software after launch.",
-                "Requirements are still unclear, so using a product first will show what you actually need.",
-              ]}
-            />
-            <p className={prose}>
-              Low-code platforms sit between the two options; see{" "}
-              <A href="/compare/low-code-vs-custom-development">low-code vs custom development</A> for where they fit.
+              <X href="https://www.law.cornell.edu/uscode/text/17/204">assignment</X> transfers it. Other countries have
+              their own rules. If you need to change partners later, read our guide to{" "}
+              <A href="/resources/hiring-developers/switching-development-vendors">switching development vendors</A>.
             </p>
           </Section>
 
@@ -850,8 +827,8 @@ export function CustomVsOffTheShelfArticle() {
               id="checklist-heading"
               copy={{
                 kicker: "Checklist",
-                title: "How to decide: a practical build-or-buy checklist",
-                lead: "Answer each question for the specific process you are deciding on, not for the business as a whole.",
+                title: "Build or buy checklist: 8 questions to ask",
+                lead: "Answer each question for one process, with evidence from a trial or from the people who do the work. If most answers point to buying, stop there. If critical ones point to building, check the cost and the owner before you commit.",
               }}
             />
             <Table caption="Build-or-buy checklist: questions and which answers point toward buying or building" minWidth="min-w-[720px]" head={["Question", "Points toward buying", "Points toward building"]}>
@@ -863,46 +840,42 @@ export function CustomVsOffTheShelfArticle() {
                 </tr>
               ))}
             </Table>
+            <ScrollHint />
             <p className={prose}>
-              This is not a points system. One &ldquo;build&rdquo; answer on a revenue-critical workflow can outweigh
-              several &ldquo;buy&rdquo; answers elsewhere, and the usual outcome is a mix: products for standard work and
-              custom software for the parts that differ.
+              This is not a points system. One &ldquo;build&rdquo; answer on a revenue-critical workflow can outweigh several
+              &ldquo;buy&rdquo; answers elsewhere. If the result points to a product, our guide on{" "}
+              <A href="/blogs/how-to-choose-business-software">how to choose the right software for your business</A> takes you
+              from requirements to a shortlist, vendor questions and a final decision.
             </p>
           </Section>
 
-          {/* Before */}
+          {/* Before and process */}
           <Section id="before">
             <Header
               id="before-heading"
               copy={{
                 kicker: "Preparation",
-                title: "What to evaluate before starting a custom software project",
-                lead: "The decisions made before development starts have the largest effect on cost and outcome.",
+                title: "What should you settle before a custom software project?",
+                lead: "Settle the outcome, the owner, the data, the rules that cannot be broken and the budget for the years after launch. These decisions shape cost and risk more than the choice of technology. You do not need a full specification, but you do need agreed answers to six points.",
               }}
             />
             <Points items={BEFORE} />
+            <h3 id="process" className={`${h3} scroll-mt-24`}>How the work usually runs</h3>
             <p className={prose}>
-              When the design questions are significant, an independent{" "}
-              <A href="/software-development/software-architecture-consulting">software architecture review</A> can test
-              them before money is committed. When the software replaces an ageing system, see{" "}
-              <A href="/services/legacy-software-modernization">legacy software modernization</A>.
+              Most well-run projects move through discovery, design and prototypes, architecture, development in short
+              iterations with regular demos, testing, a staged launch with data migration, and support. Start with the smallest
+              release that solves the measured problem; <A href="/software-development/mvp-development">MVP development</A>{" "}
+              explains how to scope one. When the design carries real risk, an independent{" "}
+              <A href="/software-development/software-architecture-consulting">software architecture review</A> can test it
+              before money is committed.
             </p>
-          </Section>
-
-          {/* Process */}
-          <Section id="process">
-            <Header
-              id="process-heading"
-              copy={{
-                kicker: "Delivery",
-                title: "How custom software development works",
-                lead: "Most well-run projects move through discovery and requirements, design and prototyping, architecture, development in short iterations with regular demos, testing, a staged launch with data migration, and ongoing support. Work is delivered in increments rather than one big release, so priorities can change as you learn.",
-              }}
-            />
-            <p className={prose}>
-              Starting with a focused first release through <A href="/software-development/mvp-development">MVP development</A>{" "}
-              reduces risk when the requirements are uncertain.
-            </p>
+            <div className="mt-10 rounded-2xl border border-cyan-400/25 bg-gradient-to-br from-cyan-400/[0.07] to-transparent p-6 md:p-8">
+              <p className="text-lg font-medium leading-snug text-white">Need software that fits the way your business operates?</p>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/65">
+                Explore our <A href={SERVICE_PATH}>custom software development services</A> to see how a solution can be
+                planned around your workflows, integrations and long-term requirements.
+              </p>
+            </div>
           </Section>
 
           {/* FAQ */}

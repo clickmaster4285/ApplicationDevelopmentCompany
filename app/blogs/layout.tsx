@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description:
     "Stories, frameworks, and lessons from the ClickMasters application development team.",
   alternates: {
-    canonical: canonicalUrl("/blog"),
+    canonical: canonicalUrl("/blogs"),
   },
 };
 

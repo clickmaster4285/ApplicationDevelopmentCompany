@@ -1,5 +1,5 @@
 // Blog article: How to build a multi-tenant SaaS application
-// (/blog/how-to-build-multi-tenant-saas-application).
+// (/blogs/how-to-build-multi-tenant-saas-application).
 //
 // A dedicated component rather than the generic markdown blog template, for
 // the same reasons as CustomVsOffTheShelfArticle. The post is still registered
@@ -9,12 +9,14 @@
 // application". These stay with other pages:
 //   "multi-tenant SaaS architecture"   /resources/architecture/multi-tenant-saas-architecture
 //   "SaaS development company"         /software-development/saas-development
-//   "MVP to SaaS", tenancy migration   /blog/mvp-to-saas
+//   "MVP to SaaS", tenancy migration   /blogs/mvp-to-saas
 // Research and audit: docs/SEO-BLOG-MULTI-TENANT-SAAS-2026-12.md
 //
 // Claims policy: no client names, results, statistics, prices or timelines.
 // The shift-planning product is an illustration. The SQL was run as published
-// on PostgreSQL 19 (PGlite); rerun it if you change it.
+// on PostgreSQL 19 (PGlite); rerun it if you change it. The row-level security
+// figures (view leak, index) were measured there with 200,000 generated shifts
+// for 500 customers, 400 each, read by a role that does not own the table.
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -28,22 +30,22 @@ import { Header as SectionHeader, InlineCta, Section, Table, rowHead, td, wrap }
 import { A, LinkList, pillarStyles as s, type LinkItem } from "@/components/pillars/LongFormPillar";
 import { HoverPrefetchLink } from "@/components/shared/HoverPrefetchLink";
 
-export const ARTICLE_PATH = "/blog/how-to-build-multi-tenant-saas-application";
+export const ARTICLE_PATH = "/blogs/how-to-build-multi-tenant-saas-application";
 const SAAS_PATH = "/software-development/saas-development";
 const BACKEND_PATH = "/web-development/backend-development";
 const ARCH_PATH = "/software-development/software-architecture-consulting";
 
-const TITLE = "How to Build a Secure Multi-Tenant SaaS Application";
+const TITLE = "How to Build a Multi-Tenant SaaS Application: 10 Steps";
 const DESCRIPTION =
-  "How to build a multi-tenant SaaS application: choose a database model, isolate each customer's data, handle noisy neighbors and test it all. With checklists.";
+  "Choose a tenancy model, isolate each customer's data and prove it with tests. Includes PostgreSQL code, a table design and an isolation checklist.";
 const H1 = "How to Build a Multi-Tenant SaaS Application: Architecture for Many Customers";
 export const PUBLISHED = "2026-12-29";
 const MODIFIED = "2026-12-29";
-const READ_TIME = "23 min read";
+const READ_TIME = "26 min read";
 
 const CRUMBS: Crumb[] = [
   { name: "Home", path: "/" },
-  { name: "Blog", path: "/blog" },
+  { name: "Blog", path: "/blogs" },
   { name: "Build a Multi-Tenant SaaS Application", path: ARTICLE_PATH },
 ];
 
@@ -93,6 +95,22 @@ const TENANCY: { q: string; single: string; multi: string }[] = [
   { q: "Suits", single: "A few large customers with strict demands", multi: "Many customers with similar needs" },
 ];
 
+const IDENTIFY: { method: string; good: string; proof: string }[] = [
+  { method: "Organization in the path (/cafe-luna/shifts)", good: "The simplest start: links show where you are", proof: "No. Check membership on every request" },
+  { method: "Subdomain (cafe-luna.example.com)", good: "Branding, and sending people to the right sign-in page", proof: "No. Anyone can type it" },
+  { method: "Custom domain", good: "Customers who want their own address", proof: "No. Also confirm that the customer controls the domain before you connect it" },
+  { method: "Active organization in the session", good: "People who switch between organizations", proof: "Yes, if the server set it after checking membership and still notices when a member is removed" },
+  { method: "API key", good: "Programs and integrations", proof: "Yes, for the one organization it was issued to. Limit its permissions and store it so it cannot be read back" },
+];
+
+const BUY: { part: string; advice: string; watch: string }[] = [
+  { part: "Sign-in and company single sign-on", advice: "Usually buy, or use a proven library", watch: "How organizations and roles map to yours, and what happens to the fee as customers grow" },
+  { part: "Payments and invoices", advice: "Buy", watch: "Keep your own record of what each customer may use" },
+  { part: "Tenant isolation in your data", advice: "Build", watch: "It depends on your tables, so no provider can do all of it for you" },
+  { part: "Roles and permissions", advice: "Often build, on a library", watch: "Rules about records, such as \u201conly their own location\u201d, live in your data" },
+  { part: "Logs, queues, email and file storage", advice: "Buy or use managed services", watch: "Send the tenant ID with each item, and check that one customer can be deleted" },
+];
+
 const MODELS: { q: string; pooled: string; schema: string; dedicated: string }[] = [
   { q: "How it works", pooled: "All customers share tables; each row carries a tenant ID", schema: "One database; each customer has its own set of tables", dedicated: "Each customer has its own database" },
   { q: "Main advantage", pooled: "Cheapest to run and simplest to update", schema: "Clearer separation without a server for each customer", dedicated: "Strongest separation, with its own performance and location" },
@@ -106,14 +124,12 @@ const MODELS: { q: string; pooled: string; schema: string; dedicated: string }[]
 
 const FACTORS: { factor: string; ask: string; shared: string; dedicated: string }[] = [
   { factor: "Number of customers", ask: "How many in three years, and how similar?", shared: "Hundreds or more, with similar needs", dedicated: "A few dozen large ones" },
-  { factor: "Data sensitivity", ask: "What would a leak do to them?", shared: "Ordinary business data", dedicated: "Health, financial or confidential records" },
-  { factor: "Security demands", ask: "What do their security questionnaires require?", shared: "Proof of controls and testing", dedicated: "Their own encryption keys or network" },
+  { factor: "Data and security demands", ask: "What would a leak do to them, and what do their security questionnaires require?", shared: "Ordinary business data; proof of controls and testing", dedicated: "Health, financial or confidential records; their own encryption keys or network" },
   { factor: "Compliance", ask: "Do contracts or laws fix where data lives?", shared: "One region is acceptable", dedicated: "A named country, or physical separation" },
   { factor: "Budget", ask: "What can each customer's price support?", shared: "Low price per customer", dedicated: "A price that covers its own infrastructure" },
   { factor: "Performance", ask: "How uneven is the workload?", shared: "Similar, predictable use", dedicated: "Very heavy jobs, or a contractual response time" },
   { factor: "Special requirements", ask: "Do they need their own restore point or release timing?", shared: "No", dedicated: "Yes, in writing" },
   { factor: "Your operations", ask: "Can you create and update databases without manual work?", shared: "Not yet", dedicated: "Yes, and it is tested" },
-  { factor: "Growth", ask: "Will you sell to larger customers later?", shared: "Unknown: start shared, keep a way out", dedicated: "It is your market from day one" },
 ];
 
 const PROFILES: { who: string; start: string; watch: string }[] = [
@@ -139,6 +155,30 @@ BEGIN;
 SELECT set_config('app.tenant_id', $1, true);
 SELECT * FROM shifts WHERE id = $2;
 COMMIT;`;
+
+const ISOLATION_TEST = `BEGIN;
+SET LOCAL ROLE app_user;  -- the role your application uses
+SELECT set_config('app.tenant_id', :'tenant_a', true);
+
+-- Expect 0 rows
+SELECT count(*) FROM shifts WHERE tenant_id = :'tenant_b';
+
+-- Expect UPDATE 0 and DELETE 0
+UPDATE shifts SET starts_at = now() WHERE tenant_id = :'tenant_b';
+DELETE FROM shifts WHERE tenant_id = :'tenant_b';
+
+-- Expect an error: violates row-level security policy
+INSERT INTO shifts (id, tenant_id, employee_id, starts_at)
+VALUES (gen_random_uuid(), :'tenant_b', :'employee_b', now());
+ROLLBACK;
+
+-- Expect no rows, apart from exceptions you have written down
+SELECT c.oid::regclass AS unprotected_table
+FROM pg_class c
+JOIN pg_attribute a ON a.attrelid = c.oid
+WHERE c.relkind IN ('r', 'p')
+  AND a.attname = 'tenant_id' AND NOT a.attisdropped
+  AND NOT c.relrowsecurity;`;
 
 const TABLES = `-- Plans, settings and audit entries are left out here
 CREATE TABLE organizations (
@@ -234,13 +274,8 @@ const CUSTOM: { need: string; use: string; example: string }[] = [
 ];
 
 const MISTAKES: { mistake: string; result: string; prevention: string }[] = [
-  { mistake: "Trusting the organization ID in the address", result: "Changing a number in the browser opens another customer's account", prevention: "Check membership on the server for every request" },
-  { mistake: "Caching a page without the customer in its key", result: "The next customer is shown the previous one's data", prevention: "Build cache keys in one shared function that requires the tenant" },
-  { mistake: "Background jobs with no tenant attached", result: "A reminder or export runs across every customer", prevention: "Refuse to queue or run a job without a tenant" },
   { mistake: "One organization ID stored on the user", result: "Nobody can belong to two customers without a second account", prevention: "Keep memberships in their own table from the start" },
-  { mistake: "Relying on developers to remember the filter", result: "The one new report that forgets it shows everyone's data", prevention: "Make the shared data layer the only way to run a query" },
   { mistake: "Testing only that people can see their own data", result: "Leaks pass every test", prevention: "Write tests that try to reach another customer's data and must fail" },
-  { mistake: "An internal admin tool with no limits", result: "One stolen staff password opens every customer", prevention: "Restrict, time-limit and log support access" },
   { mistake: "Monitoring only the overall average", result: "The dashboard is green while your largest customer cannot work", prevention: "Record errors, speed and usage by customer" },
   { mistake: "Assuming a backup means you can restore one customer", result: "A customer's accidental deletion becomes a week of manual work", prevention: "Rehearse restoring one customer beside the live system" },
   { mistake: "Building for a thousand customers before the tenth", result: "Time and money spent on problems you do not have", prevention: "Keep the tenant ID and tests; postpone the rest" },
@@ -277,14 +312,9 @@ const FAQS = [
       "Yes, if membership is stored separately from the user. The person signs in once and chooses an organization, and their role depends on the one that is active. Show its name clearly on every screen, because working in the wrong organization is a common and costly mistake.",
   },
   {
-    question: "How do API keys and custom domains identify a tenant?",
+    question: "How do you handle billing in a multi-tenant application?",
     answer:
-      "Differently. An API key is a credential: the server checks it, then uses the one organization it was issued to. Give each key limited permissions, and store it so that it cannot be read back. A custom domain only shows which organization is requested, and the person must still sign in and belong to it. Confirm that a customer controls a domain before connecting it.",
-  },
-  {
-    question: "Does each tenant need its own subdomain?",
-    answer:
-      "No. A subdomain such as cafe.example.com is convenient for branding and for sending people to the right sign-in page. Like a custom domain, it selects an organization but proves nothing about the visitor.",
+      "Attach the subscription to the organization, not to a person, and store what each customer may use separately from the plan name. If you charge by usage, record it by tenant from the first day, because it is hard to reconstruct later. Our MVP to SaaS guide lists [what each billing state should allow](/blogs/mvp-to-saas#billing-states).",
   },
   {
     question: "Can we move from a shared database to dedicated databases later?",
@@ -294,13 +324,14 @@ const FAQS = [
   {
     question: "Can we turn existing single-customer software into multi-tenant SaaS?",
     answer:
-      "Often. The usual work is adding an organization to every record, separating people from memberships, and replacing fixed settings with stored ones. Our guide on going from [MVP to SaaS](/blog/mvp-to-saas#migration) covers the database steps for a live product.",
+      "Often. Add an organization to every record, separate people from memberships, and replace fixed settings with stored ones. Our MVP to SaaS guide has the [migration steps and SQL for a live product](/blogs/mvp-to-saas#migration).",
   },
 ];
 
 const RELATED_READING: LinkItem[] = [
-  { label: "MVP to SaaS: turning an MVP into a product", href: "/blog/mvp-to-saas" },
-  { label: "API-first development for web apps", href: "/blog/api-first-development" },
+  { label: "MVP to SaaS: turning an MVP into a product", href: "/blogs/mvp-to-saas" },
+  { label: "Web application performance optimization", href: "/blogs/web-application-performance-optimization" },
+  { label: "API-first development for web apps", href: "/blogs/api-first-development" },
   { label: "Multi-tenant SaaS architecture: a short summary", href: "/resources/architecture/multi-tenant-saas-architecture" },
   { label: "SOC 2 for SaaS companies", href: "/resources/security-compliance/soc-2-compliance-for-saas" },
 ];
@@ -507,9 +538,9 @@ export function MultiTenantSaasArticle() {
       </header>
 
       {/* Body */}
-      <div className={`${wrap} xl:grid xl:grid-cols-[minmax(0,1fr)_15rem] xl:gap-12`}>
+      <div className={`${wrap} xl:grid xl:grid-cols-[minmax(0,1fr)_17rem] xl:gap-12`}>
         <aside aria-label="Table of contents" className="hidden pt-20 xl:order-2 xl:block">
-          <div className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto pb-6 [scrollbar-width:thin]">
+          <div className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <OnThisPage items={TOC} />
           </div>
         </aside>
@@ -539,6 +570,7 @@ export function MultiTenantSaasArticle() {
                 <><strong className={strong}>Protect data twice:</strong> in one shared data layer and again in the database.</>,
                 <><strong className={strong}>Limit and measure usage by customer,</strong> so that one cannot slow down the rest.</>,
                 <><strong className={strong}>Keep a way out,</strong> and test it before you promise a customer its own database.</>,
+                <><strong className={strong}>Converting a live product?</strong> Read <A href="/blogs/mvp-to-saas">MVP to SaaS</A> first. It covers the order of work and moving existing data.</>,
               ]}
             />
           </aside>
@@ -601,9 +633,34 @@ export function MultiTenantSaasArticle() {
               Two questions are often confused. Authentication asks who someone is. Tenant authorization asks whether they belong
               to this organization and what they may do in it. A correct password answers only the first.
             </p>
+            <h3 className={h3}>How does the application know which tenant a request is for?</h3>
+            <p className={prose}>
+              Usually from the address, the session or an API key. Most products combine two: something that selects the organization, and
+              something that proves the person or program may use it.
+            </p>
+            <ScrollHint />
+            <Table caption="Ways to identify the tenant of a request" minWidth="min-w-[680px]" head={["Method", "Good for", "Does it prove access?"]}>
+              {IDENTIFY.map((r) => (
+                <tr key={r.method}>
+                  <th scope="row" className={rowHead}>{r.method}</th>
+                  <td className={td}>{r.good}</td>
+                  <td className={td}>{r.proof}</td>
+                </tr>
+              ))}
+            </Table>
+            <h3 className={h3}>The part customers never see: the control plane</h3>
+            <p className={prose}>
+              The control plane is the set of tools that manage tenants: creating, configuring, suspending, measuring and removing
+              them. Your product is what customers use; the control plane is how you run it. Microsoft notes that with{" "}
+              <X href="https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/considerations/control-planes">
+                fewer than ten tenants
+              </X>{" "}
+              you may manage with manual steps, provided you document them and keep one central list of tenants. If customers sign up
+              on their own, you need a basic version early. Protect it more strictly than the product, because it can reach everyone.
+            </p>
           </Section>
 
-          {/* Single vs multi */}
+          {/* Single vs multi-tenant */}
           <Section id="single">
             <Header
               id="single-heading"
@@ -664,7 +721,7 @@ export function MultiTenantSaasArticle() {
                 </tr>
               ))}
             </Table>
-            <h3 className={h3}>The question that is usually asked too late</h3>
+            <h3 className={h3}>Can you restore one customer&rsquo;s data?</h3>
             <p className={prose}>
               Suppose the restaurant chain deletes next month&rsquo;s schedule by accident and wants yesterday&rsquo;s back. With
               its own database, you can go back without touching any other customer, but the chain would lose today&rsquo;s work
@@ -679,11 +736,15 @@ export function MultiTenantSaasArticle() {
               That is manageable if you have practiced it. It also shows why everyday mistakes deserve their own answer, such as an
               undo option or a recycle bin, that needs no database restore at all.
             </p>
-            <h3 className={h3}>The middle option is not automatically the best compromise</h3>
+            <h3 className={h3}>When does schema per tenant make sense?</h3>
             <p className={prose}>
-              Separate schemas look like the sensible average. In practice you get one server that everybody still shares, plus a
-              copy of every table for each customer to update. It works well for a modest number of customers and becomes awkward
-              for thousands. Choose it for a specific reason, not because it is in the middle.
+              When you have a modest number of customers and a specific reason, such as easier exports or restores for each one. It
+              looks like the sensible average, but everybody still shares one server, and every table must be updated once per
+              customer. PlanetScale, which sells managed databases, estimates that it{" "}
+              <X href="https://dev.to/planetscale/approaches-to-tenancy-in-postgres-2m83">
+                likely won&rsquo;t scale beyond a few hundred tenants
+              </X>
+              , because the database&rsquo;s own catalog of tables becomes very large.
             </p>
           </Section>
 
@@ -698,7 +759,7 @@ export function MultiTenantSaasArticle() {
               }}
             />
             <ScrollHint />
-            <Table caption="Nine factors for choosing between shared and dedicated tenant data" minWidth="min-w-[800px]" head={["Factor", "Ask", "Points to shared", "Points to dedicated"]}>
+            <Table caption="Seven factors for choosing between shared and dedicated tenant data" minWidth="min-w-[800px]" head={["Factor", "Ask", "Points to shared", "Points to dedicated"]}>
               {FACTORS.map((r) => (
                 <tr key={r.factor}>
                   <th scope="row" className={rowHead}>{r.factor}</th>
@@ -803,9 +864,25 @@ export function MultiTenantSaasArticle() {
                 "It covers this database only. Files, caches, search and exports need their own rules.",
               ]}
             />
+            <h3 className={h3}>What we measured: a view that ignored the policy</h3>
             <p className={prose}>
-              This protection has a cost. The tenant must reach the database with every query, and the rules need tests and
-              maintenance. Some teams rely on the shared data layer alone, but then that layer is the only barrier.
+              We put this policy on a test table of 200,000 generated shifts for 500 customers in PostgreSQL 19 (the embedded PGlite
+              version) and connected as an ordinary role. Reading the table returned the customer&rsquo;s 400 shifts. Reading the
+              same table through a simple view, created by the table&rsquo;s owner, returned all 200,000.
+            </p>
+            <p className={prose}>
+              That is documented behavior, not a fault: by default a view applies{" "}
+              <X href="https://www.postgresql.org/docs/current/sql-createview.html">the policies of the view&rsquo;s owner</X>. Create
+              views with <code className="text-cyan-100/90">security_invoker = true</code>, and the same view returns 400 rows. Include
+              every reporting view in your isolation tests.
+            </p>
+            <h3 className={h3}>Does row-level security slow queries down?</h3>
+            <p className={prose}>
+              A simple rule like this one costs little when an index starts with the tenant. In the same test, listing a
+              customer&rsquo;s first 20 shifts examined all 200,000 rows without an index on{" "}
+              <code className="text-cyan-100/90">(tenant_id, starts_at)</code> and 20 rows with it. Rules that look things up in other
+              tables can cost far more, so check your slowest queries with the policy switched on. Some teams prefer to rely on the
+              shared data layer alone, but then that layer is the only barrier.
             </p>
             <h3 className={h3}>Roles, company sign-in and audit records</h3>
             <p className={prose}>
@@ -840,6 +917,18 @@ export function MultiTenantSaasArticle() {
                 </tr>
               ))}
             </Table>
+            <h3 className={h3}>An isolation test you can copy</h3>
+            <p className={prose}>
+              Run this against a test database on every release, once for each table that holds customer data. The last query finds
+              tables that somebody forgot to protect:
+            </p>
+            <div className="mt-6">
+              <CodeBlock title="Tenant isolation test for one table (PostgreSQL)" code={ISOLATION_TEST} />
+            </div>
+            <p className={prose}>
+              When we ran it on the table design below, with a policy on shifts only, the last query returned employees and
+              memberships. This tests the database barrier. Test the API as well, by signing in as A and asking for B&rsquo;s IDs.
+            </p>
             <p className={prose}>
               Encryption does not replace any of this. It protects stolen disks and intercepted traffic. When your own application
               asks for the wrong customer&rsquo;s record, the database decrypts it and hands it over.
@@ -864,6 +953,7 @@ export function MultiTenantSaasArticle() {
                 <><strong className={strong}>Choose the database in one place.</strong> One small component decides which database serves which customer. Today every answer is the same. When the hospital group arrives, the application code barely changes, although updates, backups and monitoring still need work. It can also send a customer to a database in a required country, but location rules may cover backups, files, logs and staff access too. Check the exact requirement before promising it.</>,
                 <><strong className={strong}>Keep errors silent about others.</strong> &ldquo;Not found&rdquo; is safer than &ldquo;belongs to another organization&rdquo;, which confirms that the record exists.</>,
                 <><strong className={strong}>Label logs with the tenant,</strong> but leave out personal data, and control who can read them.</>,
+                <><strong className={strong}>Change tables in small, compatible steps.</strong> One release reaches every customer, so add the new column, fill it in batches, switch, and only then remove the old one. The guide to <A href="/resources/software-engineering/zero-downtime-database-migrations">changing a database without downtime</A> explains the pattern.</>,
               ]}
             />
             <h3 className={h3}>The tables that make this possible</h3>
@@ -883,11 +973,25 @@ export function MultiTenantSaasArticle() {
             </p>
             <p className={prose}>
               Work across customers does exist: billing runs, usage reports, your own support tools. Give it a separate, clearly
-              named route with its own permissions and logging. The danger is ordinary code that crosses customers without
-              announcing it. This is the core of{" "}
-              <A href={BACKEND_PATH}>backend development</A> for SaaS, and it is much cheaper to set up before the second hundred
+              named route with its own permissions and logging. This is the core of{" "}
+              <A href={BACKEND_PATH}>backend development</A> for SaaS, and it is much easier to set up before the first hundred
               queries than after them.
             </p>
+            <h3 className={h3}>What should you build, and what should you buy?</h3>
+            <p className={prose}>
+              Buy what is the same in every SaaS product. Build what depends on your own data and rules. Isolation is always
+              partly yours, whichever provider you choose.
+            </p>
+            <ScrollHint />
+            <Table caption="Build or buy: the common parts of a multi-tenant SaaS application" minWidth="min-w-[680px]" head={["Part", "Usual choice", "Watch for"]}>
+              {BUY.map((r) => (
+                <tr key={r.part}>
+                  <th scope="row" className={rowHead}>{r.part}</th>
+                  <td className={td}>{r.advice}</td>
+                  <td className={td}>{r.watch}</td>
+                </tr>
+              ))}
+            </Table>
           </Section>
 
           {/* Performance */}
@@ -921,7 +1025,9 @@ export function MultiTenantSaasArticle() {
             <h3 className={h3}>A sensible order for scaling</h3>
             <p className={prose}>
               First, measure by customer, because an average hides both the one who suffers and the one who causes it. Next, fix the
-              slowest queries and cache what rarely changes. Then set limits and move heavy work to queues. After that, run more
+              slowest queries and cache what rarely changes. Our guide to{" "}
+              <A href="/blogs/web-application-performance-optimization">web application performance optimization</A> covers that
+              step. Then set limits and move heavy work to queues. After that, run more
               copies of the application, which is simple if they keep no customer data in memory between requests. Only then divide
               the data: move the largest customer out, or place groups of customers in separate copies of the whole system, a
               pattern Microsoft calls{" "}
@@ -990,8 +1096,7 @@ export function MultiTenantSaasArticle() {
               ))}
             </Table>
             <p className={prose}>
-              Separate copies fail slowly. Each fix must be repeated, tested and released for every version, and over time
-              people forget why they differ. When a request fits none of these rows, ask whether three other customers would use
+              When a request fits none of these rows, ask whether three other customers would use
               it. If so, build it for everyone and make it optional. If not, it may be a separate piece of{" "}
               <A href="/software-development/custom-software-development">custom software</A> that connects through your API.
             </p>
@@ -1008,7 +1113,7 @@ export function MultiTenantSaasArticle() {
               copy={{
                 kicker: "Lessons to borrow",
                 title: "Common multi-tenant architecture mistakes",
-                lead: "Few of these show up in a demo. They appear with the second customer, the first large one or the first incident.",
+                lead: "Few of these show up in a demo. They appear with the second customer, the first large one or the first incident. The isolation checklist above covers the technical leaks, so these are the planning mistakes.",
               }}
             />
             <ScrollHint />

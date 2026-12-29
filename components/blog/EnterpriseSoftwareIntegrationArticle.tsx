@@ -1,5 +1,5 @@
 // Blog article: Enterprise Software Integration
-// (/blog/enterprise-software-integration).
+// (/blogs/enterprise-software-integration).
 //
 // A dedicated component rather than the generic markdown blog template, for
 // the same reasons as CustomVsOffTheShelfArticle: the generic renderer drops
@@ -29,7 +29,7 @@ import { Header as SectionHeader, Section, Table, rowHead, td, wrap } from "@/co
 import { A, LinkList, pillarStyles as s, type LinkItem } from "@/components/pillars/LongFormPillar";
 import { HoverPrefetchLink } from "@/components/shared/HoverPrefetchLink";
 
-export const ARTICLE_PATH = "/blog/enterprise-software-integration";
+export const ARTICLE_PATH = "/blogs/enterprise-software-integration";
 const SERVICE_PATH = "/software-development/enterprise-software-development";
 
 const TITLE = "Enterprise Software Integration: A Practical Business Guide";
@@ -42,7 +42,7 @@ const READ_TIME = "17 min read";
 
 const CRUMBS: Crumb[] = [
   { name: "Home", path: "/" },
-  { name: "Blog", path: "/blog" },
+  { name: "Blog", path: "/blogs" },
   { name: "Enterprise Software Integration", path: ARTICLE_PATH },
 ];
 
@@ -233,11 +233,11 @@ const FAQS = [
 
 const RELATED_READING: LinkItem[] = [
   { label: "iPaaS vs custom integration", href: "/resources/digital-transformation/integration-middleware-ipaas-vs-custom" },
-  { label: "API-first development for web apps", href: "/blog/api-first-development" },
+  { label: "API-first development for web apps", href: "/blogs/api-first-development" },
   { label: "API versioning strategies", href: "/resources/software-engineering/api-versioning-strategies" },
   { label: "Background jobs and queues", href: "/resources/software-engineering/background-jobs-queues" },
   { label: "HL7 and FHIR integration primer", href: "/resources/industry-insights/hl7-fhir-integration-primer" },
-  { label: "Migrating spreadsheets to custom software", href: "/blog/migrating-spreadsheets-to-custom-software" },
+  { label: "Migrating spreadsheets to custom software", href: "/blogs/migrating-spreadsheets-to-custom-software" },
 ];
 
 const RELATED_SERVICES: LinkItem[] = [
@@ -441,9 +441,9 @@ export function EnterpriseSoftwareIntegrationArticle() {
       </header>
 
       {/* Body */}
-      <div className={`${wrap} xl:grid xl:grid-cols-[minmax(0,1fr)_15rem] xl:gap-12`}>
+      <div className={`${wrap} xl:grid xl:grid-cols-[minmax(0,1fr)_17rem] xl:gap-12`}>
         <aside aria-label="Table of contents" className="hidden pt-20 xl:order-2 xl:block">
-          <div className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto pb-6 [scrollbar-width:thin]">
+          <div className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <OnThisPage items={TOC} />
           </div>
         </aside>
@@ -877,7 +877,7 @@ export function EnterpriseSoftwareIntegrationArticle() {
             />
             <p className={prose}>
               The same reasoning appears in{" "}
-              <A href="/blog/custom-software-vs-off-the-shelf-software">custom software vs off-the-shelf software</A>: buy
+              <A href="/blogs/custom-software-vs-off-the-shelf-software">custom software vs off-the-shelf software</A>: buy
               where your needs are standard, build where they are not. When integration is the main requirement, the API
               layer is usually built as part of{" "}
               <A href="/web-development/api-development">API development and integration</A> work.

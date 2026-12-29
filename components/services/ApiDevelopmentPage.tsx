@@ -11,7 +11,7 @@
 // - backend page: business logic, data, jobs and servers; treats the API as one
 //   part and routes API-only work here.
 // - /technologies/rest-api, /technologies/graphql and /compare/graphql-vs-rest own
-//   the technology and comparison terms; /blog/enterprise-software-integration owns
+//   the technology and comparison terms; /blogs/enterprise-software-integration owns
 //   "enterprise software integration".
 //
 // Content carried over from the previous page (content/services.ts,
@@ -350,7 +350,8 @@ const RELIABILITY: { title: string; body: ReactNode }[] = [
       <>
         Failed calls are tried again after a growing pause, with{" "}
         <A href="/resources/software-engineering/idempotency-in-apis/">idempotency keys</A> where the
-        receiving system supports them, and duplicate checks on our side where it does not.
+        receiving system supports them, and duplicate checks on our side where it does not. For payments, see{" "}
+        <A href="/blogs/ecommerce-checkout-architecture">how to prevent duplicate charges and orders</A>.
       </>
     ),
   },
@@ -524,13 +525,13 @@ const RELATED_SERVICES: LinkItem[] = [
 ];
 
 const RELATED_GUIDES: LinkItem[] = [
-  { label: "API-first development guide", href: "/blog/api-first-development" },
+  { label: "API-first development guide", href: "/blogs/api-first-development" },
   { label: "API design best practices", href: DESIGN_GUIDE },
   { label: "GraphQL vs REST", href: COMPARE_PATH },
   { label: "Rate limiting and throttling", href: "/resources/software-engineering/rate-limiting-throttling/" },
   { label: "What drives API integration cost", href: "/cost/api-integration-cost/" },
   { label: "HL7 and FHIR integration primer", href: "/resources/industry-insights/hl7-fhir-integration-primer/" },
-  { label: "Enterprise software integration", href: "/blog/enterprise-software-integration/" },
+  { label: "Enterprise software integration", href: "/blogs/enterprise-software-integration/" },
 ];
 
 /* ------------------------------------------------------------------ */

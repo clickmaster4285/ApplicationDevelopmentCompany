@@ -1,4 +1,4 @@
-// Blog article: MVP to SaaS (/blog/mvp-to-saas).
+// Blog article: MVP to SaaS (/blogs/mvp-to-saas).
 //
 // A dedicated component rather than the generic markdown blog template, for
 // the same reasons as CustomVsOffTheShelfArticle: the generic renderer drops
@@ -31,22 +31,22 @@ import { Header as SectionHeader, InlineCta, Section, Table, rowHead, td, wrap }
 import { A, LinkList, pillarStyles as s, type LinkItem } from "@/components/pillars/LongFormPillar";
 import { HoverPrefetchLink } from "@/components/shared/HoverPrefetchLink";
 
-export const ARTICLE_PATH = "/blog/mvp-to-saas";
+export const ARTICLE_PATH = "/blogs/mvp-to-saas";
 const CUSTOM_PATH = "/software-development/custom-software-development";
 const MVP_PATH = "/software-development/mvp-development";
 const SAAS_PATH = "/software-development/saas-development";
 
 const TITLE = "MVP to SaaS: How to Turn an MVP Into a Subscription Product";
 const DESCRIPTION =
-  "How to go from MVP to SaaS: what to build first, when to move on, whether to refactor or rebuild, and how to add accounts, roles and billing safely.";
+  "Going from MVP to SaaS in six steps: organizations, isolation, roles, billing, operations and onboarding. With tested SQL for moving live customer data.";
 const H1 = "MVP to SaaS: How to Turn a Working MVP Into a Subscription Product";
 export const PUBLISHED = "2026-12-29";
 const MODIFIED = "2026-12-29";
-const READ_TIME = "20 min read";
+const READ_TIME = "21 min read";
 
 const CRUMBS: Crumb[] = [
   { name: "Home", path: "/" },
-  { name: "Blog", path: "/blog" },
+  { name: "Blog", path: "/blogs" },
   { name: "MVP to SaaS", path: ARTICLE_PATH },
 ];
 
@@ -56,9 +56,10 @@ const TOC: TocItem[] = [
   { id: "first-release", label: "What to build first" },
   { id: "foundations", label: "Shortcuts and real risks" },
   { id: "ready", label: "What comes after an MVP" },
-  { id: "rebuild", label: "Refactor or rebuild" },
+  { id: "rebuild", label: "Is your code ready?" },
   { id: "steps", label: "MVP to SaaS, step by step" },
   { id: "migration", label: "Migrating live data" },
+  { id: "effort", label: "How much work it is" },
   { id: "scaling", label: "What to add as you grow" },
   { id: "roadmap", label: "Roadmap" },
   { id: "faq", label: "FAQs" },
@@ -100,29 +101,6 @@ const TERMS: { term: string; question: string; means: string; without: string }[
     question: "How is it delivered and run?",
     means: "One product, operated by you, serving many customers who sign up, pay and get updates together",
     without: "A mature product that stopped being an MVP years ago",
-  },
-];
-
-const STARTING_POINTS: { situation: string; start: string; why: string }[] = [
-  {
-    situation: "An existing product covers most of the need and the process is not a competitive edge",
-    start: "Buy it",
-    why: "Building only pays off where your process differs in ways that matter",
-  },
-  {
-    situation: "You know the workflow well, it is for your own business, and packaged tools do not fit",
-    start: "Custom software, released in phases",
-    why: "The need is already proven, so the risk is adoption and fit, not demand",
-  },
-  {
-    situation: "You want to sell a product but have not proved that customers will use or pay for it",
-    start: "An MVP for one type of customer",
-    why: "The main risk is building something nobody wants, and an MVP tests that at the lowest cost",
-  },
-  {
-    situation: "The question is only whether people understand or want the idea",
-    start: "A prototype, interviews or a manual service",
-    why: "You may not need working software to answer it",
   },
 ];
 
@@ -182,21 +160,6 @@ const SHORTCUTS: { area: string; ok: string; risk: string }[] = [
     risk: "Home-made password storage, shared logins or a permanent admin back door",
   },
   {
-    area: "Data",
-    ok: "A simple schema that you expect to change",
-    risk: "No versioned migrations, or backups that nobody has ever restored",
-  },
-  {
-    area: "Infrastructure",
-    ok: "One application, one database, one region",
-    risk: "Secrets in the repository, or production changed by hand with no way to repeat it",
-  },
-  {
-    area: "Code",
-    ok: "Plain screens, little abstraction, some duplication",
-    risk: "No tests on permissions, money or anything that deletes data",
-  },
-  {
     area: "Performance",
     ok: "Slow reports that few people run",
     risk: "Unlimited queries or uploads that let one customer stall everyone",
@@ -210,27 +173,12 @@ const SIGNALS: { signal: string; ready: string; notYet: string }[] = [
   { signal: "The limit on growth", ready: "Manual setup, invoicing or support is what slows you down", notYet: "You still struggle to find people with the problem" },
 ];
 
-const VERDICTS: { choice: string; when: string; example: string }[] = [
-  {
-    choice: "Keep",
-    when: "The code is plain but correct, changes are safe and it meets today's load",
-    example: "A basic admin screen that works",
-  },
-  {
-    choice: "Refactor in place",
-    when: "The behavior is right, but the structure makes each change slow or risky",
-    example: "Permission checks copied into forty endpoints, moved into one policy layer",
-  },
-  {
-    choice: "Replace one part",
-    when: "A single component cannot support the next stage, and it has a clear boundary",
-    example: "A home-made billing script replaced by a payment provider's subscriptions",
-  },
-  {
-    choice: "Rebuild",
-    when: "Most of the core data model is wrong for the product you now sell, or the platform cannot be secured or changed",
-    example: "A no-code prototype that cannot enforce access rules, or a schema whose records cannot be traced to any customer",
-  },
+const CODE_CHECKS: { check: string; good: string; first: string }[] = [
+  { check: "Who owns a record?", good: "An organization, on every table with customer data", first: "A user, while your customers are companies: fix the data model before anything else" },
+  { check: "How many places decide what a user may do?", good: "One, on the server", first: "Dozens: bring them together before you add roles" },
+  { check: "Can you change the database safely?", good: "Changes are versioned, and a backup has been restored", first: "Changes are made by hand: every later step is riskier" },
+  { check: "Can you release on an ordinary afternoon?", good: "Yes, and undo it", first: "Releases are feared: tests and deployment come before features" },
+  { check: "Are any rules written for one customer?", good: "Differences are stored as settings", first: "Customer names appear in the code: turn each one into a setting or remove it" },
 ];
 
 const STEPS: { title: string; body: ReactNode }[] = [
@@ -283,8 +231,8 @@ const STEPS: { title: string; body: ReactNode }[] = [
         <X href="https://docs.stripe.com/billing/entitlements">entitlements</X>. Payment events arrive by webhook, and Stripe
         warns that they{" "}
         <X href="https://docs.stripe.com/webhooks">can be delivered more than once and out of order</X>, so verify the
-        signature, record which events you have processed and fetch the current subscription before changing access. Decide
-        early what a customer can still do when a payment fails.
+        signature, record which events you have processed and fetch the current subscription before changing access. The{" "}
+        <A href="#billing-states">billing table below</A> covers failed payments.
       </>
     ),
   },
@@ -309,6 +257,23 @@ const STEPS: { title: string; body: ReactNode }[] = [
       </>
     ),
   },
+];
+
+const BILLING_STATES: { state: string; means: string; access: string }[] = [
+  { state: "trialing", means: "In a trial period", access: "Full use of the plan being tried, with the end date visible" },
+  { state: "active", means: "In good standing", access: "Everything the plan includes" },
+  { state: "past_due", means: "The latest payment failed or was not attempted", access: "Keep access for a stated number of days, and tell the administrators, not every user" },
+  { state: "unpaid", means: "Retries are over and the invoice is still open", access: "Close normal use, as Stripe advises. Leave billing and data export open to administrators" },
+  { state: "canceled", means: "The subscription has ended", access: "Export only, then deletion after the period in your contract" },
+];
+
+const EFFORT: { factor: string; small: string; large: string }[] = [
+  { factor: "Who owns the records", small: "Every record already has an organization", large: "Records belong to users, who must be grouped into companies" },
+  { factor: "Customer tables", small: "A few, all reached through one data layer", large: "Many, with queries spread across the code" },
+  { factor: "Access rules", small: "Checked in one place", large: "Copied into each screen and endpoint" },
+  { factor: "Differences between customers", small: "Settings", large: "Separate copies or branches of the code" },
+  { factor: "Pricing", small: "One or two plans, billed per seat", large: "Usage-based, or a different contract for each customer" },
+  { factor: "Work outside the database", small: "Few files, jobs and integrations", large: "Many, and each must learn which customer it serves" },
 ];
 
 const MIGRATION_SQL: { step: string; note: string; sql?: string }[] = [
@@ -383,13 +348,6 @@ const TRIGGERS: { trigger: string; add: string }[] = [
   { trigger: "Teams block each other's releases, or one part needs very different scaling", add: "Extract that one module as a service" },
 ];
 
-const TENANCY: { q: string; shared: string; dedicated: string }[] = [
-  { q: "Cost to serve a small customer", shared: "Low", dedicated: "Higher: each one has its own resources" },
-  { q: "Releasing an update", shared: "Once", dedicated: "Once per customer environment, so it must be automated" },
-  { q: "One customer's impact on others", shared: "Needs limits and quotas", dedicated: "Mostly contained" },
-  { q: "Usually fits", shared: "Many customers with similar needs", dedicated: "A few large or regulated customers who pay for it" },
-];
-
 const ROADMAP: { stage: string; goal: string; build: string; watch: string; exit: string }[] = [
   { stage: "1. Frame", goal: "Name the riskiest assumption", build: "Interviews, a prototype, a manual version of the service", watch: "How many people describe the problem without prompting", exit: "You can say who has the problem and what they do about it today" },
   { stage: "2. MVP", goal: "Test it with real use", build: "One complete workflow, organizations, secure sign-in, basic measurement", watch: "Activation: the share of new users who finish the core workflow", exit: "The result you set before launch is met or missed" },
@@ -402,7 +360,7 @@ const FAQS = [
   {
     question: "Can an MVP be scaled into a full software product?",
     answer:
-      "Usually, if it was built as production software with a small scope. If it was a throwaway prototype, plan to replace it. The deciding factor is mostly the data model and access control, not how polished the code looks.",
+      "Usually, if it was built as production software with a small scope. If it was a throwaway prototype, plan to replace it. Our guide on going from [MVP to full product](/blogs/mvp-to-full-product) covers readiness, scaling and when to rewrite.",
   },
   {
     question: "Does an MVP need multi-tenancy from day one?",
@@ -422,16 +380,16 @@ const FAQS = [
   {
     question: "How long does it take to go from MVP to SaaS?",
     answer:
-      "There is no standard duration. It depends on scope, and especially on who owns each record today. If records already belong to an organization, the work is mostly permissions, billing and onboarding. If they belong to individual users, moving live data comes first and tends to set the pace. [Contact us](/contact) to discuss yours.",
+      "There is no standard duration. The main question is whether your records already belong to an organization or still belong to individual users. Our table shows [what makes the job smaller or larger](#effort). [Contact us](/contact) to discuss yours.",
   },
 ];
 
 const RELATED_READING: LinkItem[] = [
-  { label: "How to build a multi-tenant SaaS application", href: "/blog/how-to-build-multi-tenant-saas-application" },
-  { label: "Multi-tenancy models compared", href: `${SAAS_PATH}#tenancy` },
+  { label: "How to build a multi-tenant SaaS application", href: "/blogs/how-to-build-multi-tenant-saas-application" },
+  { label: "MVP to full product: readiness, scaling and rewrites", href: "/blogs/mvp-to-full-product" },
   { label: "How to implement subscription billing", href: "/resources/how-to/how-to-implement-subscription-billing" },
   { label: "The MVP trap", href: "/resources/product-management/the-mvp-trap" },
-  { label: "Technical debt: why startups should care", href: "/blog/technical-debt-why-startups-should-care" },
+  { label: "Technical debt: why startups should care", href: "/blogs/technical-debt-why-startups-should-care" },
 ];
 
 const RELATED_SERVICES: LinkItem[] = [
@@ -494,7 +452,7 @@ function JsonLd() {
         publisher: { "@id": ORGANIZATION_ID },
         isPartOf: { "@id": WEBSITE_ID },
         articleSection: "Startups",
-        keywords: ["MVP to SaaS", "what comes after an MVP", "MVP vs SaaS", "single-tenant to multi-tenant migration", "refactor or rebuild MVP", "SaaS product roadmap"],
+        keywords: ["MVP to SaaS", "what comes after an MVP", "MVP vs SaaS", "single-tenant to multi-tenant migration", "SaaS billing states", "SaaS product roadmap"],
         breadcrumb: { "@id": `${url}#breadcrumb` },
       },
       { ...breadcrumbJsonLd(CRUMBS), "@id": `${url}#breadcrumb` },
@@ -608,9 +566,8 @@ export function MvpToSaasArticle() {
           <p className="mt-7 max-w-3xl text-lg leading-relaxed text-white/65">
             Your MVP works. A few customers rely on it, and you create their accounts, send their invoices and fix their
             permissions by hand. Going from MVP to SaaS means replacing that manual effort with a product that new customers
-            can join, pay for and trust, without discarding what you have already proved. This guide covers what to build
-            first, how to tell when it is time to move on, whether to refactor or rebuild, and the order in which to make
-            the change.
+            can join, pay for and trust, without discarding what you have already proved. This guide covers when to make the
+            move, whether your code can support it, the six steps in order, and how to move live customers safely.
           </p>
           <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-white/55">
             <span>By the ClickMasters team</span>
@@ -625,9 +582,9 @@ export function MvpToSaasArticle() {
       </header>
 
       {/* Body */}
-      <div className={`${wrap} xl:grid xl:grid-cols-[minmax(0,1fr)_15rem] xl:gap-12`}>
+      <div className={`${wrap} xl:grid xl:grid-cols-[minmax(0,1fr)_17rem] xl:gap-12`}>
         <aside aria-label="Table of contents" className="hidden pt-20 xl:order-2 xl:block">
-          <div className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto pb-6 [scrollbar-width:thin]">
+          <div className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <OnThisPage items={TOC} />
           </div>
         </aside>
@@ -653,7 +610,7 @@ export function MvpToSaasArticle() {
             <List
               items={[
                 <><strong className={strong}>Move on</strong> when similar customers pay and return without prompting, and manual work is what limits you.</>,
-                <><strong className={strong}>Keep what works.</strong> Refactor or replace individual parts; rebuild only if the core data model or platform is wrong.</>,
+                <><strong className={strong}>Check who owns the data.</strong> If every record can be traced to a customer, you can usually convert the MVP instead of rebuilding it.</>,
                 <><strong className={strong}>Convert in this order:</strong> data ownership, isolation, permissions, billing, operations, then self-serve onboarding.</>,
                 <><strong className={strong}>Add scale last,</strong> one measured limit at a time.</>,
               ]}
@@ -684,7 +641,7 @@ export function MvpToSaasArticle() {
             <p className={prose}>
               &ldquo;Build an MVP, then scale it into SaaS&rdquo; only fits if you intend to sell the same software to many
               customers. Plenty of custom systems serve one company and never need sign-up pages or subscriptions. If that is
-              you, read the sections on scope, shortcuts and refactoring, and skip the conversion steps.
+              you, our guide to growing an <A href="/blogs/mvp-to-full-product">MVP into a full product</A> will fit better than this one.
             </p>
           </Section>
 
@@ -698,21 +655,13 @@ export function MvpToSaasArticle() {
                 lead: "Start from what you do not know yet. If demand is uncertain, test demand. If the need is certain and only the fit is missing, build for fit.",
               }}
             />
-            <Table caption="Which starting point fits which situation" minWidth="min-w-[640px]" head={["Your situation", "Start with", "Why"]}>
-              {STARTING_POINTS.map((r) => (
-                <tr key={r.situation}>
-                  <th scope="row" className={rowHead}>{r.situation}</th>
-                  <td className={td}>{r.start}</td>
-                  <td className={td}>{r.why}</td>
-                </tr>
-              ))}
-            </Table>
-            <ScrollHint />
             <p className={prose}>
-              Our comparison of{" "}
-              <A href="/blog/custom-software-vs-off-the-shelf-software">custom software vs off-the-shelf software</A> covers
-              when buying is the better answer. When it is not, <A href={CUSTOM_PATH}>custom software development</A> starts
-              from the workflow and its rules, whether the result stays inside your business or later becomes a product.
+              Buy when an existing product covers most of the need and your process is not a competitive edge. Build{" "}
+              <A href={CUSTOM_PATH}>custom software</A> in phases when the tool is for your own business and packaged products do
+              not fit. Launch an MVP when you want to sell a product but have not proved that customers will pay. If the question is
+              only whether people want the idea, interviews or a manual service may answer it without any software. Our comparison
+              of <A href="/blogs/custom-software-vs-off-the-shelf-software">custom software vs off-the-shelf software</A> covers
+              the first two in depth. The rest of this guide is about the third.
             </p>
           </Section>
 
@@ -745,7 +694,8 @@ export function MvpToSaasArticle() {
             <ScrollHint />
             <p className={prose}>
               This split assumes a guided pilot. If you are launching publicly to customers who sign up on their own, move
-              sign-up and simple card billing into the first column.
+              sign-up and simple card billing into the first column. For choosing the core workflow itself, see{" "}
+              <A href="/blogs/mvp-to-full-product#scope">what to build in an MVP</A>.
             </p>
             <Example title="An equipment inspection app">
               <p>
@@ -775,7 +725,7 @@ export function MvpToSaasArticle() {
               id="foundations-heading"
               copy={{
                 kicker: "Foundations",
-                title: "Which MVP shortcuts are safe, and which become expensive?",
+                title: "Which MVP shortcuts make SaaS expensive later?",
                 lead: "A good shortcut leaves something out. A bad one builds something wrong that customers then depend on. Judge each by how hard it is to undo once real data exists.",
               }}
             />
@@ -797,7 +747,9 @@ export function MvpToSaasArticle() {
             </p>
             <p className={prose}>
               The other is data ownership. If you expect to sell to companies, put an organization ID on every record from the
-              start. On a live product, adding it means a <A href="#migration">data migration</A>.
+              start. On a live product, adding it means a <A href="#migration">data migration</A>. Backups, tests and releases matter
+              for every MVP, SaaS or not, so we cover them in{" "}
+              <A href="/blogs/mvp-to-full-product#safeguards">what not to sacrifice for MVP speed</A>.
             </p>
           </Section>
 
@@ -825,8 +777,8 @@ export function MvpToSaasArticle() {
               Together these signals are what people usually mean by product-market fit. No customer count settles it: five similar companies who pay and use the product every week tell you
               more than five hundred free sign-ups. Be most careful with the third row: if every customer needs a different
               version, you are running a custom software business. That can be a good business, but turning it into SaaS will
-              not make the differences disappear. For products not sold by subscription, and for how to choose the next investment, see our guide to going
-              from <A href="/blog/mvp-to-full-product">MVP to full product</A>.
+              not make the differences disappear. If the signals are mixed, the{" "}
+              <A href="/blogs/mvp-to-full-product#ready">readiness framework</A> in our MVP to full product guide helps you choose the next investment.
             </p>
             <h3 className={h3}>MVP vs MMP vs MLP: do the labels matter?</h3>
             <p className={prose}>
@@ -850,48 +802,39 @@ export function MvpToSaasArticle() {
               id="rebuild-heading"
               copy={{
                 kicker: "Assessment",
-                title: "Should you refactor or rebuild your MVP?",
-                lead: "Decide part by part, not for the whole product. An MVP often contains some code worth keeping, some worth cleaning up and a few pieces that cannot support the next stage.",
+                title: "Can your MVP's code support a SaaS product?",
+                lead: "Usually yes, if you can trace every record to a customer and change the code safely. Check five things before you plan the conversion. They matter far more than how tidy the code looks.",
               }}
             />
-            <Table caption="Keep, refactor, replace or rebuild an MVP" minWidth="min-w-[640px]" head={["Choice", "Choose it when", "Example"]}>
-              {VERDICTS.map((r) => (
-                <tr key={r.choice}>
-                  <th scope="row" className={rowHead}>{r.choice}</th>
-                  <td className={td}>{r.when}</td>
-                  <td className={td}>{r.example}</td>
+            <Table caption="Five checks before converting an MVP to SaaS" minWidth="min-w-[680px]" head={["Check", "Ready for SaaS", "Needs work first"]}>
+              {CODE_CHECKS.map((r) => (
+                <tr key={r.check}>
+                  <th scope="row" className={rowHead}>{r.check}</th>
+                  <td className={td}>{r.good}</td>
+                  <td className={td}>{r.first}</td>
                 </tr>
               ))}
             </Table>
             <ScrollHint />
-            <p className={prose}>Five questions usually settle where each part belongs:</p>
-            <List
-              items={[
-                <><strong className={strong}>Who owns a record?</strong> If the answer is &ldquo;a user&rdquo; and your customers are companies, the data model needs work before anything else.</>,
-                <><strong className={strong}>How many places decide what a user may do?</strong> One is good. Dozens means refactoring before you add roles.</>,
-                <><strong className={strong}>Can you release on an ordinary afternoon?</strong> If releases are feared, tests and deployment come before features.</>,
-                <><strong className={strong}>Can you change the database safely?</strong> Without versioned migrations and a tested restore, every later step is riskier.</>,
-                <><strong className={strong}>Which part breaks first with ten times today&rsquo;s customers?</strong> Measure it before you redesign anything. A missing index or a slow export is far cheaper to fix than an architecture is to replace.</>,
-              ]}
-            />
             <p className={prose}>
-              A full rebuild carries a cost that estimates often miss: while it runs, customers see little improvement and the
-              old product still needs support. If you must replace a large part, do it behind the working product, one workflow
-              at a time. When the team disagrees, an outside{" "}
-              <A href="/software-development/software-architecture-consulting">software architecture review</A> can give you an independent view before you commit. Our article on <A href="/blog/technical-debt-why-startups-should-care">technical debt</A> covers how
-              to track what you decide to leave.
+              Decide part by part. A home-made billing script can be replaced by a payment provider&rsquo;s subscriptions while the
+              rest stays. Consider a full rebuild only when most records cannot be traced to any customer, or the platform cannot
+              enforce access rules at all. We compare the options, and the usual reasons rewrites fail, in{" "}
+              <A href="/blogs/mvp-to-full-product#rewrite">should you refactor, extend or rewrite your MVP</A>. If your team
+              disagrees, an outside{" "}
+              <A href="/software-development/software-architecture-consulting">software architecture review</A> can give you an
+              independent view.
             </p>
             <h3 className={h3}>Taking an AI-built or vibe-coded MVP to production</h3>
             <p className={prose}>
-              How the code was written does not decide its fate; the same table applies. What changes is how much you can assume,
-              so have an engineer check these in order before real customer data goes in:
+              How the code was written does not decide its fate, and the same table applies. What changes is how much you can assume.
+              Have an engineer check these in order before real customer data goes in:
             </p>
             <List
               items={[
                 "Access rules are enforced on the server, not only hidden in the interface.",
                 "No secret keys reach the browser or the repository; replace any that already have.",
                 "Dependencies are real, maintained packages without known serious vulnerabilities.",
-                "Database changes are versioned, and a backup has been restored successfully.",
                 "Payments, permissions and deletions have tests.",
                 "Errors are reported somewhere a person will see them.",
               ]}
@@ -976,6 +919,33 @@ export function MvpToSaasArticle() {
                 </li>
               ))}
             </ol>
+            <h3 id="billing-states" className={`${h3} scroll-mt-28`}>What should customers lose when a payment fails?</h3>
+            <p className={prose}>
+              Less than you might think, and never their data. Many failed payments are only an expired card. Write the rule for each
+              state before you write the code. The names below are Stripe&rsquo;s{" "}
+              <X href="https://docs.stripe.com/billing/subscriptions/webhooks">subscription statuses</X>, and the last column is our
+              suggestion.
+            </p>
+            <Table caption="Subscription states and the access each one should give" minWidth="min-w-[640px]" head={["State", "What it means", "Suggested access"]}>
+              {BILLING_STATES.map((r) => (
+                <tr key={r.state}>
+                  <th scope="row" className={rowHead}>{r.state}</th>
+                  <td className={td}>{r.means}</td>
+                  <td className={td}>{r.access}</td>
+                </tr>
+              ))}
+            </Table>
+            <ScrollHint />
+            <h3 className={h3}>How to move customers who already pay by invoice</h3>
+            <List
+              items={[
+                <><strong className={strong}>Match before you migrate.</strong> Link every invoiced customer to exactly one organization, and name its billing contact.</>,
+                <><strong className={strong}>Keep the agreed terms.</strong> Record each customer&rsquo;s current price and renewal date. A software change is a poor moment to surprise people with a new plan.</>,
+                <><strong className={strong}>Start when the paid period ends.</strong> Otherwise somebody pays twice for the same month.</>,
+                <><strong className={strong}>Move two or three friendly customers first,</strong> and check one full renewal before moving the rest.</>,
+                <><strong className={strong}>Keep invoices for those who need them.</strong> Some larger customers cannot pay by card. Give them the same subscription record, paid another way.</>,
+              ]}
+            />
             <Example title="The inspection app, one year on">
               <p>
                 Eleven service companies now pay by invoice. To launch sooner, the team skipped one item from the{" "}
@@ -1055,6 +1025,32 @@ export function MvpToSaasArticle() {
             />
           </Section>
 
+          {/* Effort */}
+          <Section id="effort">
+            <Header
+              id="effort-heading"
+              copy={{
+                kicker: "Planning",
+                title: "How much work is it to turn an MVP into SaaS?",
+                lead: "It depends mostly on your data, not on the number of screens. If every record already belongs to an organization, the work is permissions, billing and onboarding. If not, moving live data comes first and usually sets the pace.",
+              }}
+            />
+            <Table caption="What makes an MVP to SaaS conversion smaller or larger" minWidth="min-w-[640px]" head={["Factor", "Smaller job", "Larger job"]}>
+              {EFFORT.map((r) => (
+                <tr key={r.factor}>
+                  <th scope="row" className={rowHead}>{r.factor}</th>
+                  <td className={td}>{r.small}</td>
+                  <td className={td}>{r.large}</td>
+                </tr>
+              ))}
+            </Table>
+            <ScrollHint />
+            <p className={prose}>
+              For a useful estimate, convert one table first, from ownership to isolation, and count the hours. Then list the
+              others. Be suspicious of any quote given before someone has looked at who owns the records.
+            </p>
+          </Section>
+
           {/* Scaling */}
           <Section id="scaling">
             <Header
@@ -1075,12 +1071,10 @@ export function MvpToSaasArticle() {
             </Table>
             <ScrollHint />
             <p className={prose}>
-              On the last row: microservices are often presented as the mature form of SaaS, but Martin
-              Fowler&rsquo;s{" "}
-              <X href="https://martinfowler.com/bliki/MonolithFirst.html">Monolith First</X> argues for the opposite starting
-              point: boundaries are hard to get right early, and splitting too soon slows early development. He presents it as a
-              tentative view. Keeping clear modules inside one application, a{" "}
-              <A href="/resources/architecture/modular-monoliths">modular monolith</A>, leaves the option open.
+              For the first three rows, find the cause before you add anything. Our guide to{" "}
+              <A href="/blogs/web-application-performance-optimization">web application performance optimization</A> shows how. The
+              last row comes late for most products: clear modules inside one application, a{" "}
+              <A href="/resources/architecture/modular-monoliths">modular monolith</A>, keep the option open.
             </p>
             <h3 className={h3}>Single-tenant vs multi-tenant SaaS: which do you need?</h3>
             <p className={prose}>
@@ -1088,30 +1082,12 @@ export function MvpToSaasArticle() {
               <X href="https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/silo-pool-and-bridge-models.html">
                 silo model
               </X>{" "}
-              in which each customer has dedicated resources but onboarding, identity and operations are still shared. Give
-              each customer its own version, onboarding and operations, and you are running a managed service instead. Microsoft&rsquo;s guidance adds that
-              isolation is{" "}
-              <X href="https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/considerations/tenancy-models">
-                a spectrum rather than a yes-or-no choice
-              </X>
-              , so you can share the application and separate only the database. Our{" "}
-              <A href="/resources/architecture/multi-tenant-saas-architecture">multi-tenant SaaS architecture guide</A> compares the models, and our article on{" "}
-              <A href="/blog/how-to-build-multi-tenant-saas-application">how to build a multi-tenant SaaS application</A> covers
-              choosing between them, isolation tests and scaling.
-            </p>
-            <Table caption="Shared and dedicated infrastructure for SaaS customers" minWidth="min-w-[620px]" head={["Consideration", "Shared (multi-tenant)", "Dedicated (single-tenant)"]}>
-              {TENANCY.map((r) => (
-                <tr key={r.q}>
-                  <th scope="row" className={rowHead}>{r.q}</th>
-                  <td className={td}>{r.shared}</td>
-                  <td className={td}>{r.dedicated}</td>
-                </tr>
-              ))}
-            </Table>
-            <ScrollHint />
-            <p className={prose}>
-              Starting shared does not close off the second column. When every record names its organization, one
-              customer&rsquo;s data can be moved out later.
+              in which each customer has dedicated resources but onboarding, identity and operations are still shared. Give each
+              customer its own version and operations, and you are running a managed service instead. Sharing suits many customers
+              with similar needs. Dedicated resources suit a few large or regulated ones who pay for them. Starting shared does not
+              close off the second: when every record names its organization, one customer can be moved out later. For the database
+              models, isolation tests and noisy neighbors, read{" "}
+              <A href="/blogs/how-to-build-multi-tenant-saas-application">how to build a multi-tenant SaaS application</A>.
             </p>
             <h3 className={h3}>Compliance follows the data, not the stage</h3>
             <p className={prose}>
@@ -1158,6 +1134,13 @@ export function MvpToSaasArticle() {
               ))}
             </Table>
             <ScrollHint />
+            <h3 className={h3}>Why small monthly churn is not small</h3>
+            <p className={prose}>
+              Monthly customer churn is the number of customers who leave in a month, divided by the number you had when it began. If
+              you start with 40 and two leave, that is 5%. It sounds harmless, but it repeats. At 5% every month, only about 54% of
+              today&rsquo;s customers would still be with you in a year (0.95 multiplied by itself twelve times). That is why
+              retention comes before self-serve sign-up in this roadmap.
+            </p>
             <p className={prose}>
               The people you need change too. Up to the pilot, one person who owns product decisions and a small team that can
               design, build and talk to users is often enough. Conversion adds three jobs that need a named owner, even if one person
@@ -1185,7 +1168,7 @@ export function MvpToSaasArticle() {
               copy={{
                 kicker: "Next steps",
                 title: "What to do this week",
-                lead: "Find your stage in the roadmap and write down what would let you leave it. If you already have a live MVP, answer the five assessment questions with whoever maintains the code. If the answer to the first is that users own the data, that is your first project.",
+                lead: "Find your stage in the roadmap and write down what would let you leave it. If you already have a live MVP, go through the five code checks with whoever maintains it. If users own the data, changing that is your first project.",
               }}
             />
             <p className={prose}>

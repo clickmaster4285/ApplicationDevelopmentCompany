@@ -12,7 +12,12 @@ function nonEmpty(value: unknown): string | undefined {
 }
 
 function resolveCanonical(value: unknown): string | undefined {
-  const url = safeUrl(nonEmpty(value));
+  // Canonicals saved in the ERP before the blog moved from /blog to /blogs
+  // would point at a redirect; send them to the new address.
+  const url = safeUrl(nonEmpty(value))?.replace(
+    /^(https?:\/\/(?:www\.)?clickmastersapplicationdevelopment\.com)?\/blog(?=\/|$)/i,
+    "$1/blogs",
+  );
   if (!url) return undefined;
   if (/^https?:\/\//i.test(url)) return url;
   if (url.startsWith("/")) return canonicalUrl(url);

@@ -644,6 +644,7 @@ const RELATED_GUIDES: LinkItem[] = [
   { label: "Database design best practices", href: "/resources/best-practices/database-design-best-practices/" },
   { label: "API versioning strategies", href: "/resources/software-engineering/api-versioning-strategies/" },
   { label: "Monitoring and observability stack", href: "/resources/cloud-devops/monitoring-observability-stack/" },
+  { label: "Finding slow APIs and database queries", href: "/blogs/web-application-performance-optimization" },
   { label: "OWASP Top 10 for business applications", href: "/resources/security-compliance/owasp-top-10-business-applications/" },
   { label: "Disaster recovery: RTO and RPO", href: "/resources/cloud-devops/disaster-recovery-rto-rpo/" },
 ];
@@ -993,6 +994,11 @@ export function BackendDevelopmentPage() {
                 </tr>
               ))}
             </Table>
+            <p className="mt-6 max-w-3xl text-base leading-relaxed text-white/65">
+              Placing an order looks simple until a payment times out or two people buy the last item. Our blog explains{" "}
+              <A href="/blogs/ecommerce-checkout-architecture">how a reliable checkout handles payments, stock and orders</A>,
+              following one purchase through each step.
+            </p>
           </Section>
 
           {/* Database */}
@@ -1026,7 +1032,7 @@ export function BackendDevelopmentPage() {
                   <>
                     The API is the contract your web app, mobile app and partners build against, so it is
                     designed before it is coded. See our guide to{" "}
-                    <A href="/blog/api-first-development">API-first development</A>, and also{" "}
+                    <A href="/blogs/api-first-development">API-first development</A>, and also{" "}
                     <A href="/resources/best-practices/api-design-best-practices/">API design best practices</A>{" "}
                     and <A href="/compare/graphql-vs-rest/">GraphQL vs REST</A>.
                   </>

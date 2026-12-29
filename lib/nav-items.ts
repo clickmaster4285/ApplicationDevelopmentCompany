@@ -40,7 +40,7 @@ export type MainNavItem = {
 /** Code-owned routes that are not in content/*.ts. */
 const STATIC_ROUTES = [
   "/", "/about", "/process", "/contact", "/services", "/solutions",
-  "/industries", "/platforms", "/compare", "/resources", "/blog",
+  "/industries", "/platforms", "/compare", "/resources", "/blogs",
   "/case-studies", "/ebooks", "/locations", "/locations/directory",
   "/software-development", "/web-development", "/mobile-app-development",
   "/ai-data-cloud-development",
@@ -362,7 +362,7 @@ const MENU: MainNavItem[] = [
     href: "/resources",
     intro: "Guides, research and frameworks from our engineers to help you plan, budget and build.",
     features: [
-      { label: "Blog", href: "/blog", description: "Engineering and product insights", icon: "newspaper" },
+      { label: "Blog", href: "/blogs", description: "Engineering and product insights", icon: "newspaper" },
       { label: "Ebooks", href: "/ebooks", description: "In-depth guides, free to download", icon: "book" },
     ],
     columns: [

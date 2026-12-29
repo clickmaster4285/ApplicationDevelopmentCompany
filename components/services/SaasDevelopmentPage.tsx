@@ -523,7 +523,7 @@ const AUDIENCES: IconCard[] = [
         A first release that proves customers will pay, built so it can grow. Start with discovery
         and an MVP; read <A href="/resources/product-management/the-mvp-trap/">the MVP trap</A> before
         you fix the scope. Already have an MVP? See{" "}
-        <A href="/blog/mvp-to-saas">how to turn an MVP into a SaaS product</A>. See also{" "}
+        <A href="/blogs/mvp-to-saas">how to turn an MVP into a SaaS product</A>. See also{" "}
         <A href="/industries/startups/">software for startups</A>.
       </>
     ),
@@ -693,7 +693,8 @@ const RELATED_GUIDES: LinkItem[] = [
   { label: "API versioning strategies", href: "/resources/software-engineering/api-versioning-strategies/" },
   { label: "Multi-region architecture", href: "/resources/cloud-devops/multi-region-architecture/" },
   { label: "Scaling startup technology (ebook)", href: "/ebooks/scaling-startup-technology/" },
-  { label: "Technical debt: why startups should care", href: "/blog/technical-debt-why-startups-should-care/" },
+  { label: "Growing an MVP into a full product", href: "/blogs/mvp-to-full-product" },
+  { label: "Technical debt: why startups should care", href: "/blogs/technical-debt-why-startups-should-care/" },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -996,7 +997,7 @@ export function SaasDevelopmentPage() {
                     your cost to serve, your security story and which customers you can sell to. There
                     is no single right model; it depends on customer size, data sensitivity, pricing and
                     growth plans. Our article on{" "}
-                    <A href="/blog/how-to-build-multi-tenant-saas-application">how to build a multi-tenant SaaS application</A>{" "}
+                    <A href="/blogs/how-to-build-multi-tenant-saas-application">how to build a multi-tenant SaaS application</A>{" "}
                     goes deeper, and the{" "}
                     <A href="/resources/architecture/multi-tenant-saas-architecture/">multi-tenant architecture guide</A> is a
                     short summary.

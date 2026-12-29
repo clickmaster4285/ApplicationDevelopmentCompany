@@ -51,7 +51,7 @@ every page renders exactly as before.
 
 - `lib/cms/*` — server fetch client (60s cache, timeout, circuit breaker), sanitizers, SEO, edit algorithm.
 - `app/[...slug]/page.tsx` — catch-all for created pages. Code-owned routes always win;
-  existing dynamic routes (`/blog/[slug]`, `/services/[slug]`, …) fall back to a created page
+  existing dynamic routes (`/blogs/[slug]`, `/services/[slug]`, …) fall back to a created page
   before returning 404.
 - `components/cms/CmsSectionRenderer.tsx` + `sections.tsx` — section types.
 - `components/cms/ErpPageEdits.tsx` — applies edited-page DOM instructions (mounted in the root layout,

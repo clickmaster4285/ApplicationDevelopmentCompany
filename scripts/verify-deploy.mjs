@@ -33,7 +33,7 @@ const SMOKE_PATHS = [
   "/solutions/crm-development",
   "/resources",
   "/compare",
-  "/blog",
+  "/blogs",
   "/contact",
   "/about",
   "/sitemap_index.xml",

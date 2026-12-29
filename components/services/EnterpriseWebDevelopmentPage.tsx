@@ -340,7 +340,7 @@ const RELATED_SERVICES: LinkItem[] = [
 
 const RELATED_GUIDES: LinkItem[] = [
   { label: "Designing for auditability", href: "/resources/architecture/designing-for-auditability/" },
-  { label: "Enterprise software integration", href: "/blog/enterprise-software-integration/" },
+  { label: "Enterprise software integration", href: "/blogs/enterprise-software-integration/" },
   { label: "UX for daily users of business software", href: "/resources/ui-ux-design/enterprise-ux-power-users/" },
   { label: "Accessibility for business apps", href: "/resources/ui-ux-design/accessibility-wcag-business-apps/" },
   { label: "Monolith vs microservices", href: "/compare/monolith-vs-microservices/" },

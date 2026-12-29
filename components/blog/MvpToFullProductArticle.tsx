@@ -1,4 +1,4 @@
-// Blog article: MVP to full product (/blog/mvp-to-full-product).
+// Blog article: MVP to full product (/blogs/mvp-to-full-product).
 //
 // A dedicated component rather than the generic markdown blog template, for
 // the same reasons as CustomVsOffTheShelfArticle. The post is still registered
@@ -7,8 +7,8 @@
 // Keyword ownership: this post targets "MVP to full product" (deciding what to
 // invest in after a first release). These stay with other pages:
 //   "MVP development company / process"   /software-development/mvp-development
-//   "MVP to SaaS", billing, migration     /blog/mvp-to-saas
-//   "technical debt for startups"         /blog/technical-debt-why-startups-should-care
+//   "MVP to SaaS", billing, migration     /blogs/mvp-to-saas
+//   "technical debt for startups"         /blogs/technical-debt-why-startups-should-care
 //   "modular monoliths"                   /resources/architecture/modular-monoliths
 // Research and audit: docs/SEO-BLOG-MVP-TO-FULL-PRODUCT-2026-12.md
 //
@@ -28,7 +28,7 @@ import { Header as SectionHeader, InlineCta, Section, Table, rowHead, td, wrap }
 import { A, LinkList, pillarStyles as s, type LinkItem } from "@/components/pillars/LongFormPillar";
 import { HoverPrefetchLink } from "@/components/shared/HoverPrefetchLink";
 
-export const ARTICLE_PATH = "/blog/mvp-to-full-product";
+export const ARTICLE_PATH = "/blogs/mvp-to-full-product";
 const MVP_PATH = "/software-development/mvp-development";
 const SAAS_PATH = "/software-development/saas-development";
 const ARCH_PATH = "/software-development/software-architecture-consulting";
@@ -37,15 +37,15 @@ const ENTERPRISE_PATH = "/software-development/enterprise-software-development";
 
 const TITLE = "MVP to Full Product: How to Grow Without a Rewrite";
 const DESCRIPTION =
-  "Go from MVP to full product using evidence: what to build first, when it is ready to grow, and whether to extend, refactor or rewrite. With a checklist.";
+  "How to take an MVP to a full product: what to build first, when it is ready to grow, who to hire next, and whether to extend, refactor or rewrite it.";
 const H1 = "MVP to Full Product: How to Build a First Version That Can Grow";
 export const PUBLISHED = "2026-12-29";
 const MODIFIED = "2026-12-29";
-const READ_TIME = "26 min read";
+const READ_TIME = "28 min read";
 
 const CRUMBS: Crumb[] = [
   { name: "Home", path: "/" },
-  { name: "Blog", path: "/blog" },
+  { name: "Blog", path: "/blogs" },
   { name: "MVP to Full Product", path: ARTICLE_PATH },
 ];
 
@@ -61,6 +61,7 @@ const TOC: TocItem[] = [
   { id: "scale", label: "Scaling step by step" },
   { id: "debt", label: "Technical debt" },
   { id: "rewrite", label: "Refactor or rewrite" },
+  { id: "team", label: "The team you need" },
   { id: "saas", label: "Becoming SaaS" },
   { id: "mistakes", label: "Common mistakes" },
   { id: "roadmap", label: "Roadmap" },
@@ -102,14 +103,11 @@ const FEATURES: { type: string; test: string; example: string; action: string }[
 ];
 
 const PROCESS: { stage: string; purpose: string; output: string }[] = [
-  { stage: "Problem discovery", purpose: "Find out what people do today and what it costs them", output: "One sentence naming the user, the problem and the current workaround" },
-  { stage: "User and market research", purpose: "Check that the problem is common and worth paying to solve", output: "Interview notes, and a list of alternatives people already use" },
-  { stage: "Requirements", purpose: "Turn the riskiest assumption into something you can test", output: "The assumption, the result that would confirm it, and a list of exclusions" },
-  { stage: "User journey", purpose: "Map the core task from trigger to result", output: "One workflow, with the points where it can fail" },
+  { stage: "Problem and market research", purpose: "Find out what people do today, what it costs them and how common it is", output: "One sentence naming the user, the problem and the current workaround" },
+  { stage: "Assumption and core journey", purpose: "Choose the riskiest belief and the one task that tests it", output: "The result that would confirm it, the workflow step by step, and a list of exclusions" },
   { stage: "Interface design", purpose: "Test understanding before writing code", output: "A clickable prototype that a few real users have tried" },
   { stage: "Architecture", purpose: "Settle the few decisions that are hard to reverse", output: "A one-page record: data model, modules, hosting, and the reasons" },
-  { stage: "Core development", purpose: "Build the workflow in thin, complete slices", output: "Working software that someone can try early and often" },
-  { stage: "Testing", purpose: "Protect money, permissions and data", output: "Automated tests for the core workflow and its failures" },
+  { stage: "Development and testing", purpose: "Build the workflow in thin, complete slices, and protect money, permissions and data", output: "Working software people can try early, with automated tests for the core workflow" },
   { stage: "Deployment", purpose: "Release without fear, and undo without drama", output: "A repeatable release, a rollback and a restored backup" },
   { stage: "Feedback", purpose: "Compare what happened with what you predicted", output: "A decision: continue, change direction or stop" },
 ];
@@ -126,11 +124,8 @@ const ARCHITECTURES: { q: string; mono: string; modular: string; micro: string }
 const STACK: { factor: string; ask: string }[] = [
   { factor: "Team expertise", ask: "What can this team build, debug and run at two in the morning?" },
   { factor: "Development speed", ask: "Does it provide sign-in, forms, database changes and admin screens, or must you build them?" },
-  { factor: "Maturity", ask: "Is it documented, maintained and used by others for the same kind of product?" },
-  { factor: "Maintainability", ask: "Could you hire someone to take it over next year?" },
-  { factor: "Hosting", ask: "Can a managed service run it, or does it need specialist care?" },
-  { factor: "Integrations", ask: "Do the systems you must connect to offer supported libraries for it?" },
-  { factor: "Security", ask: "How quickly are weaknesses fixed, and how will you hear about them?" },
+  { factor: "Maintainability", ask: "Is it documented and maintained, and could you hire someone to take it over next year?" },
+  { factor: "Hosting and integrations", ask: "Can a managed service run it, and do the systems you must connect to support it?" },
   { factor: "Long-term cost", ask: "What grows with users: licenses, usage fees or staff time? What would leaving involve?" },
 ];
 
@@ -209,12 +204,19 @@ const REWRITE_QUESTIONS: ReactNode[] = [
 
 const MISTAKES: { mistake: string; result: string; prevention: string }[] = [
   { mistake: "Treating feedback as a to-do list, before demand is proven", result: "A product shaped by whoever asked last, and no clearer answer", prevention: "Record the problem behind each request, who shares it and what evidence it should change" },
-  { mistake: "Adding servers before finding the bottleneck", result: "A larger bill and the same slow screen", prevention: "Measure the slowest requests first" },
   { mistake: "Overengineering or rewriting too early", result: "The market moves while you build flexibility nobody uses", prevention: "Name the measured problem that each new component solves" },
   { mistake: "Ignoring debt and refactoring too late", result: "The only people who understand the code become the bottleneck", prevention: "Improve the modules you change most, as you change them" },
   { mistake: "Leaving tests and security for later", result: "Releases become rare, and one gap can cost a customer's trust", prevention: "Treat the launch safeguards as part of the scope" },
-  { mistake: "Not watching the live product", result: "Customers find the faults for you", prevention: "Alert a person when the core task fails" },
   { mistake: "Having no order of priorities", result: "Everything is started and little is finished", prevention: "Choose one main goal for each phase" },
+];
+
+const TEAM: { signal: string; role: string; first: string }[] = [
+  { signal: "Everything is a priority, and decisions wait", role: "A product owner with the authority to say no", first: "Give one founder the final word, and publish what you will not build" },
+  { signal: "Releases slip and old defects return", role: "An engineer who looks after tests and releases", first: "Pause one feature and automate the checks for the core task" },
+  { signal: "Customers report outages before you do", role: "Someone who runs production, or a managed hosting service", first: "Set up alerts, and name who responds this week" },
+  { signal: "Only one person understands the code", role: "A second experienced engineer", first: "Have someone else make the next release, with that person watching" },
+  { signal: "New customers ask the same questions every week", role: "A person for onboarding and support", first: "Fix the most common question inside the product" },
+  { signal: "Customers stay, but few people hear of you", role: "Sales or marketing", first: "Let a founder sell, and record which channel brings customers who stay" },
 ];
 
 const ROADMAP: { phase: string; objective: string; tasks: string; evidence: string; outcome: string }[] = [
@@ -267,19 +269,19 @@ const FAQS = [
       "Your company, from the first day. Hold the code repository, hosting, domain, app store and payment accounts in the company's name, and give developers access. Check that contracts assign the rights to the code.",
   },
   {
-    question: "Should the same team build the full product?",
+    question: "How long does it take to go from MVP to full product?",
     answer:
-      "Keep at least one person who knows why things are as they are. If the team must change, overlap the old and new people for a few releases and let the new team make the changes with the old team on hand.",
+      "Be wary of a fixed number, because the end point differs for every product. What sets the pace is how quickly you get clear evidence, how much of the MVP is safe to keep, and how demanding the next customers are. Plan one phase at a time, and estimate only the phase you are in.",
   },
   {
-    question: "How do you avoid technical debt during MVP development?",
+    question: "What is the difference between an MVP, an MMP and a full product?",
     answer:
-      "You cannot avoid all of it, and some is a sensible trade. Choose it on purpose: take shortcuts in features that may disappear, not in data, permissions or releases. Write each one down with the signal that would make you fix it.",
+      "An MVP tests whether the idea works. A minimum marketable product (MMP) is the smallest version you can sell widely. A full product covers the whole job for customers who depend on it. Our MVP to SaaS guide explains [what comes after an MVP](/blogs/mvp-to-saas#ready).",
   },
   {
     question: "What happens after an MVP launch?",
     answer:
-      "Compare the results with what you predicted, then decide whether to continue, change direction or stop. If you continue, first close any gap that stops people finishing the core task, then make it dependable, and only then widen the product.",
+      "In the first weeks, fix what stops people finishing the core task, watch who comes back and talk to those who do not. Then compare the results with what you predicted, and decide whether to continue, change direction or stop. Hold back new features until you have made that decision.",
   },
   {
     question: "How do you tell early users that something will change?",
@@ -289,14 +291,16 @@ const FAQS = [
   {
     question: "How do you turn an MVP into a SaaS product?",
     answer:
-      "Make the customer's organization, not the individual user, the owner of data and billing. Then add roles, subscriptions and self-service onboarding in that order. Our guide on going from [MVP to SaaS](/blog/mvp-to-saas) explains each step, including moving live data.",
+      "Make the customer's organization, not the individual user, the owner of data and billing. Then add isolation, roles, subscriptions and self-service onboarding, in that order. Our guide on going from [MVP to SaaS](/blogs/mvp-to-saas) explains each step, including moving live data.",
   },
 ];
 
 const RELATED_READING: LinkItem[] = [
-  { label: "MVP to SaaS: accounts, billing and migration", href: "/blog/mvp-to-saas" },
-  { label: "How to build a multi-tenant SaaS application", href: "/blog/how-to-build-multi-tenant-saas-application" },
-  { label: "Technical debt: why startups should care", href: "/blog/technical-debt-why-startups-should-care" },
+  { label: "MVP to SaaS: accounts, billing and migration", href: "/blogs/mvp-to-saas" },
+  { label: "How to build a multi-tenant SaaS application", href: "/blogs/how-to-build-multi-tenant-saas-application" },
+  { label: "Web application performance optimization", href: "/blogs/web-application-performance-optimization" },
+  { label: "How to choose business software", href: "/blogs/how-to-choose-business-software" },
+  { label: "Technical debt: why startups should care", href: "/blogs/technical-debt-why-startups-should-care" },
   { label: "Monolith vs microservices", href: "/compare/monolith-vs-microservices" },
 ];
 
@@ -370,7 +374,7 @@ function JsonLd() {
         publisher: { "@id": ORGANIZATION_ID },
         isPartOf: { "@id": WEBSITE_ID },
         articleSection: "Software Development",
-        keywords: ["MVP to full product", "MVP vs full product", "MVP architecture", "refactor vs rewrite", "MVP technical debt", "MVP roadmap"],
+        keywords: ["MVP to full product", "MVP vs full product", "MVP architecture", "refactor vs rewrite", "MVP technical debt", "MVP team", "MVP roadmap"],
         breadcrumb: { "@id": `${url}#breadcrumb` },
       },
       { ...breadcrumbJsonLd(CRUMBS), "@id": `${url}#breadcrumb` },
@@ -485,9 +489,9 @@ export function MvpToFullProductArticle() {
       </header>
 
       {/* Body */}
-      <div className={`${wrap} xl:grid xl:grid-cols-[minmax(0,1fr)_15rem] xl:gap-12`}>
+      <div className={`${wrap} xl:grid xl:grid-cols-[minmax(0,1fr)_17rem] xl:gap-12`}>
         <aside aria-label="Table of contents" className="hidden pt-20 xl:order-2 xl:block">
-          <div className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto pb-6 [scrollbar-width:thin]">
+          <div className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <OnThisPage items={TOC} />
           </div>
         </aside>
@@ -512,10 +516,10 @@ export function MvpToFullProductArticle() {
             <p id="short-answer" className="text-lg font-medium text-white/90">The short answer</p>
             <List
               items={[
+                <><strong className={strong}>Follow this order:</strong>{" "}prove that people return, complete the core job, make it dependable, remove measured limits, then add new jobs.</>,
                 <><strong className={strong}>Already launched?</strong>{" "}Start at the <a href="#ready" className="text-cyan-200 underline decoration-cyan-300/40 underline-offset-4 hover:decoration-cyan-200">readiness framework</a>.</>,
                 <><strong className={strong}>Keep the scope small, not the standards.</strong>{" "}Build one complete workflow, and make it safe to use and to change.</>,
                 <><strong className={strong}>Decide in advance what would prove you wrong.</strong>{" "}Then compare real use with that prediction.</>,
-                <><strong className={strong}>Let evidence choose the next investment:</strong>{" "}more validation, more features, better structure, more capacity or a replaced part.</>,
                 <><strong className={strong}>Fix waste before you add capacity, and replace a part before the whole.</strong>{" "}A full rewrite is the last option, not the next stage.</>,
               ]}
             />
@@ -581,6 +585,10 @@ export function MvpToFullProductArticle() {
             <p className={prose}>
               The second row is the one teams forget. If you do not record when an estimate was opened, you cannot tell a customer who said no from one who never saw it.
             </p>
+            <h3 className={h3}>Build the part that is yours, and buy the rest</h3>
+            <p className={prose}>
+              Needing something does not mean writing it. Payments, sign-in, email delivery and a support inbox are solved problems, and building them teaches you nothing about your idea. The garage team should build the estimate and approval, and connect a messaging service to send them. The same test applies to each new feature later. Our guide on <A href="/blogs/how-to-choose-business-software">how to choose business software</A> has a scorecard for deciding what to buy and what to build.
+            </p>
             <p className={prose}>
               Some technical needs cannot wait either. They are listed under <a href="#safeguards" className="text-cyan-200 underline decoration-cyan-300/40 underline-offset-4 hover:decoration-cyan-200">what not to sacrifice</a>. For ranking the features that remain, see our guide to <A href="/resources/product-management/prioritization-frameworks">prioritization frameworks</A>.
             </p>
@@ -593,11 +601,11 @@ export function MvpToFullProductArticle() {
               copy={{
                 kicker: "From idea to release",
                 title: "How do you get from an idea to a first release?",
-                lead: "Move through ten short stages, and finish each with something you can check. Several of them overlap, and what you learn will send you back at least once.",
+                lead: "Move through seven short stages, and finish each with something you can check. They overlap, and what you learn will probably send you back at least once.",
               }}
             />
             <ScrollHint />
-            <Table caption="Ten stages from idea to first release, with the output of each" minWidth="min-w-[660px]" head={["Stage","Purpose","What you should have at the end"]}>
+            <Table caption="Seven stages from idea to first release, with the output of each" minWidth="min-w-[660px]" head={["Stage","Purpose","What you should have at the end"]}>
               {PROCESS.map((r) => (
                 <tr key={r.stage}>
                   <th scope="row" className={rowHead}>{r.stage}</th>
@@ -648,7 +656,7 @@ export function MvpToFullProductArticle() {
                 <><strong className={strong}>Domain boundaries.</strong>{" "}Divide the code by business subject, such as estimates, customers and messages, not only by technical type. Each module offers a few functions, and others use those instead of reaching into its tables.</>,
                 <><strong className={strong}>Layers.</strong>{" "}Keep business rules apart from screens and from the database. A rule such as &ldquo;an approved estimate cannot be edited&rdquo; should live in one place.</>,
                 <><strong className={strong}>Data model.</strong>{" "}Record who owns each item and what happened to it. Data usually outlives the code around it.</>,
-                <><strong className={strong}>API boundaries.</strong>{" "}Agree on what each part sends and receives before others depend on it. Our <A href="/blog/api-first-development">API-first guide</A> shows how.</>,
+                <><strong className={strong}>API boundaries.</strong>{" "}Agree on what each part sends and receives before others depend on it. Our <A href="/blogs/api-first-development">API-first guide</A> shows how.</>,
                 <><strong className={strong}>Configuration.</strong>{" "}Keep addresses, limits and keys outside the code, so test and live systems run the same version.</>,
               ]}
             />
@@ -733,8 +741,32 @@ export function MvpToFullProductArticle() {
             <p className={prose}>
               A vanity metric looks good but changes no decision. Total sign-ups is the usual example: it can only go up. A useful one can disappoint you: of the garages that sent an estimate this month, how many sent one the month after? Ask of every number, &ldquo;What would we do differently if this were half as large?&rdquo; If the answer is &ldquo;nothing&rdquo;, stop reporting it.
             </p>
+            <h3 className={h3}>How to read retention: look for the line that stops falling</h3>
             <p className={prose}>
-              There is no universal target for a good result. A tool used daily and one used at tax time cannot share a retention goal. Set your own from how often the problem occurs, and from what the business needs to earn. With few users, be careful with experiments too: small groups differ by chance, so watching five people work may teach you more than comparing two buttons.
+              Take everyone who started in the same month and count how many still finish the core task in each later month. Some will always leave. What matters is whether the losses stop. Here are two invented products, each with 20 new customers in March:
+            </p>
+            <ScrollHint />
+            <Table caption="Invented example: customers from March who still finish the core task" minWidth="min-w-[520px]" head={["", "March", "April", "May", "June"]}>
+              <tr>
+                <th scope="row" className={rowHead}>Product A</th>
+                <td className={td}>20</td>
+                <td className={td}>11</td>
+                <td className={td}>10</td>
+                <td className={td}>10</td>
+              </tr>
+              <tr>
+                <th scope="row" className={rowHead}>Product B</th>
+                <td className={td}>20</td>
+                <td className={td}>16</td>
+                <td className={td}>9</td>
+                <td className={td}>4</td>
+              </tr>
+            </Table>
+            <p className={prose}>
+              In April, B looks better. By June, A has a group of customers who rely on it, and B is losing nearly everyone. Growing B would only fill a leaking bucket. For A, the next question is what the ten who stayed have in common.
+            </p>
+            <p className={prose}>
+              Be careful with fixed targets such as &ldquo;keep this percentage after 90 days&rdquo;. A tool used daily and one used at tax time cannot share a goal. Set yours from how often the problem occurs and what the business needs to earn. With few users, do not lean on experiments either: small groups differ by chance, so watching five people work may teach you more than comparing two buttons.
             </p>
             <Example title="What the garages did">
               <p>
@@ -818,13 +850,17 @@ export function MvpToFullProductArticle() {
             <p className={prose}>
               You can repair a slow screen while you are still interviewing users. What you should not do is start a scaling project.
             </p>
-            <Example title="The same product on the ladder">
-              <p>
-                The team wants to &ldquo;rebuild for scale&rdquo; because the estimate list is slow. On the ladder, most
-                garages return without a reminder and have agreed to pay, and those that slowed down gave the same reason, so step 1
-                is a yes. Step 2 is a no: garages with tires still write estimates by hand. The next investment is the free line,
-                not a new architecture. The slow list is a separate, small repair, and the next section shows the kind of cause to look for.
-              </p>
+            <h3 className={h3}>Step 3: write the decision on one page</h3>
+            <p className={prose}>
+              A written decision is harder to bend later, and it tells the next person why. Here is the garage team&rsquo;s. They had wanted to &ldquo;rebuild for scale&rdquo; because the estimate list is slow.
+            </p>
+            <Example title="A completed decision record">
+              <p><strong className={strong}>Evidence.</strong>{" "}Most garages return without a reminder and have agreed to pay. Those that slowed down all gave the same reason: tires.</p>
+              <p><strong className={strong}>First &ldquo;no&rdquo; on the ladder.</strong>{" "}Question 2. Garages that sell tires still write a second estimate by hand.</p>
+              <p><strong className={strong}>Decision.</strong>{" "}Add a free line to the estimate.</p>
+              <p><strong className={strong}>Not now.</strong>{" "}A tire module, and a new architecture. The slow list is a separate, small repair.</p>
+              <p><strong className={strong}>We were wrong if.</strong>{" "}Garages with tires have the free line for a month and still write estimates by hand.</p>
+              <p><strong className={strong}>Review.</strong>{" "}One month after release, by the product owner.</p>
             </Example>
           </Section>
 
@@ -877,16 +913,12 @@ export function MvpToFullProductArticle() {
             <p className={prose}>
               Every index makes writing a little slower, so check your own queries first. PostgreSQL shows these figures with <X href="https://www.postgresql.org/docs/current/using-explain.html">EXPLAIN (ANALYZE, BUFFERS)</X>. It really runs the query, so use a test copy for anything that changes data.
             </p>
-            <h3 className={h3}>A sensible order of work</h3>
             <p className={prose}>
-              Measure first, so that you can see the limit and later prove that it moved. Then work down the table, and stop as soon as the limit is gone. Two things outside it also matter:
+              So measure first, work down the table, and stop as soon as the limit is gone. Our guide to <A href="/blogs/web-application-performance-optimization">web application performance optimization</A> shows how to find the bottleneck and covers caching, queues and load tests.
             </p>
-            <List
-              items={[
-                <><strong className={strong}>Caching.</strong>{" "}Store results that are read often and change rarely. A cache can show old data, so decide how old is acceptable.</>,
-                <><strong className={strong}>Releases.</strong>{" "}Automate tests and deployment before the team grows. DORA, a long-running research program, finds that <X href="https://dora.dev/guides/dora-metrics/">speed and stability are not trade-offs</X>, and that most teams do well or badly at both.</>,
-              ]}
-            />
+            <p className={prose}>
+              Automate tests and deployment before the team grows, too. DORA, a long-running research program, finds that <X href="https://dora.dev/guides/dora-metrics/">speed and stability are not tradeoffs</X>: the best teams do well at both, and weak teams do poorly at both.
+            </p>
             <h3 className={h3}>Checklist before you invest in scaling</h3>
             <ul className="mt-6 grid gap-3 md:grid-cols-2">
               {CHECKLIST.map((item) => (
@@ -926,7 +958,7 @@ export function MvpToFullProductArticle() {
               ))}
             </Table>
             <p className={prose}>
-              To place an item, ask two questions. What is the worst it could do to a customer? How often will we change this code in the next few months? A short <A href="/resources/software-engineering/technical-debt-registers">debt register</A> keeps the decisions visible, and our article on <A href="/blog/technical-debt-why-startups-should-care">technical debt for startups</A> covers the business side.
+              To place an item, ask two questions. What is the worst it could do to a customer? How often will we change this code in the next few months? A short <A href="/resources/software-engineering/technical-debt-registers">debt register</A> keeps the decisions visible, and our article on <A href="/blogs/technical-debt-why-startups-should-care">technical debt for startups</A> covers the business side.
             </p>
           </Section>
 
@@ -999,6 +1031,31 @@ export function MvpToFullProductArticle() {
             />
           </Section>
 
+          {/* Team */}
+          <Section id="team">
+            <Header
+              id="team-heading"
+              copy={{
+                kicker: "People",
+                title: "What team do you need after an MVP?",
+                lead: "Add the person who removes today's limit, not a standard set of job titles. Before anyone new joins, give three things a named owner: what gets built, what runs in production and what customers are told.",
+              }}
+            />
+            <ScrollHint />
+            <Table caption="Which role to add after an MVP, based on what limits the product" minWidth="min-w-[740px]" head={["What you notice", "Role that helps", "Try this before hiring"]}>
+              {TEAM.map((r) => (
+                <tr key={r.signal}>
+                  <th scope="row" className={rowHead}>{r.signal}</th>
+                  <td className={td}>{r.role}</td>
+                  <td className={td}>{r.first}</td>
+                </tr>
+              ))}
+            </Table>
+            <p className={prose}>
+              Add people one or two at a time, because each new person takes time from those who know the product. If you change teams altogether, overlap the old and new people for a few releases. Let the new team make the changes while the old team is still there to answer questions.
+            </p>
+          </Section>
+
           {/* Subscriptions */}
           <Section id="saas">
             <Header
@@ -1009,19 +1066,14 @@ export function MvpToFullProductArticle() {
                 lead: "The product must now run a business as well as a workflow. Customers expect to join, pay, manage their team and get help without calling your developers.",
               }}
             />
-            <List
-              items={[
-                <><strong className={strong}>Organizations and roles.</strong>{" "}A company is the customer. People join it, leave it and need different permissions.</>,
-                <><strong className={strong}>Subscriptions and billing.</strong>{" "}Trials, plan changes, failed payments and refunds each need a rule before they need code.</>,
-                <><strong className={strong}>Plans and limits.</strong>{" "}Keep what a plan includes separate from the features themselves, so sales can change an offer without a release.</>,
-                <><strong className={strong}>Onboarding and support.</strong>{" "}Remove the most common reason new customers need help, and make sure you can see which customer a fault affects.</>,
-              ]}
-            />
+            <p className={prose}>
+              Four things usually change: a company, not a person, becomes the customer; subscriptions need rules for trials, plan changes and failed payments; plan limits are kept apart from the features; and new customers must succeed without your help.
+            </p>
             <p className={prose}>
               Do not build all of this at once. Invoicing ten garages by hand teaches you which billing rules you need. Automate when the manual work limits how many customers you can accept.
             </p>
             <p className={prose}>
-              Our <A href={SAAS_PATH}>SaaS development</A> page explains how we approach subscriptions and customer accounts. For the technical steps, read how to go from <A href="/blog/mvp-to-saas">MVP to SaaS</A>, and how to <A href="/blog/how-to-build-multi-tenant-saas-application">keep each customer&rsquo;s data separate</A>.
+              Our <A href={SAAS_PATH}>SaaS development</A> page explains how we approach subscriptions and customer accounts. For the order of work, billing states and moving live data, read how to go from <A href="/blogs/mvp-to-saas">MVP to SaaS</A>. For keeping customers apart, read <A href="/blogs/how-to-build-multi-tenant-saas-application">how to build a multi-tenant SaaS application</A>.
             </p>
           </Section>
 

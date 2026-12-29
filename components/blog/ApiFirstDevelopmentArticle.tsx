@@ -1,4 +1,4 @@
-// Blog article: API-first development (/blog/api-first-development).
+// Blog article: API-first development (/blogs/api-first-development).
 //
 // A dedicated component rather than the generic markdown blog template, for
 // the same reasons as CustomVsOffTheShelfArticle. The post is still registered
@@ -10,7 +10,7 @@
 //   "GraphQL vs REST"                 /compare/graphql-vs-rest
 //   "API design best practices"       /resources/best-practices/api-design-best-practices
 //   "API versioning strategies"       /resources/software-engineering/api-versioning-strategies
-//   "enterprise software integration" /blog/enterprise-software-integration
+//   "enterprise software integration" /blogs/enterprise-software-integration
 // Research and audit: docs/SEO-BLOG-API-FIRST-DEVELOPMENT-2026-12.md
 //
 // Claims policy: no client names, results, statistics, prices or timelines.
@@ -28,22 +28,22 @@ import { Header as SectionHeader, InlineCta, Section, Table, rowHead, td, wrap }
 import { A, LinkList, pillarStyles as s, type LinkItem } from "@/components/pillars/LongFormPillar";
 import { HoverPrefetchLink } from "@/components/shared/HoverPrefetchLink";
 
-export const ARTICLE_PATH = "/blog/api-first-development";
+export const ARTICLE_PATH = "/blogs/api-first-development";
 const API_PATH = "/web-development/api-development";
 const BACKEND_PATH = "/web-development/backend-development";
 const WEBAPP_PATH = "/web-development/web-application-development";
 
-const TITLE = "API-First Development for Web Apps: A Practical Guide";
+const TITLE = "API-First Development: Practical Guide With Examples";
 const DESCRIPTION =
-  "What API-first development is, when it is worth it, and how to design, secure, version and test APIs that connect your web app, backend and other systems.";
+  "What API-first development is, when it is worth it, and one worked OpenAPI contract: how to write it, review it, secure it, test it and change it safely.";
 const H1 = "API-First Development: How to Build Web Applications That Connect to Your Other Systems";
 export const PUBLISHED = "2026-12-29";
 const MODIFIED = "2026-12-29";
-const READ_TIME = "21 min read";
+const READ_TIME = "23 min read";
 
 const CRUMBS: Crumb[] = [
   { name: "Home", path: "/" },
-  { name: "Blog", path: "/blog" },
+  { name: "Blog", path: "/blogs" },
   { name: "API-First Development", path: ARTICLE_PATH },
 ];
 
@@ -58,7 +58,7 @@ const TOC: TocItem[] = [
   { id: "integrations", label: "Third-party APIs" },
   { id: "performance", label: "Speed and scale" },
   { id: "testing", label: "Testing and docs" },
-  { id: "process", label: "10-step process" },
+  { id: "process", label: "10-step process and tools" },
   { id: "faq", label: "FAQs" },
   { id: "next", label: "Next steps" },
 ];
@@ -87,6 +87,22 @@ const API_VS_CODE: { q: string; api: string; code: string }[] = [
   { q: "Where mistakes appear", api: "In a review, where they cost an edit", code: "During integration, where they cost rework" },
   { q: "Main risk", api: "Designing for needs nobody has yet", code: "Exposing the database as the API by accident" },
   { q: "Fits best", api: "Several consumers, separate teams, partners or mobile apps", code: "One team, one screen, an idea still changing daily" },
+];
+
+const TRADE: { gain: string; how: string; price: string }[] = [
+  { gain: "Teams work at the same time", how: "The frontend builds against a mock while the backend builds the real thing", price: "Design time before anyone sees a working screen" },
+  { gain: "Mistakes surface earlier", how: "A missing field or permission shows up in the review", price: "The people who will use the API must attend, and read it" },
+  { gain: "One set of rules for every app", how: "Web, mobile and partners call the same backend", price: "A change for one of them can now affect them all" },
+  { gain: "New connections start from something stable", how: "A partner gets a documented interface, not a database export", price: "Published fields are promises, and removing one takes planning" },
+];
+
+const TOOLS: { stage: string; tools: ReactNode; does: string }[] = [
+  { stage: "Write", tools: <X href="https://spec.openapis.org/oas/latest.html">OpenAPI</X>, does: "Keeps the contract as a text file in version control, next to the code" },
+  { stage: "Check the style", tools: <X href="https://github.com/stoplightio/spectral">Spectral</X>, does: "Fails the build when names, errors or descriptions break your rules" },
+  { stage: "Mock", tools: <X href="https://github.com/stoplightio/prism">Prism</X>, does: "Returns example replies, so screens can start before the backend. Ask it for the errors as well as the success" },
+  { stage: "Generate", tools: <X href="https://openapi-generator.tech/">OpenAPI Generator</X>, does: "Creates client code, server outlines and documentation from the contract" },
+  { stage: "Catch breaking changes", tools: <X href="https://github.com/oasdiff/oasdiff">oasdiff</X>, does: "Compares the old and new contract, and can stop a release that would break existing callers" },
+  { stage: "Test consumers", tools: <X href="https://docs.pact.io/">Pact</X>, does: "Checks that the backend still provides what each consumer uses" },
 ];
 
 const WALK: { layer: string; does: string; promise: string }[] = [
@@ -271,7 +287,7 @@ const FAQS = [
   {
     question: "Can we adopt API-first in an application that already exists?",
     answer:
-      "Yes, one capability at a time. Pick a feature that a second consumer needs, write the contract it should have had, and put that in front of the existing code. New screens use the contract while old ones keep working. Our guide to [modernizing legacy systems](/blog/how-to-modernize-legacy-systems) covers larger replacements.",
+      "Yes, one capability at a time. Pick a feature that a second consumer needs, write the contract it should have had, and put that in front of the existing code. New screens use the contract while old ones keep working. Our guide to [modernizing legacy systems](/blogs/how-to-modernize-legacy-systems) covers larger replacements.",
   },
   {
     question: "Does API-first help with AI agents?",
@@ -286,8 +302,8 @@ const FAQS = [
 ];
 
 const RELATED_READING: LinkItem[] = [
-  { label: "How to build a multi-tenant SaaS application", href: "/blog/how-to-build-multi-tenant-saas-application" },
-  { label: "Enterprise software integration guide", href: "/blog/enterprise-software-integration" },
+  { label: "How to build a multi-tenant SaaS application", href: "/blogs/how-to-build-multi-tenant-saas-application" },
+  { label: "Enterprise software integration guide", href: "/blogs/enterprise-software-integration" },
   { label: "API design best practices", href: "/resources/best-practices/api-design-best-practices" },
   { label: "Idempotency in APIs", href: "/resources/software-engineering/idempotency-in-apis" },
   { label: "Monolith vs microservices", href: "/compare/monolith-vs-microservices" },
@@ -477,10 +493,11 @@ export function ApiFirstDevelopmentArticle() {
           <p className={s.eyebrow}>Blog · Software development</p>
           <h1 className="mt-5 max-w-4xl text-4xl font-medium leading-[1.1] tracking-tight md:text-[3.2rem]">{H1}</h1>
           <p className="mt-7 max-w-3xl text-lg leading-relaxed text-white/65">
-            Most web applications begin with one screen and one database. Then a customer asks for a mobile app, a partner wants
-            to place orders directly and finance needs the numbers in its own system. API-first development prepares for that
-            moment by agreeing how systems will talk before anyone builds them. This guide follows a single booking from the
-            browser to the database and out to a payment provider, and shows the decisions that matter at each point.
+            API-first development means agreeing how your systems will talk to each other before anyone builds them. The
+            agreement, called a contract, comes first. The web app, the mobile app, the backend and your partners then all
+            build to it. This guide covers when that is worth the effort, and follows a single equipment booking from the
+            browser to the database and out to a payment provider, with an example contract, its errors and the changes
+            that break things later.
           </p>
           <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-white/55">
             <span>By the ClickMasters team</span>
@@ -495,9 +512,9 @@ export function ApiFirstDevelopmentArticle() {
       </header>
 
       {/* Body */}
-      <div className={`${wrap} xl:grid xl:grid-cols-[minmax(0,1fr)_15rem] xl:gap-12`}>
+      <div className={`${wrap} xl:grid xl:grid-cols-[minmax(0,1fr)_17rem] xl:gap-12`}>
         <aside aria-label="Table of contents" className="hidden pt-20 xl:order-2 xl:block">
-          <div className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto pb-6 [scrollbar-width:thin]">
+          <div className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <OnThisPage items={TOC} />
           </div>
         </aside>
@@ -522,10 +539,10 @@ export function ApiFirstDevelopmentArticle() {
             <p id="short-answer" className="text-lg font-medium text-white/90">The short answer</p>
             <List
               items={[
-                <><strong className={strong}>Agree on the contract before the code.</strong> It says what can be asked for, by whom, and what comes back.</>,
-                <><strong className={strong}>Use it when more than one thing depends on the backend,</strong> or soon will. One team with one screen can often start simpler.</>,
-                <><strong className={strong}>Keep the rules in the backend.</strong> Every app then gets the same answer, and the database stays private.</>,
-                <><strong className={strong}>Plan for change and failure.</strong> New fields, old app versions and silent payment providers cause more trouble than the choice of framework.</>,
+                <><strong className={strong}>What it is.</strong> You write and review the API contract first: what can be asked for, by whom, and what comes back. Code follows.</>,
+                <><strong className={strong}>When to use it.</strong> When more than one app, team or partner depends on the backend, or soon will. One team with one screen can often start simpler.</>,
+                <><strong className={strong}>How to start.</strong> Take one valuable task, write its request, reply and errors, and let its users review them. Then mock it, build it and test the code against it.</>,
+                <><strong className={strong}>What goes wrong later.</strong> New status values, old app versions and silent payment providers cause more trouble than the choice of framework.</>,
               ]}
             />
           </aside>
@@ -537,7 +554,7 @@ export function ApiFirstDevelopmentArticle() {
               copy={{
                 kicker: "Definition",
                 title: "What is API-first development?",
-                lead: "API-first development means designing the interface between systems before building the systems themselves, and treating that interface as something other people depend on.",
+                lead: "API-first development is an approach in which the interface between systems is designed, reviewed and agreed before the systems are built. Teams then treat that interface as a product that other people depend on. The opposite, code-first, builds the software and describes its interface afterward.",
               }}
             />
             <p className={prose}>
@@ -546,6 +563,13 @@ export function ApiFirstDevelopmentArticle() {
               fields, who may use them, and what happens when something goes wrong. For HTTP APIs it is usually written in the{" "}
               <X href="https://spec.openapis.org/oas/latest.html">OpenAPI</X> format, which both people and tools can read. In
               GraphQL, the schema does the same job.
+            </p>
+            <p className={prose}>
+              The approach is common, at least in part. In Postman&rsquo;s{" "}
+              <X href="https://www.postman.com/state-of-api/2025/">2025 survey</X>{" "}
+              of more than 5,700 developers, architects and executives, 82% said their organization was API-first to some
+              degree, but only 25% fully. Postman sells API tools and surveyed people who work with APIs, so
+              the figures lean toward companies like that.
             </p>
             <h3 className={h3}>API-first vs code-first development</h3>
             <Table caption="API-first compared with code-first development" minWidth="min-w-[660px]" head={["Question", "API-first", "Code-first"]}>
@@ -558,6 +582,22 @@ export function ApiFirstDevelopmentArticle() {
               ))}
             </Table>
             <ScrollHint />
+            <p className={prose}>
+              The order matters because code can do things a contract cannot express. The OpenAPI Initiative{" "}
+              <X href="https://learn.openapis.org/best-practices.html">recommends designing first</X>{" "}
+              for that reason: teams that write code first may have to change it later, or publish an incomplete description.
+            </p>
+            <h3 className={h3}>Benefits of API-first development, and what each one costs</h3>
+            <Table caption="Benefits of API-first development, how each one arises and its price" minWidth="min-w-[660px]" head={["Benefit", "Where it comes from", "What you pay for it"]}>
+              {TRADE.map((r) => (
+                <tr key={r.gain}>
+                  <th scope="row" className={rowHead}>{r.gain}</th>
+                  <td className={td}>{r.how}</td>
+                  <td className={td}>{r.price}</td>
+                </tr>
+              ))}
+            </Table>
+            <ScrollHint />
             <h3 className={h3}>When a simpler approach is enough</h3>
             <p className={prose}>
               If one small team is building one web application, a formal contract may slow you down. Many modern web frameworks
@@ -566,8 +606,7 @@ export function ApiFirstDevelopmentArticle() {
             </p>
             <p className={prose}>
               Move to a contract when the first of these becomes real: a mobile app, a partner who wants access, a second team, or
-              another internal system that needs the same data. Until then, the most useful habit is to ask who else might need
-              this feature within the next year.
+              another internal system that needs the same data.
             </p>
           </Section>
 
@@ -578,7 +617,7 @@ export function ApiFirstDevelopmentArticle() {
               copy={{
                 kicker: "The whole picture",
                 title: "How APIs, backend systems and web applications work together",
-                lead: "The web application is what people see. The backend decides and remembers. The API is the only door between them, and the same door serves every other system.",
+                lead: "The web application is what people see. The backend applies the rules and stores the data. The API is the only door between them, and mobile apps, partners and other systems use the same door. In an API-first architecture, the contract describes that door and hides everything behind it.",
               }}
             />
             <Example title="An equipment rental company">
@@ -633,7 +672,7 @@ export function ApiFirstDevelopmentArticle() {
               copy={{
                 kicker: "Design",
                 title: "How to design an API contract before writing code",
-                lead: "Begin with the people and systems that will call it and the task each one wants to finish. Endpoints come after that, and database tables should not appear at all.",
+                lead: "Start with the people and systems that will call the API, and the task each one wants to finish. Write the request, the reply and every refusal for one task. Review it with its users, then agree on it. Endpoints follow from tasks, and database tables should not appear at all.",
               }}
             />
             <List
@@ -659,7 +698,7 @@ export function ApiFirstDevelopmentArticle() {
               the connection drops, because the backend stores each key with its result and returns that result instead of booking
               twice. The error uses{" "}
               <X href="https://www.rfc-editor.org/rfc/rfc9457.html">Problem Details</X>, a standard format for API errors that
-              allows extra fields. Here, <code className="text-cyan-100/90">next_available_date</code> is the first start date that would work for a rental of the same length. The payment link is the rental company&rsquo;s own address. It opens the provider&rsquo;s page only when the customer follows it, so a slow provider does not delay the booking. Sign-in details are left out for clarity.
+              allows extra fields. Here, <code className="text-cyan-100/90">next_available_date</code>{" "}is the first start date that would work for a rental of the same length. The payment link is the rental company&rsquo;s own address. It opens the provider&rsquo;s page only when the customer follows it, so a slow provider does not delay the booking. Sign-in details are left out for clarity.
             </p>
             <div className="mt-8 grid gap-4 lg:grid-cols-2">
               <div className="min-w-0 lg:col-span-2">
@@ -689,15 +728,13 @@ export function ApiFirstDevelopmentArticle() {
             </Table>
             <ScrollHint />
             <p className={prose}>
-              Before the review, tools can check the contract against your naming rules (<X href="https://github.com/stoplightio/spectral">Spectral</X> is one). Once it is agreed, others can turn it into a mock API that returns example replies (<X href="https://github.com/stoplightio/prism">Prism</X> is one). The{" "}
+              Once the contract is agreed, a <A href="#tools">mocking tool</A> can turn it into a stand-in API that returns example replies. The{" "}
               <A href="/web-development/frontend-development">frontend</A> team builds real screens against the mock while the backend
               team builds the real thing. Connect the two as soon as one endpoint works, because a mock agrees with everything.
             </p>
             <h3 className={h3}>What the contract cannot tell you</h3>
             <p className={prose}>
-              A contract describes shape much better than meaning. The OpenAPI Initiative itself{" "}
-              <X href="https://learn.openapis.org/best-practices.html">points out</X> that its format cannot describe every
-              possible API. Without its description line, ours would say only that <code className="text-cyan-100/90">end_date</code> is a date, and one team might charge for that day while another does not. Write such rules in plain sentences beside the field: whether
+              A contract describes shape much better than meaning. Without its description line, ours would say only that <code className="text-cyan-100/90">end_date</code> is a date, and one team might charge for that day while another does not. Write such rules in plain sentences beside the field: whether
               dates are inclusive, which time zone applies, how fresh availability is, and what happens when a hold runs out.
             </p>
           </Section>
@@ -709,7 +746,7 @@ export function ApiFirstDevelopmentArticle() {
               copy={{
                 kicker: "API style",
                 title: "REST vs GraphQL: which should the contract use?",
-                lead: "Start with REST unless several applications need the same data in clearly different shapes. They solve different problems, and a product can use both.",
+                lead: "Start with REST unless several applications need the same data in clearly different shapes. REST works with almost any partner, tool and cache. GraphQL lets each screen ask for exactly the fields it needs, but takes more work to limit and cache. API-first works with either, and one product can use both.",
               }}
             />
             <Table caption="REST compared with GraphQL for web applications" minWidth="min-w-[640px]" head={["Question", "REST", "GraphQL"]}>
@@ -783,7 +820,7 @@ export function ApiFirstDevelopmentArticle() {
               copy={{
                 kicker: "Protection",
                 title: "How do you secure an API behind a web application?",
-                lead: "Check who is calling, then check what they may do with this particular record, on every request. Signing in answers only the first question.",
+                lead: "Check who is calling, then check what they may do with this particular record, on every request. Signing in answers only the first question. After that, limit what each caller can send, read and repeat, and record what was refused. The checklist below gives a test for each point.",
               }}
             />
             <p className={prose}>
@@ -813,9 +850,8 @@ export function ApiFirstDevelopmentArticle() {
               one option among several, and are harder to cancel before they expire.
             </p>
             <p className={prose}>
-              Use OWASP&rsquo;s{" "}
-              <X href="https://api-security.owasp.org/editions/2023/en/0x11-t10/">full list</X> as a review checklist. It lowers
-              risk; it does not certify anything as secure.
+              Review against OWASP&rsquo;s{" "}
+              <X href="https://api-security.owasp.org/editions/2023/en/0x11-t10/">full list</X>{" "}as well.
             </p>
           </Section>
 
@@ -826,7 +862,7 @@ export function ApiFirstDevelopmentArticle() {
               copy={{
                 kicker: "Change",
                 title: "How do you change an API without breaking the apps that use it?",
-                lead: "Add instead of altering, and know which changes are only pretending to be additions. You can update your own web application today, but not a partner's code or an old version on somebody's phone.",
+                lead: "Add new things instead of altering old ones. When a change must break something, publish a new version, run both and retire the old one with notice. Watch for changes that only look like additions. You can update your own web application today, but not a partner's code or an old app on somebody's phone.",
               }}
             />
             <Table caption="Common API changes and whether they break existing consumers" minWidth="min-w-[720px]" head={["Change", "Effect", "Why, and what to do"]}>
@@ -839,6 +875,20 @@ export function ApiFirstDevelopmentArticle() {
               ))}
             </Table>
             <ScrollHint />
+            <h3 className={h3}>How to rename a field without breaking anyone</h3>
+            <p className={prose}>
+              Suppose the rental company wants <code className="text-cyan-100/90">depot_id</code>{" "}
+              to become <code className="text-cyan-100/90">pickup_depot_id</code>, because returns to another depot are coming.
+              This is the safe order:
+            </p>
+            <List
+              items={[
+                <><strong className={strong}>Add.</strong> Replies carry both names with the same value. Requests accept either one. If a caller sends both with different values, refuse the request instead of guessing.</>,
+                <><strong className={strong}>Announce.</strong> Mark the old name as deprecated in the contract, with a removal date and the new name to use.</>,
+                <><strong className={strong}>Watch.</strong> Record which callers still send the old name. You cannot see who still reads it in replies, so ask them.</>,
+                <><strong className={strong}>Remove.</strong> Drop it in the next major version. The old version keeps both names until it is retired.</>,
+              ]}
+            />
             <h3 className={h3}>When you do need a new version</h3>
             <p className={prose}>
               Put the version where callers can see it, such as <code className="text-cyan-100/90">/v1/</code> in the address, and
@@ -910,7 +960,7 @@ export function ApiFirstDevelopmentArticle() {
               Incoming notifications need their signature verified too; see{" "}
               <A href="/resources/software-engineering/webhooks-done-right">webhooks done right</A>. If you are connecting
               several business systems rather than one application, start with our guide to{" "}
-              <A href="/blog/enterprise-software-integration">enterprise software integration</A>.
+              <A href="/blogs/enterprise-software-integration">enterprise software integration</A>.
             </p>
             <InlineCta
               text={
@@ -931,24 +981,23 @@ export function ApiFirstDevelopmentArticle() {
               copy={{
                 kicker: "Speed and growth",
                 title: "What makes an API fast and scalable?",
-                lead: "Doing less work per request. In most business applications, slow queries, large replies and work done while the caller waits are better places to look first than the framework.",
+                lead: "Doing less work per request. Look first at slow queries, large replies, too many calls per screen and work done while the caller waits. The framework is rarely the first thing to change. Several of these are decided in the contract, which is why it pays to settle them early.",
               }}
             />
             <List
               items={[
                 <><strong className={strong}>Count the calls per screen.</strong> A page that makes thirty requests can be slow on a phone even when each one is quick. Shape endpoints around tasks.</>,
-                <><strong className={strong}>Fix queries before adding servers.</strong> A missing index, or one query per row, slows every copy of the application equally.</>,
                 <><strong className={strong}>Send less.</strong> Use pages for lists, leave out fields nobody reads and compress large replies.</>,
                 <><strong className={strong}>Cache what can be slightly old.</strong> The equipment catalog can be cached for an hour. Availability cannot decide a booking from a cache; the database must have the last word.</>,
                 <><strong className={strong}>Move slow work out of the request.</strong> Accept a large report, reply that it is in progress and let the caller check back.</>,
-                <><strong className={strong}>Watch the database connections.</strong> Adding application servers adds connections, and the database may run out first. Pool and limit them.</>,
                 <><strong className={strong}>Limit each caller.</strong> <A href="/resources/software-engineering/rate-limiting-throttling">Rate limits</A> stop one partner&rsquo;s faulty script from slowing everyone else.</>,
               ]}
             />
             <p className={prose}>
               Agree on a target per task, such as how long a search may take at the busiest hour, and test with realistic amounts
-              of data. Then track the slowest few percent of requests, not only the average, because averages hide the customers
-              who are waiting.
+              of data. If a screen is already slow, our guide to{" "}
+              <A href="/blogs/web-application-performance-optimization">web application performance optimization</A>{" "}
+              shows how to find out whether the browser, the network, the code or the database is responsible.
             </p>
           </Section>
 
@@ -959,7 +1008,7 @@ export function ApiFirstDevelopmentArticle() {
               copy={{
                 kicker: "Proof",
                 title: "How do you test an API and keep its documentation true?",
-                lead: "Check the running code against the contract every time it changes. A contract nobody checks becomes a description of last year's API.",
+                lead: "Check the running code against the contract in every build, test the business rules and permissions separately, and generate the reference pages from the same file. A contract nobody checks slowly becomes a description of last year's API, and people stop trusting it.",
               }}
             />
             <Table caption="Types of API test, what each one catches and an example" minWidth="min-w-[640px]" head={["Test", "Catches", "Example"]}>
@@ -973,15 +1022,15 @@ export function ApiFirstDevelopmentArticle() {
             </Table>
             <ScrollHint />
             <p className={prose}>
-              Contract tests deserve attention because they find breaks without running every system together. With tools such as{" "}
-              <X href="https://docs.pact.io/">Pact</X>, each consumer records what it actually uses, and the backend must keep
-              satisfying it. A simpler start is to validate real replies against the OpenAPI file in every build. Our{" "}
+              Contract tests deserve attention because they find breaks without running every system together. The simple start
+              is to validate real replies against the OpenAPI file in every build. A stricter version, consumer-driven testing,
+              has each consumer record what it actually uses, and the backend must keep satisfying it. Our{" "}
               <A href="/resources/qa-testing/api-testing-postman-contract-ci">API testing guide</A> covers running contract tests on every change.
             </p>
             <p className={prose}>
-              Generate reference pages from the same file. Then write by hand what a file cannot hold: how to make a first
-              successful call, what each error means for the user, the limits, and a dated change log. A good test is to give the
-              documentation to a developer who has never seen the system and watch where they stop.
+              Then write by hand what a generated page cannot hold: how to make a first successful call, what each error means for
+              the user, the limits, and a dated change log. Give it to a developer who has never seen the system, and watch where
+              they stop.
             </p>
           </Section>
 
@@ -992,7 +1041,7 @@ export function ApiFirstDevelopmentArticle() {
               copy={{
                 kicker: "Workflow",
                 title: "An API-first development process in 10 steps",
-                lead: "Go through all ten for one valuable task first, such as making a booking, then repeat for the next. Designing every endpoint up front is only a slower way to guess.",
+                lead: "Work out the task, agree on the contract, build both sides against it, test, release and watch. Go through all ten steps for one valuable task first, such as making a booking, then repeat for the next. Designing every endpoint up front is only a slower way to guess.",
               }}
             />
             <ol className="mt-10 grid gap-3 md:grid-cols-2">
@@ -1012,6 +1061,22 @@ export function ApiFirstDevelopmentArticle() {
                 </li>
               ))}
             </ol>
+            <h3 id="tools" className={`${h3} scroll-mt-28`}>API-first tools for each stage</h3>
+            <p className={prose}>
+              You need fewer than most lists suggest. This is one free, open-source option for each job, and commercial platforms
+              combine several of them. Start with the first three, and add the breaking-change check before your first outside
+              consumer arrives.
+            </p>
+            <Table caption="Tools for each stage of API-first development" minWidth="min-w-[620px]" head={["Stage", "Example tool", "What it does for you"]}>
+              {TOOLS.map((r) => (
+                <tr key={r.stage}>
+                  <th scope="row" className={rowHead}>{r.stage}</th>
+                  <td className={td}>{r.tools}</td>
+                  <td className={td}>{r.does}</td>
+                </tr>
+              ))}
+            </Table>
+            <ScrollHint />
             <h3 className={h3}>Keeping several APIs consistent</h3>
             <p className={prose}>
               One API can live on good habits. Once there are several, write the habits down: a short style guide for names, dates, errors
@@ -1022,8 +1087,6 @@ export function ApiFirstDevelopmentArticle() {
             <h3 className={h3}>Mistakes that undo the benefits</h3>
             <List
               items={[
-                <><strong className={strong}>The contract is written after the code</strong> and called API-first. It then describes what was convenient to build.</>,
-                <><strong className={strong}>Each endpoint has its own style.</strong> Three date formats and four kinds of error make every integration a new puzzle.</>,
                 <><strong className={strong}>Nobody owns the contract.</strong> Name one person who approves changes, even if everyone may propose them.</>,
                 <><strong className={strong}>The machinery arrives before the need.</strong> Gateways, service meshes and dozens of services do not improve an unclear contract.</>,
                 <><strong className={strong}>Only the happy path is watched.</strong> A rise in refused requests is often the first sign of a broken consumer or an attack.</>,

@@ -1,5 +1,5 @@
 // Blog article: How to modernize legacy systems
-// (/blog/how-to-modernize-legacy-systems).
+// (/blogs/how-to-modernize-legacy-systems).
 //
 // A dedicated component rather than the generic markdown blog template, for
 // the same reasons as CustomVsOffTheShelfArticle. The post is still registered
@@ -29,24 +29,24 @@ import { Header as SectionHeader, InlineCta, Section, Table, rowHead, td, wrap }
 import { A, LinkList, pillarStyles as s, type LinkItem } from "@/components/pillars/LongFormPillar";
 import { HoverPrefetchLink } from "@/components/shared/HoverPrefetchLink";
 
-export const ARTICLE_PATH = "/blog/how-to-modernize-legacy-systems";
+export const ARTICLE_PATH = "/blogs/how-to-modernize-legacy-systems";
 const ENTERPRISE_PATH = "/software-development/enterprise-software-development";
 const ARCHITECTURE_PATH = "/software-development/software-architecture-consulting";
 const MAINTENANCE_PATH = "/software-development/software-maintenance-support";
 const API_PATH = "/web-development/api-development";
 const MODERNIZATION_PATH = "/services/legacy-software-modernization";
 
-const TITLE = "How to Modernize Legacy Systems: A Practical Roadmap";
+const TITLE = "How to Modernize Legacy Systems: A 10-Step Roadmap";
 const DESCRIPTION =
-  "How to modernize legacy systems without starting from scratch: what to change first, rewrite vs refactor, data ownership, rollback and a 10-step roadmap.";
+  "How to modernize legacy systems in 10 steps: assess, choose from seven strategies, decide rewrite vs refactor, move data safely and retire the old system.";
 const H1 = "How to Modernize Legacy Systems Without Starting From Scratch";
 export const PUBLISHED = "2026-12-29";
 const MODIFIED = "2026-12-29";
-const READ_TIME = "19 min read";
+const READ_TIME = "21 min read";
 
 const CRUMBS: Crumb[] = [
   { name: "Home", path: "/" },
-  { name: "Blog", path: "/blog" },
+  { name: "Blog", path: "/blogs" },
   { name: "How to Modernize Legacy Systems", path: ARTICLE_PATH },
 ];
 
@@ -60,7 +60,7 @@ const TOC: TocItem[] = [
   { id: "data", label: "Data and integrations" },
   { id: "architecture", label: "Architecture decisions" },
   { id: "roadmap", label: "10-step roadmap" },
-  { id: "cost", label: "Cost, time and risk" },
+  { id: "cost", label: "Business case and cost" },
   { id: "after", label: "After modernization" },
   { id: "faq", label: "FAQs" },
   { id: "next", label: "Next steps" },
@@ -110,6 +110,14 @@ const STRATEGIES: { name: string; changes: string; stays: string; benefit: strin
   { name: "Rearchitect", changes: "How the parts are divided and communicate", stays: "Business capabilities, and often much of the logic", benefit: "Parts can be scaled, released or connected separately", fits: "The structure itself blocks scaling, releases or integration", risk: "Cost, and distributed complexity you did not need" },
   { name: "Rebuild or replace", changes: "The whole application, custom-built or bought", stays: "The business need and the data", benefit: "Removes a platform nobody can support", fits: "The platform cannot be supported, or a product now does the job", risk: "Lost business rules, and a difficult cutover" },
   { name: "Retire", changes: "The system is switched off", stays: "Records you must keep", benefit: "Ends its cost, risk and upkeep completely", fits: "Usage shows few people need it", risk: "A forgotten dependency or retention duty" },
+];
+
+const STARTING: { system: string; hard: string; move: string }[] = [
+  { system: "Desktop program that talks straight to a database", hard: "Rules live in both the screens and the database, and every computer needs updates", move: "Move rules into a backend with an API, then replace screens one at a time" },
+  { system: "Web application on an unsupported framework", hard: "One upgrade is blocked by many outdated add-ons", move: "Add tests, remove unused add-ons, then upgrade one version at a time, or replace it page by page" },
+  { system: "Mainframe or midrange system", hard: "Nightly batch jobs, scarce skills and rules only the code records", move: "Copy its data out for reporting first, then move one business function at a time" },
+  { system: "Spreadsheet or small office database that became essential", hard: "No permissions, no history and several versions in use", move: "Agree on one official copy and its rules, then build or buy a small replacement" },
+  { system: "Heavily customized package near its end of support", hard: "Customizations block the vendor's upgrades", move: "List every customization, drop those the current product now covers, and move the rest outside it" },
 ];
 
 const DECISION: { question: string; refactor: string; rewrite: string }[] = [
@@ -164,7 +172,6 @@ const COST: [string, string][] = [
   ["Data", "Volume matters less than quality. Duplicates, missing links and fields used for several purposes need decisions from the business."],
   ["Continuity needs", "A system that can close for a weekend is far simpler to move than one that must run at all hours."],
   ["Security and regulation", "Audit trails, validation records and approvals add work to every phase, not only the last."],
-  ["Running two systems", "Hosting, support and synchronization are paid for twice until the old part is switched off."],
 ];
 
 const FAQS = [
@@ -186,20 +193,21 @@ const FAQS = [
   {
     question: "What if nobody understands the old system?",
     answer:
-      "Treat its behavior as the documentation. Record real inputs and outputs, study production data, and watch experienced users work through unusual cases. Turn what you learn into automated tests, then have the process owner confirm which behavior is intended and which is an old mistake.",
+      "Treat its behavior as the documentation. Record real inputs and outputs, and watch experienced users work through unusual cases. Turn what you learn into tests, then have the process owner confirm which behavior is intended.",
   },
   {
     question: "What are the main risks of legacy system modernization?",
     answer:
-      "Losing business rules nobody wrote down, corrupting or splitting data between two systems, breaking an unknown integration, and stopping halfway with two systems to run. Each is reduced by early discovery, one owner per record, access-log analysis and phases that are useful on their own.",
+      "Losing business rules nobody wrote down, splitting data between two systems, breaking an unknown integration, and stopping halfway with two systems to run. Discovery, one owner per record and phases that are useful on their own reduce all four.",
   },
 ];
 
 const RELATED_READING: LinkItem[] = [
+  { label: "API-first development guide", href: "/blogs/api-first-development" },
   { label: "The strangler fig pattern for legacy replacement", href: "/resources/architecture/strangler-fig-legacy-replacement" },
   { label: "Planning a data migration", href: "/resources/digital-transformation/data-migration-planning" },
-  { label: "Enterprise software integration guide", href: "/blog/enterprise-software-integration" },
-  { label: "Custom software vs off-the-shelf software", href: "/blog/custom-software-vs-off-the-shelf-software" },
+  { label: "Enterprise software integration guide", href: "/blogs/enterprise-software-integration" },
+  { label: "Custom software vs off-the-shelf software", href: "/blogs/custom-software-vs-off-the-shelf-software" },
 ];
 
 const RELATED_SERVICES: LinkItem[] = [
@@ -389,10 +397,10 @@ export function ModernizeLegacySystemsArticle() {
           <p className={s.eyebrow}>Blog · Enterprise software</p>
           <h1 className="mt-5 max-w-4xl text-4xl font-medium leading-[1.1] tracking-tight md:text-[3.2rem]">{H1}</h1>
           <p className="mt-7 max-w-3xl text-lg leading-relaxed text-white/65">
-            The system everyone complains about is usually the one the business cannot run without. That is why working out how
-            to modernize legacy systems is mostly a question of order: what to leave alone, what to change first, and how to keep
-            orders shipping and invoices going out in the meantime. This guide gives business and technology leaders a way to
-            make those decisions, and a roadmap for carrying them out one safe step at a time.
+            To modernize a legacy system, find out what it really does, choose the smallest change that solves each problem,
+            and replace one part at a time while the business keeps running. Starting again from nothing is rarely the first
+            choice. This guide gives business and technology leaders a way to decide what to keep, what to change first and
+            when a rewrite is justified, and then a 10-step roadmap for doing it.
           </p>
           <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-white/55">
             <span>By the ClickMasters team</span>
@@ -407,9 +415,9 @@ export function ModernizeLegacySystemsArticle() {
       </header>
 
       {/* Body */}
-      <div className={`${wrap} xl:grid xl:grid-cols-[minmax(0,1fr)_15rem] xl:gap-12`}>
+      <div className={`${wrap} xl:grid xl:grid-cols-[minmax(0,1fr)_17rem] xl:gap-12`}>
         <aside aria-label="Table of contents" className="hidden pt-20 xl:order-2 xl:block">
-          <div className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto pb-6 [scrollbar-width:thin]">
+          <div className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <OnThisPage items={TOC} />
           </div>
         </aside>
@@ -434,7 +442,7 @@ export function ModernizeLegacySystemsArticle() {
             <p id="short-answer" className="text-lg font-medium text-white/90">The short answer</p>
             <List
               items={[
-                <><strong className={strong}>Decide part by part.</strong> Most systems contain modules to keep, modules to improve and one or two to replace.</>,
+                <><strong className={strong}>Decide part by part.</strong> One system can contain modules to keep, modules to improve and modules to replace.</>,
                 <><strong className={strong}>Learn what it does first.</strong> The old system is often the only complete record of your business rules.</>,
                 <><strong className={strong}>Start with a low-risk module</strong> that people care about, and prove the approach in production.</>,
                 <><strong className={strong}>Give every record one owner</strong> while old and new run together, and know when rollback stops being possible.</>,
@@ -450,13 +458,12 @@ export function ModernizeLegacySystemsArticle() {
               copy={{
                 kicker: "Diagnosis",
                 title: "Does your legacy system actually need modernizing?",
-                lead: "Old is not the same as broken. A system is legacy in the sense that matters when it is still important to the business but has become risky, slow or expensive to change.",
+                lead: "Only if it is holding the business back or putting it at risk. A legacy system is one the business still depends on but can no longer change, connect or secure easily. Age alone is not the test. If it is supported, understood and rarely needs changes, a yearly review may be enough.",
               }}
             />
             <p className={prose}>
-              A fifteen-year-old application that is patched, understood and rarely altered may need nothing more than a yearly
-              review. A five-year-old one that nobody dares to deploy may need urgent help. Look for these signs, and notice that
-              the first response is seldom a rewrite.
+              A five-year-old application that nobody dares to deploy may need help sooner than a stable one from fifteen years
+              ago. Look for these signs, and notice that the first response is seldom a rewrite.
             </p>
             <Table caption="Signs a legacy system needs attention, what to check and the first response" minWidth="min-w-[680px]" head={["Sign", "What to check", "First response"]}>
               {SIGNS.map((r) => (
@@ -468,6 +475,11 @@ export function ModernizeLegacySystemsArticle() {
               ))}
             </Table>
             <ScrollHint />
+            <p className={prose}>
+              If the main complaint is speed, measure before you plan a replacement. Our guide to{" "}
+              <A href="/blogs/web-application-performance-optimization">finding what makes an application slow</A>{" "}
+              shows how to split the wait between the browser, the code and the database. Sometimes one query is the whole problem.
+            </p>
             <h3 className={h3}>Modernization vs migration</h3>
             <p className={prose}>
               Migration moves something: an application to new hosting, or data to a new database. Modernization improves how the
@@ -483,7 +495,7 @@ export function ModernizeLegacySystemsArticle() {
               copy={{
                 kicker: "Discovery",
                 title: "What should you find out before changing anything?",
-                lead: "Enough to know what the system does, who relies on it and which parts are dangerous to touch. Use evidence from the running system, because documents and memory describe how it was meant to work.",
+                lead: "Find out what the system does, who relies on it, what connects to it and which parts are dangerous to touch. A legacy system assessment should use evidence from the running system, such as logs and production data. Documents and memory describe how it was meant to work.",
               }}
             />
             <Table caption="Checklist for assessing a legacy system" minWidth="min-w-[680px]" head={["Area", "Question to answer", "Where the evidence is"]}>
@@ -515,7 +527,7 @@ export function ModernizeLegacySystemsArticle() {
               copy={{
                 kicker: "Options",
                 title: "Seven legacy system modernization strategies compared",
-                lead: "The options run from leaving a system alone to switching it off. Choose one per module, not one for the whole estate, and prefer the smallest change that solves the actual problem. Modules in one application share its platform, so keeping one means keeping that platform supported.",
+                lead: "The seven strategies are retain, rehost, replatform, refactor, rearchitect, rebuild or replace, and retire. Choose one per module, and prefer the smallest change that solves the actual problem. Modules in one application share its platform, so keeping one means keeping that platform supported.",
               }}
             />
             <Table caption="Seven legacy modernization strategies: what changes, what stays, main benefit, when each fits and main risk" minWidth="min-w-[920px]" head={["Strategy", "What changes", "What stays", "Main benefit", "Fits when", "Main risk"]}>
@@ -543,10 +555,26 @@ export function ModernizeLegacySystemsArticle() {
               : refactoring improves the structure of the code, and rearchitecting changes how the components fit together.
             </p>
             <p className={prose}>
-              Strategies can also follow one another. For large migrations, the same AWS guidance advises against refactoring along the way, because it is hard to manage across many applications: move first, then modernize. For a single system with no deadline, moving first may only postpone the work you set out to do.</p>
-            <p className={prose}>
-              Putting an API in front of an old system can be a useful first move alongside most of these. It lets other software connect, but the system behind it still has to be maintained.
+              Strategies can also follow one another. For large migrations, AWS advises moving first and modernizing afterward. For a single system with no deadline, moving first may only postpone the work you set out to do.
             </p>
+            <p className={prose}>
+              Putting an API in front of an old system, sometimes called wrapping or encapsulating it, can be a useful first
+              move alongside most of these. It lets other software connect, but the system behind it still has to be maintained.
+              Design that API around what the business needs, not around the old tables. Our guide to{" "}
+              <A href="/blogs/api-first-development">API-first development</A> shows how to agree on it first.
+            </p>
+            <h3 className={h3}>Where to start, by type of legacy system</h3>
+            <p className={prose}>These are common starting points. Check them against your own assessment.</p>
+            <Table caption="Common types of legacy system, what makes each hard and a sensible first move" minWidth="min-w-[700px]" head={["What you have", "What makes it hard", "Sensible first move"]}>
+              {STARTING.map((r) => (
+                <tr key={r.system}>
+                  <th scope="row" className={rowHead}>{r.system}</th>
+                  <td className={td}>{r.hard}</td>
+                  <td className={td}>{r.move}</td>
+                </tr>
+              ))}
+            </Table>
+            <ScrollHint />
           </Section>
 
           {/* Rewrite */}
@@ -556,7 +584,7 @@ export function ModernizeLegacySystemsArticle() {
               copy={{
                 kicker: "The big decision",
                 title: "Should you rewrite or refactor legacy software?",
-                lead: "Refactor by default. Rewrite a part when its platform or data model cannot be saved, you know what it does, and old and new can run side by side. If only the first is true, do the discovery work before you commit.",
+                lead: "Refactor by default: improve the code in steps while it keeps working. Rewrite a part only when its platform or data model cannot be saved, you know what it does, and old and new can run side by side. If only the first is true, do the discovery work before you commit.",
               }}
             />
             <Table caption="Rewrite versus refactor decision framework" minWidth="min-w-[660px]" head={["Question", "Points to refactoring", "Points to rewriting"]}>
@@ -578,15 +606,13 @@ export function ModernizeLegacySystemsArticle() {
             </p>
             <p className={prose}>
               The opposite mistake is assuming the odd parts are junk. A strange rounding rule may exist because one large customer
-              negotiated it. Rewriting without finding that out replaces known problems with unknown ones, and a rushed rewrite
-              collects technical debt of its own.
+              negotiated it.
             </p>
-            <h3 className={h3}>Compare whole-life cost, not build cost</h3>
+            <h3 className={h3}>If you do rewrite, agree on when to stop</h3>
             <p className={prose}>
-              Put three options side by side over the same period: keep, improve in stages and replace. Include support and
-              licenses, manual workarounds, the period of running two systems, data migration, retraining and maintenance
-              afterwards. Then ask what you would have if the money stopped halfway. Staged work leaves something usable. Half a
-              rewrite usually does not.
+              Before the first line is written, name one module that must be live, with real users, by a set date. If that date is
+              missed, go back to improving the old system in stages. Without such a rule, the usual answer to a late rewrite is
+              more time, and the old system goes without improvements while everyone waits.
             </p>
             <h3 className={h3}>Can AI modernize legacy code?</h3>
             <p className={prose}>
@@ -604,7 +630,7 @@ export function ModernizeLegacySystemsArticle() {
               copy={{
                 kicker: "Priorities",
                 title: "Which part should you modernize first?",
-                lead: "Not automatically the worst part, and not one nobody cares about. Begin where the business will notice an improvement and a mistake can be found and undone quickly.",
+                lead: "Start with a part where the business will notice the improvement, few other parts depend on it, and a mistake can be found and undone quickly. That is often not the part people complain about most. One exception comes before everything else: anything exposed and no longer supported.",
               }}
             />
             <Example title="A distributor's fifteen-year-old operations system">
@@ -639,8 +665,7 @@ export function ModernizeLegacySystemsArticle() {
               <X href="https://martinfowler.com/bliki/TechnicalDebt.html">technical debt</X> as a loan: the interest is the extra
               effort each new change costs. Debt in code nobody touches charges little interest, so ugly but stable modules can
               wait. Compare your version history with your incident list, and the files that appear often in both come first. Keep
-              the rest in a <A href="/resources/software-engineering/technical-debt-registers">technical debt register</A>, and
-              reserve part of every release for it instead of promising a cleanup phase that never comes.
+              the rest in a <A href="/resources/software-engineering/technical-debt-registers">technical debt register</A>, and reserve part of every release for it.
             </p>
           </Section>
 
@@ -651,7 +676,7 @@ export function ModernizeLegacySystemsArticle() {
               copy={{
                 kicker: "Continuity",
                 title: "How to modernize legacy systems without disrupting operations",
-                lead: "Replace one capability at a time behind a routing layer, check each against the old system, and move users in groups. The work takes longer overall than a single switch looks on paper, but a mistake affects one module instead of the whole business.",
+                lead: "Replace one capability at a time behind a routing layer, check each against the old system, and move users in groups. This can take longer than a single switch looks on paper, but a mistake then affects one module instead of the whole business, and you can still go back.",
               }}
             />
             <figure className="mt-10">
@@ -665,7 +690,14 @@ export function ModernizeLegacySystemsArticle() {
               </figcaption>
             </figure>
             <p className={prose}>
-              This is the{" "}
+              The alternative is to move everyone at once, often called a big-bang cutover. In April 2018 the British bank TSB
+              moved its customer services to a new platform. The data arrived, but the platform immediately had technical
+              failures in branch, telephone, online and mobile banking. According to{" "}
+              <X href="https://www.fca.org.uk/news/press-releases/tsb-fined-48m-operational-resilience-failings">the UK regulator</X>, normal service did not return until December, and the bank had not planned the migration properly. A correct
+              data copy is only one of the things that has to work on the day.
+            </p>
+            <p className={prose}>
+              Gradual replacement is the{" "}
               <X href="https://martinfowler.com/bliki/StranglerFigApplication.html">strangler fig</X> approach, and our{" "}
               <A href="/resources/architecture/strangler-fig-legacy-replacement">short guide</A> covers choosing slices. It has
               limits.{" "}
@@ -708,7 +740,7 @@ export function ModernizeLegacySystemsArticle() {
               copy={{
                 kicker: "Data and integration",
                 title: "Who owns the data while old and new systems run together?",
-                lead: "Exactly one system at a time, for each record. Serious problems begin when two systems both believe they hold the correct version.",
+                lead: "Exactly one system at a time should own each record, and the other should receive copies. Serious problems begin when both systems accept changes to the same record and each believes it holds the correct version. Write down the owner for every phase before any data moves.",
               }}
             />
             <Table caption="Ways to share data between old and new systems during modernization" minWidth="min-w-[760px]" head={["Approach", "How it works", "Use it for", "Watch for"]}>
@@ -741,7 +773,7 @@ export function ModernizeLegacySystemsArticle() {
               can be deleted when the old system goes. The same idea protects partners: keep their existing interface working,
               publish a new version beside it and agree a date to retire the old one. That is usually the first piece of{" "}
               <A href={API_PATH}>API development and integration</A> in a modernization, and our guide to{" "}
-              <A href="/blog/enterprise-software-integration">enterprise software integration</A> compares the methods.
+              <A href="/blogs/enterprise-software-integration">enterprise software integration</A> compares the methods.
             </p>
             <Example title="How the inventory module moves">
               <p>
@@ -791,7 +823,7 @@ export function ModernizeLegacySystemsArticle() {
               copy={{
                 kicker: "Target design",
                 title: "Which architecture decisions matter most?",
-                lead: "The ones that are hard to reverse: how the system is divided, who owns data, how people sign in and how changes are released. Framework choices matter far less.",
+                lead: "The ones that are hard to reverse: how the system is divided, who owns each piece of data, how people sign in and how changes are released. Start with the simplest option for each, and write down what would make you change it. Framework choices matter far less.",
               }}
             />
             <Table caption="Architecture decisions in a modernization: a sensible start and when to change it" minWidth="min-w-[660px]" head={["Decision", "Sensible starting point", "Change it when"]}>
@@ -806,8 +838,7 @@ export function ModernizeLegacySystemsArticle() {
             <ScrollHint />
             <p className={prose}>
               Neither microservices nor the cloud is a goal in itself. Splitting a tangled application into services keeps the
-              tangle and adds a network to it. If your team releases together and the load is steady, a well-divided single
-              application is easier to run.
+              tangle and adds a network to it.
             </p>
             <p className={prose}>
               Security belongs in the first module, not a final phase. Old systems often trust anything on the internal network,
@@ -845,6 +876,12 @@ export function ModernizeLegacySystemsArticle() {
                 </li>
               ))}
             </ol>
+            <p className={prose}>
+              Write the plan down, including the end of the old system. The U.S. Government Accountability Office checks federal
+              plans for three things: milestones, a description of the work and what will happen to the old system. In{" "}
+              <X href="https://www.gao.gov/products/gao-25-107795">its 2025 review</X>{" "}
+              of 11 critical legacy systems, nine had a plan, and only three of those plans covered all three.
+            </p>
             <h3 className={h3}>Decide how you will measure success</h3>
             <p className={prose}>
               Record today&rsquo;s figures before you start, or you will have nothing to compare with later. Useful ones are the
@@ -858,7 +895,6 @@ export function ModernizeLegacySystemsArticle() {
                 <><strong className={strong}>They stop at the hard part.</strong> The easy modules move, funding ends and two systems remain. Fund each phase to include switching something off.</>,
                 <><strong className={strong}>Users see it last.</strong> People who use the system daily know its exceptions. Involve them in discovery and testing, not only training.</>,
                 <><strong className={strong}>Features and modernization compete.</strong> If a requested feature touches a module due to move, build it in the new one. Otherwise, agree a freeze with an end date.</>,
-                <><strong className={strong}>The team scatters after launch.</strong> Keep the people who built each module available while real use tests it.</>,
               ]}
             />
           </Section>
@@ -869,11 +905,31 @@ export function ModernizeLegacySystemsArticle() {
               id="cost-heading"
               copy={{
                 kicker: "Budget and risk",
-                title: "What decides the cost and timeline?",
-                lead: "Mostly what you do not know yet. Treat any estimate made before discovery as a guess, and expect the pilot to correct it.",
+                title: "How do you build the business case, and what decides the cost?",
+                lead: "Compare the cost of keeping the system, improving it in stages and replacing it, over the same number of years. The largest unknown is usually what the old system really does, so treat any estimate made before discovery as a guess, and expect the pilot to correct it.",
               }}
             />
-            <dl className="mt-10 grid gap-4 md:grid-cols-2">
+            <h3 className={h3}>Count what the old system costs already</h3>
+            <p className={prose}>
+              Doing nothing also has a cost, though it rarely appears on one invoice. Gather these for the last twelve months, in
+              hours where you can:
+            </p>
+            <List
+              items={[
+                <><strong className={strong}>Running it:</strong> support contracts, licenses, hosting and specialist help.</>,
+                <><strong className={strong}>Working around it:</strong> retyping between systems, spreadsheets, corrections and month-end checks.</>,
+                <><strong className={strong}>Waiting for it:</strong> requests turned down or delayed because the system could not change.</>,
+                <><strong className={strong}>Its failures:</strong> hours of downtime, lost orders and the staff time spent recovering.</>,
+                <><strong className={strong}>Its risks:</strong> parts without security fixes, and knowledge held by one person. Describe these in words. An invented probability weakens the case.</>,
+              ]}
+            />
+            <p className={prose}>
+              For the other options, add building, data migration, retraining, a period of running both systems and maintenance
+              afterward. Then ask what you would have if the money stopped halfway. Staged work leaves something usable. Half a
+              rewrite usually does not.
+            </p>
+            <h3 className={h3}>What makes modernization cost more or take longer</h3>
+            <dl className="mt-6 grid gap-4 md:grid-cols-2">
               {COST.map(([title, body]) => (
                 <div key={title} className={`${s.cardBase} p-6`}>
                   <dt className="font-medium text-white/90">{title}</dt>
@@ -882,8 +938,7 @@ export function ModernizeLegacySystemsArticle() {
               ))}
             </dl>
             <p className={prose}>
-              Approve money in the same stages as the work: discovery, then the pilot, then one phase at a time, each with the
-              option to stop. Our guide to{" "}
+              Approve money in the same stages as the work, each with the option to stop. Our guide to{" "}
               <A href="/cost/legacy-modernization-cost">what drives modernization cost</A> goes further into scope.
             </p>
           </Section>
@@ -895,7 +950,7 @@ export function ModernizeLegacySystemsArticle() {
               copy={{
                 kicker: "Afterwards",
                 title: "What happens after modernization is complete?",
-                lead: "Two things: the old system is properly switched off, and the new one is looked after, so that you are not reading an article like this again in ten years.",
+                lead: "Two jobs remain. Switch the old system off properly: block access, archive its records, end its licenses and close its accounts. Then look after the new one with regular updates, tests and a yearly review, so that you do not face the same project again in ten years.",
               }}
             />
             <h3 className={h3}>Switch the old system off</h3>
@@ -907,10 +962,9 @@ export function ModernizeLegacySystemsArticle() {
             </p>
             <h3 className={h3}>Keep the new one from aging the same way</h3>
             <p className={prose}>
-              Skipped updates and lost knowledge can turn even a well-designed system into a legacy one. Apply dependency
-              updates and security patches on a schedule. Keep the tests from the migration running on every change. Track
-              performance against the results you accepted at launch. Record why decisions were made, not only what was built, and
-              review each system yearly against the signs at the top of this guide.
+              Apply dependency updates and security patches on a schedule. Keep the tests from the migration running on every
+              change. Record why decisions were made, not only what was built, and review each system yearly against the signs at
+              the top of this guide.
             </p>
             <p className={prose}>
               Decide who does this before launch. If your own team will not have the time,{" "}
@@ -933,7 +987,7 @@ export function ModernizeLegacySystemsArticle() {
               copy={{
                 kicker: "Next steps",
                 title: "Where should you begin?",
-                lead: "Pick one system. List who uses it, what connects to it and which parts are out of support. Restore a backup of it on a separate server. These are small tasks, though copying production data may need security approval, and they make any proposal you receive easier to judge.",
+                lead: "Pick one system. List who uses it, what connects to it and which parts are out of support. Restore a backup of it on a separate server. Get security approval first if that means copying production data. These small tasks make any proposal easier to judge.",
               }}
             />
             <p className={prose}>
