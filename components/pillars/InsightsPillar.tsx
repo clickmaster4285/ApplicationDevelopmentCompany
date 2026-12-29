@@ -57,7 +57,7 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
 // Hub-side summaries where an article's own excerpt leads with a figure this
 // page cannot substantiate; every other card uses the article's own excerpt.
 const EXCERPT_OVERRIDES: Record<string, string> = {
-  "/blog/ai-development-cost-saving-strategies/":
+  "/blogs/ai-development-cost-saving-strategies/":
     "Practical strategies for reducing the cost of building and running AI features without sacrificing quality.",
 };
 
@@ -337,7 +337,7 @@ const DECISION_MAKERS: IconCard[] = [
       <>
         Budget with the <A href="/cost/custom-software-development-cost/">custom software cost guide</A>, decide with
         the <A href="/frameworks/build-vs-buy/">build vs buy framework</A>, then read about{" "}
-        <A href="/blog/migrating-spreadsheets-to-custom-software/">moving from spreadsheets to custom software</A>.
+        <A href="/blogs/migrating-spreadsheets-to-custom-software/">moving from spreadsheets to custom software</A>.
       </>
     ),
   },
@@ -433,7 +433,7 @@ const PLANNING_TOOLS = [
   { label: "Build vs buy framework", href: "/frameworks/build-vs-buy/" },
   { label: "Checklists", href: "/resources/checklists/" },
   { label: "Ebooks", href: "/ebooks" },
-  { label: "Blog", href: "/blog" },
+  { label: "Blog", href: "/blogs" },
 ];
 
 const RELATED_PILLARS = [
@@ -460,7 +460,7 @@ const FAQS = [
   {
     question: "Where can I find software development guides?",
     answer:
-      "Browse the guide library on this page, which groups guides by topic, for example [architecture](/resources/architecture/), [software engineering](/resources/software-engineering/) and [best practices](/resources/best-practices/). The [blog](/blog) and [ebooks](/ebooks) cover broader planning topics.",
+      "Browse the guide library on this page, which groups guides by topic, for example [architecture](/resources/architecture/), [software engineering](/resources/software-engineering/) and [best practices](/resources/best-practices/). The [blog](/blogs) and [ebooks](/ebooks) cover broader planning topics.",
   },
   {
     question: "Does ClickMasters publish web and mobile development resources?",
@@ -591,7 +591,7 @@ const DATA: LongFormPillarData = {
       articles: FEATURED_ARTICLES,
       footer: (
         <>
-          Read every post on the <A href="/blog">ClickMasters blog</A>.
+          Read every post on the <A href="/blogs">ClickMasters blog</A>.
         </>
       ),
     },

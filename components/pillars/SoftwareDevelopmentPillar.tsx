@@ -746,7 +746,7 @@ const DATA: LongFormPillarData = {
       { label: "Custom software development cost guide", href: "/cost/custom-software-development-cost/" },
       { label: "The MVP trap", href: "/resources/product-management/the-mvp-trap/" },
       { label: "Build vs buy framework", href: "/frameworks/build-vs-buy/" },
-      { label: "Technical debt: why startups should care", href: "/blog/technical-debt-why-startups-should-care/" },
+      { label: "Technical debt: why startups should care", href: "/blogs/technical-debt-why-startups-should-care/" },
       { label: "All insights and resources", href: "/resources" },
     ],
   },

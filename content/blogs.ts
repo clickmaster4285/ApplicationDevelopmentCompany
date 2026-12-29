@@ -65,15 +65,794 @@ export interface BlogsData {
 }
 
 export const blogsData: BlogsData = {
-  totalPages: 5,
+  totalPages: 12,
   generatedAt: "2026-07-28T10:29:45.982265",
   pages: [
     {
-      // Rendered by app/blog/enterprise-software-integration (a static route
+      // Rendered by app/blogs/database-design-for-business-applications (a
+      // static route with its own component). Keep meta in step with
+      // components/blog/DatabaseDesignArticle.tsx.
+      url: "/blogs/database-design-for-business-applications/",
+      meta: {
+        title: "Database Design for Business Applications: A Worked Example",
+        description:
+          "Learn database design for business applications through one worked example: from business rules to tables, relationships, constraints and reports you can trust.",
+      },
+      content: `# Database Design for Business Applications: How to Structure Data for Accuracy, Security, and Long-Term Growth
+
+**Start from the business rules and the reports, store each fact once, and let the database enforce the rules that must never be broken.**
+
+## What this guide covers
+
+One furniture company followed from business rules to a relationship diagram, tables, constraints and a correct overdue report. Also normalization, relationship types, PostgreSQL and MongoDB compared, data integrity when two people act at once, six business workflows, safe migrations, access control, backup and recovery, common mistakes, a checklist, and when custom database design makes sense.
+`,
+      metadata: {
+        primaryKeyword: "database design for business applications",
+        secondaryKeywords: [
+          "business database design",
+          "relational database design",
+          "data modeling for business applications",
+          "database normalization",
+          "relational vs NoSQL",
+          "database constraints",
+          "database design checklist",
+        ],
+        intent: "Informational",
+        funnel: "Middle",
+        schema: ["BlogPosting", "BreadcrumbList"],
+        cta: "Discuss your data model",
+        wordCount: 5300,
+        tier: 1,
+      },
+      internalLinks: [
+        "/software-development/custom-software-development",
+        "/software-development/enterprise-software-development",
+        "/software-development/software-architecture-consulting",
+        "/web-development/backend-development",
+        "/web-development/web-application-development",
+        "/services/database-development",
+      ],
+      related: {
+        services: [
+          "/software-development/custom-software-development",
+          "/software-development/enterprise-software-development",
+          "/software-development/software-architecture-consulting",
+          "/web-development/backend-development",
+          "/web-development/web-application-development",
+          "/services/database-development",
+        ],
+        solutions: [],
+        platforms: [],
+        technologies: [],
+        industries: [],
+        compare: [],
+        resources: [
+          "/resources/best-practices/database-design-best-practices",
+          "/resources/software-engineering/zero-downtime-database-migrations",
+          "/resources/architecture/designing-for-auditability",
+        ],
+        parent: "/blogs",
+        siblings: ["/blogs/how-to-modernize-legacy-systems", "/blogs/how-to-build-multi-tenant-saas-application", "/blogs/api-first-development"],
+        children: [],
+      },
+      structured: {
+        faqs: [],
+        tables: [],
+        cta: null,
+        sourceFile: null,
+      },
+      blog: {
+        author: "ClickMasters",
+        authorTitle: "Software development team",
+        publishDate: "2026-12-29",
+        readTime: "17 min",
+        category: "Software Development",
+        tags: ["Database design", "Data modeling", "Data integrity", "PostgreSQL"],
+        featured: true,
+        excerpt:
+          "Follow one business from its everyday rules to tables, relationships, constraints and a report it can trust. Then plan for security, change and recovery.",
+      },
+    },
+    {
+      // Rendered by app/blogs/ecommerce-checkout-architecture (a static route
+      // with its own component). Keep meta in step with
+      // components/blog/CheckoutArchitectureArticle.tsx.
+      url: "/blogs/ecommerce-checkout-architecture/",
+      meta: {
+        title: "Ecommerce Checkout Architecture: Payments, Stock and Orders",
+        description:
+          "How ecommerce checkout architecture works, from cart to fulfillment: prevent double charges and overselling, handle failed payments and keep checkout secure.",
+      },
+      content: `# Ecommerce Checkout Architecture: How to Build a Reliable, Secure, and High-Converting Checkout Experience
+
+**The payment, the stock and the order are three separate records. A reliable checkout expects them to disagree for a while, notices it and repairs it.**
+
+## What this guide covers
+
+The checkout process step by step, browser and server responsibilities, an architecture diagram, cart validation, payment integration, authorization and capture, webhooks, duplicate payments, stock reservation, order and payment states, eight failure scenarios with recovery and customer messages, security and PCI DSS, guest checkout, testing, and when custom checkout development makes sense.
+`,
+      metadata: {
+        primaryKeyword: "ecommerce checkout architecture",
+        secondaryKeywords: [
+          "ecommerce checkout process",
+          "custom ecommerce checkout development",
+          "payment gateway integration",
+          "payment authorization vs capture",
+          "how to prevent overselling",
+          "inventory reservation",
+          "prevent duplicate orders",
+        ],
+        intent: "Informational",
+        funnel: "Middle",
+        schema: ["BlogPosting", "BreadcrumbList"],
+        cta: "Discuss your checkout",
+        wordCount: 5300,
+        tier: 1,
+      },
+      internalLinks: [
+        "/web-development/ecommerce-development",
+        "/web-development/backend-development",
+        "/web-development/frontend-development",
+        "/web-development/api-development",
+      ],
+      related: {
+        services: [
+          "/web-development/ecommerce-development",
+          "/web-development/backend-development",
+          "/web-development/frontend-development",
+          "/web-development/api-development",
+        ],
+        solutions: [],
+        platforms: [],
+        technologies: [],
+        industries: [],
+        compare: ["/compare/shopify-vs-magento-vs-custom"],
+        resources: [
+          "/resources/software-engineering/idempotency-in-apis",
+          "/resources/software-engineering/webhooks-done-right",
+          "/resources/security-compliance/pci-dss-applications-payments",
+          "/resources/checklists/ecommerce-peak-season-readiness",
+        ],
+        parent: "/blogs",
+        siblings: ["/blogs/enterprise-software-integration", "/blogs/web-application-performance-optimization"],
+        children: [],
+      },
+      structured: {
+        faqs: [],
+        tables: [],
+        cta: null,
+        sourceFile: null,
+      },
+      blog: {
+        author: "ClickMasters",
+        authorTitle: "Software development team",
+        publishDate: "2026-12-29",
+        readTime: "17 min",
+        category: "Software Development",
+        tags: ["Ecommerce Checkout", "Payment Integration", "Inventory Reservation", "Order Management", "Checkout Security"],
+        featured: true,
+        excerpt:
+          "How payments, stock and orders stay in agreement during checkout, what to do when one of them fails, and what the customer should see.",
+      },
+    },
+    {
+      // Rendered by app/blogs/web-application-performance-optimization (a static
+      // route with its own component). Keep meta in step with
+      // components/blog/WebAppPerformanceArticle.tsx.
+      url: "/blogs/web-application-performance-optimization/",
+      meta: {
+        title: "Web Application Performance Optimization: A Practical Guide",
+        description:
+          "Web application performance optimization, step by step: find out whether the browser, network, API or database is slow, fix the cause and prove it worked.",
+      },
+      content: `# Web Application Performance Optimization: How to Find What Is Slow and Fix It
+
+**Time a task from the click to a usable screen, split that time by layer, and work on the largest part you can remove.**
+
+## What this guide covers
+
+One slow request followed from the browser to the database and back, the metrics that matter in each layer, how to split a wait by subtraction, a symptom table, a nine-layer reference, a way to rank fixes, frontend, backend, database, network, caching and scaling work, performance testing, monitoring, a ten-phase roadmap and when to optimize, refactor or rebuild.
+`,
+      metadata: {
+        primaryKeyword: "web application performance optimization",
+        secondaryKeywords: [
+          "web app performance optimization",
+          "how to improve web application performance",
+          "performance bottlenecks in web applications",
+          "how to troubleshoot slow web application",
+          "database performance optimization",
+          "API response time",
+          "web application performance testing",
+          "application performance monitoring",
+          "web application scalability",
+        ],
+        intent: "Informational",
+        funnel: "Middle",
+        schema: ["BlogPosting", "BreadcrumbList"],
+        cta: "Discuss your application",
+        wordCount: 9800,
+        tier: 1,
+      },
+      internalLinks: [
+        "/web-development/web-application-development",
+        "/web-development/frontend-development",
+        "/web-development/backend-development",
+        "/web-development/full-stack-development",
+        "/software-development/software-architecture-consulting",
+        "/services/application-performance-optimization",
+      ],
+      related: {
+        services: [
+          "/web-development/web-application-development",
+          "/web-development/frontend-development",
+          "/web-development/backend-development",
+          "/web-development/full-stack-development",
+          "/software-development/software-architecture-consulting",
+          "/services/application-performance-optimization",
+        ],
+        solutions: [],
+        platforms: [],
+        technologies: [],
+        industries: [],
+        compare: [],
+        resources: [
+          "/resources/best-practices/web-performance-core-web-vitals",
+          "/resources/qa-testing/performance-testing-jmeter-k6",
+          "/resources/cloud-devops/monitoring-observability-stack",
+        ],
+        parent: "/blogs",
+        siblings: [
+          "/blogs/api-first-development",
+          "/blogs/how-to-modernize-legacy-systems",
+          "/blogs/technical-debt-why-startups-should-care",
+        ],
+        children: [],
+      },
+      structured: {
+        faqs: [],
+        tables: [],
+        cta: null,
+        sourceFile: null,
+      },
+      blog: {
+        author: "ClickMasters",
+        authorTitle: "Software development team",
+        publishDate: "2026-12-29",
+        readTime: "36 min",
+        category: "Software Development",
+        tags: ["Web Application Performance", "Database Performance", "API Response Time", "Performance Testing", "Monitoring"],
+        featured: true,
+        excerpt:
+          "Follow one slow request from the browser to the database and back, find the layer responsible, choose what to fix first and check that it worked.",
+      },
+    },
+    {
+      // Rendered by app/blogs/how-to-choose-business-software (a static route
+      // with its own component). Keep meta in step with
+      // components/blog/ChooseBusinessSoftwareArticle.tsx.
+      url: "/blogs/how-to-choose-business-software/",
+      meta: {
+        title: "How to Choose the Right Software for Your Business",
+        description:
+          "How to choose the right software for your business: compare SaaS, off-the-shelf, custom and hybrid options with a scorecard, cost worksheet and checklist.",
+      },
+      content: `# How to Choose the Right Software for Your Business: SaaS, Off-the-Shelf, Custom or Hybrid
+
+**Start with the work, not the product. Rule out options that fail a mandatory requirement, then decide for each part of the work whether to buy, extend, build or combine.**
+
+## What this guide covers
+
+How SaaS, off-the-shelf, custom and hybrid software differ, an eleven-step selection process, a 14-point comparison, when to buy and when to build, a pass/fail-first scorecard, a total cost of ownership worksheet with a worked example, integration, security, vendor questions, common mistakes and a selection checklist.
+`,
+      metadata: {
+        primaryKeyword: "how to choose the right software for your business",
+        secondaryKeywords: [
+          "software selection process",
+          "software selection criteria",
+          "software evaluation scorecard",
+          "software total cost of ownership",
+          "off-the-shelf software vs SaaS",
+          "custom software vs SaaS",
+          "vendor evaluation checklist",
+          "how to avoid vendor lock-in",
+        ],
+        intent: "Informational",
+        funnel: "Middle",
+        schema: ["BlogPosting", "BreadcrumbList"],
+        cta: "Discuss your requirements",
+        wordCount: 6700,
+        tier: 1,
+      },
+      internalLinks: [
+        "/software-development/custom-software-development",
+        "/software-development/saas-development",
+        "/software-development/enterprise-software-development",
+        "/software-development/software-architecture-consulting",
+      ],
+      related: {
+        services: [
+          "/software-development/custom-software-development",
+          "/software-development/saas-development",
+          "/software-development/enterprise-software-development",
+          "/software-development/software-architecture-consulting",
+        ],
+        solutions: [],
+        platforms: [],
+        technologies: [],
+        industries: [],
+        compare: [
+          "/compare/low-code-vs-custom-development",
+        ],
+        resources: [
+          "/resources/hiring-developers/software-rfp-guide",
+          "/resources/hiring-developers/vendor-scorecards",
+        ],
+        parent: "/blogs",
+        siblings: [
+            "/blogs/custom-software-vs-off-the-shelf-software",
+            "/blogs/enterprise-software-integration",
+            "/blogs/migrating-spreadsheets-to-custom-software",
+          ],
+        children: [],
+      },
+      structured: {
+        faqs: [],
+        tables: [],
+        cta: null,
+        sourceFile: null,
+      },
+      blog: {
+        author: "ClickMasters",
+        authorTitle: "Software development team",
+        publishDate: "2026-12-29",
+        readTime: "27 min",
+        category: "Software Development",
+        tags: ["Software Selection", "SaaS", "Off-the-Shelf Software", "Custom Software", "Total Cost of Ownership"],
+        featured: true,
+        excerpt:
+          "A selection process, a pass/fail-first scorecard and a cost worksheet for deciding whether to buy, extend, build or combine business software.",
+      },
+    },
+    {
+      // Rendered by app/blogs/mvp-to-full-product (a static route
+      // with its own component). Keep meta in step with
+      // components/blog/MvpToFullProductArticle.tsx.
+      url: "/blogs/mvp-to-full-product/",
+      meta: {
+        title: "MVP to Full Product: How to Grow Without a Rewrite",
+        description:
+          "Go from MVP to full product using evidence: what to build first, when it is ready to grow, and whether to extend, refactor or rewrite. With a checklist.",
+      },
+      content: `# MVP to Full Product: How to Build a First Version That Can Grow
+
+**An MVP should be minimal in scope, not careless in engineering. Evidence from real use then decides whether to validate more, add features, fix the structure, add capacity or replace a part.**
+
+## What this guide covers
+
+What belongs in an MVP, ten stages to a first release, architecture and technology choices, engineering safeguards, validation after launch, a seven-area readiness framework, scaling step by step, technical debt, extend vs refactor vs rewrite, common mistakes and a seven-phase roadmap.
+`,
+      metadata: {
+        primaryKeyword: "MVP to full product",
+        secondaryKeywords: [
+          "MVP vs full product",
+          "what happens after an MVP",
+          "MVP architecture",
+          "MVP feature prioritization",
+          "MVP technical debt",
+          "refactor vs rewrite",
+          "post-MVP roadmap",
+          "how to validate an MVP",
+        ],
+        intent: "Informational",
+        funnel: "Middle",
+        schema: ["BlogPosting", "BreadcrumbList"],
+        cta: "Discuss your product",
+        wordCount: 6300,
+        tier: 1,
+      },
+      internalLinks: [
+        "/software-development/mvp-development",
+        "/software-development/saas-development",
+        "/software-development/software-architecture-consulting",
+        "/software-development/custom-software-development",
+        "/software-development/enterprise-software-development",
+      ],
+      related: {
+        services: [
+          "/software-development/mvp-development",
+          "/software-development/saas-development",
+          "/software-development/software-architecture-consulting",
+          "/software-development/custom-software-development",
+          "/software-development/enterprise-software-development",
+        ],
+        solutions: [],
+        platforms: [],
+        technologies: [],
+        industries: [],
+        compare: [
+          "/compare/monolith-vs-microservices",
+        ],
+        resources: [
+          "/resources/architecture/modular-monoliths",
+          "/resources/product-management/prioritization-frameworks",
+          "/resources/software-engineering/technical-debt-registers",
+        ],
+        parent: "/blogs",
+        siblings: [
+            "/blogs/mvp-to-saas",
+            "/blogs/how-to-build-multi-tenant-saas-application",
+            "/blogs/api-first-development",
+          ],
+        children: [],
+      },
+      structured: {
+        faqs: [],
+        tables: [],
+        cta: null,
+        sourceFile: null,
+      },
+      blog: {
+        author: "ClickMasters",
+        authorTitle: "Software development team",
+        publishDate: "2026-12-29",
+        readTime: "26 min",
+        category: "Software Development",
+        tags: ["MVP", "Product Development", "Software Architecture", "Technical Debt", "Scalability"],
+        featured: true,
+        excerpt:
+          "How to build a first version that can grow, read the evidence after launch, and decide whether to validate more, add features, fix the structure, add capacity or replace a part.",
+      },
+    },
+    {
+      // Rendered by app/blogs/how-to-build-multi-tenant-saas-application (a static route
+      // with its own component). Keep meta in step with
+      // components/blog/MultiTenantSaasArticle.tsx.
+      url: "/blogs/how-to-build-multi-tenant-saas-application/",
+      meta: {
+        title: "How to Build a Secure Multi-Tenant SaaS Application",
+        description:
+          "How to build a multi-tenant SaaS application: choose a database model, isolate each customer's data, handle noisy neighbors and test it all. With checklists.",
+      },
+      content: `# How to Build a Multi-Tenant SaaS Application: Architecture for Many Customers
+
+**A multi-tenant SaaS application is one running product that serves many customer organizations, each of which sees only its own people, data and settings.**
+
+## What this guide covers
+
+Single-tenant vs multi-tenant, three database models, a nine-factor decision framework, preventing data leaks between tenants, backend design, noisy neighbors and scaling, onboarding and offboarding, customization without separate code, common mistakes and a 10-step roadmap.
+`,
+      metadata: {
+        primaryKeyword: "how to build a multi-tenant SaaS application",
+        secondaryKeywords: [
+          "multi-tenant SaaS application architecture",
+          "multi-tenant database design",
+          "tenant isolation",
+          "tenant data isolation",
+          "single-tenant vs multi-tenant SaaS",
+          "schema per tenant",
+          "row-level security multi-tenant",
+          "multi-tenant backend architecture",
+          "tenant isolation testing",
+        ],
+        intent: "Informational",
+        funnel: "Middle",
+        schema: ["BlogPosting", "BreadcrumbList"],
+        cta: "Discuss your SaaS product",
+        wordCount: 5590,
+        tier: 1,
+      },
+      internalLinks: [
+        "/software-development/saas-development",
+        "/web-development/backend-development",
+        "/software-development/software-architecture-consulting",
+        "/software-development/enterprise-software-development",
+        "/software-development/custom-software-development",
+      ],
+      related: {
+        services: [
+          "/software-development/saas-development",
+          "/web-development/backend-development",
+          "/software-development/software-architecture-consulting",
+          "/software-development/enterprise-software-development",
+          "/software-development/custom-software-development",
+        ],
+        solutions: [],
+        platforms: [],
+        technologies: [],
+        industries: [],
+        compare: [],
+        resources: [
+          "/resources/architecture/multi-tenant-saas-architecture",
+          "/resources/security-compliance/soc-2-compliance-for-saas",
+        ],
+        parent: "/blogs",
+        siblings: [
+            "/blogs/mvp-to-saas",
+            "/blogs/api-first-development",
+          ],
+        children: [],
+      },
+      structured: {
+        faqs: [],
+        tables: [],
+        cta: null,
+        sourceFile: null,
+      },
+      blog: {
+        author: "ClickMasters",
+        authorTitle: "Software development team",
+        publishDate: "2026-12-29",
+        readTime: "23 min",
+        category: "Software Development",
+        tags: ["SaaS", "Multi-Tenancy", "Software Architecture", "Database Design", "Security"],
+        featured: true,
+        excerpt:
+          "How to serve many customers from one SaaS product: choose between shared and dedicated databases, prevent data leaks between tenants, keep one customer from slowing down the rest, and test isolation layer by layer.",
+      },
+    },
+    {
+      // Rendered by app/blogs/api-first-development (a static route
+      // with its own component). Keep meta in step with
+      // components/blog/ApiFirstDevelopmentArticle.tsx.
+      url: "/blogs/api-first-development/",
+      meta: {
+        title: "API-First Development for Web Apps: A Practical Guide",
+        description:
+          "What API-first development is, when it is worth it, and how to design, secure, version and test APIs that connect your web app, backend and other systems.",
+      },
+      content: `# API-First Development: How to Build Web Applications That Connect to Your Other Systems
+
+**API-first development means agreeing on the contract between systems before building them, so that web apps, mobile apps and partners can all rely on one backend.**
+
+## What this guide covers
+
+API-first vs code-first, how the browser, API, backend, database and outside systems work together, designing and reviewing a contract, REST vs GraphQL, backend architecture, security, changing an API safely, third-party integrations, performance, testing and a 10-step process.
+`,
+      metadata: {
+        primaryKeyword: "API-first development",
+        secondaryKeywords: [
+          "API-first approach",
+          "API-first vs code-first",
+          "API-first architecture",
+          "API-first design",
+          "API contract",
+          "API contract between frontend and backend",
+          "third-party API integration best practices",
+          "API breaking changes",
+        ],
+        intent: "Informational",
+        funnel: "Middle",
+        schema: ["BlogPosting", "BreadcrumbList"],
+        cta: "Discuss your application",
+        wordCount: 5280,
+        tier: 1,
+      },
+      internalLinks: [
+        "/web-development/api-development",
+        "/web-development/backend-development",
+        "/web-development/web-application-development",
+        "/web-development/frontend-development",
+        "/web-development/full-stack-development",
+      ],
+      related: {
+        services: [
+          "/web-development/api-development",
+          "/web-development/backend-development",
+          "/web-development/web-application-development",
+          "/web-development/frontend-development",
+          "/web-development/full-stack-development",
+        ],
+        solutions: [],
+        platforms: [],
+        technologies: [],
+        industries: [],
+        compare: ["/compare/graphql-vs-rest", "/compare/monolith-vs-microservices"],
+        resources: [
+          "/resources/software-engineering/api-versioning-strategies",
+          "/resources/software-engineering/webhooks-done-right",
+        ],
+        parent: "/blogs",
+        siblings: [
+            "/blogs/enterprise-software-integration",
+            "/blogs/how-to-modernize-legacy-systems",
+          ],
+        children: [],
+      },
+      structured: {
+        faqs: [],
+        tables: [],
+        cta: null,
+        sourceFile: null,
+      },
+      blog: {
+        author: "ClickMasters",
+        authorTitle: "Software development team",
+        publishDate: "2026-12-29",
+        readTime: "21 min",
+        category: "Software Development",
+        tags: ["APIs", "Backend Development", "Web Applications", "Integration", "API Security"],
+        featured: true,
+        excerpt:
+          "What API-first development means, when it is worth the effort, and how to design, secure, change and test an API that serves your web application, partners and other systems, following one booking through every layer.",
+      },
+    },
+    {
+      // Rendered by app/blogs/how-to-modernize-legacy-systems (a static route
+      // with its own component). Keep meta in step with
+      // components/blog/ModernizeLegacySystemsArticle.tsx.
+      url: "/blogs/how-to-modernize-legacy-systems/",
+      meta: {
+        title: "How to Modernize Legacy Systems: A Practical Roadmap",
+        description:
+          "How to modernize legacy systems without starting from scratch: what to change first, rewrite vs refactor, data ownership, rollback and a 10-step roadmap.",
+      },
+      content: `# How to Modernize Legacy Systems Without Starting From Scratch
+
+**Modernize a legacy system part by part: learn what it does, prove the approach on a low-risk module, give every record one owner while old and new run together, and finish each phase by switching the old part off.**
+
+## What this guide covers
+
+How to tell whether a system needs modernizing, how to assess it, seven strategies compared, rewrite vs refactor, what to modernize first, how to avoid disruption, who owns the data during the change, architecture decisions, a 10-step roadmap, cost factors and what happens afterwards.
+`,
+      metadata: {
+        primaryKeyword: "how to modernize legacy systems",
+        secondaryKeywords: [
+          "legacy system modernization strategies",
+          "modernize legacy applications",
+          "rewrite vs refactor",
+          "modernization vs migration",
+          "legacy data migration strategy",
+          "legacy system modernization risks",
+          "AI legacy code modernization",
+        ],
+        intent: "Informational",
+        funnel: "Middle",
+        schema: ["BlogPosting", "BreadcrumbList"],
+        cta: "Discuss your legacy system",
+        wordCount: 4850,
+        tier: 1,
+      },
+      internalLinks: [
+        "/software-development/enterprise-software-development",
+        "/software-development/software-architecture-consulting",
+        "/software-development/software-maintenance-support",
+        "/web-development/api-development",
+        "/services/legacy-software-modernization",
+      ],
+      related: {
+        services: [
+          "/software-development/enterprise-software-development",
+          "/software-development/software-architecture-consulting",
+          "/software-development/software-maintenance-support",
+          "/web-development/api-development",
+          "/services/legacy-software-modernization",
+        ],
+        solutions: [],
+        platforms: [],
+        technologies: [],
+        industries: [],
+        compare: ["/compare/monolith-vs-microservices"],
+        resources: [
+          "/resources/architecture/strangler-fig-legacy-replacement",
+          "/resources/digital-transformation/data-migration-planning",
+        ],
+        parent: "/blogs",
+        siblings: [
+            "/blogs/enterprise-software-integration",
+            "/blogs/custom-software-vs-off-the-shelf-software",
+          ],
+        children: [],
+      },
+      structured: {
+        faqs: [],
+        tables: [],
+        cta: null,
+        sourceFile: null,
+      },
+      blog: {
+        author: "ClickMasters",
+        authorTitle: "Software development team",
+        publishDate: "2026-12-29",
+        readTime: "19 min",
+        category: "Digital Transformation",
+        tags: ["Legacy Systems", "Modernization", "Technical Debt", "Software Architecture", "Data Migration"],
+        featured: true,
+        excerpt:
+          "How to modernize a legacy system part by part: assess it, choose between refactoring and rewriting, decide what moves first, keep data correct while old and new run together, and switch the old system off.",
+      },
+    },
+    {
+      // Rendered by app/blogs/mvp-to-saas (a static route with its own
+      // component); this entry lists the post in the blog index, the blog
+      // sitemap and "More articles". Keep meta in step with
+      // components/blog/MvpToSaasArticle.tsx.
+      url: "/blogs/mvp-to-saas/",
+      meta: {
+        title: "MVP to SaaS: How to Turn an MVP Into a Subscription Product",
+        description:
+          "How to go from MVP to SaaS: what to build first, when to move on, whether to refactor or rebuild, and how to add accounts, roles and billing safely.",
+      },
+      content: `# MVP to SaaS: How to Turn a Working MVP Into a Subscription Product
+
+**Going from MVP to SaaS means replacing manual effort with a product that new customers can join, pay for and trust, without discarding what the MVP has already proved.**
+
+## What this guide covers
+
+How MVPs, custom software and SaaS differ, what to build first, which shortcuts are safe, when to move beyond the MVP, whether to refactor or rebuild, how to add organizations, permissions and billing, how to migrate live data, what to add as you grow, and a five-stage roadmap.
+`,
+      metadata: {
+        primaryKeyword: "MVP to SaaS",
+        secondaryKeywords: [
+          "turn an MVP into a SaaS product",
+          "what comes after an MVP",
+          "MVP vs MMP",
+          "single-tenant to multi-tenant migration",
+          "vibe-coded MVP to production",
+          "scale an MVP",
+          "MVP vs SaaS",
+          "refactor or rebuild MVP",
+          "MVP to SaaS roadmap",
+        ],
+        intent: "Informational",
+        funnel: "Middle",
+        schema: ["BlogPosting", "BreadcrumbList"],
+        cta: "Discuss your software product",
+        wordCount: 4990,
+        tier: 1,
+      },
+      internalLinks: [
+        "/software-development/custom-software-development",
+        "/software-development/mvp-development",
+        "/software-development/saas-development",
+        "/software-development/software-architecture-consulting",
+      ],
+      related: {
+        services: [
+          "/software-development/custom-software-development",
+          "/software-development/mvp-development",
+          "/software-development/saas-development",
+          "/software-development/software-architecture-consulting",
+        ],
+        solutions: [],
+        platforms: [],
+        technologies: [],
+        industries: [],
+        compare: [],
+        resources: [
+          "/resources/architecture/multi-tenant-saas-architecture",
+          "/resources/how-to/how-to-implement-subscription-billing",
+        ],
+        parent: "/blogs",
+        siblings: [
+          "/blogs/custom-software-vs-off-the-shelf-software",
+          "/blogs/technical-debt-why-startups-should-care",
+        ],
+        children: [],
+      },
+      structured: {
+        faqs: [],
+        tables: [],
+        cta: null,
+        sourceFile: null,
+      },
+      blog: {
+        author: "ClickMasters",
+        authorTitle: "Software development team",
+        publishDate: "2026-12-29",
+        readTime: "20 min",
+        category: "Startups",
+        tags: ["MVP", "SaaS", "Custom Software", "Product Development", "Software Architecture"],
+        featured: true,
+        excerpt:
+          "How to turn a working MVP into a SaaS product: what to build first, when to move on, refactor or rebuild, and how to add organizations, permissions and billing to a live product.",
+      },
+    },
+    {
+      // Rendered by app/blogs/enterprise-software-integration (a static route
       // with its own component); this entry lists the post in the blog index,
       // the blog sitemap and "More articles". Keep meta in step with
       // components/blog/EnterpriseSoftwareIntegrationArticle.tsx.
-      url: "/blog/enterprise-software-integration/",
+      url: "/blogs/enterprise-software-integration/",
       meta: {
         title: "Enterprise Software Integration: A Practical Business Guide",
         description:
@@ -125,8 +904,8 @@ Integration methods (APIs, middleware, ESB, events, queues, batch, files and iPa
           "/resources/digital-transformation/integration-middleware-ipaas-vs-custom",
           "/resources/software-engineering/idempotency-in-apis",
         ],
-        parent: "/blog",
-        siblings: ["/blog/custom-software-vs-off-the-shelf-software"],
+        parent: "/blogs",
+        siblings: ["/blogs/custom-software-vs-off-the-shelf-software"],
         children: [],
       },
       structured: {
@@ -148,11 +927,11 @@ Integration methods (APIs, middleware, ESB, events, queues, batch, files and iPa
       },
     },
     {
-      // Rendered by app/blog/custom-software-vs-off-the-shelf-software (a static
+      // Rendered by app/blogs/custom-software-vs-off-the-shelf-software (a static
       // route with its own component); this entry lists the post in the blog
       // index, the blog sitemap and "More articles". Keep meta in step with
       // components/blog/CustomVsOffTheShelfArticle.tsx.
-      url: "/blog/custom-software-vs-off-the-shelf-software/",
+      url: "/blogs/custom-software-vs-off-the-shelf-software/",
       meta: {
         title: "Custom Software vs Off-the-Shelf Software: How to Choose | ClickMasters",
         description:
@@ -201,8 +980,8 @@ The guide compares custom software vs off-the-shelf software on cost, workflow f
         industries: [],
         compare: ["/compare/low-code-vs-custom-development", "/compare/salesforce-vs-custom-crm"],
         resources: ["/resources/digital-transformation/integration-middleware-ipaas-vs-custom"],
-        parent: "/blog",
-        siblings: ["/blog/migrating-spreadsheets-to-custom-software"],
+        parent: "/blogs",
+        siblings: ["/blogs/migrating-spreadsheets-to-custom-software"],
         children: [],
       },
       structured: {
@@ -224,7 +1003,7 @@ The guide compares custom software vs off-the-shelf software on cost, workflow f
       },
     },
     {
-      url: "/blog/ai-development-cost-saving-strategies/",
+      url: "/blogs/ai-development-cost-saving-strategies/",
       meta: {
         title:
           "7 Ways to Reduce AI Development and LLM Costs | ClickMasters",
@@ -452,7 +1231,7 @@ Outside help is worth considering in these situations:
       },
     },
     {
-      url: "/blog/migrating-spreadsheets-to-custom-software/",
+      url: "/blogs/migrating-spreadsheets-to-custom-software/",
       meta: {
         title:
           "Spreadsheets to Custom Software Without Chaos | ClickMasters",
@@ -569,7 +1348,7 @@ Not every spreadsheet needs replacing. Weigh the signs on both sides:
 - [How to Migrate From Spreadsheets to Custom Software](/resources/how-to/how-to-migrate-from-spreadsheets-to-custom-software)
 - [Data Migration Planning: The Workstream That Decides Go-Live](/resources/digital-transformation/data-migration-planning)
 - [Change Management for Software Rollouts](/resources/digital-transformation/change-management-software-rollouts)
-- [Custom Software vs. Off-the-Shelf Software: How to Choose](/blog/custom-software-vs-off-the-shelf-software)
+- [Custom Software vs. Off-the-Shelf Software: How to Choose](/blogs/custom-software-vs-off-the-shelf-software)
 - [Talk to us about your project](/contact)`,
       metadata: {
         primaryKeyword: "migrating spreadsheets to custom software",
@@ -594,7 +1373,7 @@ Not every spreadsheet needs replacing. Weigh the signs on both sides:
         "/resources/how-to/how-to-migrate-from-spreadsheets-to-custom-software",
         "/resources/digital-transformation/data-migration-planning",
         "/resources/digital-transformation/change-management-software-rollouts",
-        "/blog/custom-software-vs-off-the-shelf-software",
+        "/blogs/custom-software-vs-off-the-shelf-software",
         "/contact",
       ],
       related: {
@@ -681,7 +1460,7 @@ Not every spreadsheet needs replacing. Weigh the signs on both sides:
       },
     },
     {
-      url: "/blog/technical-debt-why-startups-should-care/",
+      url: "/blogs/technical-debt-why-startups-should-care/",
       meta: {
         title:
           "Technical Debt: Why Startups Should Care (and What to Do About It) | ClickMasters",
@@ -820,6 +1599,7 @@ Consider outside help when you see these signs:
 
 ## Related Reading
 
+- [MVP to Full Product: How to Grow Without a Rewrite](/blogs/mvp-to-full-product)
 - [The True Cost of Technical Debt](/resources/software-cost-guides/true-cost-of-technical-debt)
 - [Technical Debt Registers: Managing Debt Like the Liability It Is](/resources/software-engineering/technical-debt-registers)
 - [Legacy System Assessment: Deciding What Deserves to Survive](/resources/digital-transformation/legacy-system-assessment)
@@ -844,6 +1624,7 @@ Consider outside help when you see these signs:
           "Testimonial, 'real data' claim and unsourced percentages removed 2026-12-23: none were verifiable.",
       },
       internalLinks: [
+        "/blogs/mvp-to-full-product",
         "/resources/software-cost-guides/true-cost-of-technical-debt",
         "/resources/software-engineering/technical-debt-registers",
         "/resources/digital-transformation/legacy-system-assessment",

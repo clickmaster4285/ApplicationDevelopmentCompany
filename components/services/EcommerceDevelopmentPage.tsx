@@ -1165,6 +1165,11 @@ export function EcommerceDevelopmentPage() {
               traffic. What we can do is measure where people leave, change one thing at a time and compare.
               On hosted platforms, part of the checkout is fixed, so we tell you early what can be changed.
             </p>
+            <p className={prose}>
+              For the technical side, our guide to{" "}
+              <A href="/blogs/ecommerce-checkout-architecture">ecommerce checkout architecture</A>{" "}
+              explains how payments, stock and orders stay in agreement, and what should happen when one of them fails.
+            </p>
           </Section>
 
           {/* Performance */}

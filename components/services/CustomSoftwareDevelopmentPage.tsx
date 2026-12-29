@@ -147,7 +147,7 @@ const PROBLEMS: IconCard[] = [
       <>
         Version conflicts, formulas only one person understands and no audit trail. We replace
         them with a system of record that keeps the familiar views. See{" "}
-        <A href="/blog/migrating-spreadsheets-to-custom-software/">how a spreadsheet migration works</A>.
+        <A href="/blogs/migrating-spreadsheets-to-custom-software/">how a spreadsheet migration works</A>.
       </>
     ),
   },
@@ -484,7 +484,8 @@ const ENGINEERING: IconCard[] = [
         Entities, relationships and constraints are modeled from your real records, with
         migrations under version control and indexes planned for the reports you will run. Our{" "}
         <A href="/resources/best-practices/database-design-best-practices/">database design practices</A>{" "}
-        cover the details.
+        cover the principles, and a worked example shows{" "}
+        <A href="/blogs/database-design-for-business-applications">how to structure business data</A>.
       </>
     ),
   },
@@ -823,7 +824,9 @@ const RELATED_GUIDES: LinkItem[] = [
   { label: "In-house vs agency development rates", href: "/resources/hiring-developers/in-house-vs-agency-rates/" },
   { label: "Planning UAT and stakeholder sign-off", href: "/resources/qa-testing/uat-planning-stakeholder-signoff/" },
   { label: "Evolutionary architecture", href: "/resources/architecture/evolutionary-architecture/" },
-  { label: "Technical debt: why startups should care", href: "/blog/technical-debt-why-startups-should-care/" },
+  { label: "Technical debt: why startups should care", href: "/blogs/technical-debt-why-startups-should-care/" },
+  { label: "From MVP to SaaS", href: "/blogs/mvp-to-saas" },
+  { label: "How to choose business software: scorecard and checklist", href: "/blogs/how-to-choose-business-software" },
   { label: "Custom software cost ebook", href: "/ebooks/custom-software-cost-guide/" },
 ];
 
@@ -1384,7 +1387,7 @@ export function CustomSoftwareDevelopmentPage() {
           A worked example: our <A href="/compare/salesforce-vs-custom-crm/">Salesforce vs custom CRM comparison</A>{" "}
           shows where the crossover point usually falls as seat counts grow. For the full comparison, with a
           build-or-buy checklist, read{" "}
-          <A href="/blog/custom-software-vs-off-the-shelf-software">custom software vs off-the-shelf software: how to choose</A>.
+          <A href="/blogs/custom-software-vs-off-the-shelf-software">custom software vs off-the-shelf software: how to choose</A>.
         </p>
       </Section>
 

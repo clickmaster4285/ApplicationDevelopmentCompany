@@ -450,7 +450,7 @@ const FAQS = [
   {
     question: "Should we build a custom web application or buy off-the-shelf software?",
     answer:
-      "Buy when a product covers most of the workflow at a sensible cost; build when the workflow is what makes your business different, or when subscriptions and workarounds cost more over a few years than building. Many businesses do both and connect them. See [custom vs off-the-shelf software](/blog/custom-software-vs-off-the-shelf-software) and our [build-vs-buy framework](/frameworks/build-vs-buy/).",
+      "Buy when a product covers most of the workflow at a sensible cost; build when the workflow is what makes your business different, or when subscriptions and workarounds cost more over a few years than building. Many businesses do both and connect them. See [custom vs off-the-shelf software](/blogs/custom-software-vs-off-the-shelf-software) and our [build-vs-buy framework](/frameworks/build-vs-buy/).",
   },
   {
     question: "How do you keep a web application secure?",
@@ -460,7 +460,7 @@ const FAQS = [
   {
     question: "Will the application scale as our users grow?",
     answer:
-      "It is designed for the number of users you expect, load-tested at that level before release, and monitored afterwards. When growth shows a limit, the usual steps are caching, moving slow work to background jobs and running more server copies, rather than a rewrite.",
+      "It is designed for the number of users you expect, load-tested at that level before release, and monitored afterwards. When growth shows a limit, the usual steps are caching, moving slow work to background jobs and running more server copies, rather than a rewrite. Our guide to [web application performance optimization](/blogs/web-application-performance-optimization) shows how to find which limit you have reached.",
   },
   {
     question: "What if our requirements change during the project?",
@@ -510,6 +510,8 @@ const RELATED_SERVICES: LinkItem[] = [
 ];
 
 const RELATED_GUIDES: LinkItem[] = [
+  { label: "API-first development for web apps", href: "/blogs/api-first-development" },
+  { label: "How to find and fix a slow web application", href: "/blogs/web-application-performance-optimization" },
   { label: "Monolith vs microservices", href: "/compare/monolith-vs-microservices/" },
   { label: "React vs Angular vs Vue", href: "/compare/react-vs-angular-vs-vue/" },
   { label: "Node.js vs Python", href: "/compare/nodejs-vs-python/" },

@@ -388,6 +388,39 @@ const nextConfig: NextConfig = {
         destination: "/web-development/ecommerce-development",
         statusCode: 301,
       },
+      // The blog moved from /blog to /blogs (Dec 2026). Same pattern.
+      {
+        source: "/blog",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination: "https://clickmastersapplicationdevelopment.com/blogs",
+        statusCode: 301,
+      },
+      {
+        source: "/blog",
+        destination: "/blogs",
+        statusCode: 301,
+      },
+      {
+        source: "/blog/:path+",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination: "https://clickmastersapplicationdevelopment.com/blogs/:path+",
+        statusCode: 301,
+      },
+      {
+        source: "/blog/:path+",
+        destination: "/blogs/:path+",
+        statusCode: 301,
+      },
       // Note: the old URLs with a trailing slash (e.g.
       // /services/custom-software-development/) first
       // gets Next's built-in slash-strip 308, which runs before these rules,

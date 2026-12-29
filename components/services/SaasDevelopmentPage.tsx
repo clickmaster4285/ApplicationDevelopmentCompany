@@ -522,7 +522,9 @@ const AUDIENCES: IconCard[] = [
       <>
         A first release that proves customers will pay, built so it can grow. Start with discovery
         and an MVP; read <A href="/resources/product-management/the-mvp-trap/">the MVP trap</A> before
-        you fix the scope. See also <A href="/industries/startups/">software for startups</A>.
+        you fix the scope. Already have an MVP? See{" "}
+        <A href="/blogs/mvp-to-saas">how to turn an MVP into a SaaS product</A>. See also{" "}
+        <A href="/industries/startups/">software for startups</A>.
       </>
     ),
   },
@@ -617,7 +619,7 @@ const PREPARE = [
 
 const VENDOR_QUESTIONS: { q: string; ours: ReactNode }[] = [
   { q: "Which tenancy model will you use, and how will you prove isolation?", ours: "A written tenancy decision, with automated cross-tenant access tests in the pipeline." },
-  { q: "Is billing part of the first release?", ours: "Yes. A product that cannot charge customers cannot test whether they will pay." },
+  { q: "Is billing part of the first release?", ours: "Yes, when customers will sign up and pay on their own. For a small guided pilot, invoices can test willingness to pay first." },
   { q: "Who owns the code, cloud accounts and billing account?", ours: "You do, from the first commit, including the payment provider account." },
   { q: "What happens after launch?", ours: "Improvement cycles against your metrics, ongoing maintenance, or a documented handover to your own team." },
   {
@@ -645,7 +647,7 @@ const FAQS = [
   {
     question: "How long does it take to build a SaaS MVP?",
     answer:
-      "It depends on how many workflows, integrations and roles the first paying customer needs. The timeline is set in discovery, alongside the scope and a written quote. Billing is included in the first release, so you can charge customers at launch.",
+      "It depends on how many workflows, integrations and roles the first paying customer needs. The timeline is set in discovery, alongside the scope and a written quote. For a public launch, billing is included in the first release, so you can charge customers from day one.",
   },
   {
     question: "Should we charge per seat, flat or by usage?",
@@ -691,7 +693,8 @@ const RELATED_GUIDES: LinkItem[] = [
   { label: "API versioning strategies", href: "/resources/software-engineering/api-versioning-strategies/" },
   { label: "Multi-region architecture", href: "/resources/cloud-devops/multi-region-architecture/" },
   { label: "Scaling startup technology (ebook)", href: "/ebooks/scaling-startup-technology/" },
-  { label: "Technical debt: why startups should care", href: "/blog/technical-debt-why-startups-should-care/" },
+  { label: "Growing an MVP into a full product", href: "/blogs/mvp-to-full-product" },
+  { label: "Technical debt: why startups should care", href: "/blogs/technical-debt-why-startups-should-care/" },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -993,8 +996,11 @@ export function SaasDevelopmentPage() {
                     A tenant is one customer organization. How tenants share infrastructure decides
                     your cost to serve, your security story and which customers you can sell to. There
                     is no single right model; it depends on customer size, data sensitivity, pricing and
-                    growth plans. Our <A href="/resources/architecture/multi-tenant-saas-architecture/">multi-tenant architecture guide</A>{" "}
-                    goes deeper.
+                    growth plans. Our article on{" "}
+                    <A href="/blogs/how-to-build-multi-tenant-saas-application">how to build a multi-tenant SaaS application</A>{" "}
+                    goes deeper, and the{" "}
+                    <A href="/resources/architecture/multi-tenant-saas-architecture/">multi-tenant architecture guide</A> is a
+                    short summary.
                   </>
                 ),
               }}

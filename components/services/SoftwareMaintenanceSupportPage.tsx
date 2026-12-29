@@ -554,6 +554,7 @@ const RELATED_GUIDES: LinkItem[] = [
   { label: "Onboarding an external team to your codebase", href: "/resources/hiring-developers/onboarding-external-dev-team-codebase/" },
   { label: "Switching development vendors", href: "/resources/hiring-developers/switching-development-vendors/" },
   { label: "Monitoring and observability stack", href: "/resources/cloud-devops/monitoring-observability-stack/" },
+  { label: "When and how to modernize a legacy system", href: "/blogs/how-to-modernize-legacy-systems" },
   { label: "Technical debt registers", href: "/resources/software-engineering/technical-debt-registers/" },
   { label: "The true cost of technical debt", href: "/resources/software-cost-guides/true-cost-of-technical-debt/" },
   { label: "Software cost guides", href: "/resources/software-cost-guides/" },

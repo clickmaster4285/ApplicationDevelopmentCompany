@@ -29,7 +29,7 @@ type JsonLdPage = {
 /** Section hubs that exist as real pages (cost and frameworks redirect to theirs). */
 const HUB_LABELS: Record<string, string> = {
   about: "About",
-  blog: "Blog",
+  blogs: "Blog",
   "case-studies": "Case Studies",
   compare: "Comparisons",
   contact: "Contact",

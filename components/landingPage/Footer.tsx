@@ -28,7 +28,7 @@ const defaultCols: FooterColumn[] = [
     title: "Resources",
     links: [
       { label: "Case Studies", href: "/case-studies" },
-      { label: "Blog", href: "/blog" },
+      { label: "Blog", href: "/blogs" },
       { label: "Guides", href: "/resources" },
       { label: "Ebooks", href: "/ebooks" },
       { label: "Comparisons", href: "/compare" },

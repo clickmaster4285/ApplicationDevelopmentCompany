@@ -25,13 +25,13 @@ export async function GET() {
     // Clean up the URL (remove leading/trailing slashes and ensure proper format)
     const cleanUrl: string = page.url
       .replace(/^\/+|\/+$/g, '')
-      .replace('blog/', '');
-    return `${siteUrl}/blog/${cleanUrl}`;
+      .replace('blogs/', '');
+    return `${siteUrl}/blogs/${cleanUrl}`;
   });
 
   // Add the main blog page manually
   const allUrls: string[] = [
-    `${siteUrl}/blog`, // Main blog page
+    `${siteUrl}/blogs`, // Main blog page
     ...blogUrls, // All individual blog pages
   ];
 
@@ -44,8 +44,8 @@ export async function GET() {
 ${allUrls.map((url: string) => `  <url>
     <loc>${url}</loc>
     <lastmod>${today}</lastmod>
-    <changefreq>${url === `${siteUrl}/blog` ? 'daily' : 'weekly'}</changefreq>
-    <priority>${url === `${siteUrl}/blog` ? '0.9' : '0.6'}</priority>
+    <changefreq>${url === `${siteUrl}/blogs` ? 'daily' : 'weekly'}</changefreq>
+    <priority>${url === `${siteUrl}/blogs` ? '0.9' : '0.6'}</priority>
   </url>`).join('\n')}
 </urlset>`;
 

@@ -840,6 +840,8 @@ const RELATED_GUIDES: LinkItem[] = [
   { label: "Architecture guides", href: "/resources/architecture/" },
   { label: "Architecture decision records", href: "/resources/architecture/architecture-decision-records/" },
   { label: "Modular monoliths", href: "/resources/architecture/modular-monoliths/" },
+  { label: "How to modernize legacy systems", href: "/blogs/how-to-modernize-legacy-systems" },
+  { label: "Multi-tenant SaaS architecture, step by step", href: "/blogs/how-to-build-multi-tenant-saas-application" },
   { label: "Evolutionary architecture", href: "/resources/architecture/evolutionary-architecture/" },
   { label: "SLOs and error budgets", href: "/resources/cloud-devops/sre-error-budgets-slos/" },
   { label: "The true cost of technical debt", href: "/resources/software-cost-guides/true-cost-of-technical-debt/" },
@@ -1404,7 +1406,8 @@ export function SoftwareArchitectureConsultingPage() {
             <h3 className="mt-14 text-lg font-medium tracking-tight">Data decisions we review</h3>
             <IconCardGrid items={DATA_TOPICS} />
             <p className="mt-6 max-w-3xl text-sm leading-relaxed text-white/55">
-              See also <A href="/resources/best-practices/database-design-best-practices/">database design best practices</A>{" "}
+              See also <A href="/resources/best-practices/database-design-best-practices/">database design best practices</A>, our guide to{" "}
+              <A href="/blogs/database-design-for-business-applications">database design for business applications</A>{" "}
               and our <A href="/services/database-development/">database development</A> service.
             </p>
           </Section>

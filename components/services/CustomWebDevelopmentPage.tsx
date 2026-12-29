@@ -423,7 +423,7 @@ const RELATED_GUIDES: LinkItem[] = [
   { label: "Accessibility for business apps", href: "/resources/ui-ux-design/accessibility-wcag-business-apps/" },
   { label: "Form design that converts", href: "/resources/ui-ux-design/form-design-conversion/" },
   { label: "Next.js vs React", href: "/compare/nextjs-vs-react/" },
-  { label: "Custom vs off-the-shelf software", href: "/blog/custom-software-vs-off-the-shelf-software/" },
+  { label: "Custom vs off-the-shelf software", href: "/blogs/custom-software-vs-off-the-shelf-software/" },
 ];
 
 /* ------------------------------------------------------------------ */

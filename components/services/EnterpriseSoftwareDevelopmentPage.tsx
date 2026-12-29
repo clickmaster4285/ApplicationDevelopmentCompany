@@ -158,7 +158,8 @@ const CHALLENGES: IconCard[] = [
         A system that holds twenty years of business rules but cannot be changed safely or
         staffed easily. Start with a{" "}
         <A href="/resources/digital-transformation/legacy-system-assessment/">legacy system assessment</A>, then
-        replace it in stages instead of in one weekend.
+        replace it in stages instead of in one weekend. Our guide on{" "}
+        <A href="/blogs/how-to-modernize-legacy-systems">how to modernize legacy systems</A> explains what to move first.
       </>
     ),
   },
@@ -1468,7 +1469,7 @@ export function EnterpriseSoftwareDevelopmentPage() {
             <p className="mt-6 max-w-3xl text-sm leading-relaxed text-white/60">
               For a fuller explanation of integration architectures, ERP and CRM data ownership and
               legacy integration, read our guide to{" "}
-              <A href="/blog/enterprise-software-integration">enterprise software integration</A>.
+              <A href="/blogs/enterprise-software-integration">enterprise software integration</A>.
             </p>
 
             <h3 className="mt-14 text-lg font-medium tracking-tight">Systems enterprise programs typically connect to</h3>

@@ -8,7 +8,7 @@ export async function GET() {
   const baseUrl =
     process.env.NEXT_PUBLIC_SITE_URL || "https://clickmastersapplicationdevelopment.com";
 
-  // Section hubs (/blog, /solutions, /industries, …) are listed in their own
+  // Section hubs (/blogs, /solutions, /industries, …) are listed in their own
   // section sitemap, so they are not repeated here.
   const pages = [
     "",

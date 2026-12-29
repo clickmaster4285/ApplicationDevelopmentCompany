@@ -1,4 +1,4 @@
-// app/blog/[slug]/page.tsx
+// app/blogs/[slug]/page.tsx
 import { existsSync } from "node:fs";
 import path from "node:path";
 import blogsData from "@/content/blogs";
@@ -18,7 +18,7 @@ import { HeroHeader } from "@/components/shared/HeroHeader";
 import { cmsMetadataOr, renderCmsPageOrNotFound } from "@/components/cms/CmsRoute";
 import { withEditedSeo } from "@/lib/cms/metadata";
 // Generate static params. Posts with their own static route
-// (app/blog/<slug>/page.tsx, e.g. long-form articles with a dedicated
+// (app/blogs/<slug>/page.tsx, e.g. long-form articles with a dedicated
 // component) are skipped: that route is what gets served, so prerendering the
 // generic template for the same path would only produce unused HTML.
 export async function generateStaticParams() {
@@ -26,9 +26,9 @@ export async function generateStaticParams() {
     .map((page: any) =>
       page.url
         .replace(/^\/+|\/+$/g, "") // Remove leading/trailing slashes
-        .replace("blog/", ""), // Remove the blog/ prefix
+        .replace("blogs/", ""), // Remove the blogs/ prefix
     )
-    .filter((slug: string) => !existsSync(path.join(process.cwd(), "app", "blog", slug, "page.tsx")))
+    .filter((slug: string) => !existsSync(path.join(process.cwd(), "app", "blogs", slug, "page.tsx")))
     .map((slug: string) => ({ slug }));
 }
 
@@ -39,10 +39,10 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const cmsPath = `/blog/${slug}`;
+  const cmsPath = `/blogs/${slug}`;
 
   const pageData = blogsData.pages.find((page: any) => {
-    const cleanUrl = page.url.replace(/^\/+|\/+$/g, "").replace("blog/", "");
+    const cleanUrl = page.url.replace(/^\/+|\/+$/g, "").replace("blogs/", "");
     return cleanUrl === slug;
   });
 
@@ -86,12 +86,12 @@ export default async function BlogPage({
   const { slug } = await params;
 
   const pageData = blogsData.pages.find((page: any) => {
-    const cleanUrl = page.url.replace(/^\/+|\/+$/g, "").replace("blog/", "");
+    const cleanUrl = page.url.replace(/^\/+|\/+$/g, "").replace("blogs/", "");
     return cleanUrl === slug;
   });
 
   if (!pageData) {
-    return renderCmsPageOrNotFound(`/blog/${slug}`);
+    return renderCmsPageOrNotFound(`/blogs/${slug}`);
   }
 
   // Extract FAQs directly from pageData
