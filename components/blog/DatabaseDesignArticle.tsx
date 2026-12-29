@@ -29,6 +29,7 @@ import { OnThisPage, type TocItem } from "@/components/services/OnThisPage";
 import { Header as SectionHeader, Section, th, wrap } from "@/components/services/ServicePageParts";
 import { A, LinkList, pillarStyles as s, type LinkItem } from "@/components/pillars/LongFormPillar";
 import { HoverPrefetchLink } from "@/components/shared/HoverPrefetchLink";
+import { PhoneCollapsible } from "@/components/blog/PhoneCollapsible";
 
 export const ARTICLE_PATH = "/blogs/database-design-for-business-applications";
 const CUSTOM_PATH = "/software-development/custom-software-development";
@@ -453,10 +454,10 @@ function List({ items, ordered = false }: { items: ReactNode[]; ordered?: boolea
 
 /**
  * A table whose first column is a row header. On phones, text tables become
- * stacked rows with each value labelled. The explicit roles keep the table
+  * stacked rows with each value labelled, unless `plain` says two columns explain themselves. The explicit roles keep the table
  * readable to assistive technology once CSS changes the display type.
  */
-function Rows({ caption, head, rows, minWidth }: { caption: string; head: string[]; rows: ReactNode[][]; minWidth: string }) {
+function Rows({ caption, head, rows, minWidth, plain = false }: { caption: string; head: string[]; rows: ReactNode[][]; minWidth: string; plain?: boolean }) {
   return (
     <div className="relative mt-10 rounded-2xl border border-white/10 md:overflow-x-auto" tabIndex={0} role="region" aria-label={caption}>
       <table role="table" className={`block w-full border-collapse md:table ${minWidth}`}>
@@ -474,7 +475,7 @@ function Rows({ caption, head, rows, minWidth }: { caption: string; head: string
               <th role="rowheader" scope="row" className="block text-left text-base font-medium leading-snug text-white/90 md:table-cell md:px-5 md:py-4 md:align-top md:text-sm md:leading-relaxed md:text-white/85">{r[0]}</th>
               {r.slice(1).map((c, j) => (
                 <td key={j} role="cell" className="mt-2.5 block text-sm leading-relaxed text-white/65 md:mt-0 md:table-cell md:px-5 md:py-4 md:align-top">
-                  <span aria-hidden="true" className="block text-xs text-cyan-200/80 md:hidden">{head[j + 1]}</span>
+                  {!plain && <span aria-hidden="true" className="block text-xs text-cyan-200/80 md:hidden">{head[j + 1]}</span>}
                   {c}
                 </td>
               ))}
@@ -488,8 +489,10 @@ function Rows({ caption, head, rows, minWidth }: { caption: string; head: string
 
 function CodeBlock({ title, code }: { title: string; code: string }) {
   return (
-    <div className={`${s.cardBase} mt-6 min-w-0 max-w-3xl p-5`}>
-      <p className="text-sm font-medium text-white/85">{title}</p>
+    <PhoneCollapsible
+      className={`${s.cardBase} mt-6 min-w-0 max-w-3xl p-5`}
+      summary={<span className="text-sm font-medium text-white/85">{title}</span>}
+    >
       <pre
         tabIndex={0}
         role="region"
@@ -498,7 +501,7 @@ function CodeBlock({ title, code }: { title: string; code: string }) {
       >
         <code>{code}</code>
       </pre>
-    </div>
+    </PhoneCollapsible>
   );
 }
 
@@ -744,10 +747,6 @@ export function DatabaseDesignArticle() {
               }}
             />
             <Rows caption="Everyday business problems and the database design cause behind them" head={["What people notice", "Usual design cause", "What it costs"]} rows={PROBLEMS} minWidth="md:min-w-[660px]" />
-            <p className={prose}>
-              These are cheap to prevent on paper. Once the system holds years of records, the fix has to repair the old data as well
-              as the design.
-            </p>
           </Section>
 
           {/* Parts */}
@@ -780,7 +779,7 @@ export function DatabaseDesignArticle() {
               }}
             />
             <p className={prose}>
-              The first step is to listen. Each sentence the team says about its work becomes a design decision:
+              Each sentence the team says about its work becomes a design decision:
             </p>
             <Rows caption="Business rules and the design decisions they lead to" head={["What the business says", "What the design needs"]} rows={RULES} minWidth="md:min-w-[560px]" />
             <p className={prose}>
@@ -920,7 +919,7 @@ export function DatabaseDesignArticle() {
               <X href="https://www.postgresql.org/docs/current/ddl-constraints.html">each constraint in detail</X>. We built the full
               example in PostgreSQL 19 and tried to break it. It refused every one of these:
             </p>
-            <Rows caption="Bad data that the example database refused" head={["What we tried", "What stopped it"]} rows={REFUSED} minWidth="md:min-w-[560px]" />
+            <Rows caption="Bad data that the example database refused" head={["What we tried", "What stopped it"]} plain rows={REFUSED} minWidth="md:min-w-[560px]" />
             <p className={prose}>
               A constraint is only as good as the rule behind it. Ours assumes that no two customers share a billing email. If two of them
               used the same outside accountant, it would refuse a real customer. It also cannot spot one company entered under two
@@ -1034,8 +1033,11 @@ export function DatabaseDesignArticle() {
             />
             <div className="mt-10 grid gap-5 lg:grid-cols-2">
               {WORKFLOWS.map((w) => (
-                <div key={w.t} className={`${s.cardBase} min-w-0 p-6`}>
-                  <h3 className="text-lg font-medium text-white/90">{w.t}</h3>
+                <PhoneCollapsible
+                  key={w.t}
+                  className={`${s.cardBase} min-w-0 p-5 md:p-6`}
+                  summary={<h3 className="text-lg font-medium text-white/90">{w.t}</h3>}
+                >
                   <dl className="mt-4 space-y-3 text-sm leading-relaxed">
                     {w.rows.map(([k, v]) => (
                       <div key={k}>
@@ -1045,7 +1047,7 @@ export function DatabaseDesignArticle() {
                     ))}
                   </dl>
                   {w.more && <p className="mt-4 text-sm"><A href={w.more.href}>{w.more.label}</A></p>}
-                </div>
+                </PhoneCollapsible>
               ))}
             </div>
             <p className={prose}>
@@ -1154,7 +1156,7 @@ export function DatabaseDesignArticle() {
             </p>
             <p className={prose}>
               Between incidents, watch disk space, slow queries and failed jobs. A few times a year, remove indexes that no query uses,
-              because each one adds work to every write, and add those that slow queries are missing. Archive or delete old records
+              because each one adds work to every write. Archive or delete old records
               according to your retention rules, not when the disk fills up.
             </p>
           </Section>
@@ -1162,7 +1164,7 @@ export function DatabaseDesignArticle() {
           {/* Mistakes */}
           <Section id="mistakes">
             <Header id="mistakes-heading" copy={{ kicker: "What to avoid", title: "Common database design mistakes" }} />
-            <Rows caption="Common database design mistakes and their consequences" head={["Mistake", "What happens"]} rows={MISTAKES} minWidth="md:min-w-[520px]" />
+            <Rows caption="Common database design mistakes and their consequences" head={["Mistake", "What happens"]} plain rows={MISTAKES} minWidth="md:min-w-[520px]" />
           </Section>
 
           {/* Checklist */}
@@ -1175,7 +1177,7 @@ export function DatabaseDesignArticle() {
                 lead: "Go through these with a developer and someone who does the work. An unclear answer is something to settle before writing code.",
               }}
             />
-            <Rows caption="Database design checklist for business applications" head={["Area", "Question to answer"]} rows={CHECKLIST} minWidth="md:min-w-[520px]" />
+            <Rows caption="Database design checklist for business applications" head={["Area", "Question to answer"]} plain rows={CHECKLIST} minWidth="md:min-w-[520px]" />
           </Section>
 
           {/* Custom */}
@@ -1196,7 +1198,7 @@ export function DatabaseDesignArticle() {
               items={[
                 "Your main records do not fit the fields of standard products, and staff keep the real details in notes or spreadsheets.",
                 "The same record is retyped in several systems, and nobody is sure which copy is right.",
-                "Important reports need manual work every week.",
+                
                 "Your approval, pricing or access rules cannot be set up in the tools you have.",
                 "You are building a product, and its data is part of what customers pay for.",
               ]}

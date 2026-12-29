@@ -28,6 +28,7 @@ Gaps found: none of the general guides tests its design, shows two people saving
 2. 89/100 (new reviewer). Found: old column must become optional before step 6, copy only after every version writes both, payment rules weaker than the prose, past-date advice.
 3. 92/100 (same second reviewer, after fixes). Two small wording points left; both fixed afterwards and not rescored.
 
-## Not done
+## Follow-up (approved by the owner)
 
-- No inbound links were added from other pages. The best candidates are the best-practices resource, custom software, backend and architecture consulting pages.
+- One inbound link each from custom software development, backend development, software architecture consulting and the best-practices resource.
+- On phones, workflow cards and code blocks start closed (`components/blog/PhoneCollapsible.tsx`). They are open in the HTML and on desktop.

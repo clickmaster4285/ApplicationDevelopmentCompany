@@ -484,7 +484,8 @@ const ENGINEERING: IconCard[] = [
         Entities, relationships and constraints are modeled from your real records, with
         migrations under version control and indexes planned for the reports you will run. Our{" "}
         <A href="/resources/best-practices/database-design-best-practices/">database design practices</A>{" "}
-        cover the details.
+        cover the principles, and a worked example shows{" "}
+        <A href="/blogs/database-design-for-business-applications">how to structure business data</A>.
       </>
     ),
   },

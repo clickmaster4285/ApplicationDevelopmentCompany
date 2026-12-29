@@ -1406,7 +1406,8 @@ export function SoftwareArchitectureConsultingPage() {
             <h3 className="mt-14 text-lg font-medium tracking-tight">Data decisions we review</h3>
             <IconCardGrid items={DATA_TOPICS} />
             <p className="mt-6 max-w-3xl text-sm leading-relaxed text-white/55">
-              See also <A href="/resources/best-practices/database-design-best-practices/">database design best practices</A>{" "}
+              See also <A href="/resources/best-practices/database-design-best-practices/">database design best practices</A>, our guide to{" "}
+              <A href="/blogs/database-design-for-business-applications">database design for business applications</A>{" "}
               and our <A href="/services/database-development/">database development</A> service.
             </p>
           </Section>

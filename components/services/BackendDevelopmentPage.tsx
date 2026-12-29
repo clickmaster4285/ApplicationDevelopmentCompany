@@ -268,7 +268,8 @@ const DATABASE: { topic: string; approach: ReactNode }[] = [
       <>
         Core records normalized so each fact is stored once, with deliberate exceptions for reporting.
         Names follow your business language. See{" "}
-        <A href="/resources/best-practices/database-design-best-practices/">database design best practices</A>.
+        <A href="/resources/best-practices/database-design-best-practices/">database design best practices</A>, or follow{" "}
+        <A href="/blogs/database-design-for-business-applications">one business from rules to tables and reports</A>.
       </>
     ),
   },
