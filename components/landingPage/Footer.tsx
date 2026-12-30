@@ -8,7 +8,7 @@ const defaultCols: FooterColumn[] = [
   {
     title: "Services",
     links: [
-      { label: "Mobile Apps", href: "/services/mobile-app-development" },
+      { label: "Mobile Apps", href: "/mobile-app-development/mobile-development" },
       { label: "Web Apps", href: "/web-development/web-application-development" },
       { label: "UI/UX Design", href: "/services/ui-ux-design" },
       { label: "SaaS", href: "/software-development/saas-development" },

@@ -186,7 +186,7 @@ const TEAMS: PillarServiceSection[] = [
     id: "mobile-teams",
     icon: Smartphone,
     title: "Mobile Application Development Teams",
-    href: "/services/mobile-app-development/",
+    href: "/mobile-app-development/mobile-development",
     body: (
       <>
         Mobile teams bring Flutter, React Native, Swift or Kotlin engineers together with mobile QA

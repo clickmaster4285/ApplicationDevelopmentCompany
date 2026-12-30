@@ -14,7 +14,14 @@ Contact: sales@clickmastersapplicationdevelopment.com · +1 325 202 4074 · +44 
 ## Services
 
 - [All services](https://clickmastersapplicationdevelopment.com/services)
-- [Mobile app development](https://clickmastersapplicationdevelopment.com/services/mobile-app-development)
+- [Mobile app development](https://clickmastersapplicationdevelopment.com/mobile-app-development/mobile-development)
+- [iOS app development](https://clickmastersapplicationdevelopment.com/mobile-app-development/ios-development)
+- [Android app development](https://clickmastersapplicationdevelopment.com/mobile-app-development/android-development)
+- [Cross-platform app development](https://clickmastersapplicationdevelopment.com/mobile-app-development/cross-platform-development)
+- [React Native app development](https://clickmastersapplicationdevelopment.com/mobile-app-development/react-native)
+- [IoT development](https://clickmastersapplicationdevelopment.com/mobile-app-development/iot-development)
+- [Embedded software development](https://clickmastersapplicationdevelopment.com/mobile-app-development/embedded-software-development)
+- [AR/VR development](https://clickmastersapplicationdevelopment.com/mobile-app-development/ar-vr-development)
 - [Web development services](https://clickmastersapplicationdevelopment.com/web-development)
 - [Custom web development](https://clickmastersapplicationdevelopment.com/web-development/custom-web-development)
 - [Web application development](https://clickmastersapplicationdevelopment.com/web-development/web-application-development)

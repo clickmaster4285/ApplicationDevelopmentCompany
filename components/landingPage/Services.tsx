@@ -27,7 +27,7 @@ const services = [
     title: "Mobile Application Development",
     desc: "Build mobile applications that give users a smooth experience across modern devices. We develop applications based on your features, users, business goals, and long-term growth plans.",
     cta: "Explore Mobile Application Development",
-    href: "/services/mobile-app-development/",
+    href: "/mobile-app-development/mobile-development",
     img: svcMobile,
     large: true, // First card - full width
   },

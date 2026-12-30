@@ -619,7 +619,7 @@ Get instant access to the complete guide:
         services: [
           "/software-development/custom-software-development",
           "/web-development/web-application-development",
-          "/services/mobile-app-development/",
+          "/mobile-app-development/mobile-development",
         ],
         solutions: [],
         platforms: [],

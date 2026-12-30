@@ -140,7 +140,7 @@ const INDUSTRIES: PillarServiceSection[] = [
         <A href="/solutions/fleet-management-software/">fleet management software</A>, shipment
         tracking, dispatch dashboards and{" "}
         <A href="/solutions/on-demand-delivery/">delivery management apps</A>, with driver apps from
-        our <A href="/services/mobile-app-development/">mobile development team</A> and{" "}
+        our <A href="/mobile-app-development/mobile-development">mobile development team</A> and{" "}
         <A href="/solutions/workflow-automation/">workflow automation</A> for proof of delivery and
         exceptions. Passenger operators can see our{" "}
         <A href="/industries/transportation/">transportation software</A> page.
@@ -518,7 +518,7 @@ const REASONS = [
 const RELATED_SERVICES = [
   { label: "Custom software development", href: "/software-development/custom-software-development" },
   { label: "Web application development", href: "/web-development/web-application-development" },
-  { label: "Mobile app development", href: "/services/mobile-app-development/" },
+  { label: "Mobile app development", href: "/mobile-app-development/mobile-development" },
   { label: "SaaS development", href: "/software-development/saas-development" },
   { label: "AI application development", href: "/services/ai-application-development/" },
   { label: "API development and integration", href: "/web-development/api-development" },

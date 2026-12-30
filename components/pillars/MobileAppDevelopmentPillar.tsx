@@ -43,7 +43,7 @@ const SERVICES: PillarServiceSection[] = [
     id: "custom-mobile",
     icon: Smartphone,
     title: "Custom Mobile App Development",
-    href: "/services/mobile-app-development/",
+    href: "/mobile-app-development/mobile-development",
     body: (
       <>
         A custom app is designed around a specific job your customers or staff need to do on their
@@ -70,7 +70,7 @@ const SERVICES: PillarServiceSection[] = [
     id: "ios",
     icon: Apple,
     title: "iOS App Development",
-    href: "/services/ios-app-development/",
+    href: "/mobile-app-development/ios-development",
     body: (
       <>
         iPhone and iPad users expect apps that feel at home on their device: smooth gestures,
@@ -96,7 +96,7 @@ const SERVICES: PillarServiceSection[] = [
     id: "android",
     icon: TabletSmartphone,
     title: "Android App Development",
-    href: "/services/android-app-development/",
+    href: "/mobile-app-development/android-development",
     body: (
       <>
         Android runs on thousands of device models, from flagship phones to rugged scanners used in
@@ -122,7 +122,7 @@ const SERVICES: PillarServiceSection[] = [
     id: "cross-platform",
     icon: Layers,
     title: "Cross-Platform App Development",
-    href: "/services/cross-platform-app-development/",
+    href: "/mobile-app-development/cross-platform-development",
     body: (
       <>
         For many products, one shared codebase for iOS and Android is the most efficient route to
@@ -148,7 +148,7 @@ const SERVICES: PillarServiceSection[] = [
     id: "flutter",
     icon: Zap,
     title: "Flutter App Development",
-    href: "/technologies/flutter/",
+    href: "/mobile-app-development/flutter-app-development",
     body: (
       <>
         Flutter, Google&apos;s open-source UI toolkit, draws every pixel itself, which makes it
@@ -173,7 +173,7 @@ const SERVICES: PillarServiceSection[] = [
     id: "react-native",
     icon: Code2,
     title: "React Native App Development",
-    href: "/technologies/react-native/",
+    href: "/mobile-app-development/react-native",
     body: (
       <>
         React Native renders genuine native components using JavaScript or TypeScript, so teams that
@@ -457,8 +457,8 @@ const TECH: IconCard[] = [
     title: "Flutter and React Native",
     body: (
       <>
-        Our cross-platform toolkits: <A href="/technologies/flutter/">Flutter</A> for design-led
-        apps with a custom look, and <A href="/technologies/react-native/">React Native</A> for
+        Our cross-platform toolkits: <A href="/mobile-app-development/flutter-app-development">Flutter</A> for design-led
+        apps with a custom look, and <A href="/mobile-app-development/react-native">React Native</A> for
         teams that want to share skills and code with a React web product.
       </>
     ),
@@ -599,8 +599,8 @@ const RELATED_SERVICES = [
   { label: "Custom software development", href: "/software-development/custom-software-development" },
   { label: "Progressive web apps", href: "/services/progressive-web-app-development/" },
   { label: "Wearable app development", href: "/services/wearable-app-development/" },
-  { label: "IoT development", href: "/services/iot-development/" },
-  { label: "AR/VR development", href: "/services/ar-vr-development/" },
+  { label: "IoT development", href: "/mobile-app-development/iot-development" },
+  { label: "AR/VR development", href: "/mobile-app-development/ar-vr-development" },
   { label: "QA and software testing", href: "/services/qa-software-testing/" },
 ];
 
@@ -651,17 +651,17 @@ const FAQS = [
   {
     question: "What is Flutter app development?",
     answer:
-      "Flutter is Google's open-source toolkit for building iOS, Android, web and desktop apps from a single Dart codebase. Because Flutter draws its own interface, apps look identical across platforms and support rich custom design and animation. See our [Flutter development](/technologies/flutter/) page for when it is the right choice.",
+      "Flutter is Google's open-source toolkit for building iOS, Android, web and desktop apps from a single Dart codebase. Because Flutter draws its own interface, apps can look very consistent across platforms and support rich custom design and animation. See our [Flutter development](/mobile-app-development/flutter-app-development) page for when it is the right choice.",
   },
   {
     question: "What is React Native?",
     answer:
-      "React Native is an open-source framework, created by Meta, for building iOS and Android apps with JavaScript or TypeScript and React. It renders real native components, so apps feel native, and it lets companies share skills and some code with their React websites. Learn more on our [React Native development](/technologies/react-native/) page.",
+      "React Native is an open-source framework, created by Meta, for building iOS and Android apps with JavaScript or TypeScript and React. It renders real native components, so apps feel native, and it lets companies share skills and some code with their React websites. Learn more on our [React Native development](/mobile-app-development/react-native) page.",
   },
   {
     question: "Can one application work on both iOS and Android?",
     answer:
-      "Yes. With cross-platform development, a single codebase produces apps for both the App Store and Google Play, typically sharing most of the code while still allowing platform-specific features where needed. See our [cross-platform app development](/services/cross-platform-app-development/) service.",
+      "Yes. With cross-platform development, a single codebase produces apps for both the App Store and Google Play, typically sharing most of the code while still allowing platform-specific features where needed. See our [cross-platform app development](/mobile-app-development/cross-platform-development) service.",
   },
   {
     question: "How do you secure mobile applications?",
@@ -685,12 +685,12 @@ const DATA: LongFormPillarData = {
   crumb: "Mobile App Development",
   title: "Mobile App Development Services | iOS & Android | ClickMasters",
   description:
-    "Custom iOS, Android, Flutter and React Native apps designed, built and supported by one team. Talk to ClickMasters, a mobile app development company.",
+    "Custom iOS, Android, Flutter and React Native apps designed, built and supported by one team. Compare our mobile services and get a free quote.",
   h1: "Custom Mobile App Development Services for Modern Businesses",
   hero: {
-    kicker: "Mobile app development company",
+    kicker: "Mobile app development services",
     intro:
-      "ClickMasters is a mobile app development company that designs and builds iOS, Android and cross-platform apps people enjoy using. We combine user-centered design with secure, scalable engineering, so your app launches smoothly, performs well on every device and keeps improving long after it reaches the app stores.",
+      "Our mobile app development services cover iOS, Android and cross-platform apps that people enjoy using. We combine user-centered design with secure, scalable engineering, so your app launches smoothly, performs well on every device and keeps improving long after it reaches the app stores.",
     points: [
       "iOS, Android and cross-platform",
       "Designed with real users",
@@ -732,8 +732,8 @@ const DATA: LongFormPillarData = {
         body: (
           <>
             Native apps are built separately for{" "}
-            <A href="/services/ios-app-development/">iOS</A> and{" "}
-            <A href="/services/android-app-development/">Android</A> and give the deepest device
+            <A href="/mobile-app-development/ios-development">iOS</A> and{" "}
+            <A href="/mobile-app-development/android-development">Android</A> and give the deepest device
             access. Cross-platform apps share one codebase across both stores at a lower cost. Neither
             is always right: we recommend based on your features, audience, budget and the team that
             will maintain the app.
@@ -810,7 +810,7 @@ const DATA: LongFormPillarData = {
   },
   reasons: {
     kicker: "Why ClickMasters",
-    title: "Why choose ClickMasters as your mobile app development company",
+    title: "Why choose ClickMasters for mobile app development",
     lead: "An app is a long-term product, not a one-off project. Here is what you can expect from working with us.",
     items: REASONS,
   },

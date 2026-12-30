@@ -90,6 +90,22 @@ If an `alias .../.next/static/` block exists, it must point to
 `/var/www/clickmasters-app/current/.next/static/`. Then `sudo nginx -t &&
 sudo systemctl reload nginx`.
 
+### Optional: old service URLs with a trailing slash in one hop
+
+Next.js removes a trailing slash (308) before it applies the 301 rules in
+`next.config.ts`, so `/services/ios-app-development/` takes two hops. Add this
+inside the apex https server block, above `location /`, and copy the
+`proxy_set_header` lines from `location /` into it. nginx then removes the slash
+itself, and Next.js answers with one 301. Not tested on the server yet: run
+`nginx -t` first. Add the slug here whenever a page moves.
+
+```nginx
+location ~ ^/services/(custom-software-development|enterprise-software-development|saas-development|mvp-development|desktop-application-development|software-architecture-consulting|software-maintenance-support|web-application-development|frontend-development|backend-development|full-stack-development|enterprise-application-development|api-development|web-development|ecommerce-development|mobile-app-development|ios-app-development|android-app-development|cross-platform-app-development|embedded-software-development|ar-vr-development)/$ {
+    rewrite ^(.+)/$ $1 break;
+    proxy_pass http://127.0.0.1:3000;
+}
+```
+
 ### Verifying (and before every SEO audit)
 
 ```bash

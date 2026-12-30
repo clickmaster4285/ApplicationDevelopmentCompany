@@ -240,7 +240,7 @@ const SERVICES: ServiceItem[] = [
         The server side of iOS and Android apps: sign-in, push notifications, file uploads and sync
         for users with patchy connections. Because older app versions stay installed for months, APIs
         are versioned so a new release does not break phones that have not updated. See{" "}
-        <A href="/services/mobile-app-development/">mobile app development</A>.
+        <A href="/mobile-app-development/mobile-development">mobile app development</A>.
       </>
     ),
     deliverables: ["Versioned mobile API", "Push notification service", "Sync and conflict rules", "Device and session management"],
@@ -583,7 +583,7 @@ const FAQS = [
   {
     question: "Can you build the backend for our mobile app?",
     answer:
-      "Yes. A mobile backend adds a few concerns to a web one: push notifications, sync for users who go offline, and API versioning, because older app versions stay installed long after a release. See [mobile app development](/services/mobile-app-development/) if you need the app as well.",
+      "Yes. A mobile backend adds a few concerns to a web one: push notifications, sync for users who go offline, and API versioning, because older app versions stay installed long after a release. See [mobile app development](/mobile-app-development/mobile-development) if you need the app as well.",
   },
   {
     question: "Backend development or API development: which do we need?",

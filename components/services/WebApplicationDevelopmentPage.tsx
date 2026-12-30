@@ -475,7 +475,7 @@ const FAQS = [
   {
     question: "Can a web app work offline or on phones?",
     answer:
-      "Yes. Responsive design is standard, and where field conditions demand it we build offline-tolerant [progressive web apps](/services/progressive-web-app-development/) that sync when a connection returns. If you need app store distribution or deep hardware access, see [mobile app development](/services/mobile-app-development/).",
+      "Yes. Responsive design is standard, and where field conditions demand it we build offline-tolerant [progressive web apps](/services/progressive-web-app-development/) that sync when a connection returns. If you need app store distribution or deep hardware access, see [mobile app development](/mobile-app-development/mobile-development).",
   },
   {
     question: "Can you integrate with our existing systems, such as QuickBooks, Salesforce or our ERP?",
@@ -506,7 +506,7 @@ const RELATED_SERVICES: LinkItem[] = [
   { label: "Progressive web app development", href: "/services/progressive-web-app-development/" },
   { label: "UI/UX design", href: "/services/ui-ux-design/" },
   { label: "QA and software testing", href: "/services/qa-software-testing/" },
-  { label: "Mobile app development", href: "/services/mobile-app-development/" },
+  { label: "Mobile app development", href: "/mobile-app-development/mobile-development" },
 ];
 
 const RELATED_GUIDES: LinkItem[] = [

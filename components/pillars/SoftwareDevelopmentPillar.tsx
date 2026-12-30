@@ -411,8 +411,8 @@ const TECH: IconCard[] = [
     title: "Mobile: Flutter and React Native",
     body: (
       <>
-        When software needs a mobile companion, <A href="/technologies/flutter/">Flutter</A> and{" "}
-        <A href="/technologies/react-native/">React Native</A> deliver iOS and Android apps from a
+        When software needs a mobile companion, <A href="/mobile-app-development/flutter-app-development">Flutter</A> and{" "}
+        <A href="/mobile-app-development/react-native">React Native</A> deliver iOS and Android apps from a
         shared codebase.
       </>
     ),

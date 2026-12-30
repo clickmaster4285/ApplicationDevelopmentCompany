@@ -300,7 +300,7 @@ const SERVICES: ServiceItem[] = [
   {
     icon: MonitorSmartphone,
     title: "Mobile and desktop companions",
-    href: "/services/mobile-app-development/",
+    href: "/mobile-app-development/mobile-development",
     linkText: "See mobile app development",
     body: (
       <>
@@ -612,8 +612,8 @@ const STACK: { layer: string; items: LinkItem[]; note: string }[] = [
   {
     layer: "Mobile and AI",
     items: [
-      { label: "Flutter", href: "/technologies/flutter/" },
-      { label: "React Native", href: "/technologies/react-native/" },
+      { label: "Flutter", href: "/mobile-app-development/flutter-app-development" },
+      { label: "React Native", href: "/mobile-app-development/react-native" },
       { label: "OpenAI", href: "/technologies/openai/" },
       { label: "Claude", href: "/technologies/anthropic-claude/" },
     ],

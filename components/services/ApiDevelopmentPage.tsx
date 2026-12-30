@@ -521,7 +521,7 @@ const RELATED_SERVICES: LinkItem[] = [
   { label: "Enterprise software development", href: "/software-development/enterprise-software-development" },
   { label: "Software architecture consulting", href: "/software-development/software-architecture-consulting" },
   { label: "Data engineering", href: "/services/data-engineering/" },
-  { label: "Mobile app development", href: "/services/mobile-app-development/" },
+  { label: "Mobile app development", href: "/mobile-app-development/mobile-development" },
 ];
 
 const RELATED_GUIDES: LinkItem[] = [

@@ -379,7 +379,7 @@ const mobileAppDevelopment: Pillar = {
   ],
   services: [
     {
-      href: "/services/mobile-app-development/",
+      href: "/mobile-app-development/mobile-development",
       label: "Mobile App Development",
       summary:
         "End-to-end delivery of a mobile product, from discovery and design through release on both app stores and ongoing updates.",
@@ -387,7 +387,7 @@ const mobileAppDevelopment: Pillar = {
       more: [{ href: "/services/wearable-app-development/", label: "Wearable App Development" }],
     },
     {
-      href: "/services/ios-app-development/",
+      href: "/mobile-app-development/ios-development",
       label: "iOS App Development",
       summary:
         "Native Swift apps for iPhone and iPad that use the latest Apple frameworks, from widgets and HealthKit to Apple Pay.",
@@ -395,7 +395,7 @@ const mobileAppDevelopment: Pillar = {
       more: [{ href: "/technologies/swift/", label: "Swift" }],
     },
     {
-      href: "/services/android-app-development/",
+      href: "/mobile-app-development/android-development",
       label: "Android App Development",
       summary:
         "Native Kotlin apps tuned for the wide range of Android phones, tablets and rugged enterprise devices.",
@@ -403,42 +403,42 @@ const mobileAppDevelopment: Pillar = {
       more: [{ href: "/technologies/kotlin/", label: "Kotlin" }],
     },
     {
-      href: "/services/cross-platform-app-development/",
+      href: "/mobile-app-development/cross-platform-development",
       label: "Cross-Platform App Development",
       summary:
         "One shared codebase for iOS and Android that cuts build and maintenance effort while keeping a native feel.",
       bestFor: "Launching on both platforms with one budget",
     },
     {
-      href: "/technologies/flutter/",
+      href: "/mobile-app-development/flutter-app-development",
       label: "Flutter App Development",
       summary:
         "Google's UI toolkit for pixel-consistent apps across mobile, web and desktop from a single Dart codebase.",
       bestFor: "Brand-heavy interfaces and multi-platform reach",
     },
     {
-      href: "/technologies/react-native/",
+      href: "/mobile-app-development/react-native",
       label: "React Native Development",
       summary:
         "JavaScript and TypeScript apps that share skills, and often code, with your React web product.",
       bestFor: "Teams already invested in React and TypeScript",
     },
     {
-      href: "/services/iot-development/",
+      href: "/mobile-app-development/iot-development",
       label: "IoT Development",
       summary:
         "Connected products that link sensors and devices to cloud platforms, dashboards and companion mobile apps.",
       bestFor: "Monitoring, tracking and remote control of physical assets",
     },
     {
-      href: "/services/embedded-software-development/",
+      href: "/mobile-app-development/embedded-software-development",
       label: "Embedded Software Development",
       summary:
         "Firmware and low-level software for microcontrollers and custom hardware, built for reliability and low power.",
       bestFor: "Hardware products and device-level control",
     },
     {
-      href: "/services/ar-vr-development/",
+      href: "/mobile-app-development/ar-vr-development",
       label: "AR/VR Development",
       summary:
         "Augmented and virtual reality applications for training, product visualization, remote assistance and immersive retail.",
@@ -446,15 +446,15 @@ const mobileAppDevelopment: Pillar = {
     },
   ],
   chooser: [
-    { need: "We want one team to take our app from idea to the app stores", service: { label: "Mobile App Development", href: "/services/mobile-app-development/" } },
-    { need: "Our users are mostly on iPhone and expect a premium experience", service: { label: "iOS App Development", href: "/services/ios-app-development/" } },
-    { need: "We need to support many Android devices or rugged hardware", service: { label: "Android App Development", href: "/services/android-app-development/" } },
-    { need: "We must launch on iOS and Android with one budget", service: { label: "Cross-Platform App Development", href: "/services/cross-platform-app-development/" } },
-    { need: "Our design must look identical on every platform", service: { label: "Flutter App Development", href: "/technologies/flutter/" } },
-    { need: "Our web team already works in React", service: { label: "React Native Development", href: "/technologies/react-native/" } },
-    { need: "We need to monitor or control devices remotely", service: { label: "IoT Development", href: "/services/iot-development/" } },
-    { need: "We're building our own hardware", service: { label: "Embedded Software Development", href: "/services/embedded-software-development/" } },
-    { need: "We want immersive training or 3D product views", service: { label: "AR/VR Development", href: "/services/ar-vr-development/" } },
+    { need: "We want one team to take our app from idea to the app stores", service: { label: "Mobile App Development", href: "/mobile-app-development/mobile-development" } },
+    { need: "Our users are mostly on iPhone and expect a premium experience", service: { label: "iOS App Development", href: "/mobile-app-development/ios-development" } },
+    { need: "We need to support many Android devices or rugged hardware", service: { label: "Android App Development", href: "/mobile-app-development/android-development" } },
+    { need: "We must launch on iOS and Android with one budget", service: { label: "Cross-Platform App Development", href: "/mobile-app-development/cross-platform-development" } },
+    { need: "Our design must look identical on every platform", service: { label: "Flutter App Development", href: "/mobile-app-development/flutter-app-development" } },
+    { need: "Our web team already works in React", service: { label: "React Native Development", href: "/mobile-app-development/react-native" } },
+    { need: "We need to monitor or control devices remotely", service: { label: "IoT Development", href: "/mobile-app-development/iot-development" } },
+    { need: "We're building our own hardware", service: { label: "Embedded Software Development", href: "/mobile-app-development/embedded-software-development" } },
+    { need: "We want immersive training or 3D product views", service: { label: "AR/VR Development", href: "/mobile-app-development/ar-vr-development" } },
   ],
   capabilities: [
     { title: "Platform strategy first", text: "Native, cross-platform or hybrid decided against your audience, features, budget and the team that will maintain the app." },
@@ -467,8 +467,8 @@ const mobileAppDevelopment: Pillar = {
   technologies: [
     { label: "Swift", href: "/technologies/swift/" },
     { label: "Kotlin", href: "/technologies/kotlin/" },
-    { label: "Flutter", href: "/technologies/flutter/" },
-    { label: "React Native", href: "/technologies/react-native/" },
+    { label: "Flutter", href: "/mobile-app-development/flutter-app-development" },
+    { label: "React Native", href: "/mobile-app-development/react-native" },
     { label: "TypeScript", href: "/technologies/typescript/" },
     { label: "Firebase", href: "/technologies/firebase/" },
     { label: "Node.js", href: "/technologies/nodejs/" },

@@ -65,9 +65,143 @@ export interface BlogsData {
 }
 
 export const blogsData: BlogsData = {
-  totalPages: 12,
+  totalPages: 14,
   generatedAt: "2026-07-28T10:29:45.982265",
   pages: [
+    {
+      // Rendered by app/blogs/how-to-publish-an-app (a static route with its own
+      // component). Keep meta in step with components/blog/PublishAppArticle.tsx.
+      url: "/blogs/how-to-publish-an-app/",
+      meta: {
+        title: "How to Publish an App: App Store and Google Play Guide",
+        description:
+          "How to publish an app on the App Store and Google Play: accounts, the 12-tester rule, screenshots, review times, rejection fixes and a free release checklist.",
+      },
+      content: `# How to Publish an App on the App Store and Google Play
+
+**Open the accounts in the owner's name, test the release version, prepare the store page and forms, submit with a demo login, fix what the reviewer raises, then release on the day you choose.**
+
+## What this guide covers
+
+App Store and Google Play compared, stated waiting times, company and personal accounts, the 12 testers for 14 days rule, screenshot sizes and forms, steps for each store, Flutter, React Native and AI-built apps, rejection reasons and fixes, release day, 2027 deadlines, and an interactive release checklist.
+`,
+      metadata: {
+        primaryKeyword: "how to publish an app",
+        secondaryKeywords: ["how to publish an app on the app store","how to publish an app on google play","app store review time","app store rejection reasons","google play 12 testers 14 days","app store screenshot sizes","publish flutter app","publish ios app without mac"],
+        intent: "Informational",
+        funnel: "Middle",
+        schema: ["BlogPosting", "BreadcrumbList"],
+        cta: "Ask about your app",
+        wordCount: 4500,
+        tier: 1,
+      },
+      internalLinks: ["/mobile-app-development","/mobile-app-development/ios-development","/mobile-app-development/android-development","/mobile-app-development/cross-platform-development","/mobile-app-development/flutter-app-development","/mobile-app-development/react-native"],
+      related: {
+        services: ["/mobile-app-development","/mobile-app-development/ios-development","/mobile-app-development/android-development","/mobile-app-development/cross-platform-development","/mobile-app-development/flutter-app-development","/mobile-app-development/react-native"],
+        solutions: [],
+        platforms: [],
+        technologies: [],
+        industries: [],
+        compare: ["/compare/native-vs-hybrid-vs-cross-platform", "/compare/flutter-vs-react-native"],
+        resources: ["/resources/qa-testing/mobile-app-testing-devices"],
+        parent: "/blogs",
+        siblings: ["/blogs/mvp-to-full-product", "/blogs/web-application-performance-optimization", "/blogs/how-to-choose-business-software"],
+        children: [],
+      },
+      structured: { faqs: [], tables: [], cta: null, sourceFile: null },
+      blog: {
+        author: "ClickMasters",
+        authorTitle: "Software development team",
+        publishDate: "2026-12-30",
+        readTime: "19 min",
+        category: "Mobile Apps",
+        tags: ["App Store", "Google Play", "App review", "Mobile apps"],
+        featured: true,
+        excerpt:
+          "Every step, wait and form between a finished app and a live one, for both stores, with rules checked at Apple and Google and a checklist that fits your app.",
+      },
+    },
+    {
+      // Rendered by app/blogs/enterprise-web-portal-development (a static route
+      // with its own component). Keep meta in step with
+      // components/blog/EnterprisePortalArticle.tsx.
+      url: "/blogs/enterprise-web-portal-development/",
+      meta: {
+        title: "Enterprise Web Portal Development: A Practical Guide",
+        description:
+          "Plan enterprise web portal development around real workflows: portal types, a permission matrix, architecture, ERP and CRM integration, and tested security.",
+      },
+      content: `# Enterprise Web Portal Development: How to Build Secure, Connected Business Portals
+
+**Begin with one workflow, check every action on the server, and leave each fact in the system that owns it.**
+
+## What this guide covers
+
+Portal types, the problems they solve and the features they need. A permission matrix, workflow states with owners, portal architecture, ERP and CRM integration, and a tested example of one customer trying to open another customer's invoice. Also custom against ready-made portals, the development process, common mistakes and a planning checklist.
+`,
+      metadata: {
+        primaryKeyword: "enterprise web portal development",
+        secondaryKeywords: [
+          "enterprise portal development",
+          "custom web portal development",
+          "business portal development",
+          "role-based access control",
+          "portal integration with ERP and CRM",
+          "enterprise portal architecture",
+          "enterprise portal security",
+        ],
+        intent: "Informational",
+        funnel: "Middle",
+        schema: ["BlogPosting", "BreadcrumbList"],
+        cta: "Discuss your portal",
+        wordCount: 5100,
+        tier: 1,
+      },
+      internalLinks: [
+        "/web-development/enterprise-web-development",
+        "/web-development/web-application-development",
+        "/web-development/backend-development",
+        "/web-development/custom-web-development",
+        "/web-development/api-development",
+        "/software-development/enterprise-software-development",
+      ],
+      related: {
+        services: [
+          "/web-development/enterprise-web-development",
+          "/web-development/web-application-development",
+          "/web-development/backend-development",
+          "/web-development/custom-web-development",
+          "/web-development/api-development",
+          "/software-development/enterprise-software-development",
+        ],
+        solutions: ["/solutions/customer-portal", "/solutions/employee-portal", "/solutions/vendor-portal"],
+        platforms: [],
+        technologies: [],
+        industries: [],
+        compare: [],
+        resources: [],
+        parent: "/blogs",
+        siblings: ["/blogs/enterprise-software-integration", "/blogs/how-to-build-multi-tenant-saas-application", "/blogs/custom-software-vs-off-the-shelf-software"],
+        children: [],
+      },
+      structured: {
+        faqs: [],
+        tables: [],
+        cta: null,
+        sourceFile: null,
+      },
+      blog: {
+        author: "ClickMasters",
+        authorTitle: "Software development team",
+        publishDate: "2026-12-30",
+        readTime: "20 min",
+        category: "Software Development",
+        tags: ["Enterprise portals", "Access control", "Workflow", "System integration"],
+        featured: true,
+        excerpt:
+          "Follow one customer request through permissions, workflow states and an ERP connection, and see how a portal keeps one company's records away from another.",
+      },
+    },
     {
       // Rendered by app/blogs/database-design-for-business-applications (a
       // static route with its own component). Keep meta in step with

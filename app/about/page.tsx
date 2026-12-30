@@ -26,10 +26,10 @@ const capabilities = [
     title: "Mobile applications",
     body: "Native iOS and Android apps, or a single cross-platform codebase when that suits the budget and timeline better.",
     links: [
-      { label: "Mobile app development", href: "/services/mobile-app-development" },
-      { label: "iOS", href: "/services/ios-app-development" },
-      { label: "Android", href: "/services/android-app-development" },
-      { label: "Cross-platform", href: "/services/cross-platform-app-development" },
+      { label: "Mobile app development", href: "/mobile-app-development/mobile-development" },
+      { label: "iOS", href: "/mobile-app-development/ios-development" },
+      { label: "Android", href: "/mobile-app-development/android-development" },
+      { label: "Cross-platform", href: "/mobile-app-development/cross-platform-development" },
     ],
   },
   {

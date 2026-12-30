@@ -671,12 +671,12 @@ const faqs = [
 
 const internalLinks: Record<string, string> = {
   "custom application development services": "/services/custom-application-development/",
-  "IoT development services": "/services/iot-development/",
-  "IoT Development": "/services/iot-development/",
+  "IoT development services": "/mobile-app-development/iot-development",
+  "IoT Development": "/mobile-app-development/iot-development",
   "API development services": "/web-development/api-development",
   "QA and software testing services": "/services/qa-software-testing/",
   "legacy software modernization services": "/services/legacy-software-modernization/",
-  "mobile app development services": "/services/mobile-app-development/",
+  "mobile app development services": "/mobile-app-development",
   "web application development services": "/web-development/web-application-development",
   "AI application development services": "/services/ai-application-development/",
 };
@@ -724,9 +724,9 @@ const serviceSchema = {
   },
   isPartOf: {
     "@type": "Service",
-    "@id": `${SITE}/services/iot-development#service`,
+    "@id": `${SITE}/mobile-app-development/iot-development#service`,
     name: "IoT Development Services",
-    url: `${SITE}/services/iot-development`,
+    url: `${SITE}/mobile-app-development/iot-development`,
   },
   hasOfferCatalog: {
     "@type": "OfferCatalog",

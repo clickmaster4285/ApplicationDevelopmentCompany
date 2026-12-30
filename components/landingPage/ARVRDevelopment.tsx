@@ -644,11 +644,11 @@ const faqs = [
 
 const internalLinks: Record<string, string> = {
   "custom application development services": "/services/custom-application-development/",
-  "mobile app development services": "/services/mobile-app-development/",
+  "mobile app development services": "/mobile-app-development",
   "API development services": "/web-development/api-development",
   "QA and software testing services": "/services/qa-software-testing/",
   "UI/UX design services": "/services/ui-ux-design/",
-  "IoT development services": "/services/iot-development/",
+  "IoT development services": "/mobile-app-development/iot-development",
 };
 
 const faqSchema = {
@@ -699,7 +699,7 @@ const serviceSchema = {
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "XR Development Services" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Spatial Computing Application Development" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "WebAR Development" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Mobile AR App Development", url: `${SITE}/services/mobile-app-development` } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Mobile AR App Development", url: `${SITE}/mobile-app-development/mobile-development` } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "VR Training and Simulation Development" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "AR Product Visualization Development" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "3D Application Development" } },

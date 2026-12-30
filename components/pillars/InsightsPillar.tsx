@@ -173,8 +173,8 @@ const CATEGORIES: PillarServiceSection[] = [
         and plan quality with our guide to{" "}
         <A href="/resources/qa-testing/mobile-app-testing-devices/">mobile app testing across devices</A>. For
         budgets, see the <A href="/cost/app-development-cost/">app development cost guide</A>, then explore{" "}
-        <A href="/services/ios-app-development/">iOS</A> and{" "}
-        <A href="/services/android-app-development/">Android development</A>.
+        <A href="/mobile-app-development/ios-development">iOS</A> and{" "}
+        <A href="/mobile-app-development/android-development">Android development</A>.
       </>
     ),
     useCases: [
@@ -317,7 +317,7 @@ const CATEGORIES: PillarServiceSection[] = [
 const TOPICS: IconCard[] = [
   { icon: Code2, title: "Custom Software Development", body: <>Building software around your workflows: <A href="/software-development/custom-software-development">custom software development</A>.</> },
   { icon: AppWindow, title: "Web Applications", body: <>Portals, dashboards and SaaS products: <A href="/web-development/web-application-development">web application development</A>.</> },
-  { icon: Smartphone, title: "Mobile Applications", body: <>iOS, Android and cross-platform apps: <A href="/services/mobile-app-development/">mobile app development</A>.</> },
+  { icon: Smartphone, title: "Mobile Applications", body: <>iOS, Android and cross-platform apps: <A href="/mobile-app-development/mobile-development">mobile app development</A>.</> },
   { icon: Bot, title: "Artificial Intelligence", body: <>AI features, agents and assistants: <A href="/services/ai-application-development/">AI application development</A>.</> },
   { icon: Brain, title: "Machine Learning", body: <>Prediction, classification and forecasting: <A href="/services/machine-learning-development/">machine learning development</A>.</> },
   { icon: Cloud, title: "Cloud Computing", body: <>Scalable, secure cloud platforms: <A href="/services/cloud-application-development/">cloud application development</A>.</> },
@@ -370,7 +370,7 @@ const DECISION_MAKERS: IconCard[] = [
       <>
         Choose an approach with <A href="/compare/flutter-vs-react-native/">Flutter vs React Native</A>, budget with
         the <A href="/cost/app-development-cost/">app cost guide</A>, and review{" "}
-        <A href="/services/cross-platform-app-development/">cross-platform development</A>.
+        <A href="/mobile-app-development/cross-platform-development">cross-platform development</A>.
       </>
     ),
   },
@@ -421,7 +421,7 @@ const REASONS = [
 const RELATED_SERVICES = [
   { label: "Custom software development", href: "/software-development/custom-software-development" },
   { label: "Web application development", href: "/web-development/web-application-development" },
-  { label: "Mobile app development", href: "/services/mobile-app-development/" },
+  { label: "Mobile app development", href: "/mobile-app-development/mobile-development" },
   { label: "AI application development", href: "/services/ai-application-development/" },
   { label: "Digital transformation consulting", href: "/services/digital-transformation-consulting/" },
   { label: "All services", href: "/services" },

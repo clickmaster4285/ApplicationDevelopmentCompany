@@ -388,6 +388,223 @@ const nextConfig: NextConfig = {
         destination: "/web-development/ecommerce-development",
         statusCode: 301,
       },
+      // Mobile app development moved under its pillar (Dec 2026).
+      // /mobile-app-development stays the overview.
+      {
+        source: "/services/mobile-app-development",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/mobile-app-development/mobile-development",
+        statusCode: 301,
+      },
+      {
+        source: "/services/mobile-app-development",
+        destination: "/mobile-app-development/mobile-development",
+        statusCode: 301,
+      },
+      // iOS app development moved under the Mobile App Development pillar (Dec 2026).
+      {
+        source: "/services/ios-app-development",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/mobile-app-development/ios-development",
+        statusCode: 301,
+      },
+      {
+        source: "/services/ios-app-development",
+        destination: "/mobile-app-development/ios-development",
+        statusCode: 301,
+      },
+      // Short-lived earlier path of the iOS page (Dec 2026).
+      {
+        source: "/ios-app-development/ios-development",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/mobile-app-development/ios-development",
+        statusCode: 301,
+      },
+      {
+        source: "/ios-app-development/ios-development",
+        destination: "/mobile-app-development/ios-development",
+        statusCode: 301,
+      },
+      // Android app development moved under the Mobile App Development pillar (Dec 2026).
+      {
+        source: "/services/android-app-development",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/mobile-app-development/android-development",
+        statusCode: 301,
+      },
+      {
+        source: "/services/android-app-development",
+        destination: "/mobile-app-development/android-development",
+        statusCode: 301,
+      },
+      // Short-lived earlier path of the Android page (Dec 2026).
+      {
+        source: "/android-app-development/android-development",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/mobile-app-development/android-development",
+        statusCode: 301,
+      },
+      {
+        source: "/android-app-development/android-development",
+        destination: "/mobile-app-development/android-development",
+        statusCode: 301,
+      },
+      // Cross-platform app development moved under the Mobile App Development pillar (Dec 2026).
+      {
+        source: "/services/cross-platform-app-development",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/mobile-app-development/cross-platform-development",
+        statusCode: 301,
+      },
+      {
+        source: "/services/cross-platform-app-development",
+        destination: "/mobile-app-development/cross-platform-development",
+        statusCode: 301,
+      },
+      // Short-lived earlier path of the cross-platform page (Dec 2026).
+      {
+        source: "/cross-platform-app-development/cross-platform-development",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/mobile-app-development/cross-platform-development",
+        statusCode: 301,
+      },
+      {
+        source: "/cross-platform-app-development/cross-platform-development",
+        destination: "/mobile-app-development/cross-platform-development",
+        statusCode: 301,
+      },
+      // Flutter moved under the Mobile App Development pillar (Dec 2026).
+      {
+        source: "/technologies/flutter",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/mobile-app-development/flutter-app-development",
+        statusCode: 301,
+      },
+      {
+        source: "/technologies/flutter",
+        destination: "/mobile-app-development/flutter-app-development",
+        statusCode: 301,
+      },
+      // React Native moved under the Mobile App Development pillar (Dec 2026).
+      {
+        source: "/technologies/react-native",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/mobile-app-development/react-native",
+        statusCode: 301,
+      },
+      {
+        source: "/technologies/react-native",
+        destination: "/mobile-app-development/react-native",
+        statusCode: 301,
+      },
+      // IoT development moved under the Mobile App Development pillar (Dec 2026).
+      {
+        source: "/services/iot-development",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/mobile-app-development/iot-development",
+        statusCode: 301,
+      },
+      {
+        source: "/services/iot-development",
+        destination: "/mobile-app-development/iot-development",
+        statusCode: 301,
+      },
+      // Embedded software moved under the Mobile App Development pillar (Dec 2026).
+      {
+        source: "/services/embedded-software-development",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/mobile-app-development/embedded-software-development",
+        statusCode: 301,
+      },
+      {
+        source: "/services/embedded-software-development",
+        destination: "/mobile-app-development/embedded-software-development",
+        statusCode: 301,
+      },
+      // AR/VR moved under the Mobile App Development pillar (Dec 2026).
+      {
+        source: "/services/ar-vr-development",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/mobile-app-development/ar-vr-development",
+        statusCode: 301,
+      },
+      {
+        source: "/services/ar-vr-development",
+        destination: "/mobile-app-development/ar-vr-development",
+        statusCode: 301,
+      },
       // The blog moved from /blog to /blogs (Dec 2026). Same pattern.
       {
         source: "/blog",

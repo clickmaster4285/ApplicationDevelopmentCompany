@@ -175,13 +175,13 @@ export function SectionHeader({ id, copy }: { id: string; copy: SectionCopy }) {
   );
 }
 
-export function Bullets({ items, label, className = "" }: { items: string[]; label?: string; className?: string }) {
+export function Bullets({ items, label, className = "" }: { items: ReactNode[]; label?: string; className?: string }) {
   return (
     <ul aria-label={label} className={`space-y-2 leading-relaxed ${className}`}>
-      {items.map((item) => (
-        <li key={item} className="flex gap-2.5">
+      {items.map((item, i) => (
+        <li key={i} className="flex gap-2.5">
           <span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-300/70" />
-          {item}
+          <span className="min-w-0">{item}</span>
         </li>
       ))}
     </ul>
