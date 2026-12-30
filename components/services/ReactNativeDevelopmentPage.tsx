@@ -270,6 +270,7 @@ const RELATED_SERVICES: LinkItem[] = [
 ];
 
 const RELATED_GUIDES: LinkItem[] = [
+  { label: "How to publish an app on both stores", href: "/blogs/how-to-publish-an-app" },
   { label: "React development for the web", href: "/technologies/react/" },
   { label: "TypeScript development", href: "/technologies/typescript/" },
   { label: "Offline-first mobile apps", href: "/resources/software-engineering/offline-first-mobile/" },

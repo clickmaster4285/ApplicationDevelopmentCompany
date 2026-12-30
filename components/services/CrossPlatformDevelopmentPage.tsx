@@ -337,6 +337,7 @@ const RELATED_SERVICES: LinkItem[] = [
 ];
 
 const RELATED_GUIDES: LinkItem[] = [
+  { label: "How to publish an app on both stores", href: "/blogs/how-to-publish-an-app" },
   { label: "Offline-first mobile apps", href: "/resources/software-engineering/offline-first-mobile/" },
   { label: "Testing mobile apps on real devices", href: "/resources/qa-testing/mobile-app-testing-devices/" },
   { label: "Third-party library risk", href: "/resources/security-compliance/third-party-dependency-risk/" },
@@ -726,7 +727,8 @@ export function CrossPlatformDevelopmentPage() {
             <p className={note}>
               So we plan the launch for two dates, not one. Each app needs its own listing, privacy answers and test account.
               Our <A href={`${IOS_PATH}#app-store`}>App Store</A> and <A href={`${ANDROID_PATH}#google-play`}>Google Play</A> checklists
-              show what each store asks for.
+              show what each store asks for, and our guide on{" "}
+              <A href="/blogs/how-to-publish-an-app">how to publish an app</A> puts the whole release in order.
             </p>
             <h3 className="mt-12 text-xl font-medium tracking-tight">How often each framework needs attention</h3>
             <Rows caption="Framework support periods and what to plan" head={["Framework", "What its makers say", "What to plan"]} rows={UPKEEP} />

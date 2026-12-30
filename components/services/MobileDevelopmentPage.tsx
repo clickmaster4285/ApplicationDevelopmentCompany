@@ -837,6 +837,7 @@ export function MobileDevelopmentPage() {
             <Header id="stores-heading" copy={{ kicker: "Store launch", title: "App Store and Google Play launch", lead: "Both stores have rules that affect your budget, your features and how you get paid. It is better to know them before the design starts." }} />
             <Rows caption="Main App Store and Google Play requirements compared" head={["Topic", "Apple App Store", "Google Play"]} rows={STORE_RULES} minWidth="min-w-[760px]" />
             <p className="mt-3 text-xs text-white/60">“Target Android 16” is a build setting. It does not mean your users need Android 16. Checked against the linked official pages on December 30, 2026. Both companies change these rules regularly, and the US payment and age rules are still moving. Ask your legal adviser which age laws apply to your app.</p>
+            <p className="mt-6 max-w-3xl text-base leading-relaxed text-white/65">Doing the release yourself? Our guide explains <A href="/blogs/how-to-publish-an-app">how to publish an app</A> step by step, with a checklist for both stores.</p>
             <div className="mt-10 grid gap-6 md:grid-cols-2">
               <div className={`${s.cardBase} p-7`}>
                 <h3 className="text-lg font-medium tracking-tight">What we prepare with you</h3>

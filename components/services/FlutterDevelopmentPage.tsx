@@ -250,6 +250,7 @@ const RELATED_SERVICES: LinkItem[] = [
 ];
 
 const RELATED_GUIDES: LinkItem[] = [
+  { label: "How to publish an app on both stores", href: "/blogs/how-to-publish-an-app" },
   { label: "Flutter vs React Native", href: "/compare/flutter-vs-react-native" },
   { label: "Native, hybrid or cross-platform", href: "/compare/native-vs-hybrid-vs-cross-platform" },
   { label: "Testing mobile apps on real devices", href: "/resources/qa-testing/mobile-app-testing-devices" },

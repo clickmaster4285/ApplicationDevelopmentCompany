@@ -65,9 +65,62 @@ export interface BlogsData {
 }
 
 export const blogsData: BlogsData = {
-  totalPages: 13,
+  totalPages: 14,
   generatedAt: "2026-07-28T10:29:45.982265",
   pages: [
+    {
+      // Rendered by app/blogs/how-to-publish-an-app (a static route with its own
+      // component). Keep meta in step with components/blog/PublishAppArticle.tsx.
+      url: "/blogs/how-to-publish-an-app/",
+      meta: {
+        title: "How to Publish an App: App Store and Google Play Guide",
+        description:
+          "How to publish an app on the App Store and Google Play: accounts, the 12-tester rule, screenshots, review times, rejection fixes and a free release checklist.",
+      },
+      content: `# How to Publish an App on the App Store and Google Play
+
+**Open the accounts in the owner's name, test the release version, prepare the store page and forms, submit with a demo login, fix what the reviewer raises, then release on the day you choose.**
+
+## What this guide covers
+
+App Store and Google Play compared, stated waiting times, company and personal accounts, the 12 testers for 14 days rule, screenshot sizes and forms, steps for each store, Flutter, React Native and AI-built apps, rejection reasons and fixes, release day, 2027 deadlines, and an interactive release checklist.
+`,
+      metadata: {
+        primaryKeyword: "how to publish an app",
+        secondaryKeywords: ["how to publish an app on the app store","how to publish an app on google play","app store review time","app store rejection reasons","google play 12 testers 14 days","app store screenshot sizes","publish flutter app","publish ios app without mac"],
+        intent: "Informational",
+        funnel: "Middle",
+        schema: ["BlogPosting", "BreadcrumbList"],
+        cta: "Ask about your app",
+        wordCount: 4500,
+        tier: 1,
+      },
+      internalLinks: ["/mobile-app-development","/mobile-app-development/ios-development","/mobile-app-development/android-development","/mobile-app-development/cross-platform-development","/mobile-app-development/flutter-app-development","/mobile-app-development/react-native"],
+      related: {
+        services: ["/mobile-app-development","/mobile-app-development/ios-development","/mobile-app-development/android-development","/mobile-app-development/cross-platform-development","/mobile-app-development/flutter-app-development","/mobile-app-development/react-native"],
+        solutions: [],
+        platforms: [],
+        technologies: [],
+        industries: [],
+        compare: ["/compare/native-vs-hybrid-vs-cross-platform", "/compare/flutter-vs-react-native"],
+        resources: ["/resources/qa-testing/mobile-app-testing-devices"],
+        parent: "/blogs",
+        siblings: ["/blogs/mvp-to-full-product", "/blogs/web-application-performance-optimization", "/blogs/how-to-choose-business-software"],
+        children: [],
+      },
+      structured: { faqs: [], tables: [], cta: null, sourceFile: null },
+      blog: {
+        author: "ClickMasters",
+        authorTitle: "Software development team",
+        publishDate: "2026-12-30",
+        readTime: "19 min",
+        category: "Mobile Apps",
+        tags: ["App Store", "Google Play", "App review", "Mobile apps"],
+        featured: true,
+        excerpt:
+          "Every step, wait and form between a finished app and a live one, for both stores, with rules checked at Apple and Google and a checklist that fits your app.",
+      },
+    },
     {
       // Rendered by app/blogs/enterprise-web-portal-development (a static route
       // with its own component). Keep meta in step with
