@@ -222,7 +222,7 @@ We built a comprehensive telehealth platform with:
           "/software-development/custom-software-development",
           "/services/ai-application-development/",
           "/web-development/api-development",
-          "/services/mobile-app-development/",
+          "/mobile-app-development/mobile-development",
         ],
         solutions: [
           "/solutions/telehealth-platform/",
@@ -466,14 +466,14 @@ A regional logistics company operating 200+ vehicles across 15 states. They mana
         "/industries/logistics/",
         "/software-development/custom-software-development",
         "/web-development/api-development",
-        "/services/mobile-app-development/",
+        "/mobile-app-development/mobile-development",
       ],
       related: {
         services: [
           "/software-development/custom-software-development",
           "/web-development/api-development",
-          "/services/mobile-app-development/",
-          "/services/iot-development/",
+          "/mobile-app-development/mobile-development",
+          "/mobile-app-development/iot-development",
         ],
         solutions: [
           "/solutions/fleet-management-software/",

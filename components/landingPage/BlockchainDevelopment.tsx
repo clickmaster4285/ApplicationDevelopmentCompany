@@ -742,7 +742,7 @@ const faqs = [
 const internalLinks: Record<string, string> = {
   "custom application development services": "/services/custom-application-development/",
   "web application development services": "/web-development/web-application-development",
-  "mobile app development services": "/services/mobile-app-development/",
+  "mobile app development services": "/mobile-app-development",
   "API development services": "/web-development/api-development",
   "cybersecurity services": "/services/cybersecurity-services/",
   "UI/UX design services": "/services/ui-ux-design/",

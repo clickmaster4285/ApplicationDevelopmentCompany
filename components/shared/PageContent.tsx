@@ -331,6 +331,16 @@ export function PageContent({
   };
 
   const introMarkdownComponents = {
+    // Lists written with "+" bullets keep the paragraph above them (see parseSectionBody,
+    // whose "-" lists only show it in the first section).
+    ul: ({ children, ...props }: any) => (
+      <ul
+        className="mb-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-white/60 marker:text-sky-400 md:text-[15px]"
+        {...omitNode(props)}
+      >
+        {children}
+      </ul>
+    ),
     ...headingComponents,
     ...paragraphComponents,
     ...linkComponents,

@@ -663,6 +663,11 @@ export function EnterpriseSoftwareIntegrationArticle() {
               change it at once, and then you need conflict rules that someone must maintain. Most fields should flow one
               way, and many should not be copied at all.
             </p>
+            <p className={prose}>
+              The same rule applies when customers or suppliers see this data in a portal. Our guide to{" "}
+              <A href="/blogs/enterprise-web-portal-development">building an enterprise web portal</A>{" "}follows one credit request from
+              approval to the ERP, including what happens when the ERP&rsquo;s reply is lost.
+            </p>
           </Section>
 
           {/* Data */}

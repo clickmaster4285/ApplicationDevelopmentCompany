@@ -835,7 +835,7 @@ export const industriesData: IndustriesData = {
       related: {
         services: [
           "/software-development/custom-software-development",
-          "/services/mobile-app-development/",
+          "/mobile-app-development/mobile-development",
           "/software-development/saas-development",
           "/services/ai-application-development/",
         ],
@@ -1279,7 +1279,7 @@ export const industriesData: IndustriesData = {
       related: {
         services: [
           "/software-development/custom-software-development",
-          "/services/mobile-app-development/",
+          "/mobile-app-development/mobile-development",
           "/web-development/api-development",
           "/services/ai-application-development/",
         ],
@@ -1647,7 +1647,7 @@ export const industriesData: IndustriesData = {
       related: {
         services: [
           "/software-development/custom-software-development",
-          "/services/mobile-app-development/",
+          "/mobile-app-development/mobile-development",
           "/services/ai-application-development/",
           "/web-development/api-development",
         ],
@@ -2251,7 +2251,7 @@ export const industriesData: IndustriesData = {
       related: {
         services: [
           "/software-development/custom-software-development",
-          "/services/mobile-app-development/",
+          "/mobile-app-development/mobile-development",
           "/web-development/api-development",
           "/services/ai-application-development/",
         ],
@@ -2407,7 +2407,7 @@ export const industriesData: IndustriesData = {
           "/software-development/custom-software-development",
           "/services/legacy-software-modernization/",
           "/web-development/api-development",
-          "/services/iot-development/",
+          "/mobile-app-development/iot-development",
           "/services/ai-application-development/",
         ],
         solutions: [
@@ -2503,7 +2503,7 @@ export const industriesData: IndustriesData = {
               },
               {
                 System:
-                  "[Machine & IIoT integration](/services/iot-development) ",
+                  "[Machine & IIoT integration](/mobile-app-development/iot-development) ",
                 "The job it does":
                   "Counts, states, and conditions off the equipment",
                 "Plant-reality details":
@@ -3087,7 +3087,7 @@ export const industriesData: IndustriesData = {
         services: [
           "/software-development/custom-software-development",
           "/web-development/web-application-development",
-          "/services/mobile-app-development/",
+          "/mobile-app-development/mobile-development",
           "/services/ai-application-development/",
         ],
         solutions: [
@@ -3315,7 +3315,7 @@ export const industriesData: IndustriesData = {
         services: [
           "/web-development/ecommerce-development",
           "/software-development/custom-software-development",
-          "/services/mobile-app-development/",
+          "/mobile-app-development/mobile-development",
           "/web-development/api-development",
           "/services/ai-application-development/",
         ],

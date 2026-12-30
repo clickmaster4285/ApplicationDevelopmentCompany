@@ -102,7 +102,7 @@ const serviceSchema = {
     name: "Application Development Services",
     itemListElement: [
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Custom Application Development", url: `${SITE}/services/custom-application-development` } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Mobile App Development", url: `${SITE}/services/mobile-app-development` } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Mobile App Development", url: `${SITE}/mobile-app-development/mobile-development` } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Web Application Development", url: `${SITE}/web-development/web-application-development` } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Desktop Application Development", url: `${SITE}/software-development/desktop-application-development` } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "AI Application Development", url: `${SITE}/services/ai-application-development` } },

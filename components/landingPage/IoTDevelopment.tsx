@@ -517,7 +517,7 @@ const faqs = [
 const internalLinks: Record<string, string> = {
   "custom application development services": "/services/custom-application-development/",
   "embedded software development services": "/services/embedded-software-development/",
-  "mobile app development services": "/services/mobile-app-development/",
+  "mobile app development services": "/mobile-app-development",
   "web application development services": "/web-development/web-application-development",
   "API development services": "/web-development/api-development",
   "data analytics services": "/services/data-analytics/",
@@ -579,7 +579,7 @@ const serviceSchema = {
       { name: "IoT Gateway and Edge Development" },
       { name: "IoT Cloud and Backend Development" },
       { name: "IoT Device Management" },
-      { name: "IoT Mobile App Development", url: `${SITE}/services/mobile-app-development` },
+      { name: "IoT Mobile App Development", url: `${SITE}/mobile-app-development/mobile-development` },
       { name: "IoT Web Application Development", url: `${SITE}/web-development/web-application-development` },
       { name: "IoT API Integration", url: `${SITE}/web-development/api-development` },
       { name: "IoT Analytics", url: `${SITE}/services/data-analytics` },

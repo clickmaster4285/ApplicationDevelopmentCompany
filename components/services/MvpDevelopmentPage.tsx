@@ -282,11 +282,11 @@ const PROJECT_TYPES: ProjectType[] = [
     body: (
       <>
         When the idea depends on the phone itself, such as camera, location, notifications or
-        offline use. Usually cross-platform with <A href="/technologies/react-native/">React Native</A> or{" "}
-        <A href="/technologies/flutter/">Flutter</A> to keep one codebase.
+        offline use. Usually cross-platform with <A href="/mobile-app-development/react-native">React Native</A> or{" "}
+        <A href="/mobile-app-development/flutter-app-development">Flutter</A> to keep one codebase.
       </>
     ),
-    href: "/services/mobile-app-development/",
+    href: "/mobile-app-development/mobile-development",
     linkText: "See mobile app development",
   },
   {
@@ -653,7 +653,7 @@ const RELATED_SERVICES: LinkItem[] = [
   { label: "SaaS development", href: SAAS_PATH },
   { label: "UI/UX design", href: "/services/ui-ux-design/" },
   { label: "Web application development", href: "/web-development/web-application-development" },
-  { label: "Mobile app development", href: "/services/mobile-app-development/" },
+  { label: "Mobile app development", href: "/mobile-app-development/mobile-development" },
   { label: "AI application development", href: "/services/ai-application-development/" },
   { label: "QA and software testing", href: "/services/qa-software-testing/" },
   { label: "Custom software development", href: CUSTOM_SOFTWARE_PATH },

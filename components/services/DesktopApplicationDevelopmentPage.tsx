@@ -622,9 +622,9 @@ const RELATED_SERVICES: LinkItem[] = [
   { label: "Custom software development", href: CUSTOM_SOFTWARE_PATH },
   { label: "Custom application development", href: "/services/custom-application-development/" },
   { label: "Web application development", href: "/web-development/web-application-development" },
-  { label: "Mobile app development", href: "/services/mobile-app-development/" },
-  { label: "Embedded software development", href: "/services/embedded-software-development/" },
-  { label: "IoT development", href: "/services/iot-development/" },
+  { label: "Mobile app development", href: "/mobile-app-development/mobile-development" },
+  { label: "Embedded software development", href: "/mobile-app-development/embedded-software-development" },
+  { label: "IoT development", href: "/mobile-app-development/iot-development" },
   { label: "Enterprise software development", href: ENTERPRISE_SOFTWARE_PATH },
   { label: "IT staff augmentation", href: "/services/it-staff-augmentation/" },
 ];
@@ -1139,8 +1139,8 @@ export function DesktopApplicationDevelopmentPage() {
                     Compatibility depends on the device&rsquo;s interface, its drivers, operating-system support
                     and the vendor&rsquo;s SDK, so we confirm it with the real device before committing scope.
                     For firmware or connected-device work, see{" "}
-                    <A href="/services/embedded-software-development/">embedded software development</A> and{" "}
-                    <A href="/services/iot-development/">IoT development</A>.
+                    <A href="/mobile-app-development/embedded-software-development">embedded software development</A> and{" "}
+                    <A href="/mobile-app-development/iot-development">IoT development</A>.
                   </>
                 ),
               }}

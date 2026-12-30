@@ -24,9 +24,6 @@ import { extractFAQs } from "@/components/shared/IndustryServicePageUtils";
 import { HeroHeader } from "@/components/shared/HeroHeader";
 import { RelatedPages } from "@/components/shared/RelatedPages";
 import CustomApplicationDevelopment from "@/components/landingPage/CustomApplicationDevelopment";
-import IoTDevelopment from "@/components/landingPage/IoTDevelopment";
-import EmbeddedSoftwareDevelopment from "@/components/landingPage/EmbeddedSoftwareDevelopment";
-import ARVRDevelopment from "@/components/landingPage/ARVRDevelopment";
 import BlockchainDevelopment from "@/components/landingPage/BlockchainDevelopment";
 import { cmsMetadataOr, renderCmsPageOrNotFound } from "@/components/cms/CmsRoute";
 import { withEditedSeo } from "@/lib/cms/metadata";
@@ -124,36 +121,6 @@ export default async function ServicePage({
       <>
         {breadcrumbs}
         <CustomApplicationDevelopment />
-        {pillarLink}
-      </>
-    );
-  }
-
-  if (slug === "iot-development") {
-    return (
-      <>
-        {breadcrumbs}
-        <IoTDevelopment />
-        {pillarLink}
-      </>
-    );
-  }
-
-  if (slug === "embedded-software-development") {
-    return (
-      <>
-        {breadcrumbs}
-        <EmbeddedSoftwareDevelopment />
-        {pillarLink}
-      </>
-    );
-  }
-
-  if (slug === "ar-vr-development") {
-    return (
-      <>
-        {breadcrumbs}
-        <ARVRDevelopment />
         {pillarLink}
       </>
     );

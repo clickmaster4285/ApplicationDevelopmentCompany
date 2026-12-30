@@ -133,7 +133,8 @@ const SERVICES: { icon: typeof Globe; title: string; body: ReactNode; deliverabl
       <>
         Outside companies get controlled access to their own orders, documents and cases, and manage
         their own users. Related: <A href="/solutions/customer-portal/">customer portals</A> and{" "}
-        <A href="/solutions/vendor-portal/">vendor portals</A>.
+        <A href="/solutions/vendor-portal/">vendor portals</A>. Our guide shows{" "}
+        <A href="/blogs/enterprise-web-portal-development">how to plan portal roles and workflows</A>.
       </>
     ),
     deliverables: ["Separate access for each company", "Delegated user administration", "Status views fed from your core systems"],

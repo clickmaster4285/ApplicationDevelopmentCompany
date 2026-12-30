@@ -13,6 +13,8 @@ export const rowHead = `${td} text-left font-medium text-white/85`;
 export const wrap = "mx-auto w-full max-w-7xl px-6";
 export const h2Class = "mt-4 text-3xl font-medium leading-[1.12] tracking-tight text-white md:text-4xl lg:text-[2.6rem]";
 
+// Do not add content-visibility here, not even for phones only: section links then
+// land in the wrong place, because skipped sections have estimated heights.
 export function Section({ id, children }: { id: string; children: ReactNode }) {
   return (
     <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-24 border-t border-white/[0.06] py-20 first:border-t-0">

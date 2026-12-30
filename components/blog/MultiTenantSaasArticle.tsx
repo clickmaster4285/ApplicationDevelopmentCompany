@@ -888,7 +888,8 @@ export function MultiTenantSaasArticle() {
             <p className={prose}>
               A role decides what someone may do, and a second rule decides to which records. &ldquo;Shift leads can edit
               shifts&rdquo; is a role. &ldquo;Only at their own location&rdquo; is a rule about records. Check both on the server,
-              because hiding a button does not stop a request.
+              because hiding a button does not stop a request. For a full example, see the{" "}
+              <A href="/blogs/enterprise-web-portal-development">permission matrix in our business portal guide</A>.
             </p>
             <p className={prose}>
               Larger customers usually want single sign-on: their staff use the company account, and the customer controls the

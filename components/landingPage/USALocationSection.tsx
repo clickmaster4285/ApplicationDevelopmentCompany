@@ -36,11 +36,11 @@ export function USALocationSection() {
             </p>
             <p className="mt-6 text-white/55 text-lg leading-relaxed">
               Depending on the project, we work as your{" "}
-              <Link href="/services/mobile-app-development" className={LINK}>
+              <Link href="/mobile-app-development/mobile-development" className={LINK}>
                 mobile application development company in USA
               </Link>{" "}
               for iOS and Android, your{" "}
-              <Link href="/services/android-app-development" className={LINK}>
+              <Link href="/mobile-app-development/android-development" className={LINK}>
                 Android application development company
               </Link>
               , your{" "}
@@ -56,11 +56,11 @@ export function USALocationSection() {
                 custom application development services
               </Link>
               ,{" "}
-              <Link href="/services/cross-platform-app-development" className={LINK}>
+              <Link href="/mobile-app-development/cross-platform-development" className={LINK}>
                 hybrid and cross-platform apps
               </Link>{" "}
               and{" "}
-              <Link href="/services/iot-development" className={LINK}>
+              <Link href="/mobile-app-development/iot-development" className={LINK}>
                 internet of things (IoT) applications
               </Link>
               .
