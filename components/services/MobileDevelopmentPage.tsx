@@ -417,6 +417,9 @@ const RELATED_SERVICES: LinkItem[] = [
 ];
 
 const RELATED_GUIDES: LinkItem[] = [
+  { label: "Mobile app security for iOS and Android", href: "/blogs/mobile-app-security-best-practices" },
+  { label: "AR and VR in mobile apps: a technical guide", href: "/blogs/ar-vr-in-mobile-apps" },
+  { label: "Flutter vs React Native architecture", href: "/blogs/flutter-vs-react-native-architecture" },
   { label: "Testing mobile apps on real devices", href: "/resources/qa-testing/mobile-app-testing-devices/" },
   { label: "Accessibility for business apps", href: "/resources/ui-ux-design/accessibility-wcag-business-apps/" },
   { label: "API-first development", href: "/blogs/api-first-development" },

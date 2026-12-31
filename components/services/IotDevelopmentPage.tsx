@@ -268,6 +268,7 @@ const RELATED_SERVICES: LinkItem[] = [
 ];
 
 const RELATED_GUIDES: LinkItem[] = [
+  { label: "How to build an IoT app: firmware, cloud and mobile app", href: "/blogs/how-to-build-an-iot-app" },
   { label: "Smart manufacturing: sensors and plant systems", href: "/resources/industry-insights/smart-manufacturing-iiot-mes/" },
   { label: "Logistics software", href: "/industries/logistics/" },
   { label: "Offline-first mobile apps", href: "/resources/software-engineering/offline-first-mobile/" },

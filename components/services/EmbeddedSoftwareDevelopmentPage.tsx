@@ -273,6 +273,7 @@ const RELATED_SERVICES: LinkItem[] = [
 ];
 
 const RELATED_GUIDES: LinkItem[] = [
+  { label: "How to build an IoT app: firmware, cloud and mobile app", href: "/blogs/how-to-build-an-iot-app" },
   { label: "IoT solutions by use case", href: "/solutions/iot-solutions/" },
   { label: "Smart manufacturing: sensors and plant systems", href: "/resources/industry-insights/smart-manufacturing-iiot-mes/" },
   { label: "How to modernize legacy systems", href: "/blogs/how-to-modernize-legacy-systems" },

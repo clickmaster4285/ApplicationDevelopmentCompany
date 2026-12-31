@@ -250,6 +250,7 @@ const RELATED_SERVICES: LinkItem[] = [
 ];
 
 const RELATED_GUIDES: LinkItem[] = [
+  { label: "Flutter vs React Native architecture", href: "/blogs/flutter-vs-react-native-architecture" },
   { label: "How to publish an app on both stores", href: "/blogs/how-to-publish-an-app" },
   { label: "Flutter vs React Native", href: "/compare/flutter-vs-react-native" },
   { label: "Native, hybrid or cross-platform", href: "/compare/native-vs-hybrid-vs-cross-platform" },

@@ -65,9 +65,244 @@ export interface BlogsData {
 }
 
 export const blogsData: BlogsData = {
-  totalPages: 14,
+  totalPages: 19,
   generatedAt: "2026-07-28T10:29:45.982265",
   pages: [
+    {
+      // Rendered by app/blogs/mobile-app-security-best-practices (static route, components/blog/MobileAppSecurityArticle.tsx).
+      // Keep meta in step with the component's ARTICLE. Research record:
+      // docs/SEO-BLOG-MOBILE-APP-SECURITY-2026-12.md
+      url: "/blogs/mobile-app-security-best-practices/",
+      meta: {
+        title: "Mobile App Security Best Practices for iOS and Android",
+        description:
+          "How to secure iOS and Android apps: sign-in, tokens, Keychain and Keystore, TLS, API authorization, deep links, WebViews, SDKs, testing and a checklist.",
+      },
+      content: "# Mobile App Security Best Practices: How to Protect iOS and Android Apps\n\nA security engineering guide for iOS and Android apps: threats, sign-in and passkeys, tokens and sessions, API authorization, Keychain and Keystore, TLS and pinning, deep links, WebViews, reverse engineering, SDKs, privacy, updates, an iOS vs Android comparison, a worked architecture, testing and a checklist.\n",
+      metadata: {
+        primaryKeyword: "mobile app security best practices",
+        secondaryKeywords: ["mobile app security","how to secure a mobile app","iOS app security","Android app security","iOS vs Android security","mobile app security checklist","mobile app security testing","OWASP MASVS","certificate pinning","Keychain vs Keystore","passkeys in mobile apps"],
+        intent: "Informational",
+        funnel: "Middle",
+        schema: ["BlogPosting", "BreadcrumbList"],
+        cta: "Send us your idea",
+        wordCount: 7500,
+        tier: 1,
+      },
+      internalLinks: ["/mobile-app-development/mobile-development","/mobile-app-development/ios-development","/mobile-app-development/android-development","/blogs/api-first-development","/blogs/how-to-publish-an-app","/blogs/flutter-vs-react-native-architecture","/blogs/native-or-cross-platform-app","/web-development/api-development","/software-development/software-maintenance-support","/about/security","/resources/security-compliance/third-party-dependency-risk/","/resources/security-compliance/penetration-testing-expectations/","/resources/security-compliance/owasp-top-10-business-applications/","/resources/qa-testing/api-testing-postman-contract-ci/","/resources/qa-testing/mobile-app-testing-devices/"],
+      related: {
+        services: ["/mobile-app-development/mobile-development","/mobile-app-development/ios-development","/mobile-app-development/android-development"],
+        solutions: [],
+        platforms: [],
+        technologies: [],
+        industries: [],
+        compare: [],
+        resources: ["/resources/security-compliance/third-party-dependency-risk/","/resources/security-compliance/penetration-testing-expectations/","/resources/security-compliance/owasp-top-10-business-applications/","/resources/qa-testing/api-testing-postman-contract-ci/","/resources/qa-testing/mobile-app-testing-devices/"],
+        parent: "/blogs",
+        siblings: ["/blogs/api-first-development","/blogs/how-to-publish-an-app","/blogs/flutter-vs-react-native-architecture","/blogs/native-or-cross-platform-app"],
+        children: [],
+      },
+      structured: { faqs: [], tables: [], cta: null, sourceFile: null },
+      blog: {
+        author: "ClickMasters",
+        authorTitle: "Software development team",
+        publishDate: "2026-12-31",
+        readTime: "40 min",
+        category: "Mobile Apps",
+        tags: ["Mobile app security","iOS","Android","OWASP MASVS","Authentication","API security"],
+        featured: false,
+        excerpt:
+          "A security engineering guide for iOS and Android apps: sign-in and passkeys, tokens and sessions, API authorization, Keychain and Keystore, TLS and pinning, deep links, WebViews, SDKs, an iOS vs Android comparison, a worked architecture, testing and a checklist.",
+      },
+    },
+    {
+      // Rendered by app/blogs/ar-vr-in-mobile-apps (static route, components/blog/ArVrMobileAppsArticle.tsx).
+      // Keep meta in step with the component's ARTICLE. Research record:
+      // docs/SEO-BLOG-AR-VR-IN-MOBILE-APPS-2026-12.md
+      url: "/blogs/ar-vr-in-mobile-apps/",
+      meta: {
+        title: "AR and VR in Mobile Apps: ARKit, ARCore, Flutter, WebXR",
+        description:
+          "How AR and VR fit into mobile apps: ARKit vs ARCore, Flutter and React Native routes, WebAR limits on iPhone, 3D assets, performance, privacy and testing.",
+      },
+      content: "# Beyond the Screen: How AR and VR Fit Into Mobile Apps\n\nHow augmented and virtual reality are built into mobile products: tracking, ARKit vs ARCore, device compatibility, five ways to add AR, Flutter and React Native, WebXR limits, Unity and Unreal, 3D assets, backend, privacy, testing and a decision framework.\n",
+      metadata: {
+        primaryKeyword: "AR in mobile apps",
+        secondaryKeywords: ["augmented reality in mobile apps","how to add AR to a mobile app","mobile AR development","cross-platform AR development","Flutter AR","React Native AR","ARKit vs ARCore","WebAR vs native AR","AR vs VR vs MR vs XR"],
+        intent: "Informational",
+        funnel: "Middle",
+        schema: ["BlogPosting", "BreadcrumbList"],
+        cta: "Send us your idea",
+        wordCount: 6000,
+        tier: 1,
+      },
+      internalLinks: ["/mobile-app-development/ar-vr-development","/mobile-app-development/mobile-development","/mobile-app-development/cross-platform-development","/blogs/native-or-cross-platform-app","/blogs/flutter-vs-react-native-architecture","/blogs/how-to-publish-an-app","/blogs/api-first-development","/blogs/how-to-build-an-iot-app","/technologies/unity","/resources/product-management/product-analytics-stack/","/resources/ui-ux-design/accessibility-wcag-business-apps/","/resources/qa-testing/mobile-app-testing-devices/","/resources/security-compliance/third-party-dependency-risk/"],
+      related: {
+        services: ["/mobile-app-development/ar-vr-development","/mobile-app-development/mobile-development","/mobile-app-development/cross-platform-development"],
+        solutions: [],
+        platforms: [],
+        technologies: ["/technologies/unity"],
+        industries: [],
+        compare: [],
+        resources: ["/resources/product-management/product-analytics-stack/","/resources/ui-ux-design/accessibility-wcag-business-apps/","/resources/qa-testing/mobile-app-testing-devices/","/resources/security-compliance/third-party-dependency-risk/"],
+        parent: "/blogs",
+        siblings: ["/blogs/native-or-cross-platform-app","/blogs/flutter-vs-react-native-architecture","/blogs/how-to-publish-an-app","/blogs/api-first-development","/blogs/how-to-build-an-iot-app"],
+        children: [],
+      },
+      structured: { faqs: [], tables: [], cta: null, sourceFile: null },
+      blog: {
+        author: "ClickMasters",
+        authorTitle: "Software development team",
+        publishDate: "2026-12-31",
+        readTime: "26 min",
+        category: "Mobile Apps",
+        tags: ["AR and VR","Mobile apps","ARKit","ARCore","WebXR","Flutter","React Native"],
+        featured: false,
+        excerpt:
+          "How augmented and virtual reality are built into mobile products: tracking, ARKit vs ARCore, device compatibility, five ways to add AR, Flutter and React Native, WebXR limits, Unity and Unreal, 3D assets, backend, privacy, testing and a decision framework.",
+      },
+    },
+    {
+      // Rendered by app/blogs/flutter-vs-react-native-architecture (static route, components/blog/FlutterVsReactNativeArchitectureArticle.tsx).
+      // Keep meta in step with the component's ARTICLE. Research record:
+      // docs/SEO-BLOG-HOW-TO-BUILD-AN-IOT-APP-2026-12.md
+      url: "/blogs/flutter-vs-react-native-architecture/",
+      meta: {
+        title: "Flutter vs React Native Architecture for Scalable Apps",
+        description:
+          "How Flutter and React Native differ in rendering, state, navigation, testing, security and upgrades, and how to choose for apps you will maintain for years.",
+      },
+      content: "# Flutter vs React Native Architecture: Building Mobile Apps That Scale and Last\n\nAn engineering comparison of Flutter and React Native: rendering, the New Architecture and Impeller, state, navigation, native code, testing, packages, security, accessibility, upgrades and scaling, with six scenarios.\n",
+      metadata: {
+        primaryKeyword: "flutter vs react native architecture",
+        secondaryKeywords: ["flutter vs react native for large apps","flutter vs react native performance","flutter vs react native state management","react native new architecture","flutter impeller","flutter vs react native long-term maintenance","expo vs bare react native"],
+        intent: "Informational",
+        funnel: "Middle",
+        schema: ["BlogPosting", "BreadcrumbList"],
+        cta: "Ask for a recommendation",
+        wordCount: 3500,
+        tier: 1,
+      },
+      internalLinks: ["/mobile-app-development/flutter-app-development","/mobile-app-development/react-native","/mobile-app-development/mobile-development","/compare/flutter-vs-react-native/","/blogs/native-or-cross-platform-app","/blogs/how-to-publish-an-app","/resources/qa-testing/mobile-app-testing-devices/","/resources/security-compliance/third-party-dependency-risk/","/blogs/technical-debt-why-startups-should-care","/resources/software-engineering/offline-first-mobile/","/blogs/mvp-to-full-product"],
+      related: {
+        services: ["/mobile-app-development/flutter-app-development","/mobile-app-development/react-native","/mobile-app-development/mobile-development"],
+        solutions: [],
+        platforms: [],
+        technologies: [],
+        industries: [],
+        compare: ["/compare/flutter-vs-react-native/"],
+        resources: ["/resources/qa-testing/mobile-app-testing-devices/","/resources/security-compliance/third-party-dependency-risk/","/resources/software-engineering/offline-first-mobile/"],
+        parent: "/blogs",
+        siblings: ["/blogs/native-or-cross-platform-app","/blogs/how-to-publish-an-app","/blogs/technical-debt-why-startups-should-care","/blogs/mvp-to-full-product"],
+        children: [],
+      },
+      structured: { faqs: [], tables: [], cta: null, sourceFile: null },
+      blog: {
+        author: "ClickMasters",
+        authorTitle: "Software development team",
+        publishDate: "2026-12-31",
+        readTime: "22 min",
+        category: "Mobile Apps",
+        tags: ["Flutter","React Native","Mobile apps","App architecture"],
+        featured: false,
+        excerpt:
+          "An engineering comparison of Flutter and React Native: rendering, the New Architecture and Impeller, state, navigation, native code, testing, packages, security, accessibility, upgrades and scaling, with six scenarios.",
+      },
+    },
+    {
+      // Rendered by app/blogs/native-or-cross-platform-app (static route, components/blog/NativeOrCrossPlatformArticle.tsx).
+      // Keep meta in step with the component's ARTICLE. Research record:
+      // docs/SEO-BLOG-HOW-TO-BUILD-AN-IOT-APP-2026-12.md
+      url: "/blogs/native-or-cross-platform-app/",
+      meta: {
+        title: "Native or Cross-Platform? How to Choose for iOS and Android",
+        description:
+          "How to choose between native Swift and Kotlin, Flutter, React Native and Kotlin Multiplatform: rendering, performance, device features, store rules, upkeep.",
+      },
+      content: "# Native or Cross-Platform App? How to Choose for iOS and Android\n\nHow Swift and Kotlin, Flutter, React Native and Kotlin Multiplatform really differ: how each draws the screen, where performance suffers, which features need native code, 2026 store and OS changes, upkeep and a decision framework with five scenarios.\n",
+      metadata: {
+        primaryKeyword: "native or cross-platform app",
+        secondaryKeywords: ["how to choose between native and cross-platform","when to use native app development","native vs cross-platform pros and cons","Flutter vs React Native vs Kotlin Multiplatform","Swift vs Kotlin","migrate native app to cross-platform"],
+        intent: "Commercial investigation",
+        funnel: "Middle",
+        schema: ["BlogPosting", "BreadcrumbList"],
+        cta: "Send us your feature list",
+        wordCount: 4100,
+        tier: 1,
+      },
+      internalLinks: ["/mobile-app-development/ios-development","/mobile-app-development/android-development","/mobile-app-development/cross-platform-development","/compare/flutter-vs-react-native/","/blogs/how-to-publish-an-app","/compare/native-vs-hybrid-vs-cross-platform/","/resources/security-compliance/third-party-dependency-risk/","/resources/qa-testing/mobile-app-testing-devices/","/blogs/how-to-modernize-legacy-systems"],
+      related: {
+        services: ["/mobile-app-development/ios-development","/mobile-app-development/android-development","/mobile-app-development/cross-platform-development"],
+        solutions: [],
+        platforms: [],
+        technologies: [],
+        industries: [],
+        compare: ["/compare/flutter-vs-react-native/","/compare/native-vs-hybrid-vs-cross-platform/"],
+        resources: ["/resources/security-compliance/third-party-dependency-risk/","/resources/qa-testing/mobile-app-testing-devices/"],
+        parent: "/blogs",
+        siblings: ["/blogs/how-to-publish-an-app","/blogs/how-to-modernize-legacy-systems"],
+        children: [],
+      },
+      structured: { faqs: [], tables: [], cta: null, sourceFile: null },
+      blog: {
+        author: "ClickMasters",
+        authorTitle: "Software development team",
+        publishDate: "2026-12-31",
+        readTime: "20 min",
+        category: "Mobile Apps",
+        tags: ["Mobile apps","iOS","Android","Flutter","React Native","Kotlin Multiplatform"],
+        featured: false,
+        excerpt:
+          "How Swift and Kotlin, Flutter, React Native and Kotlin Multiplatform really differ: how each draws the screen, where performance suffers, which features need native code, 2026 store and OS changes, upkeep and a decision framework with five scenarios.",
+      },
+    },
+    {
+      // Rendered by app/blogs/how-to-build-an-iot-app (static route, components/blog/BuildIotAppArticle.tsx).
+      // Keep meta in step with the component's ARTICLE. Research record:
+      // docs/SEO-BLOG-HOW-TO-BUILD-AN-IOT-APP-2026-12.md
+      url: "/blogs/how-to-build-an-iot-app/",
+      meta: {
+        title: "How to Build an IoT App: Firmware, Cloud and Mobile App Guide",
+        description:
+          "How to build an IoT app end to end: device and firmware, connectivity, cloud, onboarding, the phone app, security, OTA updates, US rules and testing.",
+      },
+      content: "# How to Build an IoT App: From Embedded Firmware to the Cloud and Your Phone\n\nBuilding an IoT app means four layers: the device and firmware, connectivity, the cloud and the apps. Ten steps in the order the decisions must be made, with platform retirements, phone permission changes, security baselines and US certification rules checked in December 2026.\n",
+      metadata: {
+        primaryKeyword: "how to build an IoT app",
+        secondaryKeywords: ["IoT app development process","IoT app architecture","connect IoT device to mobile app","IoT device provisioning","IoT OTA firmware updates","IoT security requirements","connected smart device development","IoT gateway","embedded firmware for IoT"],
+        intent: "Informational",
+        funnel: "Middle",
+        schema: ["BlogPosting", "BreadcrumbList"],
+        cta: "Send us your product brief",
+        wordCount: 6400,
+        tier: 1,
+      },
+      internalLinks: ["/mobile-app-development/iot-development","/mobile-app-development/embedded-software-development","/mobile-app-development/mobile-development","/blogs/how-to-publish-an-app","/blogs/api-first-development","/blogs/mvp-to-full-product","/resources/software-engineering/offline-first-mobile"],
+      related: {
+        services: ["/mobile-app-development/iot-development","/mobile-app-development/embedded-software-development","/mobile-app-development/mobile-development"],
+        solutions: [],
+        platforms: [],
+        technologies: [],
+        industries: [],
+        compare: [],
+        resources: ["/resources/software-engineering/offline-first-mobile"],
+        parent: "/blogs",
+        siblings: ["/blogs/how-to-publish-an-app","/blogs/api-first-development","/blogs/mvp-to-full-product"],
+        children: [],
+      },
+      structured: { faqs: [], tables: [], cta: null, sourceFile: null },
+      blog: {
+        author: "ClickMasters",
+        authorTitle: "Software development team",
+        publishDate: "2026-12-31",
+        readTime: "30 min",
+        category: "IoT",
+        tags: ["IoT","Connected devices","Mobile apps","Firmware","Cloud"],
+        featured: false,
+        excerpt:
+          "Building an IoT app means four layers: the device and firmware, connectivity, the cloud and the apps. Ten steps in the order the decisions must be made, with platform retirements, phone permission changes, security baselines and US certification rules checked in December 2026.",
+      },
+    },
     {
       // Rendered by app/blogs/how-to-publish-an-app (a static route with its own
       // component). Keep meta in step with components/blog/PublishAppArticle.tsx.
