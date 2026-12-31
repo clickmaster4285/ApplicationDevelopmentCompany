@@ -786,7 +786,7 @@ const DATA: LongFormPillarData = {
         ],
       },
       {
-        title: "Custom web applications versus traditional websites",
+        title: "Website vs web application: what is the difference?",
         body: (
           <>
             A traditional website informs: it presents your services and captures inquiries. A web
