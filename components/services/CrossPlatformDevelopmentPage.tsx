@@ -337,6 +337,7 @@ const RELATED_SERVICES: LinkItem[] = [
 ];
 
 const RELATED_GUIDES: LinkItem[] = [
+  { label: "Native or cross-platform? How to choose", href: "/blogs/native-or-cross-platform-app" },
   { label: "How to publish an app on both stores", href: "/blogs/how-to-publish-an-app" },
   { label: "Offline-first mobile apps", href: "/resources/software-engineering/offline-first-mobile/" },
   { label: "Testing mobile apps on real devices", href: "/resources/qa-testing/mobile-app-testing-devices/" },

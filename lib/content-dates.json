@@ -851,5 +851,7 @@
   "/technologies/vercel": "2026-07-28",
   "/technologies/vuejs": "2026-07-30",
   "/technologies/web3": "2026-07-30",
-  "/blogs/how-to-build-an-iot-app": "2026-12-31"
+  "/blogs/how-to-build-an-iot-app": "2026-12-31",
+  "/blogs/native-or-cross-platform-app": "2026-12-31",
+  "/blogs/flutter-vs-react-native-architecture": "2026-12-31"
 }

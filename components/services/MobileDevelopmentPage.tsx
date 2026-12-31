@@ -417,6 +417,7 @@ const RELATED_SERVICES: LinkItem[] = [
 ];
 
 const RELATED_GUIDES: LinkItem[] = [
+  { label: "Flutter vs React Native architecture", href: "/blogs/flutter-vs-react-native-architecture" },
   { label: "Testing mobile apps on real devices", href: "/resources/qa-testing/mobile-app-testing-devices/" },
   { label: "Accessibility for business apps", href: "/resources/ui-ux-design/accessibility-wcag-business-apps/" },
   { label: "API-first development", href: "/blogs/api-first-development" },

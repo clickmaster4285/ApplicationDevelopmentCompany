@@ -270,6 +270,7 @@ const RELATED_SERVICES: LinkItem[] = [
 ];
 
 const RELATED_GUIDES: LinkItem[] = [
+  { label: "Flutter vs React Native architecture", href: "/blogs/flutter-vs-react-native-architecture" },
   { label: "How to publish an app on both stores", href: "/blogs/how-to-publish-an-app" },
   { label: "React development for the web", href: "/technologies/react/" },
   { label: "TypeScript development", href: "/technologies/typescript/" },
@@ -581,7 +582,7 @@ export function ReactNativeDevelopmentPage() {
               ))}
             </div>
             <p className={note}>
-              The app needs an update service for this, such as <Ext href="https://docs.expo.dev/eas-update/introduction/">EAS Update</Ext>.
+              The app needs an update service for this, such as <Ext href="https://docs.expo.dev/eas-update/introduction/">Expo Update</Ext>.
               Apple and Google also limit what may change this way, so new main features still go through review. If your app was
               built around CodePush, plan a replacement. Microsoft{" "}
               <Ext href="https://github.com/microsoft/code-push-server">retired the hosted service on March 31, 2025</Ext>, and the app

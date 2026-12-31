@@ -65,9 +65,103 @@ export interface BlogsData {
 }
 
 export const blogsData: BlogsData = {
-  totalPages: 15,
+  totalPages: 17,
   generatedAt: "2026-07-28T10:29:45.982265",
   pages: [
+    {
+      // Rendered by app/blogs/flutter-vs-react-native-architecture (static route, components/blog/FlutterVsReactNativeArchitectureArticle.tsx).
+      // Keep meta in step with the component's ARTICLE. Research record:
+      // docs/SEO-BLOG-HOW-TO-BUILD-AN-IOT-APP-2026-12.md
+      url: "/blogs/flutter-vs-react-native-architecture/",
+      meta: {
+        title: "Flutter vs React Native Architecture for Scalable Apps",
+        description:
+          "How Flutter and React Native differ in rendering, state, navigation, testing, security and upgrades, and how to choose for apps you will maintain for years.",
+      },
+      content: "# Flutter vs React Native Architecture: Building Mobile Apps That Scale and Last\n\nAn engineering comparison of Flutter and React Native: rendering, the New Architecture and Impeller, state, navigation, native code, testing, packages, security, accessibility, upgrades and scaling, with six scenarios.\n",
+      metadata: {
+        primaryKeyword: "flutter vs react native architecture",
+        secondaryKeywords: ["flutter vs react native for large apps","flutter vs react native performance","flutter vs react native state management","react native new architecture","flutter impeller","flutter vs react native long-term maintenance","expo vs bare react native"],
+        intent: "Informational",
+        funnel: "Middle",
+        schema: ["BlogPosting", "BreadcrumbList"],
+        cta: "Ask for a recommendation",
+        wordCount: 3500,
+        tier: 1,
+      },
+      internalLinks: ["/mobile-app-development/flutter-app-development","/mobile-app-development/react-native","/mobile-app-development/mobile-development","/compare/flutter-vs-react-native/","/blogs/native-or-cross-platform-app","/blogs/how-to-publish-an-app","/resources/qa-testing/mobile-app-testing-devices/","/resources/security-compliance/third-party-dependency-risk/","/blogs/technical-debt-why-startups-should-care","/resources/software-engineering/offline-first-mobile/","/blogs/mvp-to-full-product"],
+      related: {
+        services: ["/mobile-app-development/flutter-app-development","/mobile-app-development/react-native","/mobile-app-development/mobile-development"],
+        solutions: [],
+        platforms: [],
+        technologies: [],
+        industries: [],
+        compare: ["/compare/flutter-vs-react-native/"],
+        resources: ["/resources/qa-testing/mobile-app-testing-devices/","/resources/security-compliance/third-party-dependency-risk/","/resources/software-engineering/offline-first-mobile/"],
+        parent: "/blogs",
+        siblings: ["/blogs/native-or-cross-platform-app","/blogs/how-to-publish-an-app","/blogs/technical-debt-why-startups-should-care","/blogs/mvp-to-full-product"],
+        children: [],
+      },
+      structured: { faqs: [], tables: [], cta: null, sourceFile: null },
+      blog: {
+        author: "ClickMasters",
+        authorTitle: "Software development team",
+        publishDate: "2026-12-31",
+        readTime: "22 min",
+        category: "Mobile Apps",
+        tags: ["Flutter","React Native","Mobile apps","App architecture"],
+        featured: false,
+        excerpt:
+          "An engineering comparison of Flutter and React Native: rendering, the New Architecture and Impeller, state, navigation, native code, testing, packages, security, accessibility, upgrades and scaling, with six scenarios.",
+      },
+    },
+    {
+      // Rendered by app/blogs/native-or-cross-platform-app (static route, components/blog/NativeOrCrossPlatformArticle.tsx).
+      // Keep meta in step with the component's ARTICLE. Research record:
+      // docs/SEO-BLOG-HOW-TO-BUILD-AN-IOT-APP-2026-12.md
+      url: "/blogs/native-or-cross-platform-app/",
+      meta: {
+        title: "Native or Cross-Platform? How to Choose for iOS and Android",
+        description:
+          "How to choose between native Swift and Kotlin, Flutter, React Native and Kotlin Multiplatform: rendering, performance, device features, store rules, upkeep.",
+      },
+      content: "# Native or Cross-Platform App? How to Choose for iOS and Android\n\nHow Swift and Kotlin, Flutter, React Native and Kotlin Multiplatform really differ: how each draws the screen, where performance suffers, which features need native code, 2026 store and OS changes, upkeep and a decision framework with five scenarios.\n",
+      metadata: {
+        primaryKeyword: "native or cross-platform app",
+        secondaryKeywords: ["how to choose between native and cross-platform","when to use native app development","native vs cross-platform pros and cons","Flutter vs React Native vs Kotlin Multiplatform","Swift vs Kotlin","migrate native app to cross-platform"],
+        intent: "Commercial investigation",
+        funnel: "Middle",
+        schema: ["BlogPosting", "BreadcrumbList"],
+        cta: "Send us your feature list",
+        wordCount: 4100,
+        tier: 1,
+      },
+      internalLinks: ["/mobile-app-development/ios-development","/mobile-app-development/android-development","/mobile-app-development/cross-platform-development","/compare/flutter-vs-react-native/","/blogs/how-to-publish-an-app","/compare/native-vs-hybrid-vs-cross-platform/","/resources/security-compliance/third-party-dependency-risk/","/resources/qa-testing/mobile-app-testing-devices/","/blogs/how-to-modernize-legacy-systems"],
+      related: {
+        services: ["/mobile-app-development/ios-development","/mobile-app-development/android-development","/mobile-app-development/cross-platform-development"],
+        solutions: [],
+        platforms: [],
+        technologies: [],
+        industries: [],
+        compare: ["/compare/flutter-vs-react-native/","/compare/native-vs-hybrid-vs-cross-platform/"],
+        resources: ["/resources/security-compliance/third-party-dependency-risk/","/resources/qa-testing/mobile-app-testing-devices/"],
+        parent: "/blogs",
+        siblings: ["/blogs/how-to-publish-an-app","/blogs/how-to-modernize-legacy-systems"],
+        children: [],
+      },
+      structured: { faqs: [], tables: [], cta: null, sourceFile: null },
+      blog: {
+        author: "ClickMasters",
+        authorTitle: "Software development team",
+        publishDate: "2026-12-31",
+        readTime: "20 min",
+        category: "Mobile Apps",
+        tags: ["Mobile apps","iOS","Android","Flutter","React Native","Kotlin Multiplatform"],
+        featured: false,
+        excerpt:
+          "How Swift and Kotlin, Flutter, React Native and Kotlin Multiplatform really differ: how each draws the screen, where performance suffers, which features need native code, 2026 store and OS changes, upkeep and a decision framework with five scenarios.",
+      },
+    },
     {
       // Rendered by app/blogs/how-to-build-an-iot-app (static route, components/blog/BuildIotAppArticle.tsx).
       // Keep meta in step with the component's ARTICLE. Research record:
