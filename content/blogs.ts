@@ -65,9 +65,56 @@ export interface BlogsData {
 }
 
 export const blogsData: BlogsData = {
-  totalPages: 14,
+  totalPages: 15,
   generatedAt: "2026-07-28T10:29:45.982265",
   pages: [
+    {
+      // Rendered by app/blogs/how-to-build-an-iot-app (static route, components/blog/BuildIotAppArticle.tsx).
+      // Keep meta in step with the component's ARTICLE. Research record:
+      // docs/SEO-BLOG-HOW-TO-BUILD-AN-IOT-APP-2026-12.md
+      url: "/blogs/how-to-build-an-iot-app/",
+      meta: {
+        title: "How to Build an IoT App: Firmware, Cloud and Mobile App Guide",
+        description:
+          "How to build an IoT app end to end: device and firmware, connectivity, cloud, onboarding, the phone app, security, OTA updates, US rules and testing.",
+      },
+      content: "# How to Build an IoT App: From Embedded Firmware to the Cloud and Your Phone\n\nBuilding an IoT app means four layers: the device and firmware, connectivity, the cloud and the apps. Ten steps in the order the decisions must be made, with platform retirements, phone permission changes, security baselines and US certification rules checked in December 2026.\n",
+      metadata: {
+        primaryKeyword: "how to build an IoT app",
+        secondaryKeywords: ["IoT app development process","IoT app architecture","connect IoT device to mobile app","IoT device provisioning","IoT OTA firmware updates","IoT security requirements","connected smart device development","IoT gateway","embedded firmware for IoT"],
+        intent: "Informational",
+        funnel: "Middle",
+        schema: ["BlogPosting", "BreadcrumbList"],
+        cta: "Send us your product brief",
+        wordCount: 6400,
+        tier: 1,
+      },
+      internalLinks: ["/mobile-app-development/iot-development","/mobile-app-development/embedded-software-development","/mobile-app-development/mobile-development","/blogs/how-to-publish-an-app","/blogs/api-first-development","/blogs/mvp-to-full-product","/resources/software-engineering/offline-first-mobile"],
+      related: {
+        services: ["/mobile-app-development/iot-development","/mobile-app-development/embedded-software-development","/mobile-app-development/mobile-development"],
+        solutions: [],
+        platforms: [],
+        technologies: [],
+        industries: [],
+        compare: [],
+        resources: ["/resources/software-engineering/offline-first-mobile"],
+        parent: "/blogs",
+        siblings: ["/blogs/how-to-publish-an-app","/blogs/api-first-development","/blogs/mvp-to-full-product"],
+        children: [],
+      },
+      structured: { faqs: [], tables: [], cta: null, sourceFile: null },
+      blog: {
+        author: "ClickMasters",
+        authorTitle: "Software development team",
+        publishDate: "2026-12-31",
+        readTime: "30 min",
+        category: "IoT",
+        tags: ["IoT","Connected devices","Mobile apps","Firmware","Cloud"],
+        featured: false,
+        excerpt:
+          "Building an IoT app means four layers: the device and firmware, connectivity, the cloud and the apps. Ten steps in the order the decisions must be made, with platform retirements, phone permission changes, security baselines and US certification rules checked in December 2026.",
+      },
+    },
     {
       // Rendered by app/blogs/how-to-publish-an-app (a static route with its own
       // component). Keep meta in step with components/blog/PublishAppArticle.tsx.
