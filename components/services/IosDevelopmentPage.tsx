@@ -332,6 +332,7 @@ const RELATED_SERVICES: LinkItem[] = [
 ];
 
 const RELATED_GUIDES: LinkItem[] = [
+  { label: "Mobile app security for iOS and Android", href: "/blogs/mobile-app-security-best-practices" },
   { label: "Native or cross-platform? How to choose", href: "/blogs/native-or-cross-platform-app" },
   { label: "How to publish an app on both stores", href: "/blogs/how-to-publish-an-app" },
   { label: "Offline-first mobile apps", href: "/resources/software-engineering/offline-first-mobile/" },

@@ -337,6 +337,7 @@ const RELATED_SERVICES: LinkItem[] = [
 ];
 
 const RELATED_GUIDES: LinkItem[] = [
+  { label: "AR and VR in mobile apps: a technical guide", href: "/blogs/ar-vr-in-mobile-apps" },
   { label: "Native or cross-platform? How to choose", href: "/blogs/native-or-cross-platform-app" },
   { label: "How to publish an app on both stores", href: "/blogs/how-to-publish-an-app" },
   { label: "Offline-first mobile apps", href: "/resources/software-engineering/offline-first-mobile/" },

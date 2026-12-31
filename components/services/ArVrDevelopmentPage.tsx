@@ -304,6 +304,7 @@ const RELATED_SERVICES: LinkItem[] = [
 ];
 
 const RELATED_GUIDES: LinkItem[] = [
+  { label: "AR and VR in mobile apps: a technical guide", href: "/blogs/ar-vr-in-mobile-apps" },
   { label: "MVP development: test an idea first", href: "/software-development/mvp-development" },
   { label: "QA and software testing", href: "/services/qa-software-testing" },
   { label: "Software for manufacturing", href: "/industries/manufacturing" },

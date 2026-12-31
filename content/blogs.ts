@@ -65,9 +65,103 @@ export interface BlogsData {
 }
 
 export const blogsData: BlogsData = {
-  totalPages: 17,
+  totalPages: 19,
   generatedAt: "2026-07-28T10:29:45.982265",
   pages: [
+    {
+      // Rendered by app/blogs/mobile-app-security-best-practices (static route, components/blog/MobileAppSecurityArticle.tsx).
+      // Keep meta in step with the component's ARTICLE. Research record:
+      // docs/SEO-BLOG-MOBILE-APP-SECURITY-2026-12.md
+      url: "/blogs/mobile-app-security-best-practices/",
+      meta: {
+        title: "Mobile App Security Best Practices for iOS and Android",
+        description:
+          "How to secure iOS and Android apps: sign-in, tokens, Keychain and Keystore, TLS, API authorization, deep links, WebViews, SDKs, testing and a checklist.",
+      },
+      content: "# Mobile App Security Best Practices: How to Protect iOS and Android Apps\n\nA security engineering guide for iOS and Android apps: threats, sign-in and passkeys, tokens and sessions, API authorization, Keychain and Keystore, TLS and pinning, deep links, WebViews, reverse engineering, SDKs, privacy, updates, an iOS vs Android comparison, a worked architecture, testing and a checklist.\n",
+      metadata: {
+        primaryKeyword: "mobile app security best practices",
+        secondaryKeywords: ["mobile app security","how to secure a mobile app","iOS app security","Android app security","iOS vs Android security","mobile app security checklist","mobile app security testing","OWASP MASVS","certificate pinning","Keychain vs Keystore","passkeys in mobile apps"],
+        intent: "Informational",
+        funnel: "Middle",
+        schema: ["BlogPosting", "BreadcrumbList"],
+        cta: "Send us your idea",
+        wordCount: 7500,
+        tier: 1,
+      },
+      internalLinks: ["/mobile-app-development/mobile-development","/mobile-app-development/ios-development","/mobile-app-development/android-development","/blogs/api-first-development","/blogs/how-to-publish-an-app","/blogs/flutter-vs-react-native-architecture","/blogs/native-or-cross-platform-app","/web-development/api-development","/software-development/software-maintenance-support","/about/security","/resources/security-compliance/third-party-dependency-risk/","/resources/security-compliance/penetration-testing-expectations/","/resources/security-compliance/owasp-top-10-business-applications/","/resources/qa-testing/api-testing-postman-contract-ci/","/resources/qa-testing/mobile-app-testing-devices/"],
+      related: {
+        services: ["/mobile-app-development/mobile-development","/mobile-app-development/ios-development","/mobile-app-development/android-development"],
+        solutions: [],
+        platforms: [],
+        technologies: [],
+        industries: [],
+        compare: [],
+        resources: ["/resources/security-compliance/third-party-dependency-risk/","/resources/security-compliance/penetration-testing-expectations/","/resources/security-compliance/owasp-top-10-business-applications/","/resources/qa-testing/api-testing-postman-contract-ci/","/resources/qa-testing/mobile-app-testing-devices/"],
+        parent: "/blogs",
+        siblings: ["/blogs/api-first-development","/blogs/how-to-publish-an-app","/blogs/flutter-vs-react-native-architecture","/blogs/native-or-cross-platform-app"],
+        children: [],
+      },
+      structured: { faqs: [], tables: [], cta: null, sourceFile: null },
+      blog: {
+        author: "ClickMasters",
+        authorTitle: "Software development team",
+        publishDate: "2026-12-31",
+        readTime: "40 min",
+        category: "Mobile Apps",
+        tags: ["Mobile app security","iOS","Android","OWASP MASVS","Authentication","API security"],
+        featured: false,
+        excerpt:
+          "A security engineering guide for iOS and Android apps: sign-in and passkeys, tokens and sessions, API authorization, Keychain and Keystore, TLS and pinning, deep links, WebViews, SDKs, an iOS vs Android comparison, a worked architecture, testing and a checklist.",
+      },
+    },
+    {
+      // Rendered by app/blogs/ar-vr-in-mobile-apps (static route, components/blog/ArVrMobileAppsArticle.tsx).
+      // Keep meta in step with the component's ARTICLE. Research record:
+      // docs/SEO-BLOG-AR-VR-IN-MOBILE-APPS-2026-12.md
+      url: "/blogs/ar-vr-in-mobile-apps/",
+      meta: {
+        title: "AR and VR in Mobile Apps: ARKit, ARCore, Flutter, WebXR",
+        description:
+          "How AR and VR fit into mobile apps: ARKit vs ARCore, Flutter and React Native routes, WebAR limits on iPhone, 3D assets, performance, privacy and testing.",
+      },
+      content: "# Beyond the Screen: How AR and VR Fit Into Mobile Apps\n\nHow augmented and virtual reality are built into mobile products: tracking, ARKit vs ARCore, device compatibility, five ways to add AR, Flutter and React Native, WebXR limits, Unity and Unreal, 3D assets, backend, privacy, testing and a decision framework.\n",
+      metadata: {
+        primaryKeyword: "AR in mobile apps",
+        secondaryKeywords: ["augmented reality in mobile apps","how to add AR to a mobile app","mobile AR development","cross-platform AR development","Flutter AR","React Native AR","ARKit vs ARCore","WebAR vs native AR","AR vs VR vs MR vs XR"],
+        intent: "Informational",
+        funnel: "Middle",
+        schema: ["BlogPosting", "BreadcrumbList"],
+        cta: "Send us your idea",
+        wordCount: 6000,
+        tier: 1,
+      },
+      internalLinks: ["/mobile-app-development/ar-vr-development","/mobile-app-development/mobile-development","/mobile-app-development/cross-platform-development","/blogs/native-or-cross-platform-app","/blogs/flutter-vs-react-native-architecture","/blogs/how-to-publish-an-app","/blogs/api-first-development","/blogs/how-to-build-an-iot-app","/technologies/unity","/resources/product-management/product-analytics-stack/","/resources/ui-ux-design/accessibility-wcag-business-apps/","/resources/qa-testing/mobile-app-testing-devices/","/resources/security-compliance/third-party-dependency-risk/"],
+      related: {
+        services: ["/mobile-app-development/ar-vr-development","/mobile-app-development/mobile-development","/mobile-app-development/cross-platform-development"],
+        solutions: [],
+        platforms: [],
+        technologies: ["/technologies/unity"],
+        industries: [],
+        compare: [],
+        resources: ["/resources/product-management/product-analytics-stack/","/resources/ui-ux-design/accessibility-wcag-business-apps/","/resources/qa-testing/mobile-app-testing-devices/","/resources/security-compliance/third-party-dependency-risk/"],
+        parent: "/blogs",
+        siblings: ["/blogs/native-or-cross-platform-app","/blogs/flutter-vs-react-native-architecture","/blogs/how-to-publish-an-app","/blogs/api-first-development","/blogs/how-to-build-an-iot-app"],
+        children: [],
+      },
+      structured: { faqs: [], tables: [], cta: null, sourceFile: null },
+      blog: {
+        author: "ClickMasters",
+        authorTitle: "Software development team",
+        publishDate: "2026-12-31",
+        readTime: "26 min",
+        category: "Mobile Apps",
+        tags: ["AR and VR","Mobile apps","ARKit","ARCore","WebXR","Flutter","React Native"],
+        featured: false,
+        excerpt:
+          "How augmented and virtual reality are built into mobile products: tracking, ARKit vs ARCore, device compatibility, five ways to add AR, Flutter and React Native, WebXR limits, Unity and Unreal, 3D assets, backend, privacy, testing and a decision framework.",
+      },
+    },
     {
       // Rendered by app/blogs/flutter-vs-react-native-architecture (static route, components/blog/FlutterVsReactNativeArchitectureArticle.tsx).
       // Keep meta in step with the component's ARTICLE. Research record:
