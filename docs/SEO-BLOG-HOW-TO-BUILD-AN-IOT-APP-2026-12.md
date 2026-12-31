@@ -102,7 +102,7 @@ Title changed to "How to Build an IoT App: Firmware, Cloud and Mobile App Guide"
 
 ## After publishing
 
-1. With the owner's approval, add a link to the post from the IoT and Embedded service pages. Until then it has no inbound links from the content of other pages.
+1. Done (owner approved, December 31, 2026): the IoT and Embedded service pages link to the post in their related-guides lists.
 2. Request indexing in Google Search Console.
 3. After about four weeks, look at queries with impressions but few clicks, and improve the matching section.
 4. Recheck the facts in the table above in June and September 2027, and when the Cyber Trust Mark launches.
