@@ -51,19 +51,26 @@ export async function generateMetadata({
     });
   }
 
+  // Approved 58-character title that measures ~560px, just over the 558px
+  // default in limitSeoTitle, which would otherwise drop the brand segment.
+  const seoTitle =
+    slug === "erp-development"
+      ? limitSeoTitle(pageData.meta.title, 561)
+      : limitSeoTitle(pageData.meta.title);
+
   return withEditedSeo(cmsPath, {
-    title: limitSeoTitle(pageData.meta.title),
+    title: seoTitle,
     description: limitSeoText(pageData.meta.description, 155),
     openGraph: {
       images: [DEFAULT_OG_IMAGE],
-      title: limitSeoTitle(pageData.meta.title),
+      title: seoTitle,
       description: limitSeoText(pageData.meta.description, 155),
       url: canonicalUrl(pageData.url),
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
-      title: limitSeoTitle(pageData.meta.title),
+      title: seoTitle,
       description: limitSeoText(pageData.meta.description, 155),
     },
     alternates: {
