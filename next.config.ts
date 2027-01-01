@@ -638,6 +638,24 @@ const nextConfig: NextConfig = {
         destination: "/blogs/:path+",
         statusCode: 301,
       },
+      // Machine learning development moved under the AI, Data & Cloud pillar (Jan 2027).
+      {
+        source: "/services/machine-learning-development",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/ai-data-cloud-development/machine-learning-development",
+        statusCode: 301,
+      },
+      {
+        source: "/services/machine-learning-development",
+        destination: "/ai-data-cloud-development/machine-learning-development",
+        statusCode: 301,
+      },
       // Note: the old URLs with a trailing slash (e.g.
       // /services/custom-software-development/) first
       // gets Next's built-in slash-strip 308, which runs before these rules,
