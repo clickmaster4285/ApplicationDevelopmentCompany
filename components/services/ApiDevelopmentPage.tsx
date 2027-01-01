@@ -337,7 +337,7 @@ const INTEGRATIONS: { system: string; links: LinkItem[]; flow: string; watch: st
   },
   {
     system: "External data services",
-    links: [{ label: "Data engineering for larger feeds", href: "/services/data-engineering/" }],
+    links: [{ label: "Data engineering for larger feeds", href: "/ai-data-cloud-development/data-engineering" }],
     flow: "Maps, rates, identity checks or market data pulled into your screens",
     watch: "License terms on how long you may store the data",
   },
@@ -520,7 +520,7 @@ const RELATED_SERVICES: LinkItem[] = [
   { label: "Microservices development", href: "/services/microservices-development/" },
   { label: "Enterprise software development", href: "/software-development/enterprise-software-development" },
   { label: "Software architecture consulting", href: "/software-development/software-architecture-consulting" },
-  { label: "Data engineering", href: "/services/data-engineering/" },
+  { label: "Data engineering", href: "/ai-data-cloud-development/data-engineering" },
   { label: "Mobile app development", href: "/mobile-app-development/mobile-development" },
 ];
 

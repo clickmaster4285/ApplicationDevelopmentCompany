@@ -63,7 +63,7 @@ const API_PATH = "/web-development/api-development";
 const CUSTOM_SOFTWARE_PATH = "/software-development/custom-software-development";
 const SUPPORT_PATH = "/software-development/software-maintenance-support";
 const QA_PATH = "/services/qa-software-testing/";
-const DATA_ENGINEERING_PATH = "/services/data-engineering/";
+const DATA_ENGINEERING_PATH = aiServicePath("Data Engineering");
 const MODERNIZATION_PATH = "/services/legacy-software-modernization/";
 const MAPPING_GUIDE_PATH = "/resources/digital-transformation/process-mapping-before-automation/";
 
