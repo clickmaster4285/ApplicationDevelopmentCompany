@@ -33,13 +33,12 @@ import {
   Workflow,
 } from "lucide-react";
 import { canonicalUrl } from "@/lib/site";
-import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { REPLY_TIME_HOURS } from "@/lib/company";
 import { ORGANIZATION_ID, WEBSITE_ID, breadcrumbJsonLd, serializeJsonLd, websiteJsonLd, type Crumb } from "@/lib/structured-data";
 import { FAQAccordion } from "@/components/shared/FAQAccordion";
 import { ContactForm } from "@/app/contact/contact-form";
 import { OnThisPage, type TocItem } from "./OnThisPage";
-import { Header as SectionHeader, InlineCta, Section, Table, h2Class, rowHead, td, wrap } from "./ServicePageParts";
+import { Header as SectionHeader, InlineCta, Section, h2Class, th, wrap } from "./ServicePageParts";
 import { A, Bullets, LinkList, pillarStyles as s, type LinkItem } from "@/components/pillars/LongFormPillar";
 import { HeroFormCard } from "@/components/shared/HeroFormCard";
 import { HoverPrefetchLink } from "@/components/shared/HoverPrefetchLink";
@@ -65,6 +64,7 @@ const TOC: TocItem[] = [
   { id: "fit", label: "Do you need an agent?" },
   { id: "services", label: "Development services" },
   { id: "agent-types", label: "Agents we can build" },
+  { id: "business-case", label: "Is it worth it?" },
   { id: "how-it-works", label: "How an agent works" },
   { id: "architecture", label: "Architecture" },
   { id: "single-vs-multi", label: "Single or multi-agent" },
@@ -107,6 +107,59 @@ function Ext({ href, children }: { href: string; children: ReactNode }) {
   );
 }
 
+type Row = { key: string; cells: ReactNode[] };
+
+/**
+ * Comparison table that becomes a list of labelled cards below `lg`, so nobody has to
+ * scroll sideways. The first cell is the row header. Roles are explicit because
+ * `display: block` removes table semantics in some browsers.
+ */
+function DataTable({ caption, head, rows }: { caption: string; head: string[]; rows: Row[] }) {
+  return (
+    <div className="relative mt-12 lg:overflow-hidden lg:rounded-2xl lg:border lg:border-white/10">
+      <table role="table" className="block w-full border-collapse lg:table">
+        <caption className="sr-only">{caption}</caption>
+        <thead role="rowgroup" className="hidden bg-white/[0.03] lg:table-header-group">
+          <tr role="row">
+            {head.map((h) => (
+              <th key={h} role="columnheader" scope="col" className={th}>
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody role="rowgroup" className="block space-y-3 lg:table-row-group lg:space-y-0">
+          {rows.map(({ key, cells: [first, ...rest] }) => (
+            <tr
+              key={key}
+              role="row"
+              className="block rounded-2xl border border-white/10 bg-white/[0.02] p-5 lg:table-row lg:rounded-none lg:border-x-0 lg:border-t-0 lg:bg-transparent lg:p-0 lg:last:border-b-0"
+            >
+              <th
+                role="rowheader"
+                scope="row"
+                className="block text-left text-base font-medium leading-relaxed text-white/90 lg:table-cell lg:px-5 lg:py-4 lg:align-top lg:text-sm"
+              >
+                {first}
+              </th>
+              {rest.map((cell, i) => (
+                <td
+                  key={head[i + 1]}
+                  role="cell"
+                  data-label={head[i + 1]}
+                  className="mt-3 block text-sm leading-relaxed text-white/65 before:block before:text-xs before:text-white/60 before:content-[attr(data-label)] lg:table-cell lg:px-5 lg:py-4 lg:align-top lg:before:hidden"
+                >
+                  {cell}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /* Content                                                             */
 /* ------------------------------------------------------------------ */
@@ -120,7 +173,7 @@ const HERO_POINTS = [
 const FIT: { option: string; link?: string; decides: string; choose: string }[] = [
   { option: "AI agent", decides: "The model chooses the next step, inside limits set in code", choose: "Cases vary, information sits in several systems, and the work ends in an action" },
   { option: "Chatbot", link: CHATBOT_PATH, decides: "The user leads; the bot answers", choose: "People mainly need answers, and few actions follow" },
-  { option: "Generative AI application", link: GENAI_PATH, decides: "The application calls the model at set points", choose: "You need drafts, summaries or document search inside a product" },
+  { option: "Generative AI application or workflow", link: GENAI_PATH, decides: "The application calls the model at set points", choose: "You need drafts, summaries or document search inside a product" },
   { option: "Rule-based automation", link: AUTOMATION_PATH, decides: "Fixed rules written in advance", choose: "Inputs are structured and the steps rarely change" },
   { option: "System integration", link: API_PATH, decides: "Nobody; data simply moves", choose: "The same record is typed into two systems" },
   { option: "Machine learning model", link: ML_PATH, decides: "A trained model returns a score or forecast", choose: "You have history and need a prediction, such as demand or risk" },
@@ -184,6 +237,13 @@ const AGENT_TYPES: { type: string; does: string; systems: string; approval: stri
   { type: "Software development", does: "Investigates an issue, proposes a code change and runs the tests", systems: "Repository, issue tracker", approval: "Every merge and release" },
 ];
 
+const BUSINESS_CASE: { figure: string; source: string; mistake: string }[] = [
+  { figure: "Cases per month", source: "Reports from your help desk, ERP or shared inbox", mistake: "Counting every case, including those the agent will never handle" },
+  { figure: "Working minutes per case", source: "Timing a sample of real cases", mistake: "Using total elapsed time, which is mostly waiting" },
+  { figure: "Share finished correctly without help", source: "A pilot on your own cases", mistake: "Borrowing a percentage from a demo or another company" },
+  { figure: "Cost to run", source: "Model usage, hosting, support and the time people spend checking", mistake: "Leaving out the checking" },
+];
+
 const LIFECYCLE: { step: string; text: string; who: string }[] = [
   { step: "Trigger", text: "A customer writes: “My order arrived damaged. I want my money back.” A schedule or an event in another system can also start a run.", who: "Your application" },
   { step: "Goal and context", text: "The software confirms who the customer is, then gives the model the task, the rules and the tools it may request.", who: "Orchestrator" },
@@ -192,7 +252,7 @@ const LIFECYCLE: { step: string; text: string; who: string }[] = [
   { step: "Check and run", text: "Your software checks the request against permissions and business rules, then runs it.", who: "Application and order system" },
   { step: "Observe", text: "The result comes back: delivered three days ago, $84, no earlier refund. The model decides whether it needs anything else.", who: "Model" },
   { step: "Validate", text: "The proposed refund is checked in code: right customer, right amount, within the limit, not already paid.", who: "Application" },
-  { step: "Finish or escalate", text: "Within the limit, the refund goes through and the customer is told. Otherwise a person receives the case with everything collected so far.", who: "Application or your team" },
+  { step: "Finish or escalate", text: "Within the limit, the refund goes through and a reply is drafted, or sent if you have approved automatic replies. Otherwise a person receives the case with everything collected so far.", who: "Application or your team" },
 ];
 
 const LAYERS: { name: string; text: string }[] = [
@@ -211,7 +271,6 @@ const SINGLE_MULTI: { topic: string; single: string; multi: string }[] = [
   { topic: "Permissions", single: "One set, covering the whole job", multi: "Can be split, so the agent that prepares a payment cannot approve it" },
   { topic: "When something fails", single: "One trail to follow", multi: "An early mistake can spread, so each handoff needs its own check" },
   { topic: "Speed and cost", single: "Fewer model calls", multi: "More model calls; independent tasks can run at the same time" },
-  { topic: "Testing", single: "Test the agent", multi: "Test each agent, each handoff and the full system" },
   { topic: "Good fit", single: "Most first projects, and workflows one trained person could handle", multi: "Separate duties, research that splits into independent parts, or a tool list too long for one agent" },
 ];
 
@@ -317,7 +376,7 @@ const PROCESS: { title: string; text: string; output: string }[] = [
   { title: "Business discovery", text: "We sit with the people who do the work and collect real cases, including the awkward ones. Together we choose one measure of success.", output: "Workflow map, baseline and sample cases" },
   { title: "Feasibility and data review", text: "We check system access, data quality and the cost of a wrong decision. If rules or an existing product would do the job, we say so here.", output: "Recommendation and open risks" },
   { title: "Architecture and permissions", text: "We define tools, limits, approvals, knowledge sources and model candidates. Your security team can review them before code exists.", output: "Design document and permission table" },
-  { title: "Proof of concept", text: "The riskiest assumption is tested on your sample cases, with read-only access wherever possible.", output: "Measured results and a decision to continue or stop" },
+  { title: "Pilot, or proof of concept", text: "The agent works on one queue of your sample cases, with read-only access wherever possible. It proposes, and your team judges the result.", output: "Measured results and a decision to continue or stop" },
   { title: "Development and integration", text: "We build the tools, workflow, approval screens and connections in small, reviewed steps.", output: "Agent running against test systems" },
   { title: "Evaluation and security testing", text: "The agent runs the full test set repeatedly, including attacks and failures. You see the results before deciding on release.", output: "Test report and launch thresholds" },
   { title: "Staged deployment", text: "A small group uses it first. Autonomy is widened one action at a time.", output: "Live agent, monitoring and operating guide" },
@@ -344,12 +403,34 @@ const CHOOSING: { ask: string; good: string; warning: string }[] = [
 ];
 
 const WHY_US: { title: string; text: ReactNode }[] = [
-  { title: "We check whether you need one", text: "Discovery can end with a rule, a report or a product you can buy. That is cheaper to learn before the build." },
+  { title: "You can stop early", text: "The workflow map, findings and test cases are useful even if you go no further, with us or with anyone else." },
   { title: "Software engineering around the model", text: <>Much of the work is ordinary engineering: permissions, interfaces, data and testing. We build it as part of complete <A href={AI_APPS_PATH}>AI applications</A>.</> },
   { title: "Your systems stay in charge", text: "The agent works through your existing CRM, ERP and approval rules. It does not become another place where records disagree." },
   { title: "Evidence before autonomy", text: "You see test results on your own cases, and you decide which actions may run without a person." },
-  { title: "You own the work", text: "IP is assigned to you on payment. Code, instructions, test cases and cloud accounts sit in your name where possible." },
-  { title: "Open to your security team", text: <>We sign mutual NDAs and answer security questionnaires. Our handling of code, access and secrets is on the <A href="/about/security">security practices page</A>.</> },
+  { title: "You own the work", text: "IP is assigned to you on payment, including work by subcontractors. Repositories and cloud accounts should be yours, with access granted to us." },
+  { title: "Open to your security team", text: <>We sign mutual NDAs and answer security questionnaires. Project access is least-privilege, and test environments use masked or synthetic data. See our <A href="/about/security">security practices</A>.</> },
+];
+
+/** Pilot and production match /cost/ai-agent-cost; stage numbers match PROCESS. No prices or durations. */
+const SCOPES: { name: string; text: string }[] = [
+  { name: "Assessment (stages 1 and 2)", text: "One workflow reviewed, with a recommendation to build, buy or leave it" },
+  { name: "Pilot (stages 3 and 4)", text: "One queue. The agent proposes, your team judges, and results are measured" },
+  { name: "Production agent (stages 5 to 8)", text: "Full integrations, audit log, monitoring and autonomy widened step by step" },
+];
+
+const RELATED_PROJECTS: { sector: string; title: string; text: string; link: LinkItem }[] = [
+  {
+    sector: "E-commerce",
+    title: "An AI support agent inside an operations platform",
+    text: "An AI support agent works in the same console as order history, tickets and returns. The platform uses the OpenAI API and custom classifiers, and connects to Shopify, Amazon, Stripe and ShipStation.",
+    link: { label: "E-commerce operations platform case study", href: "/case-studies/ecommerce-ops-platform/" },
+  },
+  {
+    sector: "Healthcare",
+    title: "AI clinical documentation in a telehealth platform",
+    text: "Not an agent, but the same groundwork: AI drafting inside a regulated workflow, connected to patient record systems through FHIR, with an audit trail for every access to patient data.",
+    link: { label: "Telehealth platform case study", href: "/case-studies/healthcare-telehealth-platform/" },
+  },
 ];
 
 const COST_DRIVERS: { factor: string; effect: string }[] = [
@@ -370,9 +451,9 @@ const FAQS = [
       "It designs, builds, tests and runs software in which an AI model carries out multi-step tasks using your systems. That includes choosing a suitable workflow, connecting tools, setting permissions and approvals, measuring accuracy and monitoring the agent after launch.",
   },
   {
-    question: "What is the difference between an AI agent and agentic AI?",
+    question: "What is agentic AI development, and how does it differ from building an AI agent?",
     answer:
-      "Agentic AI is the general approach: software that plans, acts, checks the result and continues. An AI agent is one working example of it, with a specific job. Our [agentic AI page](/technologies/agentic-ai/) explains the approach in more depth.",
+      "Agentic AI is the general approach: software that plans, acts, checks the result and continues. An AI agent is one working example of it, with a specific job. In practice, agentic AI development means building one or more agents plus the tools, permissions and tests around them. Our [agentic AI page](/technologies/agentic-ai/) explains the components.",
   },
   {
     question: "Should we build a custom agent or use the one in our existing software?",
@@ -400,9 +481,9 @@ const FAQS = [
       "Mistakes will happen, so the design limits the damage. Code checks block invalid actions, risky ones wait for approval and every step is logged. Where an action can be reversed, we plan how. The case is then added to the test set so the same failure is caught in future.",
   },
   {
-    question: "Will our data be used to train AI models?",
+    question: "Will our data train AI models, and can the agent run in our own environment?",
     answer:
-      "That depends on the provider, product and plan. We use business API terms that exclude training on your data and check how long the provider retains it. If your rules do not allow data to leave your environment, a self-hosted open-weight model is an option to test.",
+      "Training and retention terms depend on the provider, product and plan, so we review them with you before any real data is used. If data may not leave your environment, a self-hosted open-weight model is an option. It needs its own hardware and upkeep, and it has to pass the same tests on your cases.",
   },
   {
     question: "Can AI agents be used with regulated data, such as health records?",
@@ -460,9 +541,10 @@ export const aiAgentDevelopmentMetadata: Metadata = {
     siteName: "ClickMasters",
     title: TITLE,
     description: DESCRIPTION,
-    images: [DEFAULT_OG_IMAGE],
   },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [DEFAULT_OG_IMAGE.url] },
+  // No `images` here: app/…/ai-agent-development/opengraph-image.tsx supplies the
+  // share image, and an explicit `images` value would override that file.
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 
 function JsonLd() {
@@ -616,7 +698,7 @@ export function AiAgentDevelopmentPage() {
                 ))}
               </ul>
               <div className="mt-8 flex flex-wrap gap-3 md:mt-9">
-                <a href="#estimate" className={s.ctaPrimary}>
+                <a href="#hero-form" className={s.ctaPrimary}>
                   {CTA_LABEL}
                   <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover/cta:translate-x-0.5" />
                 </a>
@@ -671,15 +753,11 @@ export function AiAgentDevelopmentPage() {
                 lead: "An AI agent is software in which a model decides the next step toward a goal and uses tools to carry it out. That flexibility costs more to run and test than fixed rules, so it should earn its place.",
               }}
             />
-            <Table caption="AI agents compared with other approaches" minWidth="min-w-[720px]" head={["Approach", "Who decides the next step", "Choose it when"]}>
-              {FIT.map((r) => (
-                <tr key={r.option}>
-                  <th scope="row" className={rowHead}>{r.link ? <A href={r.link}>{r.option}</A> : r.option}</th>
-                  <td className={td}>{r.decides}</td>
-                  <td className={td}>{r.choose}</td>
-                </tr>
-              ))}
-            </Table>
+            <DataTable
+              caption="AI agents compared with other approaches"
+              head={["Approach", "Who decides the next step", "Choose it when"]}
+              rows={FIT.map((r) => ({ key: r.option, cells: [r.link ? <A key="link" href={r.link}>{r.option}</A> : r.option, r.decides, r.choose] }))}
+            />
             <p className="mt-8 max-w-3xl leading-relaxed text-white/65">
               These approaches overlap. A chatbot can hand a case to an agent, and a good agent relies on
               integrations and fixed rules for every step that does not need judgment.{" "}
@@ -731,19 +809,49 @@ export function AiAgentDevelopmentPage() {
                 lead: "Good first candidates share three traits: the work arrives often, each case differs a little and mistakes can be undone. These are typical examples, not a list of client projects.",
               }}
             />
-            <Table caption="Types of AI agents, the systems they use and where a person usually approves" minWidth="min-w-[860px]" head={["Agent", "What it does", "Systems it uses", "Usually needs approval"]}>
-              {AGENT_TYPES.map((r) => (
-                <tr key={r.type}>
-                  <th scope="row" className={rowHead}>{r.type}</th>
-                  <td className={td}>{r.does}</td>
-                  <td className={td}>{r.systems}</td>
-                  <td className={td}>{r.approval}</td>
-                </tr>
-              ))}
-            </Table>
+            <DataTable
+              caption="Types of AI agents, the systems they use and where a person usually approves"
+              head={["Agent", "What it does", "Systems it uses", "Usually needs approval"]}
+              rows={AGENT_TYPES.map((r) => ({ key: r.type, cells: [r.type, r.does, r.systems, r.approval] }))}
+            />
             <p className="mt-8 max-w-3xl leading-relaxed text-white/65">
               Still deciding where to begin? Our guide to <A href={USE_CASES_PATH}>AI agents by department</A>{" "}
-              covers the business case for each team.
+              covers the options for each team.
+            </p>
+          </Section>
+
+          <Section id="business-case">
+            <Header
+              id="business-case-heading"
+              copy={{
+                kicker: "Business case",
+                title: "Is an AI agent worth it? How to estimate the return",
+                lead: "Four figures give you a first answer before you pay for a build. A pilot then replaces the estimates with measurements.",
+              }}
+            />
+            <DataTable
+              caption="Figures needed to estimate the return on an AI agent"
+              head={["Figure", "Where it comes from", "Common mistake"]}
+              rows={BUSINESS_CASE.map((r) => ({ key: r.figure, cells: [r.figure, r.source, r.mistake] }))}
+            />
+            <div className={`${s.cardBase} mt-8 p-6 md:p-7`}>
+              <h3 className="text-lg font-medium tracking-tight">A worked example with assumed numbers</h3>
+              <p className="mt-3 max-w-3xl leading-relaxed text-white/65">
+                A team handles 2,000 requests a month at 8 minutes each. Suppose a pilot shows the agent
+                finishing half of them correctly. That frees about 133 hours. Staff check one in ten of those
+                at 3 minutes each, which takes back 5 hours and leaves 128. At an assumed labor cost of $30 an
+                hour, that is about $3,850 a month. Against it, set the running costs, the build and the time
+                spent correcting any wrong results.
+              </p>
+              <p className="mt-3 max-w-3xl leading-relaxed text-white/65">
+                Change the finished share from half to a fifth and the saving falls to about $1,540. That one
+                figure usually decides the case, which is why we pilot before the full build.
+              </p>
+            </div>
+            <p className="mt-8 max-w-3xl leading-relaxed text-white/65">
+              Faster replies and fewer errors can matter more than hours, so agree how to measure them too.
+              We would advise against an agent when cases are few, when nobody can say what a correct
+              outcome looks like, or when a single wrong action cannot be reversed or approved first.
             </p>
             <InlineCta
               label={CTA_LABEL}
@@ -809,15 +917,11 @@ export function AiAgentDevelopmentPage() {
                 lead: "More agents do not make a system smarter by default. They divide work, and every division needs coordination.",
               }}
             />
-            <Table caption="Single-agent and multi-agent systems compared" minWidth="min-w-[760px]" head={["Topic", "Single agent", "Multiple agents"]}>
-              {SINGLE_MULTI.map((r) => (
-                <tr key={r.topic}>
-                  <th scope="row" className={rowHead}>{r.topic}</th>
-                  <td className={td}>{r.single}</td>
-                  <td className={td}>{r.multi}</td>
-                </tr>
-              ))}
-            </Table>
+            <DataTable
+              caption="Single-agent and multi-agent systems compared"
+              head={["Topic", "Single agent", "Multiple agents"]}
+              rows={SINGLE_MULTI.map((r) => ({ key: r.topic, cells: [r.topic, r.single, r.multi] }))}
+            />
             <p className="mt-8 max-w-3xl leading-relaxed text-white/65">
               We usually begin with one agent and split it when tests show a reason. Cost is part of that
               decision: Anthropic reported that its own{" "}
@@ -838,16 +942,11 @@ export function AiAgentDevelopmentPage() {
                 lead: "Enterprise AI agent development is largely integration work. An agent should reach each system through a narrow tool, never through a general administrator account.",
               }}
             />
-            <Table caption="Systems AI agents connect to, typical use and access boundaries" minWidth="min-w-[860px]" head={["System", "What the agent can do", "Typical boundary", "Learn more"]}>
-              {INTEGRATIONS.map((r) => (
-                <tr key={r.system}>
-                  <th scope="row" className={rowHead}>{r.system}</th>
-                  <td className={td}>{r.use}</td>
-                  <td className={td}>{r.boundary}</td>
-                  <td className={td}><LinkedList items={r.links} /></td>
-                </tr>
-              ))}
-            </Table>
+            <DataTable
+              caption="Systems AI agents connect to, typical use and access boundaries"
+              head={["System", "What the agent can do", "Typical boundary", "Learn more"]}
+              rows={INTEGRATIONS.map((r) => ({ key: r.system, cells: [r.system, r.use, r.boundary, <LinkedList key="links" items={r.links} />] }))}
+            />
             <p className="mt-4 text-sm leading-relaxed text-white/60">
               Named products are examples, not partnerships. What is possible depends on your edition and
               plan, so we check that first.
@@ -870,16 +969,11 @@ export function AiAgentDevelopmentPage() {
                 lead: "These terms are often sold as a package. They solve different problems, and many agents need only one or two.",
               }}
             />
-            <Table caption="Ways an AI agent gets information" minWidth="min-w-[820px]" head={["Source", "What it is", "Useful when", "Unnecessary when"]}>
-              {KNOWLEDGE.map((r) => (
-                <tr key={r.kind}>
-                  <th scope="row" className={rowHead}>{r.kind}</th>
-                  <td className={td}>{r.what}</td>
-                  <td className={td}>{r.use}</td>
-                  <td className={td}>{r.skip}</td>
-                </tr>
-              ))}
-            </Table>
+            <DataTable
+              caption="Ways an AI agent gets information"
+              head={["Source", "What it is", "Useful when", "Unnecessary when"]}
+              rows={KNOWLEDGE.map((r) => ({ key: r.kind, cells: [r.kind, r.what, r.use, r.skip] }))}
+            />
             <p className="mt-8 max-w-3xl leading-relaxed text-white/65">
               When <A href="/technologies/rag/">retrieval-augmented generation</A> is the right choice,
               quality depends on the search. We combine meaning-based and keyword search where exact codes or
@@ -899,32 +993,24 @@ export function AiAgentDevelopmentPage() {
               }}
             />
             <h3 className="mt-12 text-lg font-medium tracking-tight">Example: permissions for a support agent</h3>
-            <Table caption="Example permission table for a customer support agent" minWidth="min-w-[700px]" head={["Action", "Permission", "How it is enforced"]}>
-              {PERMISSIONS.map((r) => (
-                <tr key={r.action}>
-                  <th scope="row" className={rowHead}>{r.action}</th>
-                  <td className={td}>{r.level}</td>
-                  <td className={td}>{r.enforced}</td>
-                </tr>
-              ))}
-            </Table>
+            <DataTable
+              caption="Example permission table for a customer support agent"
+              head={["Action", "Permission", "How it is enforced"]}
+              rows={PERMISSIONS.map((r) => ({ key: r.action, cells: [r.action, r.level, r.enforced] }))}
+            />
             <h3 className="mt-14 text-lg font-medium tracking-tight">Main risks and how we reduce them</h3>
-            <Table caption="AI agent security risks and controls" minWidth="min-w-[780px]" head={["Risk", "What it looks like", "Control"]}>
-              {RISKS.map((r) => (
-                <tr key={r.risk}>
-                  <th scope="row" className={rowHead}>{r.risk}</th>
-                  <td className={td}>{r.example}</td>
-                  <td className={td}>{r.control}</td>
-                </tr>
-              ))}
-            </Table>
+            <DataTable
+              caption="AI agent security risks and controls"
+              head={["Risk", "What it looks like", "Control"]}
+              rows={RISKS.map((r) => ({ key: r.risk, cells: [r.risk, r.example, r.control] }))}
+            />
             <p className="mt-8 max-w-3xl leading-relaxed text-white/65">
               Be careful with anyone who promises to eliminate prompt injection.{" "}
               <Ext href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">OWASP</Ext> says it is
               unclear whether a fool-proof prevention exists, so we assume the model can be misled and limit
-              the consequences. We use OWASP’s{" "}
+              the consequences. OWASP’s{" "}
               <Ext href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/">Top 10 for Agentic Applications</Ext>{" "}
-              as a review checklist, and the voluntary{" "}
+              is a useful checklist for your security team, and the voluntary{" "}
               <Ext href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI Risk Management Framework</Ext>{" "}
               helps structure ownership and review. Every agent should have a named owner, an audit log and
               someone who can switch it off.
@@ -944,15 +1030,11 @@ export function AiAgentDevelopmentPage() {
                 lead: "A good demonstration proves that an agent can succeed once. Evaluation shows how often it succeeds, and what happens when it does not.",
               }}
             />
-            <Table caption="What we measure when evaluating an AI agent" minWidth="min-w-[760px]" head={["Measure", "Question it answers", "How we test it"]}>
-              {EVALUATION.map((r) => (
-                <tr key={r.measure}>
-                  <th scope="row" className={rowHead}>{r.measure}</th>
-                  <td className={td}>{r.question}</td>
-                  <td className={td}>{r.method}</td>
-                </tr>
-              ))}
-            </Table>
+            <DataTable
+              caption="What we measure when evaluating an AI agent"
+              head={["Measure", "Question it answers", "How we test it"]}
+              rows={EVALUATION.map((r) => ({ key: r.measure, cells: [r.measure, r.question, r.method] }))}
+            />
             <p className="mt-8 max-w-3xl leading-relaxed text-white/65">
               Repeated runs matter because models do not answer identically each time. An agent that succeeds
               on 75% of attempts will pass three attempts in a row only about 42% of the time, a point made in{" "}
@@ -1022,15 +1104,11 @@ export function AiAgentDevelopmentPage() {
                 lead: "We choose tools after the workflow is understood, and fit them to your existing stack where we can.",
               }}
             />
-            <Table caption="Technologies used for AI agent development, by role" minWidth="min-w-[700px]" head={["Role", "Technologies", "How we choose"]}>
-              {TECHNOLOGY.map((r) => (
-                <tr key={r.role}>
-                  <th scope="row" className={rowHead}>{r.role}</th>
-                  <td className={td}><LinkedList items={r.items} /></td>
-                  <td className={td}>{r.when}</td>
-                </tr>
-              ))}
-            </Table>
+            <DataTable
+              caption="Technologies used for AI agent development, by role"
+              head={["Role", "Technologies", "How we choose"]}
+              rows={TECHNOLOGY.map((r) => ({ key: r.role, cells: [r.role, <LinkedList key="items" items={r.items} />, r.when] }))}
+            />
           </Section>
 
           <Section id="choosing">
@@ -1042,15 +1120,11 @@ export function AiAgentDevelopmentPage() {
                 lead: "Most providers can show a working demo. These six questions show who can run an agent safely in your business. Ask them of us too.",
               }}
             />
-            <Table caption="Questions to ask an AI agent development company" minWidth="min-w-[760px]" head={["Ask", "A good answer", "A warning sign"]}>
-              {CHOOSING.map((r) => (
-                <tr key={r.ask}>
-                  <th scope="row" className={rowHead}>{r.ask}</th>
-                  <td className={td}>{r.good}</td>
-                  <td className={td}>{r.warning}</td>
-                </tr>
-              ))}
-            </Table>
+            <DataTable
+              caption="Questions to ask an AI agent development company"
+              head={["Ask", "A good answer", "A warning sign"]}
+              rows={CHOOSING.map((r) => ({ key: r.ask, cells: [r.ask, r.good, r.warning] }))}
+            />
           </Section>
 
           <Section id="why-us">
@@ -1059,7 +1133,7 @@ export function AiAgentDevelopmentPage() {
               copy={{
                 kicker: "Why ClickMasters",
                 title: "Why choose ClickMasters to build your AI agent",
-                lead: "You are trusting a partner with access to your systems. This is how we work, and what we put in writing.",
+                lead: "You are trusting a partner with access to your systems. This is how we work. IP assignment and confidentiality are written into the contract.",
               }}
             />
             <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -1070,15 +1144,18 @@ export function AiAgentDevelopmentPage() {
                 </li>
               ))}
             </ul>
-            <div className={`${s.cardBase} mt-6 p-7`}>
-              <p className="text-xs font-medium uppercase tracking-[0.14em] text-cyan-200">Related project: e-commerce</p>
-              <h3 className="mt-3 text-xl font-medium tracking-tight">An AI support agent inside an operations platform</h3>
-              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-white/65">
-                This platform for a consumer goods brand placed an AI support agent in the same console as order
-                history, tickets and returns. It used the OpenAI API with custom classifiers and worked beside
-                Shopify, Amazon, Stripe and ShipStation integrations. Read the{" "}
-                <A href="/case-studies/ecommerce-ops-platform/">e-commerce operations platform case study</A>.
-              </p>
+            <h3 className="mt-14 text-lg font-medium tracking-tight">Related projects</h3>
+            <div className="mt-5 grid gap-5 md:grid-cols-2">
+              {RELATED_PROJECTS.map((p) => (
+                <article key={p.link.href} className={`${s.cardBase} flex flex-col p-6 md:p-7`}>
+                  <p className="text-xs font-medium text-cyan-200">{p.sector}</p>
+                  <h4 className="mt-2 text-xl font-medium tracking-tight">{p.title}</h4>
+                  <p className="mt-3 text-sm leading-relaxed text-white/65">{p.text}</p>
+                  <p className="mt-auto pt-4 text-sm">
+                    <A href={p.link.href}>{p.link.label}</A>
+                  </p>
+                </article>
+              ))}
             </div>
           </Section>
 
@@ -1095,9 +1172,18 @@ export function AiAgentDevelopmentPage() {
                 </h2>
                 <p className={s.lead}>
                   Two agents with the same description can be very different projects, so we quote after
-                  understanding the workflow. These factors matter most.
+                  understanding the workflow. You can ask for a quote at any of three scopes.
                 </p>
-                <dl className="mt-8 space-y-4">
+                <ol className="mt-8 space-y-3">
+                  {SCOPES.map((x) => (
+                    <li key={x.name} className="rounded-xl border border-white/10 bg-white/[0.02] px-5 py-4">
+                      <h3 className="text-sm font-medium text-white/90">{x.name}</h3>
+                      <p className="mt-1 text-sm leading-relaxed text-white/65">{x.text}</p>
+                    </li>
+                  ))}
+                </ol>
+                <h3 className="mt-10 text-lg font-medium tracking-tight">What moves the price and timeline</h3>
+                <dl className="mt-5 space-y-4">
                   {COST_DRIVERS.map((c) => (
                     <div key={c.factor} className="border-l border-cyan-300/30 pl-4">
                       <dt className="text-sm font-medium text-white/85">{c.factor}</dt>
@@ -1110,7 +1196,8 @@ export function AiAgentDevelopmentPage() {
                 <h3 className="text-xl font-medium tracking-tight">Discuss your AI agent project</h3>
                 <p className="mb-6 mt-2 text-sm leading-relaxed text-white/65">
                   Describe the task, the systems involved and how often it happens. We aim to reply within{" "}
-                  {REPLY_TIME_HOURS} hours with questions and the next step toward a free written quote.
+                  {REPLY_TIME_HOURS} hours with questions. Once the scope is clear, you receive a free written
+                  quote with what is included, the milestones and an expected timeline.
                 </p>
                 <ContactForm
                   compact

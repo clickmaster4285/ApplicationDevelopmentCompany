@@ -40,6 +40,35 @@ One independent reviewer scored both pages from source, plus the live old page. 
 
 **Corrected after the audit:** contradictory testing wording, two absolute claims, an empty table header, duplicate callout labels; added a provider checklist and a regulated-data FAQ.
 
+## Second audit (same day)
+
+A different reviewer, who did not write the page, scored it **79/100** from source: Technical 14/20, On-page 17/20, Content 20/25, Intent 13/15, Links 9/10, UX and conversion 6/10. This is a new, stricter scorer, so 79 and 82 are not directly comparable. The review ran after the first group of changes below and before the second; the page has not been scored since.
+
+**Changed before the review**
+
+| Weakness | Change |
+|---|---|
+| No answer to "is it worth it?" | Business-case section: four figures, a worked example with assumed numbers, when not to build |
+| Eleven wide tables scrolled sideways on phones | Tables become labelled cards on small screens |
+| One related project | Added the telehealth documentation project, stated plainly as not an agent |
+| No starting scopes | Assessment, pilot and production scopes beside the form |
+| Two commitments without support in the repository (model data terms, OWASP checklist) | Reworded |
+| Default sharing image | Own `opengraph-image.tsx` |
+| `/technologies/agentic-ai` targeted "company" searches | Retitled "Agentic AI Architecture & Components"; H1, intro and menu label changed to match |
+| `/solutions/ai-agents` claimed 40-70% from "every successful deployment we've shipped" | Claim removed in both places |
+
+**Changed after the review**
+
+- Savings example now names correction time; refund example no longer conflicts with the permission table.
+- "Pilot" and "proof of concept" are one stage, and the scopes name their process stages.
+- The hero button goes to the form beside it.
+- Cards are used up to 1024px, which removes sideways scrolling and the extra keyboard stops.
+- Ownership and security wording matches `/about/security`.
+
+**Not changed:** mobile card labels are CSS-generated; `sitemap_services.xml` gives every page today's date as `lastmod` (site-wide).
+
+Also read for this audit: Intuz, Centric Consulting and Elinext (agent service pages). Intuz and Elinext publish timelines and, in different forms, prices; all three promote an assessment or consulting step first.
+
 ## Keywords
 
 Intent was judged from search results. No volumes, difficulty or rankings were available.
@@ -57,7 +86,7 @@ Intent was judged from search results. No volumes, difficulty or rankings were a
 | Nearby page | Owns |
 |---|---|
 | `/solutions/ai-agents` | Use cases and business case |
-| `/technologies/agentic-ai` | The agentic approach. Its title says "Agentic AI Development Company", which overlaps |
+| `/technologies/agentic-ai` | Agentic AI architecture and components |
 | `/cost/ai-agent-cost` | Cost |
 | `/resources/ai-development/*` | Guides |
 
@@ -110,9 +139,7 @@ New title, description, H1, canonical, Open Graph and Twitter tags. JSON-LD: Web
 
 ## Still open
 
-1. Run the build, type check and browser checks before release.
-2. Retitle `/technologies/agentic-ai` so it does not compete for "company" searches.
-3. Add proof: an owner-approved result or a named expert for agent work. Case-study result figures need confirmation first.
-4. `/solutions/ai-agents` claims "every successful deployment we've shipped" handles 40-70% of a queue. Nothing in the repository supports it.
-5. A one-hop redirect for the trailing-slash address needs an nginx rule.
-6. The page uses the default social sharing image.
+1. Run the build, type check, redirect and browser checks (375px, 768px, 1024px) before release.
+2. Add proof: an owner-approved result or a named expert for agent work. Case-study result figures need confirmation first.
+3. The e-commerce industry page (`content/industries.ts`) still claims "40–70% auto-resolution". Nothing in the repository supports it.
+4. A one-hop redirect for the trailing-slash address needs an nginx rule.
