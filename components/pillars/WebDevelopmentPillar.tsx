@@ -410,7 +410,7 @@ const SOLUTION_TYPES: IconCard[] = [
     body: (
       <>
         Directories, catalogs and reporting tools built on large or changing datasets, supported by{" "}
-        <A href="/services/data-engineering/">data engineering</A> where sources need cleaning first.
+        <A href="/ai-data-cloud-development/data-engineering">data engineering</A> where sources need cleaning first.
       </>
     ),
   },

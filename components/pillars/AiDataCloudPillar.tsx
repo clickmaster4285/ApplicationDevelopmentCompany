@@ -267,7 +267,7 @@ const DATA_SERVICES: IconCard[] = [
     title: "Data Engineering",
     body: (
       <>
-        <A href="/services/data-engineering/">Data engineering</A> brings scattered data from
+        <A href="/ai-data-cloud-development/data-engineering">Data engineering</A> brings scattered data from
         applications, spreadsheets and SaaS tools into one reliable, well-modelled platform that
         every report and model can trust.
       </>
@@ -276,7 +276,13 @@ const DATA_SERVICES: IconCard[] = [
   {
     icon: GitBranch,
     title: "Data Pipeline Development",
-    body: "Automated pipelines extract, clean and load data on a schedule or in real time, with validation checks and alerts so broken data never quietly reaches a dashboard.",
+    body: (
+      <>
+        <A href="/ai-data-cloud-development/data-engineering#pipelines">Automated pipelines</A> extract,
+        clean and load data on a schedule or in real time, with validation checks and alerts so broken
+        data never quietly reaches a dashboard.
+      </>
+    ),
   },
   {
     icon: BarChart3,
@@ -765,7 +771,7 @@ const DATA: LongFormPillarData = {
             AI and analytics are only as reliable as the data feeding them. When customer, order
             and operations data are scattered and inconsistent, models give poor answers and
             dashboards disagree.{" "}
-            <A href="/services/data-engineering/">Data engineering</A> consolidates, cleans and
+            <A href="/ai-data-cloud-development/data-engineering">Data engineering</A> consolidates, cleans and
             governs that data, which is why it is usually the first investment we recommend.
           </>
         ),

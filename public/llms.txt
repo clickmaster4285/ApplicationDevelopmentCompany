@@ -35,6 +35,7 @@ Contact: sales@clickmastersapplicationdevelopment.com · +1 325 202 4074 · +44 
 - [API development](https://clickmastersapplicationdevelopment.com/web-development/api-development)
 - [Software maintenance and support](https://clickmastersapplicationdevelopment.com/services/software-maintenance-support)
 - [Machine learning development](https://clickmastersapplicationdevelopment.com/ai-data-cloud-development/machine-learning-development)
+- [Data engineering](https://clickmastersapplicationdevelopment.com/ai-data-cloud-development/data-engineering)
 - [Business process automation](https://clickmastersapplicationdevelopment.com/solutions/business-process-automation)
 
 ## Guides and comparisons

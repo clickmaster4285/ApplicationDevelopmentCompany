@@ -110,7 +110,7 @@ const serviceSchema = {
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Cloud Application Development", url: `${SITE}/services/cloud-application-development` } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Software Product Development", url: `${SITE}/services/software-product-development` } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Legacy Software Modernization", url: `${SITE}/services/legacy-software-modernization` } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Data Engineering", url: `${SITE}/services/data-engineering` } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Data Engineering", url: `${SITE}/ai-data-cloud-development/data-engineering` } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "DevOps Services", url: `${SITE}/services/devops-services` } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "QA and Software Testing", url: `${SITE}/services/qa-software-testing` } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "IT Consulting", url: `${SITE}/services/it-consulting` } },
