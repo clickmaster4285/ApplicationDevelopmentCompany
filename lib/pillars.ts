@@ -567,7 +567,7 @@ const aiDataCloudDevelopment: Pillar = {
       ],
     },
     {
-      href: "/services/machine-learning-development/",
+      href: "/ai-data-cloud-development/machine-learning-development",
       label: "Machine Learning Development",
       summary:
         "Custom models for forecasting, classification, recommendations and anomaly detection, trained on your own data and monitored in production.",
