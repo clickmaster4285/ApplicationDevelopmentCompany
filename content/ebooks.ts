@@ -243,7 +243,7 @@ Yes—we encourage internal sharing to help your team align on AI strategy.
         services: [
           "/services/ai-application-development/",
           "/services/ai-agent-development/",
-          "/ai-data-cloud-development/machine-learning-development",
+          "/services/machine-learning-development/",
         ],
         solutions: [
           "/solutions/ai-agents/",
