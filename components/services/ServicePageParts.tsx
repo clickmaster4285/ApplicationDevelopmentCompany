@@ -3,7 +3,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
-import { pillarStyles as s } from "@/components/pillars/LongFormPillar";
+import { A, pillarStyles as s, type LinkItem } from "@/components/pillars/LongFormPillar";
 import type { TocItem } from "./OnThisPage";
 
 export const th = "px-5 py-4 text-left text-[11px] font-semibold uppercase tracking-[0.18em] text-white/60";
@@ -73,6 +73,88 @@ export function Table({ caption, minWidth, head, children }: { caption: string; 
         <tbody className="divide-y divide-white/[0.06]">{children}</tbody>
       </table>
     </div>
+  );
+}
+
+export type Row = { key: string; cells: ReactNode[] };
+
+/**
+ * Comparison table that becomes a list of labelled cards below `lg`, so nobody has to
+ * scroll sideways. The first cell is the row header. Roles are explicit because
+ * `display: block` removes table semantics in some browsers.
+ */
+export function DataTable({ caption, head, rows }: { caption: string; head: string[]; rows: Row[] }) {
+  return (
+    <div className="relative mt-12 lg:overflow-hidden lg:rounded-2xl lg:border lg:border-white/10">
+      <table role="table" className="block w-full border-collapse lg:table">
+        <caption className="sr-only">{caption}</caption>
+        <thead role="rowgroup" className="hidden bg-white/[0.03] lg:table-header-group">
+          <tr role="row">
+            {head.map((h) => (
+              <th key={h} role="columnheader" scope="col" className={th}>
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody role="rowgroup" className="block space-y-3 lg:table-row-group lg:space-y-0">
+          {rows.map(({ key, cells: [first, ...rest] }) => (
+            <tr
+              key={key}
+              role="row"
+              className="block rounded-2xl border border-white/10 bg-white/[0.02] p-5 lg:table-row lg:rounded-none lg:border-x-0 lg:border-t-0 lg:bg-transparent lg:p-0 lg:last:border-b-0"
+            >
+              <th
+                role="rowheader"
+                scope="row"
+                className="block text-left text-base font-medium leading-relaxed text-white/90 lg:table-cell lg:px-5 lg:py-4 lg:align-top lg:text-sm"
+              >
+                {first}
+              </th>
+              {rest.map((cell, i) => (
+                <td
+                  key={head[i + 1]}
+                  role="cell"
+                  data-label={head[i + 1]}
+                  className="mt-3 block text-sm leading-relaxed text-white/65 before:block before:text-xs before:text-white/60 before:content-[attr(data-label)] lg:table-cell lg:px-5 lg:py-4 lg:align-top lg:before:hidden"
+                >
+                  {cell}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** External reference: official documentation and standards bodies only. */
+export function Ext({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-cyan-200 underline decoration-cyan-300/30 underline-offset-4 transition-colors hover:text-white hover:decoration-cyan-200"
+    >
+      {children}
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  );
+}
+
+/** Comma-separated internal links, for table cells. */
+export function LinkedList({ items }: { items: LinkItem[] }) {
+  return (
+    <>
+      {items.map((t, i) => (
+        <span key={t.href}>
+          {i > 0 && ", "}
+          <A href={t.href}>{t.label}</A>
+        </span>
+      ))}
+    </>
   );
 }
 

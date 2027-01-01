@@ -1417,7 +1417,7 @@ Prompts grow bloated with redundant context, outdated instructions and irrelevan
 
 ## 4. Engineering Unit Economics
 
-When nobody tracks cost per task, the bill is a surprise every month. Build cost dashboards before launch, and tag every request so spend can be traced to a feature and a model.
+When nobody tracks cost per task, the bill is a surprise every month. Build cost dashboards before launch, and tag every request so spend can be traced to a feature and a model. Our page on [generative AI applications](/ai-data-cloud-development/generative-ai-development#cost) shows how to estimate that monthly cost before you build.
 
 | Metric | What to Track |
 |--------|---------------|
@@ -1510,7 +1510,8 @@ Outside help is worth considering in these situations:
       related: {
         services: [
           "/services/ai-application-development/",
-          "/services/ai-agent-development/",
+          "/ai-data-cloud-development/ai-agent-development",
+          "/ai-data-cloud-development/generative-ai-development",
         ],
         solutions: [
           "/solutions/ai-agents/",

@@ -80,7 +80,7 @@ const SERVICES: PillarServiceSection[] = [
     id: "ai-agents",
     icon: Bot,
     title: "AI Agent Development",
-    href: "/services/ai-agent-development/",
+    href: "/ai-data-cloud-development/ai-agent-development",
     body: (
       <>
         An AI agent does more than answer: it plans steps, uses tools and systems on your behalf and
@@ -106,12 +106,12 @@ const SERVICES: PillarServiceSection[] = [
     id: "generative-ai",
     icon: Sparkles,
     title: "Generative AI Development",
-    href: "/services/generative-ai-development/",
+    href: "/ai-data-cloud-development/generative-ai-development",
     body: (
       <>
         Generative AI can draft, summarize, translate and search across your own content. We build
         these features on retrieval-augmented generation, grounding answers in your documents so
-        they are accurate and traceable, and choose between prompting, retrieval and fine-tuning
+        each one can be traced to its source, and choose between prompting, retrieval and fine-tuning
         using the approach in our{" "}
         <A href="/resources/ai-development/fine-tuning-vs-rag-vs-prompting/">fine-tuning vs RAG vs prompting guide</A>.
       </>
@@ -672,12 +672,12 @@ const FAQS = [
   {
     question: "What is generative AI development?",
     answer:
-      "Generative AI development builds features that create content, such as text, summaries, answers, code or images, using large language models and related models. For business use, these features are usually grounded in your own data through retrieval-augmented generation and wrapped in guardrails. See our [generative AI development](/services/generative-ai-development/) service.",
+      "Generative AI development builds features that create content, such as text, summaries, answers, code or images, using large language models and related models. For business use, these features are usually grounded in your own data through retrieval-augmented generation and wrapped in guardrails. See our [generative AI development](/ai-data-cloud-development/generative-ai-development) service.",
   },
   {
     question: "What is an AI agent?",
     answer:
-      "An AI agent is software that uses a language model to plan and carry out multi-step tasks, calling tools and systems such as your CRM, calendar or database to get work done rather than only producing text. Well-designed agents operate within clear permissions, ask for approval on sensitive actions and log every step. Learn more about [AI agent development](/services/ai-agent-development/).",
+      "An AI agent is software that uses a language model to plan and carry out multi-step tasks, calling tools and systems such as your CRM, calendar or database to get work done rather than only producing text. Well-designed agents operate within clear permissions, ask for approval on sensitive actions and log every step. Learn more about [AI agent development](/ai-data-cloud-development/ai-agent-development).",
   },
   {
     question: "How much does custom AI development cost?",

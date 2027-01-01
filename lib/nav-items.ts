@@ -302,7 +302,7 @@ const MENU: MainNavItem[] = [
         title: "AI & Emerging Tech",
         icon: "cpu",
         links: [
-          l("Agentic AI Development", "/technologies/agentic-ai/"),
+          l("Agentic AI Architecture","/technologies/agentic-ai/"),
           l("OpenAI Development", "/technologies/openai/"),
           l("Anthropic Claude Development", "/technologies/anthropic-claude/"),
           l("LangChain Development", "/technologies/langchain/"),
