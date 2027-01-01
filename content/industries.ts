@@ -788,7 +788,7 @@ export const industriesData: IndustriesData = {
                 System: "**Catalog & content ops**",
                 "The scaling problem it solves": "PDP updates as a bottleneck",
                 Details:
-                  "PIM-lite workflows, [AI-assisted content](/services/generative-ai-development/) with merchandiser review",
+                  "PIM-lite workflows, [AI-assisted content](/ai-data-cloud-development/generative-ai-development) with merchandiser review",
               },
               {
                 System:

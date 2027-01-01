@@ -38,7 +38,7 @@ import { ORGANIZATION_ID, WEBSITE_ID, breadcrumbJsonLd, serializeJsonLd, website
 import { FAQAccordion } from "@/components/shared/FAQAccordion";
 import { ContactForm } from "@/app/contact/contact-form";
 import { OnThisPage, type TocItem } from "./OnThisPage";
-import { Header as SectionHeader, InlineCta, Section, h2Class, th, wrap } from "./ServicePageParts";
+import { DataTable, Ext, Header as SectionHeader, InlineCta, LinkedList, Section, h2Class, wrap } from "./ServicePageParts";
 import { A, Bullets, LinkList, pillarStyles as s, type LinkItem } from "@/components/pillars/LongFormPillar";
 import { HeroFormCard } from "@/components/shared/HeroFormCard";
 import { HoverPrefetchLink } from "@/components/shared/HoverPrefetchLink";
@@ -46,7 +46,7 @@ import { HoverPrefetchLink } from "@/components/shared/HoverPrefetchLink";
 export const AI_AGENT_DEVELOPMENT_PATH = "/ai-data-cloud-development/ai-agent-development";
 const PILLAR_PATH = "/ai-data-cloud-development";
 const AI_APPS_PATH = "/services/ai-application-development/";
-const GENAI_PATH = "/services/generative-ai-development/";
+const GENAI_PATH = "/ai-data-cloud-development/generative-ai-development";
 const ML_PATH = "/services/machine-learning-development/";
 const CHATBOT_PATH = "/services/chatbot-development/";
 const AUTOMATION_PATH = "/solutions/business-process-automation/";
@@ -90,74 +90,6 @@ const CRUMBS: Crumb[] = [
 
 function Header(props: { id: string; copy: { kicker: string; title: string; lead?: ReactNode } }) {
   return <SectionHeader toc={TOC} {...props} />;
-}
-
-/** External reference: official documentation and standards bodies only. */
-function Ext({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="text-cyan-200 underline decoration-cyan-300/30 underline-offset-4 transition-colors hover:text-white hover:decoration-cyan-200"
-    >
-      {children}
-      <span className="sr-only"> (opens in a new tab)</span>
-    </a>
-  );
-}
-
-type Row = { key: string; cells: ReactNode[] };
-
-/**
- * Comparison table that becomes a list of labelled cards below `lg`, so nobody has to
- * scroll sideways. The first cell is the row header. Roles are explicit because
- * `display: block` removes table semantics in some browsers.
- */
-function DataTable({ caption, head, rows }: { caption: string; head: string[]; rows: Row[] }) {
-  return (
-    <div className="relative mt-12 lg:overflow-hidden lg:rounded-2xl lg:border lg:border-white/10">
-      <table role="table" className="block w-full border-collapse lg:table">
-        <caption className="sr-only">{caption}</caption>
-        <thead role="rowgroup" className="hidden bg-white/[0.03] lg:table-header-group">
-          <tr role="row">
-            {head.map((h) => (
-              <th key={h} role="columnheader" scope="col" className={th}>
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody role="rowgroup" className="block space-y-3 lg:table-row-group lg:space-y-0">
-          {rows.map(({ key, cells: [first, ...rest] }) => (
-            <tr
-              key={key}
-              role="row"
-              className="block rounded-2xl border border-white/10 bg-white/[0.02] p-5 lg:table-row lg:rounded-none lg:border-x-0 lg:border-t-0 lg:bg-transparent lg:p-0 lg:last:border-b-0"
-            >
-              <th
-                role="rowheader"
-                scope="row"
-                className="block text-left text-base font-medium leading-relaxed text-white/90 lg:table-cell lg:px-5 lg:py-4 lg:align-top lg:text-sm"
-              >
-                {first}
-              </th>
-              {rest.map((cell, i) => (
-                <td
-                  key={head[i + 1]}
-                  role="cell"
-                  data-label={head[i + 1]}
-                  className="mt-3 block text-sm leading-relaxed text-white/65 before:block before:text-xs before:text-white/60 before:content-[attr(data-label)] lg:table-cell lg:px-5 lg:py-4 lg:align-top lg:before:hidden"
-                >
-                  {cell}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -598,19 +530,6 @@ function JsonLd() {
 /* ------------------------------------------------------------------ */
 /* Page                                                                */
 /* ------------------------------------------------------------------ */
-
-function LinkedList({ items }: { items: LinkItem[] }) {
-  return (
-    <>
-      {items.map((t, i) => (
-        <span key={t.href}>
-          {i > 0 && ", "}
-          <A href={t.href}>{t.label}</A>
-        </span>
-      ))}
-    </>
-  );
-}
 
 /** Layer diagram in plain HTML, so the text is readable, crawlable and responsive. */
 function ArchitectureDiagram() {

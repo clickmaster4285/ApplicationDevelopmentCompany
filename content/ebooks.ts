@@ -235,7 +235,7 @@ Yes—we encourage internal sharing to help your team align on AI strategy.
       },
       internalLinks: [
         "/services/ai-application-development/",
-        "/services/generative-ai-development/",
+        "/ai-data-cloud-development/generative-ai-development",
         "/contact/",
         "/resources/ai-development/ai-readiness-assessment/",
       ],

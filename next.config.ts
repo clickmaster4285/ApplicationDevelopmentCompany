@@ -623,6 +623,24 @@ const nextConfig: NextConfig = {
         destination: "/ai-data-cloud-development/ai-agent-development",
         statusCode: 301,
       },
+      // Generative AI development moved under the AI, Data & Cloud pillar (Jan 2027).
+      {
+        source: "/services/generative-ai-development",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/ai-data-cloud-development/generative-ai-development",
+        statusCode: 301,
+      },
+      {
+        source: "/services/generative-ai-development",
+        destination: "/ai-data-cloud-development/generative-ai-development",
+        statusCode: 301,
+      },
       // The blog moved from /blog to /blogs (Dec 2026). Same pattern.
       {
         source: "/blog",

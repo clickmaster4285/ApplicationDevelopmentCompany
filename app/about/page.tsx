@@ -56,7 +56,7 @@ const capabilities = [
     links: [
       { label: "AI applications", href: "/services/ai-application-development" },
       { label: "Chatbots", href: "/services/chatbot-development" },
-      { label: "Generative AI", href: "/services/generative-ai-development" },
+      { label: "Generative AI", href: "/ai-data-cloud-development/generative-ai-development" },
     ],
   },
   {

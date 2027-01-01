@@ -346,7 +346,7 @@ const internalLinks: Record<string, string> = {
   "AI Aptaplication Development": "/services/ai-application-development/",
   "AI Application Development": "/services/ai-application-development/",
   "AI Agent Development": "/ai-data-cloud-development/ai-agent-development",
-  "Generative AI Development": "/services/generative-ai-development/",
+  "Generative AI Development": "/ai-data-cloud-development/generative-ai-development",
   "Machine Learning Development": "/services/machine-learning-development/",
   "Chatbot Development": "/services/chatbot-development/",
   "Enterprise Application Development": "/web-development/enterprise-web-development",

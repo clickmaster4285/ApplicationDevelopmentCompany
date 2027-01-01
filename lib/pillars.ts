@@ -554,7 +554,7 @@ const aiDataCloudDevelopment: Pillar = {
       ],
     },
     {
-      href: "/services/generative-ai-development/",
+      href: "/ai-data-cloud-development/generative-ai-development",
       label: "Generative AI Development",
       summary:
         "LLM-powered features such as drafting, summarization, search over your documents and copilots inside existing products.",
@@ -638,7 +638,7 @@ const aiDataCloudDevelopment: Pillar = {
   ],
   chooser: [
     { need: "We want software that completes tasks, not just answers questions", service: { label: "AI Agent Development", href: "/ai-data-cloud-development/ai-agent-development" } },
-    { need: "We want AI features such as search, drafting or a copilot in our product", service: { label: "Generative AI Development", href: "/services/generative-ai-development/" } },
+    { need: "We want AI features such as search, drafting or a copilot in our product", service: { label: "Generative AI Development", href: "/ai-data-cloud-development/generative-ai-development" } },
     { need: "We need to predict demand, risk or customer behavior", service: { label: "Machine Learning Development", href: "/services/machine-learning-development/" } },
     { need: "Our team spends hours on repetitive work between systems", service: { label: "AI Automation Development", href: "/solutions/business-process-automation/" } },
     { need: "Our data is spread across systems and nobody trusts the numbers", service: { label: "Data Engineering", href: "/services/data-engineering/" } },
