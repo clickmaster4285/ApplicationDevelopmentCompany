@@ -2578,7 +2578,7 @@ export const technologiesData: TechnologiesData = {
         services: [
           "/web-development/backend-development",
           "/services/ai-application-development/",
-          "/services/data-engineering/",
+          "/ai-data-cloud-development/data-engineering",
           "/web-development/web-application-development",
         ],
         solutions: [],

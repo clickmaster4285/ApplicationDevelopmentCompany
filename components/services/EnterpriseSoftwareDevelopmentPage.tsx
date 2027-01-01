@@ -271,7 +271,7 @@ const SERVICES: ServiceItem[] = [
       <>
         Data models, pipelines and reporting with agreed metric definitions, plus migrations from
         old systems that are rehearsed and reconciled before cut-over. See also{" "}
-        <A href="/services/data-engineering/">data engineering</A>.
+        <A href="/ai-data-cloud-development/data-engineering">data engineering</A>.
       </>
     ),
     deliverables: ["Metric definitions and data dictionary", "Pipelines from source systems", "Migration rehearsal and reconciliation", "Role-specific dashboards"],

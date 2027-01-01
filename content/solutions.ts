@@ -767,29 +767,30 @@ export const solutionsData: SolutionsData = {
     {
       url: "/solutions/business-process-automation/",
       meta: {
-        title: "Business Process Automation Services | Clickmasters",
+        title: "Business Process Automation Services | ClickMasters",
         description:
-          "Business process automation — the audit-first program that combines workflow, integration, RPA & AI agents to automate end-to-end processes, ranked by payback.",
+          "Business process automation services for US companies: we map and simplify the process, connect your systems and automate each step with the right tool.",
       },
       content:
-        "# SOLUTION 13 — Business Process Automation\n\n# Business Process Automation Services\n\n**Business process automation (BPA) is the program-level discipline above any single tool: taking an end-to-end process — order-to-cash, procure-to-pay, hire-to-onboard, claim-to-close — and removing the human toil from every step where toil adds no judgment, using whichever instrument each step actually needs: integration, workflow, RPA, or AI.** Clickmasters runs BPA programs for US mid-market companies as an audit-first practice: find the toil, price it, automate it in payback order.\n\nThe framing that separates BPA from tool-shopping: **automation is a portfolio decision, and the tools are just instruments.** The same order-to-cash process might need an [API integration](/web-development/api-development) (so the order stops being re-keyed), a [workflow engine](/solutions/workflow-automation/) (so the credit approval stops living in email), an [RPA bot](/solutions/rpa-development/) (so the legacy portal stops eating an hour a day), and an [AI agent](/solutions/ai-agents/) (so the exception emails get read, classified, and drafted for human approval). Vendors sell you their one instrument for every step; a BPA program assigns the right instrument per step and sequences the whole thing by ROI. That assignment-and-sequencing is the actual expertise — and it starts with the audit. [Book it](#audit); the deliverable is a ranked automation portfolio with payback math per item.\n\n## The Instrument Taxonomy (What Automates What)\n\n## The Audit: How the Program Starts\n\nThe [Automation Opportunity Audit](/resources/digital-transformation/automation-opportunity-audit/) maps your target process end-to-end with the people who run it — [the mapping discipline](/resources/digital-transformation/process-mapping-before-automation/) — then scores every step on four axes: **hours × frequency** (the toil), **error cost** (what mistakes cost downstream), **automability** (which instrument, how confidently), and **change risk** (what breaks if we touch it). Output: a ranked portfolio — typically 8–15 automation candidates with per-item payback estimates — plus the honest column: steps we recommend *not* automating, because the process should be deleted, simplified, or left human. Roughly a third of every audit's findings land there, and that column is where our credibility lives.\n\n## Delivery: Payback Order, Measured\n\nAutomations ship one at a time in ROI order, each with its baseline measured before and its result measured after — hours returned, errors eliminated, cycle time cut — so the program funds itself visibly and the steering meeting argues about numbers, not vibes. Cross-cutting standards throughout: every automation [logged and attributable](/resources/architecture/designing-for-auditability/) (auditors ask \"who did this?\" and \"the bot, per rule 7, here's the log\" must be the answer) · exception paths to humans designed in, [never bolted on](/solutions/workflow-automation/) · and kill-switches per automation, because trust in automation is built by the ability to stop it.\n\n## Timeline & Cost\n\nCost depends on the process, the type of automation and the depth of integration. The audit's per-item math is the honest budget; anything quoted before mapping is astrology. [Contact us](/contact) for a free written quote.\n\n## How BPA Differs From Workflow Automation\n\n[Workflow automation](/solutions/workflow-automation/) is one instrument — tracked human flows. BPA is the program that decides *which* instruments an end-to-end process needs and sequences them. If you know your problem is approvals-in-email, go there; if your problem is \"this whole process eats three FTEs,\" start here.\n\n**Will automation eliminate jobs?**\nIt eliminates *toil* — in our programs, the recovered hours overwhelmingly reabsorb into exception handling, customer contact, and the backlog nobody reached. We design the human role deliberately per automation, because [adoption dies where people fear the roadmap](/resources/digital-transformation/change-management-software-rollouts/); honest framing is a delivery requirement, not PR.\n\n**Our processes are undocumented and full of exceptions. Can you still automate?**\nThat's the normal starting state — the mapping session documents reality (including the dark paths), and exceptions get explicit routes to humans inside the system. Undocumented isn't a blocker; it's the first deliverable.\n\n**Zapier already automates some of our stuff. Why a program?**\nKeep the Zaps that work — genuinely. The program earns its keep where no-code hits its walls: volume, error-handling, legacy systems, judgment steps, and audit demands. The audit maps which of your automations belong in which tier, including the ones to leave alone.\n\n**How fast is the first payback?**\nIt depends on scope, integrations and the data involved. Your free written quote includes milestones and an expected timeline. [Contact us](/contact).\n\n**Who maintains the automations?**\nUnder [maintenance and support](/software-development/software-maintenance-support): monitored, updated when upstream systems change (they will), and reported on quarterly. Unmaintained automation rots silently; maintained automation compounds — the support line is where the compounding lives.\n",
+        "# Business Process Automation Services\n\nWe map and simplify a whole process, connect the systems it uses, and automate each step with the tool that fits it: an integration, a workflow, business rules, RPA or AI. People keep the exceptions and the decisions that need judgment.\n",
       metadata: {
         primaryKeyword: "business process automation services",
         secondaryKeywords: [
           "business process automation company",
+          "business process automation consulting",
+          "business process automation implementation",
+          "business process automation solutions",
+          "end-to-end process automation",
           "bpa services",
-          "process automation development",
-          "automate business processes",
-          "intelligent process automation",
         ],
-        intent: "Commercial/Transactional",
+        intent: "Commercial",
         funnel: "Decision",
-        schema: ["Service", "FAQPage", "BreadcrumbList"],
-        cta: "Book an Automation Opportunity Audit",
+        schema: ["Service", "BreadcrumbList"],
+        cta: "Discuss Your Process",
         wordCount: 0,
-        tier: "",
+        tier: 1,
         searchVolume: "",
-        productionNote: "",
+        productionNote: "Dedicated page; see components/services/BusinessProcessAutomationPage.tsx.",
       },
       internalLinks: [],
       related: {
@@ -817,30 +818,7 @@ export const solutionsData: SolutionsData = {
         children: [],
       },
       structured: {
-        faqs: [
-          {
-            question:
-              "Our processes are undocumented and full of exceptions. Can you still automate?",
-            answer:
-              "That's the normal starting state — the mapping session documents reality (including the dark paths), and exceptions get explicit routes to humans inside the system. Undocumented isn't a blocker; it's the first deliverable.",
-          },
-          {
-            question:
-              "Zapier already automates some of our stuff. Why a program?",
-            answer:
-              "Keep the Zaps that work — genuinely. The program earns its keep where no-code hits its walls: volume, error-handling, legacy systems, judgment steps, and audit demands. The audit maps which of your automations belong in which tier, including the ones to leave alone.",
-          },
-          {
-            question: "How fast is the first payback?",
-            answer:
-              "It depends on scope, integrations and the data involved. Your free written quote includes milestones and an expected timeline. [Contact us](/contact).",
-          },
-          {
-            question: "Who maintains the automations?",
-            answer:
-              "Under [maintenance and support](/software-development/software-maintenance-support): monitored, updated when upstream systems change (they will), and reported on quarterly. Unmaintained automation rots silently; maintained automation compounds — the support line is where the compounding lives.",
-          },
-        ],
+        faqs: [],
         tables: [
           {
             headers: ["Instrument", "Right when the step is…", "Wrong when…"],
@@ -892,8 +870,8 @@ export const solutionsData: SolutionsData = {
             ],
           },
         ],
-        cta: '[#audit] Book an Automation Opportunity Audit\nBring the process that eats the most hours — leave with a ranked automation portfolio, per-item payback math, and the honest "don\'t automate this" column.',
-        sourceFile: "wave0-batch8/sol13-business-process-automation.md",
+        cta: "Discuss Your Process",
+        sourceFile: "",
       },
     },
     {

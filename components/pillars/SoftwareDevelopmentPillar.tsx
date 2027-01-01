@@ -305,7 +305,7 @@ const OUTCOMES: IconCard[] = [
     title: "Data management",
     body: (
       <>
-        <A href="/services/data-engineering/">Data engineering</A> consolidates information
+        <A href="/ai-data-cloud-development/data-engineering">Data engineering</A> consolidates information
         scattered across systems, and a{" "}
         <A href="/solutions/document-management-system/">document management system</A> keeps
         files versioned, searchable and properly secured.
