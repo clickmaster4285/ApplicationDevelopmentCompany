@@ -1,4 +1,6 @@
 // app/solutions/[slug]/page.tsx
+import { existsSync } from "node:fs";
+import path from "node:path";
 import solutionData from "@/content/solutions";
 import { Metadata } from "next";
 import { canonicalUrl } from "@/lib/site";
@@ -18,13 +20,18 @@ import { withEditedSeo } from "@/lib/cms/metadata";
 import { pillarForService } from "@/lib/pillars";
 import { PillarBacklink } from "@/components/shared/PillarPage";
 
-// Generate static params
+// Generate static params. Solutions with their own static route
+// (app/solutions/<slug>/page.tsx) are skipped: that route is what gets served,
+// so prerendering the generic template for it would only produce unused HTML.
 export async function generateStaticParams() {
-  return solutionData.pages.map((page: any) => ({
-    slug: page.url
-      .replace(/^\/+|\/+$/g, "") // Remove leading/trailing slashes
-      .replace("solutions/", ""), // Remove the solutions/ prefix
-  }));
+  return solutionData.pages
+    .map((page: any) =>
+      page.url
+        .replace(/^\/+|\/+$/g, "") // Remove leading/trailing slashes
+        .replace("solutions/", ""), // Remove the solutions/ prefix
+    )
+    .filter((slug: string) => !existsSync(path.join(process.cwd(), "app", "solutions", slug, "page.tsx")))
+    .map((slug: string) => ({ slug }));
 }
 
 // Generate metadata
