@@ -132,7 +132,7 @@ const SERVICES: PillarServiceSection[] = [
     id: "machine-learning",
     icon: Brain,
     title: "Machine Learning Development",
-    href: "/services/machine-learning-development/",
+    href: "/ai-data-cloud-development/machine-learning-development",
     body: (
       <>
         Machine learning finds patterns in historical data to predict what happens next: which
