@@ -292,7 +292,7 @@ const FAQS = [
   {
     question: "Does API-first help with AI agents?",
     answer:
-      "It gives them a safer route in than reading your database or clicking through screens. An agent is another consumer: it needs clear descriptions, its own credentials with narrow permissions, limits, and human approval for actions that are costly or hard to undo.",
+      "It gives them a safer route in than reading your database or clicking through screens. An agent is another consumer: it needs clear descriptions, its own credentials with narrow permissions, limits, and human approval for actions that are costly or hard to undo. Our [AI agent development](/ai-data-cloud-development/ai-agent-development) page shows how those permissions are set.",
   },
   {
     question: "What decides how long API development takes and what it costs?",

@@ -605,6 +605,24 @@ const nextConfig: NextConfig = {
         destination: "/mobile-app-development/ar-vr-development",
         statusCode: 301,
       },
+      // AI agent development moved under the AI, Data & Cloud pillar (Jan 2027).
+      {
+        source: "/services/ai-agent-development",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/ai-data-cloud-development/ai-agent-development",
+        statusCode: 301,
+      },
+      {
+        source: "/services/ai-agent-development",
+        destination: "/ai-data-cloud-development/ai-agent-development",
+        statusCode: 301,
+      },
       // The blog moved from /blog to /blogs (Dec 2026). Same pattern.
       {
         source: "/blog",

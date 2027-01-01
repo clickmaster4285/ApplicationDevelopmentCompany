@@ -80,7 +80,7 @@ const SERVICES: PillarServiceSection[] = [
     id: "ai-agents",
     icon: Bot,
     title: "AI Agent Development",
-    href: "/services/ai-agent-development/",
+    href: "/ai-data-cloud-development/ai-agent-development",
     body: (
       <>
         An AI agent does more than answer: it plans steps, uses tools and systems on your behalf and
@@ -677,7 +677,7 @@ const FAQS = [
   {
     question: "What is an AI agent?",
     answer:
-      "An AI agent is software that uses a language model to plan and carry out multi-step tasks, calling tools and systems such as your CRM, calendar or database to get work done rather than only producing text. Well-designed agents operate within clear permissions, ask for approval on sensitive actions and log every step. Learn more about [AI agent development](/services/ai-agent-development/).",
+      "An AI agent is software that uses a language model to plan and carry out multi-step tasks, calling tools and systems such as your CRM, calendar or database to get work done rather than only producing text. Well-designed agents operate within clear permissions, ask for approval on sensitive actions and log every step. Learn more about [AI agent development](/ai-data-cloud-development/ai-agent-development).",
   },
   {
     question: "How much does custom AI development cost?",

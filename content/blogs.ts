@@ -1510,7 +1510,7 @@ Outside help is worth considering in these situations:
       related: {
         services: [
           "/services/ai-application-development/",
-          "/services/ai-agent-development/",
+          "/ai-data-cloud-development/ai-agent-development",
         ],
         solutions: [
           "/solutions/ai-agents/",
