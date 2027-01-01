@@ -819,7 +819,57 @@ export const solutionsData: SolutionsData = {
       },
       structured: {
         faqs: [],
-        tables: [],
+        tables: [
+          {
+            headers: ["Instrument", "Right when the step is…", "Wrong when…"],
+            rows: [
+              {
+                Instrument: "[Integration](/web-development/api-development) ",
+                "Right when the step is…":
+                  "Data moving between systems that both have APIs — the permanent fix",
+                "Wrong when…":
+                  "Used as an excuse to rebuild systems that just needed connecting",
+              },
+              {
+                Instrument:
+                  "[Workflow engine](/solutions/workflow-automation) ",
+                "Right when the step is…":
+                  "Approvals, handoffs, SLAs — *human* steps needing tracking and enforcement",
+                "Wrong when…":
+                  "Applied to steps that shouldn't involve humans at all",
+              },
+              {
+                Instrument: "[RPA](/solutions/rpa-development) ",
+                "Right when the step is…":
+                  "Rule-perfect clicking in systems *without* APIs — the pragmatic bridge",
+                "Wrong when…":
+                  "Sold as strategy; bots on top of chaos automate the chaos",
+              },
+              {
+                Instrument: "[AI agents](/solutions/ai-agents) ",
+                "Right when the step is…":
+                  "Judgment-before-action on messy inputs (emails, documents, exceptions) — with [approval gates](/ai-data-cloud-development/ai-agent-development)",
+                "Wrong when…":
+                  "Deployed where rules would do (pay the AI premium only for judgment)",
+              },
+              {
+                Instrument:
+                  "[Document intelligence](/ai-data-cloud-development/generative-ai-development) ",
+                "Right when the step is…":
+                  "Unstructured paper/PDF/email becoming structured data at intake",
+                "Wrong when…":
+                  "Expected to fix downstream process problems it merely feeds",
+              },
+              {
+                Instrument: "**Custom software**",
+                "Right when the step is…":
+                  "The process needs a *system of record* that doesn't exist — [the spreadsheet ceiling](/industries/small-business/)",
+                "Wrong when…":
+                  "Reached for before cheaper instruments were tried",
+              },
+            ],
+          },
+        ],
         cta: "Discuss Your Process",
         sourceFile: "",
       },
