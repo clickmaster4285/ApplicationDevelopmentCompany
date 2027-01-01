@@ -206,6 +206,16 @@ const SILENT: { event: string; result: string; prevention: ReactNode }[] = [
     result: "Every row loads, the type is still a number, and revenue is 100 times too high",
     prevention: "Test that values stay in a sensible range, and compare daily totals with the source",
   },
+  {
+    event: "An update moves discounts out of the price and into a new column",
+    result: "The job keeps loading the columns it knows. Discounts disappear and revenue looks too high",
+    prevention: (
+      <>
+        Compare the columns with the expected list on every run. Tools may not do this for you: by default, dbt’s incremental models{" "}
+        <Ext href="https://docs.getdbt.com/docs/build/incremental-models">leave new columns out</Ext>
+      </>
+    ),
+  },
 ];
 
 const INGESTION: { method: string; suits: string; watch: ReactNode }[] = [
@@ -390,6 +400,11 @@ const FAQS = [
       `Data engineering makes data available and dependable. [Data analytics](${DATA_ANALYTICS_PATH}) uses it to explain what happened and why. Data science builds models that estimate what may happen next. On small teams one person may do all three, but the engineering has to come first.`,
   },
   {
+    question: "Is data engineering the same as data integration?",
+    answer:
+      "No. Data integration connects systems so that records can pass between them. Data engineering includes that step, then adds storage, shared definitions, quality checks and history. If two applications only need to exchange orders or contacts, integration alone may be enough.",
+  },
+  {
     question: "Do we need a data warehouse, or is our database enough?",
     answer:
       "Your application database is enough if the reports are simple, cover one system and do not slow it down. Consider a separate reporting database or a warehouse when you join several systems, need history that the application overwrites, or see reports affecting live users.",
@@ -398,6 +413,11 @@ const FAQS = [
     question: "What is the difference between a data lake, a data warehouse and a lakehouse?",
     answer:
       "A warehouse stores structured tables that are ready for reporting. A lake stores any kind of file cheaply and leaves the structure until later. A lakehouse adds table features, such as reliable updates and version history, to files in a lake, so reports and machine learning can share them.",
+  },
+  {
+    question: "Should we choose Snowflake, BigQuery, Databricks or Microsoft Fabric?",
+    answer:
+      "Start with the cloud and the skills you already have. BigQuery belongs to Google Cloud and Fabric to Microsoft, while Snowflake and Databricks run on AWS, Azure and Google Cloud. Databricks often suits teams that write code for large data or machine learning; the others are comfortable for teams that mostly use SQL. Then test two of them with your own queries, because each one bills differently.",
   },
   {
     question: "When does a business need real-time data pipelines?",
@@ -746,11 +766,11 @@ export function DataEngineeringPage() {
               copy={{
                 kicker: "Reliability",
                 title: "The pipeline failures nobody gets an error for",
-                lead: "A crash is easy to deal with, because someone notices. These four problems end with a green check mark and a wrong report. The numbers are invented: 1,200 orders placed on Monday.",
+                lead: "A crash is easy to deal with, because someone notices. These five problems end with a green check mark and a wrong report. The numbers are invented: 1,200 orders placed on Monday.",
               }}
             />
             <DataTable
-              caption="Four data pipeline failures that raise no error, what each does to the data and how to prevent it"
+              caption="Five data pipeline failures that raise no error, what each does to the data and how to prevent it"
               head={["What happens", "What the report shows", "How we prevent it"]}
               rows={SILENT.map((r) => ({ key: r.event, cells: [r.event, r.result, r.prevention] }))}
             />
@@ -783,7 +803,7 @@ export function DataEngineeringPage() {
             <p className={`mt-8 ${body}`}>
               Change data capture reads a database’s own log instead of querying its tables. Tools such as{" "}
               <Ext href="https://debezium.io/documentation/faq/">Debezium</Ext> then pass on inserts, updates and
-              deletes in order. After a crash the same change may be sent twice, so the receiving side still has to
+              deletes, with the changes to any one record kept in order. After a crash the same change may be sent twice, so the receiving side still has to
               cope with repeats. If a system has no usable interface, we can build one through{" "}
               <A href={API_PATH}>API development</A>.
             </p>
@@ -833,8 +853,14 @@ export function DataEngineeringPage() {
               An open table format. <Ext href="https://docs.delta.io/latest/delta-intro.html">Delta Lake</Ext> and{" "}
               <Ext href="https://iceberg.apache.org/">Apache Iceberg</Ext> add a record of which files make up a
               table at each moment. Readers never see a half-finished update, columns can change without rewriting
-              the data, and you can query the table as it was last week. Storage and computing are separate, so
-              different engines can work on the same tables.
+              the data, and you can query the table as it was last week, as long as the old versions are kept.
+              Storage and computing are separate, so different engines can work on the same tables.
+            </p>
+            <p className={`mt-4 ${body}`}>
+              Inside a lakehouse, tables are often sorted into three layers called bronze, silver and gold: raw,
+              checked and ready to use. This is the{" "}
+              <Ext href="https://learn.microsoft.com/en-us/azure/databricks/lakehouse/medallion">medallion architecture</Ext>.
+              It is a helpful convention, not a rule. A small project may need only two layers.
             </p>
             <h3 className={h3Class}>Why two warehouses with the same data can have very different bills</h3>
             <p className={`mt-3 ${body}`}>
@@ -891,7 +917,7 @@ export function DataEngineeringPage() {
                   as dbt keep each calculation in one version-controlled SQL file that others build on. For large
                   tables,{" "}
                   <Ext href="https://docs.getdbt.com/docs/build/incremental-models">incremental models</Ext> process
-                  only new rows. That saves time, but needs the protections for late and deleted records described
+                  only new or changed rows. That saves time, but needs the protections for late and deleted records described
                   above.
                 </p>
               </article>
@@ -968,6 +994,15 @@ export function DataEngineeringPage() {
             <p className={`mt-4 ${body}`}>
               We also agree what a failed check should do. A duplicate invoice may stop the load. A missing phone
               number only needs a note. If every check raises an alarm, people soon ignore them all.
+            </p>
+            <h3 className={h3Class}>Schema changes and data contracts</h3>
+            <p className={`mt-3 ${body}`}>
+              Source systems change without asking the people who use their data. A data contract is a written
+              agreement about what a source will send: the fields, their types and units, how fresh they are and who
+              gives notice before a change. We check incoming data against it, so a surprise stops at the door. dbt
+              can apply the same idea to the tables it builds:{" "}
+              <Ext href="https://docs.getdbt.com/docs/mesh/govern/model-contracts">if the columns or types do not match, the table is not built</Ext>.
+              For outside suppliers who will not sign up to a contract, the check alone still gives you a warning.
             </p>
             <h3 className={h3Class}>Infrastructure monitoring and data observability</h3>
             <DataTable
@@ -1057,6 +1092,14 @@ export function DataEngineeringPage() {
                   ends with a dependable data set. <A href={DATA_ANALYTICS_PATH}>Data analytics</A> finds the
                   reasons behind the figures, and <A href={BI_PATH}>business intelligence</A> puts them in front of
                   managers.
+                </p>
+              </article>
+              <article className="max-w-3xl">
+                <h3 className="text-xl font-medium tracking-tight">Everyday business software</h3>
+                <p className="mt-3 leading-relaxed text-white/65">
+                  Prepared data can also travel back into the tools people work in, such as an account’s payment
+                  history shown in the CRM. This is called reverse ETL. We decide first which system may change each
+                  field, so that two systems do not keep overwriting each other.
                 </p>
               </article>
               <article className="max-w-3xl">
