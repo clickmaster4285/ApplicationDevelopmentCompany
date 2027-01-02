@@ -8,7 +8,7 @@
 //               lakehouse development, data quality, data observability). Angle: the costly
 //               failures are the ones that raise no error, so design for them.
 //   Pipelines, warehouses, integration and data management have no pages of their own.
-// - /services/data-analytics: business questions. /services/business-intelligence-development and
+// - /ai-data-cloud-development/data-analytics: business questions. /services/business-intelligence-development and
 //   /solutions/bi-dashboards: dashboards and reporting.
 // - /services/database-development: application databases. /services/data-migration: one-off moves.
 // - Machine learning and generative AI pages: models, RAG applications. This page only feeds them.
@@ -58,7 +58,7 @@ function siblingPath(label: string): string {
 
 const MACHINE_LEARNING_PATH = siblingPath("Machine Learning Development");
 const GENERATIVE_AI_PATH = siblingPath("Generative AI Development");
-const DATA_ANALYTICS_PATH = siblingPath("Data Analytics & Business Intelligence");
+const DATA_ANALYTICS_PATH = siblingPath("Data Analytics");
 const CLOUD_APPS_PATH = siblingPath("Cloud Application Development");
 const CLOUD_MIGRATION_PATH = siblingPath("Cloud Infrastructure & Migration");
 const DEVOPS_PATH = siblingPath("DevOps Services");

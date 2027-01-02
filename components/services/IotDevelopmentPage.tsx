@@ -159,7 +159,7 @@ const SERVICES: { icon: typeof Smartphone; title: string; text: string; link?: L
   { icon: LayoutDashboard, title: "IoT web dashboards", text: "Maps, charts, alerts and user roles for the people who run the operation.", link: { label: "Web application development", href: "/web-development/web-application-development" } },
   { icon: Smartphone, title: "IoT mobile apps", text: "Apps for customers, drivers and technicians, including pairing a device over Bluetooth and working without a signal.", link: { label: "Mobile development", href: "/mobile-app-development/mobile-development" } },
   { icon: Plug, title: "Business system integration", text: "Readings that create a work order, update stock or start a bill in your ERP, CRM or service software.", link: { label: "API development and integration", href: "/web-development/api-development" } },
-  { icon: BarChart3, title: "IoT data and analytics", text: "Reports and trends first. Forecasts and AI only when you have enough good data to support them.", link: { label: "Data analytics", href: "/services/data-analytics/" } },
+  { icon: BarChart3, title: "IoT data and analytics", text: "Reports and trends first. Forecasts and AI only when you have enough good data to support them.", link: { label: "Data analytics", href: "/ai-data-cloud-development/data-analytics" } },
   { icon: LifeBuoy, title: "Support after launch", text: "Monitoring, updates and changes for the software, by us or by your own team after a handover.", link: { label: "Software maintenance and support", href: "/software-development/software-maintenance-support" } },
 ];
 

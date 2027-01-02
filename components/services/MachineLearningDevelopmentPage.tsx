@@ -12,7 +12,7 @@
 // - /technologies/computer-vision, /technologies/pytorch, /technologies/tensorflow,
 //   /solutions/recommendation-engines, /solutions/fraud-detection: their own commercial terms.
 //   This page explains the model behind them and links across.
-// - /ai-data-cloud-development/data-engineering: pipelines and warehouses. /services/data-analytics: dashboards and BI.
+// - /ai-data-cloud-development/data-engineering: pipelines and warehouses. /ai-data-cloud-development/data-analytics: analysis and metrics.
 //
 // Claims policy: no prices, durations, client counts, results or certifications.
 // Commitments (IP, NDAs) come from content/about.ts; case-study facts are features from
@@ -66,7 +66,7 @@ const NLP_PATH = "/technologies/nlp/";
 const AUTOMATION_PATH = siblingPath("AI Automation Development");
 const WORKFLOW_PATH = "/solutions/workflow-automation/";
 const DATA_ENGINEERING_PATH = siblingPath("Data Engineering");
-const DATA_ANALYTICS_PATH = "/services/data-analytics/";
+const DATA_ANALYTICS_PATH = siblingPath("Data Analytics");
 const API_PATH = "/web-development/api-development";
 const CLOUD_PATH = "/services/cloud-application-development/";
 const WEB_APPS_PATH = "/web-development/web-application-development";

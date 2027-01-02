@@ -204,7 +204,7 @@ const CATEGORIES: PillarServiceSection[] = [
         cloud, start with <A href="/resources/cloud-devops/cloud-migration-6rs/">the 6 Rs of cloud migration</A> and{" "}
         <A href="/resources/cloud-devops/cloud-cost-optimization/">cloud cost optimization</A>. Delivery is through
         our <A href="/ai-data-cloud-development/ai-agent-development">AI agent</A>,{" "}
-        <A href="/services/data-analytics/">data analytics</A> and{" "}
+        <A href="/ai-data-cloud-development/data-analytics">data analytics</A> and{" "}
         <A href="/services/cloud-migration/">cloud migration</A> services.
       </>
     ),
