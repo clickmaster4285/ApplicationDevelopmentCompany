@@ -90,7 +90,7 @@ export function Footer({ cmsColumns }: { cmsColumns?: FooterColumn[] } = {}) {
                         {...(l.target === "_blank"
                           ? { target: "_blank", rel: "noopener noreferrer" }
                           : {})}
-                        className="text-sm text-white/65 hover:text-white transition-colors"
+                        className="text-sm text-white/65 hover:text-white transition-colors max-md:py-1.5"
                       >
                         {l.label}
                       </Link>
@@ -124,13 +124,13 @@ export function Footer({ cmsColumns }: { cmsColumns?: FooterColumn[] } = {}) {
             All rights reserved.
           </div>
           <div className="flex gap-6">
-            <Link href="/privacy" className="hover:text-white/70">
+            <Link href="/privacy" className="hover:text-white/70 max-md:py-2">
               Privacy
             </Link>
-            <Link href="/terms" className="hover:text-white/70">
+            <Link href="/terms" className="hover:text-white/70 max-md:py-2">
               Terms
             </Link>
-            <Link href="/about/security" className="hover:text-white/70">
+            <Link href="/about/security" className="hover:text-white/70 max-md:py-2">
               Security
             </Link>
           </div>

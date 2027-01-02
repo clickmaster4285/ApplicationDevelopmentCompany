@@ -39,7 +39,7 @@ export function HeroFormCard({
       />
       <p className="mt-2 text-[11px] leading-5 text-white/60">
         See our{" "}
-        <Link href="/privacy" className="text-cyan-200 underline decoration-cyan-300/30 underline-offset-4 hover:text-white">
+        <Link href="/privacy" className="text-cyan-200 underline decoration-cyan-300/30 underline-offset-4 hover:text-white max-md:py-2">
           privacy policy
         </Link>
         .

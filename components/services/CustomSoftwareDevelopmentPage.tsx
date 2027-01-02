@@ -110,6 +110,8 @@ const TOC: TocItem[] = [
   { id: "cost", label: "Cost and engagement" },
   { id: "work", label: "Case studies" },
   { id: "choose", label: "Choosing a partner" },
+  { id: "why-custom", label: "Why choose custom software" },
+  { id: "delivery", label: "Delivery and ownership" },
   { id: "estimate", label: "Request an estimate" },
   { id: "faq", label: "FAQs" },
 ];
@@ -203,7 +205,7 @@ const PROBLEMS: IconCard[] = [
       <>
         Quoting, onboarding, self-service and portals are where customers judge you. A{" "}
         <A href="/solutions/customer-portal/">custom customer portal</A> lets you design that
-        experience instead of renting someone else&rsquo;s.
+        customer experience instead of renting someone else&rsquo;s.
       </>
     ),
   },
@@ -237,7 +239,7 @@ const SERVICES: ServiceItem[] = [
     title: "Custom business application development",
     href: "/web-development/web-application-development",
     linkText: "Explore web application development",
-    body: "Browser-based applications for operations, sales, finance and service teams, engineered with a typed frontend, a tested backend and a database designed around your data rather than a generic schema.",
+    body: "We build browser-based web applications for operations, sales, finance and service teams. Each one has a typed frontend, a tested backend and a database designed around your data rather than a generic schema.",
     deliverables: [
       "Production application with admin console",
       "Role-based access and audit trail",
@@ -299,7 +301,7 @@ const SERVICES: ServiceItem[] = [
   },
   {
     icon: MonitorSmartphone,
-    title: "Mobile and desktop companions",
+    title: "Mobile app and desktop application development",
     href: "/services/mobile-app-development/",
     linkText: "See mobile app development",
     body: (
@@ -319,7 +321,7 @@ const SERVICES: ServiceItem[] = [
   },
   {
     icon: RefreshCw,
-    title: "Rebuilds and modernization",
+    title: "Application modernization and rebuilds",
     href: "/services/legacy-software-modernization/",
     linkText: "Explore legacy modernization",
     body: (
@@ -805,6 +807,31 @@ const FAQS = [
     answer:
       "Yes. We routinely work through vendor security reviews, NDAs, MSAs and statements of work. Our [security practices page](/about/security/) covers access control, code and secrets handling, and our [NDA, MSA and SOW guide](/resources/hiring-developers/nda-msa-sow-contract-stack/) explains how the contract stack fits together.",
   },
+  {
+    question: "What is custom software development?",
+    answer:
+      "Custom software development is designing, building and supporting software around how your business works, rather than adapting your process to a packaged product. At ClickMasters that covers operations platforms, system integrations, customer portals and business applications such as custom ERP, CRM and inventory systems, built and supported by one team.",
+  },
+  {
+    question: "When is custom software development suitable for your business?",
+    answer:
+      "It fits when the process is how you win work or serve customers better than competitors, when core operations run across spreadsheets, email and re-keyed data, when several systems need to share one accurate record, or when compliance rules need controls a packaged tool cannot enforce. If the process is standard, such as payroll or basic accounting, or a mature product covers most of the workflow with configuration alone, buying is usually the better choice. Many businesses buy for standard functions and build only the part that differentiates them.",
+  },
+  {
+    question: "How much does custom software development cost?",
+    answer:
+      "Cost depends on the number of user roles, workflows and screens, the integrations involved (especially older systems without good APIs), how much data must be migrated and how clean it is, whether you need web only or also mobile or desktop, and how fast you need delivery, which sets team size. ClickMasters gives a written quote after a discovery phase that produces a specification and prototype. Engagement models are a build quoted after discovery, time and materials, or a dedicated team. You can contact us for a free written quote.",
+  },
+  {
+    question: "What does the custom software development process look like?",
+    answer:
+      "There are seven phases: discovery and requirements, architecture and planning, UI/UX design, development in sprints, quality assurance and security testing, deployment and integration, then maintenance and continuous improvement. Discovery typically takes 1–3 weeks and ends with a requirements document, a clickable prototype and a written quote. Development runs in two-week sprints, with working software on a staging environment and a demo every sprint.",
+  },
+  {
+    question: "How do you manage the security and quality of the software?",
+    answer:
+      "Unit, integration and end-to-end tests run on every change, and every change is code reviewed. Before release we add performance testing at your expected load, an OWASP-aligned security review and user acceptance testing. The software itself uses encryption in transit and at rest, secrets in a managed vault, least-privilege cloud access, dependency scanning, role-based permissions enforced on the server and an audit trail for sensitive actions.",
+  },
 ];
 
 const RELATED_SERVICES: LinkItem[] = [
@@ -966,7 +993,7 @@ export function CustomSoftwareDevelopmentPage() {
                     </span>
                   ) : (
                     <>
-                      <HoverPrefetchLink href={crumb.path} className="transition-colors hover:text-white">
+                      <HoverPrefetchLink href={crumb.path} className="transition-colors hover:text-white max-md:py-2">
                         {crumb.name}
                       </HoverPrefetchLink>
                       <ChevronRight aria-hidden="true" className="h-3 w-3 text-white/25" />
@@ -1149,7 +1176,7 @@ export function CustomSoftwareDevelopmentPage() {
                 <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/60">What you receive</p>
                 <Bullets items={item.deliverables} label={`${item.title} deliverables`} className="mt-3 text-sm text-white/60" />
                 <div className="mt-auto pt-6">
-                  <Link href={item.href} className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-300 transition-colors hover:text-cyan-100">
+                  <Link href={item.href} className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-300 transition-colors hover:text-cyan-100 max-md:min-h-11">
                     {item.linkText}
                     <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </Link>
@@ -1213,7 +1240,7 @@ export function CustomSoftwareDevelopmentPage() {
             );
           })}
         </div>
-        <h3 className="mt-14 text-lg font-medium tracking-tight">Industry context we bring</h3>
+        <h3 className="mt-14 text-lg font-medium tracking-tight">Industries we build custom software for</h3>
         <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {INDUSTRIES.map((ind) => (
             <li key={ind.href}>
@@ -1527,6 +1554,53 @@ export function CustomSoftwareDevelopmentPage() {
               ))}
             </tbody>
           </table>
+        </div>
+      </Section>
+
+      {/* Why choose custom software development */}
+      <Section id="why-custom">
+        <Header
+          id="why-custom-heading"
+          copy={{ kicker: "Why custom software", title: "Why choose custom software development?" }}
+        />
+        <div className="mt-10 max-w-3xl space-y-5 text-base leading-relaxed text-white/65">
+          <p>
+            Custom software development makes sense when the way you work is what sets you apart.
+            Instead of bending your process to fit a packaged tool, the software is designed around
+            your workflows, your user roles and your data.
+          </p>
+          <p>
+            It also solves problems that configuration cannot. Several systems can share one
+            accurate record in real time, approvals and hand-offs become a process you can measure,
+            and compliance or audit rules are enforced by the system itself.
+          </p>
+          <p>
+            And you are not renting it. With ClickMasters you own the code, the data and the cloud
+            accounts, so the roadmap stays in your hands.
+          </p>
+        </div>
+      </Section>
+
+      {/* Software delivery and ownership */}
+      <Section id="delivery">
+        <Header
+          id="delivery-heading"
+          copy={{ kicker: "Delivery and ownership", title: "Software delivery and ownership: what you receive" }}
+        />
+        <div className="mt-10 max-w-3xl space-y-5 text-base leading-relaxed text-white/65">
+          <p>
+            You see working software on a staging environment every two-week sprint, and the sprint
+            demo is where you steer the project. Source code is kept in your repository from the
+            start.
+          </p>
+          <p>
+            At launch, the production environment runs in your cloud account, with migrated and
+            verified data, runbooks, a documented rollback plan and user training material.
+          </p>
+          <p>
+            After go-live you can keep our team for monitoring, patches and improvements, or take a
+            clean hand-over if your own team will run the software.
+          </p>
         </div>
       </Section>
 

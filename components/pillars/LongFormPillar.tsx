@@ -143,7 +143,7 @@ export function A({ href, children }: { href: string; children: ReactNode }) {
   return (
     <Link
       href={href}
-      className="text-cyan-200 underline decoration-cyan-300/30 underline-offset-4 transition-colors hover:text-white hover:decoration-cyan-200"
+      className="text-cyan-200 underline decoration-cyan-300/30 underline-offset-4 transition-colors hover:text-white hover:decoration-cyan-200 max-md:py-1"
     >
       {children}
     </Link>
