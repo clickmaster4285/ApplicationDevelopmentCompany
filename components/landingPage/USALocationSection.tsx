@@ -25,13 +25,13 @@ export function USALocationSection() {
             </p>
             <p className="mt-6 text-white/55 text-lg leading-relaxed">
               We work with startups, established companies, and enterprise
-              teams that need a clear development process from planning through
-              launch and ongoing support.
+              teams. Each one gets a clear development process, from planning
+              through launch and ongoing support.
             </p>
             <p className="mt-6 text-white/55 text-lg leading-relaxed">
-              Whether you are creating a new application, replacing an outdated
+              You may be creating a new application, replacing an outdated
               system, improving an existing product, or turning a business
-              process into a digital solution, our team can help you move from
+              process into a digital solution. Our team can help you move from
               idea to execution.
             </p>
             <p className="mt-6 text-white/55 text-lg leading-relaxed">

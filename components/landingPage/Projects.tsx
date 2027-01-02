@@ -163,6 +163,8 @@ function ProjectCard({ p, i }: { p: (typeof projects)[number]; i: number }) {
                     alt={p.name}
                     width={1200}
                     height={896}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover"
                   />
                 </div>

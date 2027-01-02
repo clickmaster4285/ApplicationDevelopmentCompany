@@ -82,7 +82,7 @@ export function Footer({ cmsColumns }: { cmsColumns?: FooterColumn[] } = {}) {
                 <div className="text-[10px] uppercase tracking-[0.3em] text-white/60 mb-5">
                   {c.title}
                 </div>
-                <ul className="space-y-3">
+                <ul className="space-y-3 max-md:space-y-0">
                   {c.links.map((l) => (
                     <li key={l.href}>
                       <Link
@@ -90,7 +90,7 @@ export function Footer({ cmsColumns }: { cmsColumns?: FooterColumn[] } = {}) {
                         {...(l.target === "_blank"
                           ? { target: "_blank", rel: "noopener noreferrer" }
                           : {})}
-                        className="text-sm text-white/65 hover:text-white transition-colors"
+                        className="text-sm text-white/65 hover:text-white transition-colors max-md:inline-flex max-md:min-h-11 max-md:items-center"
                       >
                         {l.label}
                       </Link>
@@ -124,13 +124,13 @@ export function Footer({ cmsColumns }: { cmsColumns?: FooterColumn[] } = {}) {
             All rights reserved.
           </div>
           <div className="flex gap-6">
-            <Link href="/privacy" className="hover:text-white/70">
+            <Link href="/privacy" className="hover:text-white/70 max-md:inline-flex max-md:min-h-11 max-md:min-w-11 max-md:items-center max-md:justify-center">
               Privacy
             </Link>
-            <Link href="/terms" className="hover:text-white/70">
+            <Link href="/terms" className="hover:text-white/70 max-md:inline-flex max-md:min-h-11 max-md:min-w-11 max-md:items-center max-md:justify-center">
               Terms
             </Link>
-            <Link href="/about/security" className="hover:text-white/70">
+            <Link href="/about/security" className="hover:text-white/70 max-md:inline-flex max-md:min-h-11 max-md:min-w-11 max-md:items-center max-md:justify-center">
               Security
             </Link>
           </div>

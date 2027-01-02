@@ -56,9 +56,32 @@ export async function generateMetadata(): Promise<Metadata> {
   return withEditedSeo("/", baseMetadata);
 }
 
+// WebPage node for the homepage: name, description, URL and site name only.
+const webPageJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      name: "Application Development Company That Turns Ideas Into Results.",
+      description:
+        "ClickMasters is a US application development company building digital products, improving business systems, and supporting growth.",
+      url: "https://clickmastersapplicationdevelopment.com/",
+      publisher: {
+        "@type": "Organization",
+        name: "Clickmasters",
+        url: "https://clickmastersapplicationdevelopment.com/",
+      },
+    },
+  ],
+};
+
 export default function HomePage() {
   return (
     <main className="relative bg-[#050505] text-white antialiased">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(webPageJsonLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useEffect, useRef } from "react";
+import { preload } from "react-dom";
 import gsap from "gsap";
 import { MagneticButton } from "./MagneticButton";
 
@@ -31,6 +32,11 @@ const WORD_MASK =
   "inline-block align-top py-[0.18em] -my-[0.18em] pr-[0.1em] -mr-[0.1em]";
 
 export function Hero() {
+  // The poster is the largest above-the-fold element (LCP). A <video poster>
+  // is fetched late and at low priority, so preload it with high priority:
+  // this puts <link rel="preload" as="image" fetchpriority="high"> in <head>.
+  preload(heroPoster, { as: "image", fetchPriority: "high" });
+
   const headlineRef = useRef<HTMLHeadingElement>(null);
   const subRef = useRef<HTMLParagraphElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);
@@ -190,13 +196,13 @@ export function Hero() {
 
         <div ref={moreRef} className="translate-y-4 mt-8 md:mt-4 max-w-3xl">
           <p className="text-base md:text-lg text-white/70 leading-relaxed">
-            We are an application development company helping startups, growing
-            businesses, and enterprises build digital products around real
-            business needs. From planning and design to development, testing,
-            launch, and ongoing improvement, our team supports the complete
-            product journey. Whether you want to launch a new application,
-            improve an existing product, or replace an outdated system, we help
-            you move forward with a clear development plan.
+            We are an application development company for startups, growing
+            businesses, and enterprises. We build digital products around real
+            business needs. Our team supports the full product journey:
+            planning, design, development, testing, launch, and ongoing
+            improvement. You may want to launch a new application, improve an
+            existing product, or replace an outdated system. We help you move
+            forward with a clear development plan.
           </p>
         </div>
 

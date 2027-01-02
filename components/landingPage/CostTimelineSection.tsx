@@ -34,8 +34,8 @@ export function CostTimelineSection() {
               How much does app development cost?
             </h3>
             <p className="mt-5 text-white/55 leading-relaxed">
-              There is no single price for every application because
-              development cost depends on the project.
+              There is no single price for every application. The cost depends
+              on the project.
             </p>
             <p className="mt-4 text-sm uppercase tracking-[0.2em] text-white/40">
               The main cost factors include:
@@ -54,18 +54,19 @@ export function CostTimelineSection() {
             </div>
 
             <p className="mt-8 text-white/55 leading-relaxed">
-              A simple application with a limited feature set will normally
-              require less work than a large platform with multiple user types,
-              integrations, advanced security, and complex business logic.
+              A simple application with a small feature set normally needs less
+              work. A large platform needs more. It may have multiple user
+              types, integrations, advanced security, and complex business
+              logic.
             </p>
             <p className="mt-4 text-white/55 leading-relaxed">
-              The best way to understand your budget is to first define the
-              project scope.
+              The best way to understand your budget is to define the project
+              scope first.
             </p>
 
             <Link
               href="/cost/app-development-cost/"
-              className="group mt-8 inline-flex items-center gap-3 text-xs uppercase tracking-[0.25em] text-white/70 hover:text-white transition-colors"
+              className="group mt-8 max-md:mt-5 max-md:min-h-11 inline-flex items-center gap-3 text-xs uppercase tracking-[0.25em] text-white/70 hover:text-white transition-colors"
             >
               Request an App Development Estimate
               <ArrowUpRight className="h-4 w-4 text-chrome transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -78,19 +79,19 @@ export function CostTimelineSection() {
               How long does app development take?
             </h3>
             <p className="mt-5 text-white/55 leading-relaxed">
-              The development timeline depends on the size and complexity of
-              your application.
+              The timeline depends on the size and complexity of your
+              application.
             </p>
             <p className="mt-4 text-white/55 leading-relaxed">
-              A focused MVP may require a shorter development cycle, while a
-              larger business or enterprise application may need more time for
+              A focused MVP may need a shorter development cycle. A larger
+              business or enterprise application may need more time for
               planning, design, development, integrations, testing, and
               deployment.
             </p>
             <p className="mt-4 text-white/55 leading-relaxed">
-              We define the project stages before development so you have a
-              clearer understanding of what needs to be built and how the
-              project will move forward.
+              We define the project stages before development starts. You get
+              a clearer view of what needs to be built and how the project will
+              move forward.
             </p>
           </div>
         </div>

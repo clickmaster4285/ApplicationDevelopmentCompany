@@ -172,6 +172,8 @@ export function Stack() {
                         alt={t.name}
                         width={32}
                         height={32}
+                        loading="lazy"
+                        decoding="async"
                         className="w-8 h-8 object-contain"
                         style={{
                           filter: t.name === "Next.js" ? "invert(1)" : "none",

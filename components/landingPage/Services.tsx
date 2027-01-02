@@ -25,7 +25,7 @@ const services = [
   {
     icon: Smartphone,
     title: "Mobile Application Development",
-    desc: "Build mobile applications that give users a smooth experience across modern devices. We develop applications based on your features, users, business goals, and long-term growth plans.",
+    desc: "Build mobile applications that give users a smooth experience on modern devices. We shape each one around your features, users, business goals, and growth plans.",
     cta: "Explore Mobile Application Development",
     href: "/services/mobile-app-development/",
     img: svcMobile,
@@ -34,7 +34,7 @@ const services = [
   {
     icon: Globe,
     title: "Web Application Development",
-    desc: "We build custom web applications that help businesses manage operations, serve customers, automate work, and deliver digital services through a browser.",
+    desc: "We build custom web applications that run in a browser. They help businesses manage operations, serve customers, automate work, and deliver digital services.",
     cta: "Explore Web Application Development",
     href: "/web-development/web-application-development",
     img: svcWeb,
@@ -43,7 +43,7 @@ const services = [
   {
     icon: Palette,
     title: "Desktop Application Development",
-    desc: "Get reliable desktop applications designed for business operations, internal teams, data management, and specialized workflows.",
+    desc: "Get reliable desktop applications for business operations and internal teams. They also suit data management and specialized workflows.",
     cta: "Explore Desktop Application Development",
     href: "/software-development/desktop-application-development",
     img: svcUi,
@@ -52,7 +52,7 @@ const services = [
   {
     icon: Cloud,
     title: "AI Application Development",
-    desc: "Add AI features to your applications to automate tasks, improve decisions, support users, and make better use of business data.",
+    desc: "Add AI features to your applications. Use them to automate tasks, improve decisions, support users, and make better use of business data.",
     cta: "Explore AI Application Development",
     href: "/services/ai-application-development/",
     img: svcSaas,
@@ -61,7 +61,7 @@ const services = [
   {
     icon: Plug,
     title: "Specialized Application Development",
-    desc: "We also build specialized applications for SaaS products, IoT systems, blockchain platforms, AR/VR experiences, embedded systems, and other advanced business needs.",
+    desc: "We also build specialized applications for advanced business needs. These include SaaS products, IoT systems, blockchain platforms, AR/VR experiences, and embedded systems.",
     cta: "View All App Development Services",
     href: "/services",
     img: svcApi,
@@ -70,7 +70,7 @@ const services = [
   {
     icon: Wrench,
     title: "Application Maintenance & Support",
-    desc: "Post-launch support covering bug fixes, security updates, performance improvements, feature enhancements, and scalability improvements.",
+    desc: "Post-launch support that covers bug fixes, security updates, and new features. We also improve performance and scalability.",
     cta: "Explore Application Maintenance & Support",
     href: "/software-development/software-maintenance-support",
     img: svcMaint,
@@ -127,6 +127,8 @@ function Capsule({ s, i }: { s: (typeof services)[number]; i: number }) {
           alt={s.title}
           width={1200}
           height={896}
+          loading="lazy"
+          decoding="async"
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/60 to-transparent" />
@@ -153,7 +155,7 @@ function Capsule({ s, i }: { s: (typeof services)[number]; i: number }) {
 
         <Link
           href={s.href}
-          className="relative mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-white/70 hover:text-white transition-colors"
+          className="relative mt-6 max-md:mt-3 max-md:min-h-11 inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-white/70 hover:text-white transition-colors"
         >
           {s.cta}
           <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -179,10 +181,10 @@ export function Services() {
             </ScopedHeading>
           </div>
           <p className="max-w-md text-white/55 leading-relaxed">
-            As a web and application development company, our app development
-            services cover the full journey from an early idea to a working
-            digital product. We focus on building applications that are simple
-            to use, reliable, secure, and ready to grow with your business.
+            Our app development services cover the full journey, from an early
+            idea to a working digital product. As a web and application
+            development company, we build applications that are simple to use,
+            reliable, and secure. They are ready to grow with your business.
           </p>
         </div>
 
