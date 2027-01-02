@@ -160,6 +160,18 @@ Every external source cited on the page was opened again, and claims without a s
 
 Three more agencies were read: AY Automate (gives a $3,000 a month starting price but lists its pricing as "not published" in the same article; no human review or runtime exceptions), Software Solutions Inc. (approval steps and private hosting; no client proof) and Scylla Technologies (no exceptions, prices or proof). None explains what happens when a step fails, which remains this page's main difference.
 
+## Content gaps (2 January 2027)
+
+| Limitation | Improvement |
+|---|---|
+| Illinois text said "notice of AI use in hiring". The act says notice to an employee, and also covers promotion, discharge and more | Reworded; link moved to the address shown in search results |
+| Colorado text gave only a date | States the main duties: notice, explanation within 30 days, human review |
+| The value of a project was described in one sentence | Worked monthly example at two volumes, with invented figures |
+| Nothing on what the client must provide | List under the process |
+| "Will it replace our staff?" was not answered | One FAQ added (20 in total) |
+
+**Recheck the legal paragraph before release.** The Colorado bill page opened this time. Other pages report that the state's rules take effect on 14 January 2027 and that the attorney general will hold back enforcement for about three months; neither detail is on our page. The Illinois act still did not open, so its wording comes from search extracts, and its detailed rules were reported as still proposed in December 2026. Ask a lawyer to review the paragraph.
+
 ## Sources
 
 - https://genai.owasp.org/llm2026/llm012026-prompt-injection/
@@ -169,7 +181,7 @@ Three more agencies were read: AY Automate (gives a $3,000 a month starting pric
 - https://pmc.ncbi.nlm.nih.gov/articles/PMC10857587/
 - https://arxiv.org/abs/2306.13063
 - https://platform.claude.com/docs/en/about-claude/model-deprecations
-- https://ilga.gov/Legislation/publicacts/view/103-0804
+- https://www.ilga.gov/legislation/PublicActs/View/103-0804
 - https://leg.colorado.gov/bills/sb26-189
 - https://www.anthropic.com/engineering/building-effective-agents
 - https://platform.claude.com/docs/en/build-with-claude/batch-processing

@@ -146,6 +146,20 @@ The Salesforce pages blocked direct reading, so that fact comes from search extr
 
 Two more competitors were read. MetaDesign Solutions has certifications, named clients and ten FAQs, but headline figures without baselines. SumatoSoft still shows a Big Data page at its analytics address. Neither shows a worked analysis or a metric definition.
 
+## Content gaps (2 January 2027)
+
+The page was read again from a buyer's point of view and compared with current search results.
+
+| Limitation | Improvement |
+|---|---|
+| Real-time analytics was one line in a service card | New section: when daily, hourly or live data is worth it, with Power BI limits |
+| The worked example did not show the deliverable | Sample written answer, including what the data cannot show |
+| Nothing on what the client must provide | List under Process |
+| Nothing on what breaks after launch | Three cards under Process, including Power BI's four-failure and two-month rules |
+| In-house or outsourced: many vendor articles cover it, this page did not | Comparison under Choosing a company |
+
+Vendor blogs claim that real time costs 5 to 10 times more, and give ramp-up times in weeks, without showing data. Those figures were left out. The page is longer as a result. Scores were not redone.
+
 ## Still open
 
 1. Run the build, then check the redirect, the page at 375px, 768px and 1024px, and both forms.
@@ -159,6 +173,7 @@ Two more competitors were read. MetaDesign Solutions has certifications, named c
 - https://plato.stanford.edu/entries/paradox-simpson/
 - https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
 - https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-scheduled-refresh
+- https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-data
 - https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security
 - https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl
 - https://docs.getdbt.com/docs/build/about-metricflow

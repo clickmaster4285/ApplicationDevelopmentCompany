@@ -446,7 +446,30 @@ const COSTS: { factor: string; less: string; more: string }[] = [
   { factor: "Care after launch", less: "Inputs rarely change", more: "New formats, rules and systems every month" },
 ];
 
-const RUN_COSTS: ReactNode[] = [
+/**
+ * Invented example, continuing THRESHOLDS at 0.90. Minutes: volume x 10 today; 440 per 500 orders
+ * for review and repair; 160 fixed. Value = minutes saved / 60 x $40. Payback = 10,000 / net gain.
+ */
+const PAYBACK: { line: string; full: string; half: string }[] = [
+  { line: "Staff time today, at 10 minutes an order", full: "5,000 minutes", half: "2,500 minutes" },
+  { line: "Reviewing and repairing afterwards", full: "440 minutes", half: "220 minutes" },
+  { line: "Sampling and looking after the automation", full: "160 minutes", half: "160 minutes" },
+  { line: "Time saved", full: "4,400 minutes (73 hours)", half: "2,120 minutes (35 hours)" },
+  { line: "Value at $40 an hour", full: "$2,933", half: "$1,413" },
+  { line: "Running cost", full: "$600", half: "$600" },
+  { line: "Net gain", full: "$2,333", half: "$813" },
+  { line: "Time to recover each $10,000 of build cost", full: "About 4 months", half: "About 12 months" },
+];
+
+const YOUR_PART = [
+  "An owner for the workflow who can settle questions about the rules",
+  "Past examples with the correct result, including the awkward ones",
+  "Time from the people who do the work now, both to explain it and to check early results",
+  "Test access to the connected systems, which often needs approval from IT or a vendor",
+  "A decision on which mistakes are acceptable and which are not",
+];
+
+const RUN_COSTS:ReactNode[] = [
   "Model or document service charges, which grow with volume and page count",
   "Platform licenses and hosting",
   "Time your team spends reviewing items",
@@ -550,6 +573,11 @@ const FAQS = [
     question: "What happens when the AI gets something wrong?",
     answer:
       "Rules catch many errors, such as totals that do not add up or orders that do not exist. Uncertain items go to a person. We also check a sample of items that passed automatically, because a confident mistake would otherwise stay hidden. The record of each item shows what to correct.",
+  },
+  {
+    question: "Will AI automation replace our staff?",
+    answer:
+      "It replaces tasks, such as retyping and sorting, more readily than whole jobs. People still handle exceptions and approvals, and someone must look after the automation. What you do with the time saved is your decision. Tell the team early, because the people who do the work know the exceptions that the design depends on.",
   },
   {
     question: "Is our data used to train AI models?",
@@ -1139,11 +1167,13 @@ export function AiAutomationDevelopmentPage() {
               Hiring needs particular care. New York City, for example,{" "}
               <Ext href="https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page">restricts automated employment decision tools</Ext>{" "}
               unless they have had a bias audit within the past year, information about it is public and candidates
-              have been notified. States are adding their own rules. Illinois has{" "}
-              <Ext href="https://ilga.gov/Legislation/publicacts/view/103-0804">required notice of AI use in hiring</Ext>{" "}
-              since January 2026, and Colorado’s{" "}
-              <Ext href="https://leg.colorado.gov/bills/sb26-189">law on automated decisions</Ext> took effect on January
-              1, 2027. Ask your legal team what applies before AI touches applications.
+              have been notified. States are adding their own rules. Since January 2026, Illinois employers must{" "}
+              <Ext href="https://www.ilga.gov/legislation/PublicActs/View/103-0804">tell employees when AI is used</Ext>{" "}
+              for purposes such as hiring, promotion and discharge. Colorado’s{" "}
+              <Ext href="https://leg.colorado.gov/bills/sb26-189">law on automated decisions</Ext> covers decisions made
+              from January 1, 2027. It calls for notice, an explanation within 30 days of an adverse decision, and a way
+              to ask for human review. Detailed rules are still developing, so ask your legal team what applies before
+              AI touches applications.
             </p>
             <article className={`${s.cardBase} mt-10 p-6 md:p-7`}>
               <p className="text-xs font-medium text-cyan-200">From our case studies</p>
@@ -1327,6 +1357,8 @@ export function AiAutomationDevelopmentPage() {
                 </li>
               ))}
             </ol>
+            <h3 className={h3Class}>What we need from your team</h3>
+            <Bullets items={YOUR_PART} className="mt-5 max-w-3xl text-white/65" />
             <h3 className={h3Class}>What we measure after launch</h3>
             <DataTable
               caption="Metrics for monitoring AI automation in production"
@@ -1409,9 +1441,24 @@ export function AiAutomationDevelopmentPage() {
               <Bullets items={RUN_COSTS} className="mt-4 text-sm text-white/65" />
             </div>
             <p className={`mt-8 ${body}`}>
-              We do not publish fixed prices or promise a return before seeing the workflow. To judge whether it is worth
-              doing, multiply the monthly volume by the minutes each item takes. Then subtract the review time and running
-              costs. If the result is small, we will say so.
+              We do not publish fixed prices or promise a return before seeing the workflow. You can still estimate
+              whether it is worth doing.
+            </p>
+            <h3 className={h3Class}>Is it worth automating? An example with invented numbers</h3>
+            <p className={`mt-3 ${body}`}>
+              This continues the 500-order example from the <A href="#oversight">review threshold table</A>, using its
+              middle setting. The last column shows the same automation with half the volume.
+            </p>
+            <DataTable
+              caption="Monthly value of AI automation at two order volumes, with invented numbers"
+              head={["Each month", "500 orders", "250 orders"]}
+              rows={PAYBACK.map((r) => ({ key: r.line, cells: [r.line, r.full, r.half] }))}
+            />
+            <p className={`mt-8 ${body}`}>
+              At half the volume, the build takes almost three times as long to pay for itself, because running costs
+              and upkeep stay the same. Two cautions apply. Time a sample of real items first, since a guess at the
+              minutes changes every line below it. And saved hours only become money if they replace overtime, avoid a
+              hire or go into work you value. If the result is small, we will say so.
             </p>
             <InlineCta
               label="Get a Written Quote"

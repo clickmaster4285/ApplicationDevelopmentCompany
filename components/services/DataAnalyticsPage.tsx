@@ -81,6 +81,7 @@ const TOC: TocItem[] = [
   { id: "metrics", label: "Metric definitions" },
   { id: "mistakes", label: "Misleading numbers" },
   { id: "architecture", label: "Architecture" },
+  { id: "freshness", label: "Real time or daily" },
   { id: "sources", label: "Data sources" },
   { id: "technology", label: "Technology" },
   { id: "governance", label: "Governance and security" },
@@ -186,6 +187,16 @@ const MARGIN: { channel: string; q2: string; q3: string; change: string }[] = [
   { channel: "Whole company", q2: "$1,000,000 at 35.0% margin", q3: "$1,200,000 at 31.4% margin", change: "Margin down 3.6 points" },
 ];
 
+/** The written answer to the margin example. Same invented figures as MARGIN. */
+const ANSWER: { field: string; value: string }[] = [
+  { field: "Short answer", value: "Discounts are not the cause. Margin fell because wholesale grew while the online store shrank" },
+  { field: "Evidence", value: "Sales mix: minus 4.6 points. Margins within the channels: plus 1 point. Total: minus 3.6 points" },
+  { field: "Checked against", value: "Revenue and cost of goods in the closed ledger for both quarters" },
+  { field: "What we cannot say", value: "Why online sales fell. Order records show that they did, not the reason" },
+  { field: "Decision it supports", value: "Do not cut discounts because of this drop" },
+  { field: "Next question", value: "Did the online store lose visitors, conversion or order value?" },
+];
+
 const METRIC_SPEC: { field: string; value: string }[] = [
   { field: "Name", value: "90-day repeat purchase rate" },
   { field: "Question it answers", value: "Do new customers buy again within three months?" },
@@ -219,6 +230,12 @@ const LAYERS: Layer[] = [
 ];
 
 const ACROSS = ["Access: who may see which rows and fields", "Freshness: the age of the data shown beside it", "Tests: totals compared with the source", "Documentation: what each figure includes"];
+
+const FRESHNESS: { speed: string; suits: string; how: string; cost: string }[] = [
+  { speed: "By the next morning", suits: "Margin, retention, budgets, monthly reporting", how: "One scheduled load overnight", cost: "Lowest. A failed load can often be rerun before anyone needs it" },
+  { speed: "Every hour or so", suits: "Stock levels, open orders, support queues", how: "Small, frequent loads of what has changed", cost: "Higher. More runs to pay for and watch" },
+  { speed: "Within seconds", suits: "Suspected fraud, machine faults, usage shown to your own customers", how: "Events processed as they arrive", cost: "Highest. It runs all the time, and must cope with late and repeated events" },
+];
 
 const SOURCES: { source: string; items: LinkItem[]; gives: string; watch: ReactNode }[] = [
   { source: "CRM", items: [{ label: "Salesforce", href: "/platforms/salesforce/" }, { label: "HubSpot", href: "/platforms/hubspot/" }], gives: "Deals, stages, accounts and activity", watch: "Many fields show only the current value. Salesforce, for example, logs changes to deal stage, amount and close date, but history for most other fields starts only when someone switches it on" },
@@ -339,6 +356,28 @@ const PHASES: { title: string; text: ReactNode; output: string }[] = [
   { title: "Improvement", text: "We review which reports people open. Unused ones are removed, and new questions join the list.", output: "Updated question list for the next stage" },
 ];
 
+const YOUR_PART = [
+  "A person who can decide what a metric means when two departments disagree",
+  "Someone who knows how the records are really entered, including the shortcuts",
+  "Read-only access to the systems, approved by whoever looks after them",
+  "One figure you already trust, so that there is something to check against",
+  "A few people who will use the first version and say what is wrong with it",
+];
+
+const UPKEEP: { title: string; text: ReactNode }[] = [
+  { title: "A source changes", text: "Someone adds an order status or changes how a field is used. Nothing crashes, but the total is now wrong. Tests should flag values they have not seen before." },
+  {
+    title: "A refresh stops",
+    text: (
+      <>
+        Power BI, for example, turns off a refresh schedule{" "}
+        <Ext href="https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-scheduled-refresh">after four failures in a row, and pauses it after two months without a viewer</Ext>. Alerts should go to a team, not to one person who may have left.
+      </>
+    ),
+  },
+  { title: "The business changes", text: "A new product line or sales region may not fit the old definition. The owner decides, and the report shows the date of the change." },
+];
+
 const COSTS: { factor: string; less: string; more: string }[] = [
   { factor: "Questions", less: "A few, clearly stated", more: "“Show us everything”" },
   { factor: "Definitions", less: "One team owns the numbers", more: "Departments disagree on what counts as a sale or a customer" },
@@ -356,6 +395,12 @@ const CHOOSING: { ask: string; why: string; ours: ReactNode }[] = [
   { ask: "Do we have to change our BI tool?", why: "Some suppliers earn from licenses", ours: "No. We recommend a change only when a limit of the tool blocks something you need" },
   { ask: "Can our own people change the reports later?", why: "You should not need us for a new filter", ours: "Yes. Definitions are documented and your team is shown how to change them" },
   { ask: "What do we own?", why: "You may want to change supplier", ours: <>The models, calculation code and documentation. IP is assigned on payment; open-source parts keep their own licenses. See our <A href="/about/security">security and contract commitments</A></> },
+];
+
+const STAFFING: { option: string; fits: string; watch: string }[] = [
+  { option: "Your own analyst", fits: "New questions arrive every week, and knowing the business matters most", watch: "One person rarely covers analysis, data modeling and software. Knowledge can leave with them" },
+  { option: "An outside company", fits: "You have a defined project, or need several skills for a limited time", watch: "It has to learn your business, which takes your people’s time. Insist on documentation" },
+  { option: "Both", fits: "The company builds the data model and shared metrics, and your analyst uses them to answer daily questions", watch: "Agree who may change a definition, and how the other side is told" },
 ];
 
 /** No prices or durations. */
@@ -795,6 +840,19 @@ export function DataAnalyticsPage() {
               <Ext href="https://plato.stanford.edu/entries/paradox-simpson/">Simpson’s paradox</Ext>. We build this
               split into the report, so the next change in margin comes with its explanation.
             </p>
+            <h3 className={h3Class}>What the finished answer looks like</h3>
+            <p className={`mt-3 ${body}`}>
+              A chart leaves the reader to work out the meaning. We write the conclusion down, together with what the
+              data does not show. For this example, it would read:
+            </p>
+            <dl className="mt-8 divide-y divide-white/[0.06] rounded-2xl border border-white/10 bg-[#0a0b0d]">
+              {ANSWER.map((row) => (
+                <div key={row.field} className="grid gap-1 px-5 py-4 md:grid-cols-[12rem_1fr] md:gap-6 md:px-7">
+                  <dt className="text-sm font-medium text-white/90">{row.field}</dt>
+                  <dd className="text-sm leading-relaxed text-white/65">{row.value}</dd>
+                </div>
+              ))}
+            </dl>
             <InlineCta
               label="Ask About Your Numbers"
               text="Is there a figure in your business that moved and nobody can say why? Tell us which one and where it comes from."
@@ -875,6 +933,36 @@ export function DataAnalyticsPage() {
               The main design choice is where calculations live. If they sit inside each report, every new report can
               introduce a new version. If they sit in the middle layers, you can change the BI tool, add a mobile view or
               feed another system without working out the numbers again.
+            </p>
+          </Section>
+
+          <Section id="freshness">
+            <Header
+              id="freshness-heading"
+              copy={{
+                kicker: "Real-time analytics",
+                title: "Do you need real-time data analytics?",
+                lead: "Ask what someone would do at 10:05 that could not wait until tomorrow. If there is no answer, a daily update is enough.",
+              }}
+            />
+            <DataTable
+              caption="Daily, hourly and real-time data analytics compared"
+              head={["Data is current", "Suits", "How it works", "Cost and effort"]}
+              rows={FRESHNESS.map((r) => ({ key: r.speed, cells: [r.speed, r.suits, r.how, r.cost] }))}
+            />
+            <p className={`mt-8 ${body}`}>
+              Newer figures are also less finished. Today’s sales still include orders that will be canceled or
+              returned, so a live total keeps moving after people have quoted it. We label such figures as provisional
+              and use settled ones for comparisons.
+            </p>
+            <p className={`mt-4 ${body}`}>
+              The tool sets limits too. Power BI aims to start a scheduled refresh within 15 minutes of its time slot,
+              but{" "}
+              <Ext href="https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-scheduled-refresh">a delay of up to an hour can occur</Ext>.
+              Its DirectQuery mode avoids the wait by{" "}
+              <Ext href="https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-data">querying the source whenever a report does</Ext>,
+              which puts that load on the source system. Processing events within seconds needs its own pipeline, which
+              is <A href={DATA_ENGINEERING_PATH}>data engineering</A>.
             </p>
           </Section>
 
@@ -1049,6 +1137,21 @@ export function DataAnalyticsPage() {
                 </li>
               ))}
             </ol>
+            <h3 className={h3Class}>What we need from your team</h3>
+            <p className={`mt-3 ${body}`}>
+              Nobody outside your company can settle what your numbers should mean. Projects slow down when these are
+              missing:
+            </p>
+            <Bullets items={YOUR_PART} className="mt-5 max-w-3xl text-white/65" />
+            <h3 className={h3Class}>What can go wrong after launch</h3>
+            <div className="mt-6 grid gap-5 md:grid-cols-3">
+              {UPKEEP.map((x) => (
+                <div key={x.title} className={`${s.cardBase} p-6`}>
+                  <h4 className="font-medium text-white/90">{x.title}</h4>
+                  <p className="mt-2 text-sm leading-relaxed text-white/65">{x.text}</p>
+                </div>
+              ))}
+            </div>
             <p className={`mt-8 ${body}`}>
               After release, your team can run everything alone, or we can include it in{" "}
               <A href={SUPPORT_PATH}>maintenance and support</A>.
@@ -1093,6 +1196,12 @@ export function DataAnalyticsPage() {
               We also build software. If a question cannot be answered because your application never records the event,
               we can change the application.
             </p>
+            <h3 className={h3Class}>Hire an analyst or use a data analytics company?</h3>
+            <DataTable
+              caption="Hiring an in-house analyst, using a data analytics company, or both"
+              head={["Option", "Fits when", "Watch for"]}
+              rows={STAFFING.map((r) => ({ key: r.option, cells: [r.option, r.fits, r.watch] }))}
+            />
           </Section>
 
           <Section id="estimate">
