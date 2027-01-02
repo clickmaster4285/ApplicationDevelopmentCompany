@@ -605,6 +605,42 @@ const nextConfig: NextConfig = {
         destination: "/mobile-app-development/ar-vr-development",
         statusCode: 301,
       },
+      // AI agent development moved under the AI, Data & Cloud pillar (Jan 2027).
+      {
+        source: "/services/ai-agent-development",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/ai-data-cloud-development/ai-agent-development",
+        statusCode: 301,
+      },
+      {
+        source: "/services/ai-agent-development",
+        destination: "/ai-data-cloud-development/ai-agent-development",
+        statusCode: 301,
+      },
+      // Generative AI development moved under the AI, Data & Cloud pillar (Jan 2027).
+      {
+        source: "/services/generative-ai-development",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/ai-data-cloud-development/generative-ai-development",
+        statusCode: 301,
+      },
+      {
+        source: "/services/generative-ai-development",
+        destination: "/ai-data-cloud-development/generative-ai-development",
+        statusCode: 301,
+      },
       // The blog moved from /blog to /blogs (Dec 2026). Same pattern.
       {
         source: "/blog",
@@ -672,6 +708,25 @@ const nextConfig: NextConfig = {
       {
         source: "/services/data-engineering",
         destination: "/ai-data-cloud-development/data-engineering",
+        statusCode: 301,
+      },
+      // Business process automation was replaced by AI automation development
+      // under the AI, Data & Cloud pillar (Jan 2027).
+      {
+        source: "/solutions/business-process-automation",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/ai-data-cloud-development/ai-automation-development",
+        statusCode: 301,
+      },
+      {
+        source: "/solutions/business-process-automation",
+        destination: "/ai-data-cloud-development/ai-automation-development",
         statusCode: 301,
       },
       // Note: the old URLs with a trailing slash (e.g.

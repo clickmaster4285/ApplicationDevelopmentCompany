@@ -33,10 +33,12 @@ Contact: sales@clickmastersapplicationdevelopment.com · +1 325 202 4074 · +44 
 - [SaaS development](https://clickmastersapplicationdevelopment.com/services/saas-development)
 - [UI/UX design](https://clickmastersapplicationdevelopment.com/services/ui-ux-design)
 - [API development](https://clickmastersapplicationdevelopment.com/web-development/api-development)
+- [AI agent development](https://clickmastersapplicationdevelopment.com/ai-data-cloud-development/ai-agent-development)
+- [Generative AI development](https://clickmastersapplicationdevelopment.com/ai-data-cloud-development/generative-ai-development)
 - [Software maintenance and support](https://clickmastersapplicationdevelopment.com/services/software-maintenance-support)
 - [Machine learning development](https://clickmastersapplicationdevelopment.com/ai-data-cloud-development/machine-learning-development)
 - [Data engineering](https://clickmastersapplicationdevelopment.com/ai-data-cloud-development/data-engineering)
-- [Business process automation](https://clickmastersapplicationdevelopment.com/solutions/business-process-automation)
+- [AI automation development](https://clickmastersapplicationdevelopment.com/ai-data-cloud-development/ai-automation-development)
 
 ## Guides and comparisons
 

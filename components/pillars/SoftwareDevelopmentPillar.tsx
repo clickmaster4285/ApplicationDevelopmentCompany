@@ -272,9 +272,9 @@ const OUTCOMES: IconCard[] = [
       <>
         Approvals, routing and routine updates can run on rules instead of reminders.{" "}
         <A href="/solutions/workflow-automation/">Workflow automation software</A> tracks every
-        step, while broader{" "}
-        <A href="/solutions/business-process-automation/">business process automation</A> links
-        several systems end to end.
+        step, while{" "}
+        <A href="/ai-data-cloud-development/ai-automation-development">AI automation</A> handles
+        items that someone would otherwise have to read first.
       </>
     ),
   },

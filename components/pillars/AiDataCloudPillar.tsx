@@ -80,7 +80,7 @@ const SERVICES: PillarServiceSection[] = [
     id: "ai-agents",
     icon: Bot,
     title: "AI Agent Development",
-    href: "/services/ai-agent-development/",
+    href: "/ai-data-cloud-development/ai-agent-development",
     body: (
       <>
         An AI agent does more than answer: it plans steps, uses tools and systems on your behalf and
@@ -106,12 +106,12 @@ const SERVICES: PillarServiceSection[] = [
     id: "generative-ai",
     icon: Sparkles,
     title: "Generative AI Development",
-    href: "/services/generative-ai-development/",
+    href: "/ai-data-cloud-development/generative-ai-development",
     body: (
       <>
         Generative AI can draft, summarize, translate and search across your own content. We build
         these features on retrieval-augmented generation, grounding answers in your documents so
-        they are accurate and traceable, and choose between prompting, retrieval and fine-tuning
+        each one can be traced to its source, and choose between prompting, retrieval and fine-tuning
         using the approach in our{" "}
         <A href="/resources/ai-development/fine-tuning-vs-rag-vs-prompting/">fine-tuning vs RAG vs prompting guide</A>.
       </>
@@ -184,28 +184,28 @@ const SERVICES: PillarServiceSection[] = [
     id: "ai-automation",
     icon: Workflow,
     title: "AI Automation Development",
-    href: "/solutions/business-process-automation/",
+    href: "/ai-data-cloud-development/ai-automation-development",
     body: (
       <>
         Traditional automation follows fixed rules; AI automation can also handle the messy parts,
-        such as reading an invoice, judging a request or deciding where a case should go. We map the
-        process first, then combine{" "}
-        <A href="/solutions/workflow-automation/">workflow automation</A>, AI decision steps and,
+        such as reading an invoice, sorting a request or suggesting where a case should go. We
+        combine AI steps with business rules, system integrations and human approval, using{" "}
+        <A href="/solutions/workflow-automation/">workflow automation</A> to track the work and,
         where legacy screens leave no alternative,{" "}
         <A href="/solutions/rpa-development/">robotic process automation</A>.
       </>
     ),
     useCases: [
-      "Invoice, order and claims processing",
-      "Onboarding and approval workflows",
-      "Back-office tasks that span several systems",
+      "Reading invoices, orders and claims into your systems",
+      "Classifying and routing emails and requests",
+      "Preparing approvals for a person to decide",
     ],
     benefits: [
-      "Shorter cycle times and fewer errors",
-      "Staff freed for work that needs judgement",
+      "Less reading, sorting and retyping by hand",
+      "Uncertain cases sent to a person, not guessed",
       "Every automated step tracked and auditable",
     ],
-    linkText: "See AI-powered business process automation",
+    linkText: "Explore AI automation development",
   },
   {
     id: "ai-integration",
@@ -678,12 +678,12 @@ const FAQS = [
   {
     question: "What is generative AI development?",
     answer:
-      "Generative AI development builds features that create content, such as text, summaries, answers, code or images, using large language models and related models. For business use, these features are usually grounded in your own data through retrieval-augmented generation and wrapped in guardrails. See our [generative AI development](/services/generative-ai-development/) service.",
+      "Generative AI development builds features that create content, such as text, summaries, answers, code or images, using large language models and related models. For business use, these features are usually grounded in your own data through retrieval-augmented generation and wrapped in guardrails. See our [generative AI development](/ai-data-cloud-development/generative-ai-development) service.",
   },
   {
     question: "What is an AI agent?",
     answer:
-      "An AI agent is software that uses a language model to plan and carry out multi-step tasks, calling tools and systems such as your CRM, calendar or database to get work done rather than only producing text. Well-designed agents operate within clear permissions, ask for approval on sensitive actions and log every step. Learn more about [AI agent development](/services/ai-agent-development/).",
+      "An AI agent is software that uses a language model to plan and carry out multi-step tasks, calling tools and systems such as your CRM, calendar or database to get work done rather than only producing text. Well-designed agents operate within clear permissions, ask for approval on sensitive actions and log every step. Learn more about [AI agent development](/ai-data-cloud-development/ai-agent-development).",
   },
   {
     question: "How much does custom AI development cost?",
@@ -708,7 +708,7 @@ const FAQS = [
   {
     question: "How can businesses automate workflows using AI?",
     answer:
-      "Start by mapping a process and identifying steps that involve reading, deciding or moving information. Rules-based automation handles the predictable steps, AI handles judgement-based ones such as classifying a request or extracting invoice data, and people review exceptions. Our [business process automation](/solutions/business-process-automation/) work follows this pattern.",
+      "Start by mapping a process and identifying steps that involve reading, deciding or moving information. Rules-based automation handles the predictable steps, AI handles judgement-based ones such as classifying a request or extracting invoice data, and people review exceptions. Our [AI automation development](/ai-data-cloud-development/ai-automation-development) work follows this pattern.",
   },
   {
     question: "Can AI be integrated into existing business software?",

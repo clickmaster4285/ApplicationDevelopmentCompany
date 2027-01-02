@@ -245,7 +245,7 @@ const SOLUTIONS: PillarServiceSection[] = [
       <>
         Approvals, hand-offs and routine updates often depend on email and reminders. Workflow
         automation turns them into tracked, rule-driven processes, and{" "}
-        <A href="/solutions/business-process-automation/">AI-powered business process automation</A>{" "}
+        <A href="/ai-data-cloud-development/ai-automation-development">AI automation</A>{" "}
         handles the steps that need judgement, such as reading documents or routing requests. We
         map the process first, following our guide to{" "}
         <A href="/resources/digital-transformation/process-mapping-before-automation/">process mapping before automation</A>.

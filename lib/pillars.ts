@@ -544,7 +544,7 @@ const aiDataCloudDevelopment: Pillar = {
   ],
   services: [
     {
-      href: "/services/ai-agent-development/",
+      href: "/ai-data-cloud-development/ai-agent-development",
       label: "AI Agent Development",
       summary:
         "Agents that complete multi-step tasks across your tools, with guardrails, human approval steps and measurable accuracy.",
@@ -554,7 +554,7 @@ const aiDataCloudDevelopment: Pillar = {
       ],
     },
     {
-      href: "/services/generative-ai-development/",
+      href: "/ai-data-cloud-development/generative-ai-development",
       label: "Generative AI Development",
       summary:
         "LLM-powered features such as drafting, summarization, search over your documents and copilots inside existing products.",
@@ -574,11 +574,11 @@ const aiDataCloudDevelopment: Pillar = {
       bestFor: "Prediction problems with historical data behind them",
     },
     {
-      href: "/solutions/business-process-automation/",
+      href: "/ai-data-cloud-development/ai-automation-development",
       label: "AI Automation Development",
       summary:
-        "End-to-end process automation that combines workflow engines, integrations, RPA and AI agents, prioritized by return.",
-      bestFor: "Repetitive, rules-heavy processes across several systems",
+        "Workflows in which AI reads documents, emails and requests, rules check the result, people approve what matters and your systems update.",
+      bestFor: "High-volume work that someone has to read before it can move on",
     },
     {
       href: "/ai-data-cloud-development/data-engineering",
@@ -637,10 +637,10 @@ const aiDataCloudDevelopment: Pillar = {
     },
   ],
   chooser: [
-    { need: "We want software that completes tasks, not just answers questions", service: { label: "AI Agent Development", href: "/services/ai-agent-development/" } },
-    { need: "We want AI features such as search, drafting or a copilot in our product", service: { label: "Generative AI Development", href: "/services/generative-ai-development/" } },
-    { need: "We need to predict demand, risk or customer behavior", service: { label: "Machine Learning Development", href: "/services/machine-learning-development/" } },
-    { need: "Our team spends hours on repetitive work between systems", service: { label: "AI Automation Development", href: "/solutions/business-process-automation/" } },
+    { need: "We want software that completes tasks, not just answers questions", service: { label: "AI Agent Development", href: "/ai-data-cloud-development/ai-agent-development" } },
+    { need: "We want AI features such as search, drafting or a copilot in our product", service: { label: "Generative AI Development", href: "/ai-data-cloud-development/generative-ai-development" } },
+    { need: "We need to predict demand, risk or customer behavior", service: { label: "Machine Learning Development", href: "/ai-data-cloud-development/machine-learning-development" } },
+    { need: "Our team spends hours reading, sorting and retyping documents and emails", service: { label: "AI Automation Development", href: "/ai-data-cloud-development/ai-automation-development" } },
     { need: "Our data is spread across systems and nobody trusts the numbers", service: { label: "Data Engineering", href: "/ai-data-cloud-development/data-engineering" } },
     { need: "Leaders need dashboards instead of spreadsheet reports", service: { label: "Data Analytics & Business Intelligence", href: "/services/data-analytics/" } },
     { need: "We're building a new product that must scale", service: { label: "Cloud Application Development", href: "/services/cloud-application-development/" } },
@@ -1002,7 +1002,7 @@ const businessSolutions: Pillar = {
       bestFor: "Operations teams buried in manual steps",
       useCases: ["Approval chains with SLAs", "Document intake and routing", "System-to-system data entry"],
       more: [
-        { label: "Business Process Automation", href: "/solutions/business-process-automation/" },
+        { label: "AI Automation Development", href: "/ai-data-cloud-development/ai-automation-development" },
         { label: "RPA Development", href: "/solutions/rpa-development/" },
       ],
     },

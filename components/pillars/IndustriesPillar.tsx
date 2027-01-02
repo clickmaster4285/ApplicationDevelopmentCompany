@@ -375,7 +375,7 @@ const CAPABILITIES: IconCard[] = [
     title: "AI and Business Automation",
     body: (
       <>
-        <A href="/solutions/business-process-automation/">Process automation</A> and AI features
+        <A href="/ai-data-cloud-development/ai-automation-development">AI automation</A> and other AI features
         from our <A href="/ai-data-cloud-development">AI, data and cloud</A> practice.
       </>
     ),

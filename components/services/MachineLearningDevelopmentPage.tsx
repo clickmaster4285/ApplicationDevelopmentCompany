@@ -63,7 +63,8 @@ const GENERATIVE_AI_PATH = siblingPath("Generative AI Development");
 const AI_APPS_PATH = "/services/ai-application-development/";
 const CHATBOT_PATH = "/services/chatbot-development/";
 const NLP_PATH = "/technologies/nlp/";
-const AUTOMATION_PATH = "/solutions/business-process-automation/";
+const AUTOMATION_PATH = siblingPath("AI Automation Development");
+const WORKFLOW_PATH = "/solutions/workflow-automation/";
 const DATA_ENGINEERING_PATH = siblingPath("Data Engineering");
 const DATA_ANALYTICS_PATH = "/services/data-analytics/";
 const API_PATH = "/web-development/api-development";
@@ -167,7 +168,7 @@ const SERVICES: { icon: typeof Plug; title: string; body: ReactNode; deliverable
 
 const FIT: { need: string; option: string; link?: string; why: string }[] = [
   { need: "“Which orders will arrive late?”", option: "Machine learning", why: "The answer is a prediction, and past orders show what happened" },
-  { need: "“Flag every invoice over $10,000.”", option: "A business rule", link: AUTOMATION_PATH, why: "The rule is known and exact; a model would only add error" },
+  { need: "“Flag every invoice over $10,000.”", option: "A business rule", link: WORKFLOW_PATH, why: "The rule is known and exact; a model would only add error" },
   { need: "“What did we sell last quarter, by region?”", option: "Data analytics", link: DATA_ANALYTICS_PATH, why: "The answer is already in your data and needs reporting, not predicting" },
   { need: "“Our records sit in five systems that disagree.”", option: "Data engineering", link: DATA_ENGINEERING_PATH, why: "A model trained on this would learn the disagreement" },
   { need: "“Summarize these contracts and answer questions.”", option: "Generative AI", link: GENERATIVE_AI_PATH, why: "The output is new text rather than a score, category or number" },
@@ -408,7 +409,7 @@ const RELATED_SERVICES: LinkItem[] = [
   { label: "Natural language processing", href: NLP_PATH },
   { label: "Data engineering", href: DATA_ENGINEERING_PATH },
   { label: "Data analytics and BI", href: DATA_ANALYTICS_PATH },
-  { label: "AI-powered process automation", href: AUTOMATION_PATH },
+  { label: "AI automation development", href: AUTOMATION_PATH },
   { label: "Cloud application development", href: CLOUD_PATH },
 ];
 

@@ -138,7 +138,7 @@ export const solutionsData: SolutionsData = {
           "AI agents for business — the use-case catalog by department: support, sales, ops, finance & admin agents with approval gates and measured ROI. Readiness call free.",
       },
       content:
-        "# SOLUTION 14 — AI Agents for Business\n\n# AI Agents for Business: The Use-Case Catalog\n\n**AI agents are software coworkers that execute real work — reading the inbox, checking the systems, drafting the action, filing it for approval — and this page is the business-side view: which departments they're paying off in right now, what the ROI math looks like, and how deployment actually feels from the operator's chair.** (For the engineering underneath — tool access, permissions, evaluation, security — the [AI agent development page](/services/ai-agent-development/) goes deep. Read this one first if you're deciding *whether and where*; that one if you're deciding *how*.)\n\nThe deployment reality worth internalizing before the catalog: **agents don't replace departments; they absorb the bottom of every inbox.** The pattern across every successful deployment we've shipped is the same — the agent takes the high-volume, pattern-shaped 40–70% of a queue (at accuracy you've measured and approved), humans keep the exceptions and the judgment, and the team's day recomposes around the work that needed them all along. Departments feel it as the backlog draining, not the org chart changing. That's also why the losing deployments fail: they aim at the *top* of the inbox — the judgment calls — because that's what demos well. Aim low, measure, expand. [Book a readiness call](#readiness) and we'll rank your inboxes.\n\n## The Catalog, by Department\n\n## What Deployment Actually Feels Like\n\nFirst, we shadow the queue and build the evaluation set from *your* real cases. Then the agent runs in **propose-mode** — it drafts everything, your team one-click approves or corrects, and every correction trains the accuracy dashboard. Then the graduation meeting: action types crossing your accuracy threshold move to supervised autonomy; everything irreversible keeps its gate forever. Your team's experience is a queue that drafts itself; your manager's experience is a dashboard with an accuracy number and a cost-per-task number; your auditor's experience is [a log of every action with its rule](/resources/ai-development/enterprise-ai-governance/). No step of that requires believing anyone's demo. [The full engineering behind it →](/services/ai-agent-development/)\n\n## The ROI Math, Template Included\n\nPer agent: *(tasks/month × minutes/task × loaded rate) × auto-resolution % — running costs (modeled per task before you scale)*. We fill this in with your queue data during the readiness call, and the pilot's job is replacing the estimates with measurements. Honest thresholds we hold ourselves to: below ~500 tasks/month per queue, agent economics rarely beat [simpler automation](/solutions/business-process-automation/) — and we'll route you there instead of selling you the fashionable instrument.\n\n## Timeline & Cost\n\nWe start with a free readiness call, then a measured pilot on one queue, then production with integrations and graduated autonomy. Later agents reuse the tool-and-permission layer the first one built. [Contact us](/contact) for a free written quote. [What drives the cost →](/cost/ai-application-development-cost/)\n\n**Which department should go first?**\nThe one with the highest-volume, most pattern-shaped queue and the least catastrophic worst-case — usually support or lead-response, rarely finance-first despite the enthusiasm. The readiness call scores your candidates on volume × variation × reversibility; the ranking is usually obvious once the numbers are on the table.\n\n**How do we know it won't say or do something disastrous?**\nStructurally, not hopefully: scoped tool access (it can't touch what it can't reach), action allow-lists, approval gates on irreversible operations, and [injection-resistant design](/resources/ai-development/ai-application-security-prompt-injection/) for everything that reads external content. Then measured accuracy before any autonomy. Safety here is [architecture](/services/ai-agent-development/), and it's inspectable.\n\n**Agents vs the chatbot we already have?**\nChatbots converse; agents *act* — the difference between \"your order shipped Tuesday\" and actually processing the return. Many deployments upgrade an existing [chatbot](/solutions/ai-chatbot-solutions/) into an agent by giving it tools and gates; your bot's conversation logs are excellent evaluation fuel.\n\n**Will our team fight it?**\nTeams fight surveillance and job-threat framing; they adopt backlog relief. Propose-mode is the trust engine — the team corrects the agent for weeks and *watches* it learn their standards before it acts alone. [Design the human role deliberately](/resources/digital-transformation/change-management-software-rollouts/) and the champions emerge from the queue itself.\n\n**What does it cost to run monthly?**\nIt depends on volume, tool depth and model routing. We model it per task before you commit. [Contact us](/contact) for a free written quote. [Cost engineering →](/resources/ai-development/ai-cost-optimization/)\n\n**How fast to first value?**\nIt depends on scope, integrations and the data involved. Your free written quote includes milestones and an expected timeline. [Contact us](/contact). Propose-mode drafting starts early in the pilot. Faster offers exist; ask to see their evaluation suite.\n",
+        "# SOLUTION 14 — AI Agents for Business\n\n# AI Agents for Business: The Use-Case Catalog\n\n**AI agents are software coworkers that execute real work — reading the inbox, checking the systems, drafting the action, filing it for approval — and this page is the business-side view: which departments they're paying off in right now, what the ROI math looks like, and how deployment actually feels from the operator's chair.** (For the engineering underneath — tool access, permissions, evaluation, security — the [AI agent development page](/ai-data-cloud-development/ai-agent-development) goes deep. Read this one first if you're deciding *whether and where*; that one if you're deciding *how*.)\n\nThe deployment reality worth internalizing before the catalog: **agents don't replace departments; they absorb the bottom of every inbox.** The pattern to aim for is simple — the agent takes the high-volume, pattern-shaped part of a queue (at accuracy you've measured and approved), humans keep the exceptions and the judgment, and the team's day recomposes around the work that needed them all along. Departments feel it as the backlog draining, not the org chart changing. That's also why the losing deployments fail: they aim at the *top* of the inbox — the judgment calls — because that's what demos well. Aim low, measure, expand. [Book a readiness call](#readiness) and we'll rank your inboxes.\n\n## The Catalog, by Department\n\n## What Deployment Actually Feels Like\n\nFirst, we shadow the queue and build the evaluation set from *your* real cases. Then the agent runs in **propose-mode** — it drafts everything, your team one-click approves or corrects, and every correction trains the accuracy dashboard. Then the graduation meeting: action types crossing your accuracy threshold move to supervised autonomy; everything irreversible keeps its gate forever. Your team's experience is a queue that drafts itself; your manager's experience is a dashboard with an accuracy number and a cost-per-task number; your auditor's experience is [a log of every action with its rule](/resources/ai-development/enterprise-ai-governance/). No step of that requires believing anyone's demo. [The full engineering behind it →](/ai-data-cloud-development/ai-agent-development)\n\n## The ROI Math, Template Included\n\nPer agent: *(tasks/month × minutes/task × loaded rate) × auto-resolution % — running costs (modeled per task before you scale)*. We fill this in with your queue data during the readiness call, and the pilot's job is replacing the estimates with measurements. Honest thresholds we hold ourselves to: below ~500 tasks/month per queue, agent economics rarely beat [simpler automation](/solutions/workflow-automation/) — and we'll route you there instead of selling you the fashionable instrument.\n\n## Timeline & Cost\n\nWe start with a free readiness call, then a measured pilot on one queue, then production with integrations and graduated autonomy. Later agents reuse the tool-and-permission layer the first one built. [Contact us](/contact) for a free written quote. [What drives the cost →](/cost/ai-application-development-cost/)\n\n**Which department should go first?**\nThe one with the highest-volume, most pattern-shaped queue and the least catastrophic worst-case — usually support or lead-response, rarely finance-first despite the enthusiasm. The readiness call scores your candidates on volume × variation × reversibility; the ranking is usually obvious once the numbers are on the table.\n\n**How do we know it won't say or do something disastrous?**\nStructurally, not hopefully: scoped tool access (it can't touch what it can't reach), action allow-lists, approval gates on irreversible operations, and [injection-resistant design](/resources/ai-development/ai-application-security-prompt-injection/) for everything that reads external content. Then measured accuracy before any autonomy. Safety here is [architecture](/ai-data-cloud-development/ai-agent-development), and it's inspectable.\n\n**Agents vs the chatbot we already have?**\nChatbots converse; agents *act* — the difference between \"your order shipped Tuesday\" and actually processing the return. Many deployments upgrade an existing [chatbot](/solutions/ai-chatbot-solutions/) into an agent by giving it tools and gates; your bot's conversation logs are excellent evaluation fuel.\n\n**Will our team fight it?**\nTeams fight surveillance and job-threat framing; they adopt backlog relief. Propose-mode is the trust engine — the team corrects the agent for weeks and *watches* it learn their standards before it acts alone. [Design the human role deliberately](/resources/digital-transformation/change-management-software-rollouts/) and the champions emerge from the queue itself.\n\n**What does it cost to run monthly?**\nIt depends on volume, tool depth and model routing. We model it per task before you commit. [Contact us](/contact) for a free written quote. [Cost engineering →](/resources/ai-development/ai-cost-optimization/)\n\n**How fast to first value?**\nIt depends on scope, integrations and the data involved. Your free written quote includes milestones and an expected timeline. [Contact us](/contact). Propose-mode drafting starts early in the pilot. Faster offers exist; ask to see their evaluation suite.\n",
       metadata: {
         primaryKeyword: "ai agents for business",
         secondaryKeywords: [
@@ -173,7 +173,7 @@ export const solutionsData: SolutionsData = {
         siblings: [
           "/solutions/ai-chatbot-solutions/",
           "/solutions/voice-ai/",
-          "/solutions/business-process-automation/",
+          "/ai-data-cloud-development/ai-automation-development",
           "/solutions/workflow-automation/",
         ],
         children: [],
@@ -188,7 +188,7 @@ export const solutionsData: SolutionsData = {
           {
             question: "How do we know it won't say or do something disastrous?",
             answer:
-              "Structurally, not hopefully: scoped tool access (it can't touch what it can't reach), action allow-lists, approval gates on irreversible operations, and [injection-resistant design](/resources/ai-development/ai-application-security-prompt-injection/) for everything that reads external content. Then measured accuracy before any autonomy. Safety here is [architecture](/services/ai-agent-development/), and it's inspectable.",
+              "Structurally, not hopefully: scoped tool access (it can't touch what it can't reach), action allow-lists, approval gates on irreversible operations, and [injection-resistant design](/resources/ai-development/ai-application-security-prompt-injection/) for everything that reads external content. Then measured accuracy before any autonomy. Safety here is [architecture](/ai-data-cloud-development/ai-agent-development), and it's inspectable.",
           },
           {
             question: "What does it cost to run monthly?",
@@ -216,7 +216,7 @@ export const solutionsData: SolutionsData = {
                 "What it absorbs":
                   "WISMO, returns, account changes, tier-1 troubleshooting — *resolving*, [not deflecting](/solutions/ai-chatbot-solutions/)",
                 "Typical result profile":
-                  "40–70% of tickets auto-resolved at measured accuracy; CSAT holds or rises when escalation is clean",
+                  "Routine tickets resolved at an accuracy you have measured; the share depends on your queue, so the pilot sets it",
               },
               {
                 Department: "**Sales**",
@@ -230,7 +230,7 @@ export const solutionsData: SolutionsData = {
                 Department: "**Operations**",
                 "The agent": "Exception-handling agent",
                 "What it absorbs":
-                  "Order discrepancies, status chasing across systems, document collection, data reconciliation — [the BPA judgment steps](/solutions/business-process-automation/)",
+                  "Order discrepancies, status chasing across systems, document collection, data reconciliation — [the steps that need interpretation](/ai-data-cloud-development/ai-automation-development)",
                 "Typical result profile":
                   "The queue nobody staffed properly, staffed",
               },
@@ -238,7 +238,7 @@ export const solutionsData: SolutionsData = {
                 Department: "**Finance & back office**",
                 "The agent": "AP/AR agent",
                 "What it absorbs":
-                  "Invoice matching, [document extraction](/services/generative-ai-development/), payment-status inquiries, dunning drafts — **hard gates on all money movement, permanently**",
+                  "Invoice matching, [document extraction](/ai-data-cloud-development/generative-ai-development), payment-status inquiries, dunning drafts — **hard gates on all money movement, permanently**",
                 "Typical result profile":
                   "Days-sales-outstanding and close-cycle improvements you can audit",
               },
@@ -254,7 +254,7 @@ export const solutionsData: SolutionsData = {
                 Department: "**HR & internal service**",
                 "The agent": "Employee-service agent",
                 "What it absorbs":
-                  "Policy questions via [RAG over your handbook](/services/generative-ai-development/), onboarding checklists, ticket triage",
+                  "Policy questions via [RAG over your handbook](/ai-data-cloud-development/generative-ai-development), onboarding checklists, ticket triage",
                 "Typical result profile":
                   'The "quick question" tax on HR, refunded',
               },
@@ -282,7 +282,7 @@ export const solutionsData: SolutionsData = {
           "AI chatbot solutions that resolve instead of deflect — grounded in your policies, connected to your systems, escalating cleanly. Support, sales & internal bots.",
       },
       content:
-        "# SOLUTION 15 — AI Chatbot Solutions\n\n# AI Chatbot Solutions\n\n**A modern AI chatbot answers from *your* truth — your policies, your catalog, your account data — resolves what it can actually resolve, and hands off cleanly the moment it can't: no invented policies, no dead-end loops, no \"I didn't understand that\" purgatory.** Clickmasters builds LLM-powered chatbots for US businesses that remember the last generation of chatbots — the intent-tree kind that made customers *angrier* — and want the version that finally works, deployed with the measurement to prove it does.\n\nBecause the category has a reputation to overcome, let's name the two historical failure modes and their fixes up front. **Failure one: the deflection bot** — built to keep customers away from humans, measured on deflection, hated accordingly. The fix is measuring *resolution* (did the customer's actual problem end?) and designing escalation as a feature, not a defeat: full context handed to the human, no repeating yourself, no loyalty-destroying loop. **Failure two: the confident liar** — an LLM freestyle-answering policy questions and inventing return windows. The fix is [grounding](/services/generative-ai-development/): the bot answers from retrieved company truth with citations, says \"let me get you a person\" when retrieval comes up empty, and never extemporizes policy. Both fixes are architecture, both are inspectable, and both are why this generation is different. [Book a scoping call](#scoping) and bring your worst chatbot memory; we build against it.\n\n## Chatbots We Build\n\nWhen a bot needs to *do* things beyond answering — process the return, change the subscription, chase the document — that's the [agent upgrade path](/solutions/ai-agents/): same grounded foundation, plus tools and approval gates. Most successful chatbots graduate; we architect for it from day one so the upgrade is an extension, not a rebuild.\n\n## The Architecture That Keeps It Honest\n\nGrounded answers with citations from your knowledge base ([RAG done properly](/services/generative-ai-development/)) · confidence routing — below threshold, no guessing, clean handoff · [hallucination engineering](/resources/ai-development/hallucination-mitigation-strategies/) as a measured metric, not a hope · [injection resistance](/resources/ai-development/ai-application-security-prompt-injection/), because a bot reading user messages is reading attacker-writable input · conversation logging with PII discipline · and brand-voice control that survives the model's helpfulness reflexes. The full technical treatment lives on the [chatbot architecture guide](/resources/ai-development/ai-chatbot-architecture/) — from intent trees to LLM agents, honestly compared.\n\n## Measurement: The Anti-Vibes Deployment\n\nEvery bot ships with an evaluation set built from *your* real conversations before launch, and a live dashboard after: **resolution rate** (the metric that matters), containment-with-satisfaction (not deflection theater), escalation quality (did the human get context?), accuracy on the eval set (re-run on every prompt or model change), and cost per conversation ([modeled before scale](/resources/ai-development/ai-cost-optimization/)). You approve the launch on numbers; you expand scope on numbers; the quarterly review argues about numbers. Vendors who can't show you this dashboard are selling the previous generation with new adjectives.\n\n## Timeline & Cost\n\nThe timeline depends on scope, and your quote includes milestones and an expected timeline. Bots that act on their own are covered on the [agents page](/solutions/ai-agents/). Running costs depend on conversation volume. [Contact us](/contact) for a free written quote.\n\n## How Today's Chatbots Differ From Older Ones\n\nThat generation matched keywords to scripted intents and collapsed outside them. This generation reads meaning, answers from your actual documents with citations, and — the part that matters — is *measured*: accuracy on an eval set, resolution rate live. Different technology, and more importantly, different accountability.\n\n**Will it say something wrong to a customer?**\nIts error rate is a number you'll know before launch, not a fear you'll live with after. Grounding + confidence routing + eval-set measurement means the failure mode is \"let me connect you with someone\" — not confident fiction. And policy-critical topics can be hard-routed to humans regardless, at your discretion.\n\n**Can it look up orders and accounts, or just answer questions?**\nBoth tiers exist: knowledge-only bots ship fastest; system-connected bots add [read access via governed APIs](/web-development/api-development) (order status, account state). The moment it should *change* things, you've reached the [agent tier](/solutions/ai-agents/) with its approval gates — a deliberate line we'll help you place.\n\n**Should it pretend to be human?**\nNo — disclosure is both emerging law in several states and better UX: customers forgive a bot's limits and resent a fake human's. Ours introduce themselves honestly and escalate gracefully; the resolution numbers do the impressing.\n\n**What about our brand voice?**\nTuned and tested: tone guidelines encoded, sample conversations reviewed by your team pre-launch, and the eval set includes voice adherence — because a bot that resolves tickets in someone else's personality is still off-brand.\n\n**How fast can we launch?**\nIt depends on scope, integrations and the data involved. Your free written quote includes milestones and an expected timeline. [Contact us](/contact). The transcripts, incidentally, are gold — if you have them, week one gets a head start.\n",
+        "# SOLUTION 15 — AI Chatbot Solutions\n\n# AI Chatbot Solutions\n\n**A modern AI chatbot answers from *your* truth — your policies, your catalog, your account data — resolves what it can actually resolve, and hands off cleanly the moment it can't: no invented policies, no dead-end loops, no \"I didn't understand that\" purgatory.** Clickmasters builds LLM-powered chatbots for US businesses that remember the last generation of chatbots — the intent-tree kind that made customers *angrier* — and want the version that finally works, deployed with the measurement to prove it does.\n\nBecause the category has a reputation to overcome, let's name the two historical failure modes and their fixes up front. **Failure one: the deflection bot** — built to keep customers away from humans, measured on deflection, hated accordingly. The fix is measuring *resolution* (did the customer's actual problem end?) and designing escalation as a feature, not a defeat: full context handed to the human, no repeating yourself, no loyalty-destroying loop. **Failure two: the confident liar** — an LLM freestyle-answering policy questions and inventing return windows. The fix is [grounding](/ai-data-cloud-development/generative-ai-development): the bot answers from retrieved company truth with citations, says \"let me get you a person\" when retrieval comes up empty, and never extemporizes policy. Both fixes are architecture, both are inspectable, and both are why this generation is different. [Book a scoping call](#scoping) and bring your worst chatbot memory; we build against it.\n\n## Chatbots We Build\n\nWhen a bot needs to *do* things beyond answering — process the return, change the subscription, chase the document — that's the [agent upgrade path](/solutions/ai-agents/): same grounded foundation, plus tools and approval gates. Most successful chatbots graduate; we architect for it from day one so the upgrade is an extension, not a rebuild.\n\n## The Architecture That Keeps It Honest\n\nGrounded answers with citations from your knowledge base ([RAG done properly](/ai-data-cloud-development/generative-ai-development)) · confidence routing — below threshold, no guessing, clean handoff · [hallucination engineering](/resources/ai-development/hallucination-mitigation-strategies/) as a measured metric, not a hope · [injection resistance](/resources/ai-development/ai-application-security-prompt-injection/), because a bot reading user messages is reading attacker-writable input · conversation logging with PII discipline · and brand-voice control that survives the model's helpfulness reflexes. The full technical treatment lives on the [chatbot architecture guide](/resources/ai-development/ai-chatbot-architecture/) — from intent trees to LLM agents, honestly compared.\n\n## Measurement: The Anti-Vibes Deployment\n\nEvery bot ships with an evaluation set built from *your* real conversations before launch, and a live dashboard after: **resolution rate** (the metric that matters), containment-with-satisfaction (not deflection theater), escalation quality (did the human get context?), accuracy on the eval set (re-run on every prompt or model change), and cost per conversation ([modeled before scale](/resources/ai-development/ai-cost-optimization/)). You approve the launch on numbers; you expand scope on numbers; the quarterly review argues about numbers. Vendors who can't show you this dashboard are selling the previous generation with new adjectives.\n\n## Timeline & Cost\n\nThe timeline depends on scope, and your quote includes milestones and an expected timeline. Bots that act on their own are covered on the [agents page](/solutions/ai-agents/). Running costs depend on conversation volume. [Contact us](/contact) for a free written quote.\n\n## How Today's Chatbots Differ From Older Ones\n\nThat generation matched keywords to scripted intents and collapsed outside them. This generation reads meaning, answers from your actual documents with citations, and — the part that matters — is *measured*: accuracy on an eval set, resolution rate live. Different technology, and more importantly, different accountability.\n\n**Will it say something wrong to a customer?**\nIts error rate is a number you'll know before launch, not a fear you'll live with after. Grounding + confidence routing + eval-set measurement means the failure mode is \"let me connect you with someone\" — not confident fiction. And policy-critical topics can be hard-routed to humans regardless, at your discretion.\n\n**Can it look up orders and accounts, or just answer questions?**\nBoth tiers exist: knowledge-only bots ship fastest; system-connected bots add [read access via governed APIs](/web-development/api-development) (order status, account state). The moment it should *change* things, you've reached the [agent tier](/solutions/ai-agents/) with its approval gates — a deliberate line we'll help you place.\n\n**Should it pretend to be human?**\nNo — disclosure is both emerging law in several states and better UX: customers forgive a bot's limits and resent a fake human's. Ours introduce themselves honestly and escalate gracefully; the resolution numbers do the impressing.\n\n**What about our brand voice?**\nTuned and tested: tone guidelines encoded, sample conversations reviewed by your team pre-launch, and the eval set includes voice adherence — because a bot that resolves tickets in someone else's personality is still off-brand.\n\n**How fast can we launch?**\nIt depends on scope, integrations and the data involved. Your free written quote includes milestones and an expected timeline. [Contact us](/contact). The transcripts, incidentally, are gold — if you have them, week one gets a head start.\n",
       metadata: {
         primaryKeyword: "ai chatbot development",
         secondaryKeywords: [
@@ -304,7 +304,7 @@ export const solutionsData: SolutionsData = {
       internalLinks: [],
       related: {
         services: [
-          "/services/generative-ai-development/",
+          "/ai-data-cloud-development/generative-ai-development",
           "/services/ai-application-development/",
         ],
         solutions: [],
@@ -368,9 +368,9 @@ export const solutionsData: SolutionsData = {
               {
                 Bot: "**Internal helpdesk bot**",
                 "What it does":
-                  "IT/HR/policy answers via [RAG over your docs](/services/generative-ai-development/), ticket creation with clean triage",
+                  "IT/HR/policy answers via [RAG over your docs](/ai-data-cloud-development/generative-ai-development), ticket creation with clean triage",
                 "The line it never crosses":
-                  "Permission-aware retrieval: [the intern's bot can't read the CFO's folder](/services/generative-ai-development/)",
+                  "Permission-aware retrieval: [the intern's bot can't read the CFO's folder](/ai-data-cloud-development/generative-ai-development)",
               },
               {
                 Bot: "**Lead-capture & intake bot**",
@@ -755,123 +755,13 @@ export const solutionsData: SolutionsData = {
               {
                 Module: "[AI layer](/services/ai-application-development) ",
                 "What it encodes":
-                  'Booking agents on web/phone/SMS that answer "can you do Thursday near Elm St?" against the real availability engine — with [human handoff](/services/ai-agent-development/) and measured accuracy',
+                  'Booking agents on web/phone/SMS that answer "can you do Thursday near Elm St?" against the real availability engine — with [human handoff](/ai-data-cloud-development/ai-agent-development) and measured accuracy',
               },
             ],
           },
         ],
         cta: "[#scoping] Book a Booking-System Scoping Call\nBring Maria (seriously) — leave with your availability rules documented, an architecture sketch, and a free written quote.",
         sourceFile: "wave0-batch7/sol05-booking-system.md",
-      },
-    },
-    {
-      url: "/solutions/business-process-automation/",
-      meta: {
-        title: "Business Process Automation Services | ClickMasters",
-        description:
-          "Business process automation services for US companies: we map and simplify the process, connect your systems and automate each step with the right tool.",
-      },
-      content:
-        "# Business Process Automation Services\n\nWe map and simplify a whole process, connect the systems it uses, and automate each step with the tool that fits it: an integration, a workflow, business rules, RPA or AI. People keep the exceptions and the decisions that need judgment.\n",
-      metadata: {
-        primaryKeyword: "business process automation services",
-        secondaryKeywords: [
-          "business process automation company",
-          "business process automation consulting",
-          "business process automation implementation",
-          "business process automation solutions",
-          "end-to-end process automation",
-          "bpa services",
-        ],
-        intent: "Commercial",
-        funnel: "Decision",
-        schema: ["Service", "BreadcrumbList"],
-        cta: "Discuss Your Process",
-        wordCount: 0,
-        tier: 1,
-        searchVolume: "",
-        productionNote: "Dedicated page; see components/services/BusinessProcessAutomationPage.tsx.",
-      },
-      internalLinks: [],
-      related: {
-        services: [
-          "/web-development/api-development",
-          "/services/ai-application-development/",
-          "/software-development/custom-software-development",
-        ],
-        solutions: [
-          "/solutions/workflow-automation/",
-          "/solutions/rpa-development/",
-          "/solutions/ai-agents/",
-          "/solutions/document-management-system/",
-        ],
-        platforms: [],
-        technologies: [],
-        industries: [],
-        compare: [],
-        resources: [
-          "/resources/digital-transformation/automation-opportunity-audit/",
-          "/resources/digital-transformation/process-mapping-before-automation/",
-        ],
-        parent: "",
-        siblings: [],
-        children: [],
-      },
-      structured: {
-        faqs: [],
-        tables: [
-          {
-            headers: ["Instrument", "Right when the step is…", "Wrong when…"],
-            rows: [
-              {
-                Instrument: "[Integration](/web-development/api-development) ",
-                "Right when the step is…":
-                  "Data moving between systems that both have APIs — the permanent fix",
-                "Wrong when…":
-                  "Used as an excuse to rebuild systems that just needed connecting",
-              },
-              {
-                Instrument:
-                  "[Workflow engine](/solutions/workflow-automation) ",
-                "Right when the step is…":
-                  "Approvals, handoffs, SLAs — *human* steps needing tracking and enforcement",
-                "Wrong when…":
-                  "Applied to steps that shouldn't involve humans at all",
-              },
-              {
-                Instrument: "[RPA](/solutions/rpa-development) ",
-                "Right when the step is…":
-                  "Rule-perfect clicking in systems *without* APIs — the pragmatic bridge",
-                "Wrong when…":
-                  "Sold as strategy; bots on top of chaos automate the chaos",
-              },
-              {
-                Instrument: "[AI agents](/solutions/ai-agents) ",
-                "Right when the step is…":
-                  "Judgment-before-action on messy inputs (emails, documents, exceptions) — with [approval gates](/ai-data-cloud-development/ai-agent-development)",
-                "Wrong when…":
-                  "Deployed where rules would do (pay the AI premium only for judgment)",
-              },
-              {
-                Instrument:
-                  "[Document intelligence](/ai-data-cloud-development/generative-ai-development) ",
-                "Right when the step is…":
-                  "Unstructured paper/PDF/email becoming structured data at intake",
-                "Wrong when…":
-                  "Expected to fix downstream process problems it merely feeds",
-              },
-              {
-                Instrument: "**Custom software**",
-                "Right when the step is…":
-                  "The process needs a *system of record* that doesn't exist — [the spreadsheet ceiling](/industries/small-business/)",
-                "Wrong when…":
-                  "Reached for before cheaper instruments were tried",
-              },
-            ],
-          },
-        ],
-        cta: "Discuss Your Process",
-        sourceFile: "",
       },
     },
     {
@@ -1034,7 +924,7 @@ export const solutionsData: SolutionsData = {
           "Custom CRM development — a CRM shaped to your sales process, not the other way around. Migrations from Salesforce sprawl, per-seat fee escape & integrations.",
       },
       content:
-        "# SOLUTION 01 — CRM Development\n\n# Custom CRM Development\n\n**A custom CRM is a customer-relationship system built around your actual sales and service process — your pipeline stages, your data model, your commission math, your integrations — instead of a rented platform you bend your process around and pay for by the seat, forever.** Clickmasters builds custom CRMs for US businesses, and migrates teams off platform sprawl when the subscription math and workaround count stop making sense.\n\nThe decision this page exists to sharpen: **when does custom beat Salesforce/HubSpot?** Honest answer — later than most build-happy agencies claim, earlier than the platform vendors admit. The platforms win while your process is conventional and your seat count is modest. The flip happens at a recognizable profile: per-seat fees crossing five figures annually, an admin or consultant on permanent retainer to maintain customizations, core workflow living in spreadsheets *next to* the CRM because the CRM can't model it, and per-seat pricing punishing you for giving everyone access. Two or more of those and the [build-vs-buy math](/compare/salesforce-vs-custom-crm/) deserves an hour with your real numbers — which is what the [scoping call](#scoping) does.\n\n## Core Modules of a Custom CRM\n\nUnlimited seats is a feature, not a pricing tier: warehouse, field, and finance can all see customer truth without a per-seat penalty — usually the culture change clients mention first.\n\n## Integrations\n\nA CRM is only the truth if everything feeds it: accounting (QuickBooks/NetSuite) for invoice-aware selling · email/calendar (Google/Microsoft) · telephony and SMS · marketing platforms and web forms · your ERP/ops systems so \"customer status\" includes reality, not just conversations · and [open APIs outbound](/web-development/api-development) so the CRM never becomes the silo it replaced.\n\n## Migration Without Losing History\n\nPlatform-to-custom migrations run on the discipline from our [modernization practice](/services/legacy-software-modernization/): full data profiling (including the custom-field archaeology every mature Salesforce org accumulates), mapping workshops with the people who own the data, rehearsed migration with reconciliation counts, and parallel-run before cutover. Your deal history, notes, and attachments arrive intact — auditable to the record.\n\n## Timeline & Cost\n\nThe timeline depends on scope, and your quote includes milestones and an expected timeline. The [cost comparison guide](/resources/software-cost-guides/crm-development-cost-vs-salesforce/) explains how to compare a custom build with per-seat platform fees. [Contact us](/contact) for a free written quote.\n\n## Salesforce or a Custom CRM?\n\nSalesforce when your process is conventional and seats are few; custom when the process *is* your edge, seats are many, or you're funding a permanent admin to fight the platform. [Full comparison →](/compare/salesforce-vs-custom-crm/) — and hybrid (keep the platform for one team, build for another) is a legitimate answer we sometimes recommend.\n\n**Will sales actually use it?**\nAdoption is designed, not hoped: we shadow your reps, build around their real motions ([power-user UX](/resources/ui-ux-design/enterprise-ux-power-users/)), and make the CRM *reduce* their admin (auto-capture over data entry). The AI summarization layer alone typically removes the note-taking objection.\n\n**Can you migrate our Salesforce/HubSpot data?**\nYes — history, notes, attachments, and the custom-field archaeology, with reconciliation reports proving completeness. Migration is a first-class workstream, not an afterthought.\n\n**What does it cost to run?**\nIt depends on usage and the support you need, and it does not rise with every seat you add. [Contact us](/contact) and we will include running costs in your quote.\n\n**How long until the team is on it?**\nIt depends on scope, integrations and the data involved. Your free written quote includes milestones and an expected timeline. [Contact us](/contact).\n\n**Can AI work our leads?**\nSpeed-to-lead agents that respond, qualify, and book within seconds — with [approval gates and measured accuracy](/services/ai-agent-development/) before autonomy. It's the highest-ROI CRM add-on of 2026, and it works better on a CRM shaped like your process.\n",
+        "# SOLUTION 01 — CRM Development\n\n# Custom CRM Development\n\n**A custom CRM is a customer-relationship system built around your actual sales and service process — your pipeline stages, your data model, your commission math, your integrations — instead of a rented platform you bend your process around and pay for by the seat, forever.** Clickmasters builds custom CRMs for US businesses, and migrates teams off platform sprawl when the subscription math and workaround count stop making sense.\n\nThe decision this page exists to sharpen: **when does custom beat Salesforce/HubSpot?** Honest answer — later than most build-happy agencies claim, earlier than the platform vendors admit. The platforms win while your process is conventional and your seat count is modest. The flip happens at a recognizable profile: per-seat fees crossing five figures annually, an admin or consultant on permanent retainer to maintain customizations, core workflow living in spreadsheets *next to* the CRM because the CRM can't model it, and per-seat pricing punishing you for giving everyone access. Two or more of those and the [build-vs-buy math](/compare/salesforce-vs-custom-crm/) deserves an hour with your real numbers — which is what the [scoping call](#scoping) does.\n\n## Core Modules of a Custom CRM\n\nUnlimited seats is a feature, not a pricing tier: warehouse, field, and finance can all see customer truth without a per-seat penalty — usually the culture change clients mention first.\n\n## Integrations\n\nA CRM is only the truth if everything feeds it: accounting (QuickBooks/NetSuite) for invoice-aware selling · email/calendar (Google/Microsoft) · telephony and SMS · marketing platforms and web forms · your ERP/ops systems so \"customer status\" includes reality, not just conversations · and [open APIs outbound](/web-development/api-development) so the CRM never becomes the silo it replaced.\n\n## Migration Without Losing History\n\nPlatform-to-custom migrations run on the discipline from our [modernization practice](/services/legacy-software-modernization/): full data profiling (including the custom-field archaeology every mature Salesforce org accumulates), mapping workshops with the people who own the data, rehearsed migration with reconciliation counts, and parallel-run before cutover. Your deal history, notes, and attachments arrive intact — auditable to the record.\n\n## Timeline & Cost\n\nThe timeline depends on scope, and your quote includes milestones and an expected timeline. The [cost comparison guide](/resources/software-cost-guides/crm-development-cost-vs-salesforce/) explains how to compare a custom build with per-seat platform fees. [Contact us](/contact) for a free written quote.\n\n## Salesforce or a Custom CRM?\n\nSalesforce when your process is conventional and seats are few; custom when the process *is* your edge, seats are many, or you're funding a permanent admin to fight the platform. [Full comparison →](/compare/salesforce-vs-custom-crm/) — and hybrid (keep the platform for one team, build for another) is a legitimate answer we sometimes recommend.\n\n**Will sales actually use it?**\nAdoption is designed, not hoped: we shadow your reps, build around their real motions ([power-user UX](/resources/ui-ux-design/enterprise-ux-power-users/)), and make the CRM *reduce* their admin (auto-capture over data entry). The AI summarization layer alone typically removes the note-taking objection.\n\n**Can you migrate our Salesforce/HubSpot data?**\nYes — history, notes, attachments, and the custom-field archaeology, with reconciliation reports proving completeness. Migration is a first-class workstream, not an afterthought.\n\n**What does it cost to run?**\nIt depends on usage and the support you need, and it does not rise with every seat you add. [Contact us](/contact) and we will include running costs in your quote.\n\n**How long until the team is on it?**\nIt depends on scope, integrations and the data involved. Your free written quote includes milestones and an expected timeline. [Contact us](/contact).\n\n**Can AI work our leads?**\nSpeed-to-lead agents that respond, qualify, and book within seconds — with [approval gates and measured accuracy](/ai-data-cloud-development/ai-agent-development) before autonomy. It's the highest-ROI CRM add-on of 2026, and it works better on a CRM shaped like your process.\n",
       metadata: {
         primaryKeyword: "crm development company",
         secondaryKeywords: [
@@ -1089,7 +979,7 @@ export const solutionsData: SolutionsData = {
           {
             question: "Can AI work our leads?",
             answer:
-              "Speed-to-lead agents that respond, qualify, and book within seconds — with [approval gates and measured accuracy](/services/ai-agent-development/) before autonomy. It's the highest-ROI CRM add-on of 2026, and it works better on a CRM shaped like your process.",
+              "Speed-to-lead agents that respond, qualify, and book within seconds — with [approval gates and measured accuracy](/ai-data-cloud-development/ai-agent-development) before autonomy. It's the highest-ROI CRM add-on of 2026, and it works better on a CRM shaped like your process.",
           },
         ],
         tables: [
@@ -2070,7 +1960,7 @@ export const solutionsData: SolutionsData = {
               {
                 Module: "[Fleet AI](/services/ai-application-development) ",
                 "What it does":
-                  "Predictive-maintenance signals where fault history supports them, dispatch-assist with human approval, [document intelligence](/services/generative-ai-development/) on fuel receipts and repair invoices",
+                  "Predictive-maintenance signals where fault history supports them, dispatch-assist with human approval, [document intelligence](/ai-data-cloud-development/generative-ai-development) on fuel receipts and repair invoices",
               },
             ],
           },
@@ -3554,7 +3444,7 @@ export const solutionsData: SolutionsData = {
               {
                 Module: "[PM AI](/services/ai-application-development) ",
                 "What it does":
-                  "Maintenance-triage assistants, leasing-inquiry agents with [showing booking](/services/ai-agent-development/), lease-document extraction — [fair-housing-reviewed](/industries/real-estate/) always",
+                  "Maintenance-triage assistants, leasing-inquiry agents with [showing booking](/ai-data-cloud-development/ai-agent-development), lease-document extraction — [fair-housing-reviewed](/industries/real-estate/) always",
               },
             ],
           },
@@ -4280,7 +4170,7 @@ export const solutionsData: SolutionsData = {
           "/services/ai-application-development/",
         ],
         solutions: [
-          "/solutions/business-process-automation/",
+          "/ai-data-cloud-development/ai-automation-development",
           "/solutions/document-management-system/",
           "/solutions/rpa-development/",
           "/solutions/ai-agents/",
