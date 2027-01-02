@@ -362,7 +362,7 @@ const internalLinks: Record<string, string> = {
   "cloud-native development services": "/services/cloud-native-development/",
   "Legacy Software Modernization": "/services/legacy-software-modernization/",
   "Application Reengineering": "/services/application-reengineering/",
-  "Cloud Migration": "/services/cloud-migration/",
+  "Cloud Migration": "/ai-data-cloud-development/cloud-migration",
   "Data Migration": "/services/data-migration/",
   "Software Maintenance and Support": "/software-development/software-maintenance-support",
   "Data Engineering and Analytics": "/ai-data-cloud-development/data-engineering",

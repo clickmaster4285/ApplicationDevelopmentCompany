@@ -614,10 +614,10 @@ const aiDataCloudDevelopment: Pillar = {
       ],
     },
     {
-      href: "/services/cloud-migration/",
-      label: "Cloud Infrastructure & Migration",
+      href: "/ai-data-cloud-development/cloud-migration",
+      label: "Cloud Migration",
       summary:
-        "Assessment, landing-zone design and phased migration of applications and data from on-premise or between clouds.",
+        "Assessment, a strategy for each workload and staged, tested moves of applications, databases and servers to the cloud or between clouds.",
       bestFor: "Leaving data centers or consolidating cloud estates",
     },
     {
@@ -647,7 +647,7 @@ const aiDataCloudDevelopment: Pillar = {
     { need: "Our reports show that a number moved, but nobody can say why", service: { label: "Data Analytics", href: "/ai-data-cloud-development/data-analytics" } },
     { need: "Leaders need dashboards instead of spreadsheet reports", service: { label: "Business Intelligence Development", href: "/services/business-intelligence-development/" } },
     { need: "We're building a new product that must scale", service: { label: "Cloud Application Development", href: "/services/cloud-application-development/" } },
-    { need: "We're moving off on-premise servers", service: { label: "Cloud Infrastructure & Migration", href: "/services/cloud-migration/" } },
+    { need: "We're moving off on-premise servers", service: { label: "Cloud Migration", href: "/ai-data-cloud-development/cloud-migration" } },
     { need: "Releases are slow, manual or break production", service: { label: "DevOps Services", href: "/services/devops-services/" } },
     { need: "A customer or regulator is asking about our security", service: { label: "Cybersecurity Services", href: "/services/cybersecurity-services/" } },
   ],

@@ -205,7 +205,7 @@ const CATEGORIES: PillarServiceSection[] = [
         <A href="/resources/cloud-devops/cloud-cost-optimization/">cloud cost optimization</A>. Delivery is through
         our <A href="/ai-data-cloud-development/ai-agent-development">AI agent</A>,{" "}
         <A href="/ai-data-cloud-development/data-analytics">data analytics</A> and{" "}
-        <A href="/services/cloud-migration/">cloud migration</A> services.
+        <A href="/ai-data-cloud-development/cloud-migration">cloud migration</A> services.
       </>
     ),
     useCases: [
@@ -403,7 +403,7 @@ const DECISION_MAKERS: IconCard[] = [
       <>
         Compare <A href="/compare/aws-vs-azure-vs-google-cloud/">AWS, Azure and Google Cloud</A>, price the move with{" "}
         <A href="/resources/software-cost-guides/cloud-migration-cost-estimation/">cloud migration cost estimation</A>, and
-        see <A href="/services/cloud-migration/">cloud migration services</A>.
+        see <A href="/ai-data-cloud-development/cloud-migration">cloud migration services</A>.
       </>
     ),
   },

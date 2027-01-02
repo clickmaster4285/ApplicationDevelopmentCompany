@@ -183,7 +183,7 @@ const SERVICES: ServiceItem[] = [
       <>
         Turning single-customer software into multi-tenant SaaS, stabilizing a product inherited
         from another team, or moving it to the cloud with{" "}
-        <A href="/services/cloud-migration/">cloud migration</A>, in stages that keep existing customers running.
+        <A href="/ai-data-cloud-development/cloud-migration">cloud migration</A>, in stages that keep existing customers running.
       </>
     ),
     deliverables: ["Code and architecture audit", "Tenancy and data migration plan", "Staged release plan", "Technical debt register"],

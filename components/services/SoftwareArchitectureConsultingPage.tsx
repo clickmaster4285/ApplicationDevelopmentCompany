@@ -829,7 +829,7 @@ const RELATED_SERVICES: LinkItem[] = [
   { label: "Custom software development", href: CUSTOM_SOFTWARE_PATH },
   { label: "Enterprise software development", href: ENTERPRISE_SOFTWARE_PATH },
   { label: "Cloud-native development", href: "/services/cloud-native-development/" },
-  { label: "Cloud migration", href: "/services/cloud-migration/" },
+  { label: "Cloud migration", href: "/ai-data-cloud-development/cloud-migration" },
   { label: "API development and integration", href: "/web-development/api-development" },
   { label: "Cybersecurity services", href: "/services/cybersecurity-services/" },
   { label: "DevOps services", href: "/services/devops-services/" },
@@ -1377,7 +1377,7 @@ export function SoftwareArchitectureConsultingPage() {
               </p>
             </div>
             <p className="mt-6 max-w-3xl text-sm leading-relaxed text-white/55">
-              Moving systems to the cloud is handled by our <A href="/services/cloud-migration/">cloud migration</A>{" "}
+              Moving systems to the cloud is handled by our <A href="/ai-data-cloud-development/cloud-migration">cloud migration</A>{" "}
               service; building for containers and managed services by{" "}
               <A href="/services/cloud-native-development/">cloud-native development</A>; pipelines and
               infrastructure as code by <A href="/services/devops-services/">DevOps services</A>.

@@ -368,7 +368,7 @@ const CLOUD_SERVICES: IconCard[] = [
     title: "Cloud Migration",
     body: (
       <>
-        Planned <A href="/services/cloud-migration/">cloud migration</A> from on-premise servers or
+        Planned <A href="/ai-data-cloud-development/cloud-migration">cloud migration</A> from on-premise servers or
         another provider, choosing the right path for each application using the{" "}
         <A href="/resources/cloud-devops/cloud-migration-6rs/">6 Rs of migration</A>.
       </>
@@ -703,7 +703,7 @@ const FAQS = [
   {
     question: "What is cloud migration?",
     answer:
-      "Cloud migration is the process of moving applications, data and infrastructure from on-premise servers or another provider to the cloud. Each application may be rehosted, re-platformed, refactored or replaced depending on its value and condition. A planned [cloud migration](/services/cloud-migration/) reduces downtime and risk and avoids carrying old problems into the new environment.",
+      "Cloud migration is the process of moving applications, data and infrastructure from on-premise servers or another provider to the cloud. Each application may be rehosted, re-platformed, refactored or replaced depending on its value and condition. A planned [cloud migration](/ai-data-cloud-development/cloud-migration) reduces downtime and risk and avoids carrying old problems into the new environment.",
   },
   {
     question: "How can businesses automate workflows using AI?",
