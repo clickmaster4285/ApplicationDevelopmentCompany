@@ -27,9 +27,9 @@ export function PostLaunchSection() {
             </ScopedHeading>
           </div>
           <p className="max-w-md text-white/55 leading-relaxed">
-            Launching your application is only one stage of its lifecycle. As
-            users, devices, systems, and business requirements change, your
-            application may also need updates.
+            Launch is only one stage in the life of your application. Users,
+            devices, systems, and business needs change. Your application may
+            need updates too.
           </p>
         </div>
 

@@ -52,6 +52,26 @@ const baseMetadata: Metadata = {
   },
 };
 
+// WebPage structured data for the homepage (name, description, URL and
+// publisher are the facts already shown on this page).
+const webPageJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      name: "Application Development Company That Turns Ideas Into Results.",
+      description:
+        "ClickMasters is a US application development company building digital products, improving business systems, and supporting growth.",
+      url: "https://clickmastersapplicationdevelopment.com/",
+      publisher: {
+        "@type": "Organization",
+        name: "Clickmasters",
+        url: "https://clickmastersapplicationdevelopment.com/",
+      },
+    },
+  ],
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   return withEditedSeo("/", baseMetadata);
 }
@@ -66,6 +86,10 @@ export default function HomePage() {
             homepageJsonLd(HOME_FAQS.map((f) => ({ question: f.q, answer: f.a }))),
           ),
         }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(webPageJsonLd) }}
       />
       <SingleH2Scope>
       <SmoothScroll />

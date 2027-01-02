@@ -5,17 +5,17 @@ const audiences = [
   {
     icon: Rocket,
     title: "Startups & MVPs",
-    desc: "Turn a new idea into an MVP that focuses on the most important features, helps test demand, and creates a strong base for future growth.",
+    desc: "Turn a new idea into an MVP. It focuses on the most important features, helps test demand, and creates a strong base for future growth.",
   },
   {
     icon: TrendingUp,
     title: "Growing Businesses",
-    desc: "Replace manual processes, improve existing systems, connect business tools, or create applications that support growing teams and customers.",
+    desc: "Replace manual processes, improve existing systems, or connect your business tools. You can also create apps that support growing teams and customers.",
   },
   {
     icon: Building2,
     title: "Enterprises",
-    desc: "Build applications for larger workflows, complex integrations, high user demand, security requirements, data management, and long-term scalability.",
+    desc: "Build apps for larger workflows, complex integrations, and high user demand. They can also cover security needs, data management, and long-term scale.",
   },
 ];
 

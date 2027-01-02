@@ -5,17 +5,17 @@ const pillars = [
   {
     icon: ShieldCheck,
     title: "Application Security",
-    desc: "We consider data protection, access control, secure development practices, and testing throughout the application lifecycle.",
+    desc: "We think about data protection, access control, secure development practices, and testing at every stage of your app's life.",
   },
   {
     icon: Network,
     title: "Scalable Architecture",
-    desc: "Applications can be planned for future users, added features, larger data volumes, and changing business demands.",
+    desc: "We can plan your app for future users, new features, more data, and changing business demands.",
   },
   {
     icon: PlugZap,
     title: "API & System Integrations",
-    desc: "Your application can connect with existing systems such as CRM platforms, ERP software, payment gateways, databases, cloud services, and other third-party tools.",
+    desc: "Your app can connect with the systems you already use. These include CRM platforms, ERP software, payment gateways, databases, cloud services, and other third-party tools.",
   },
 ];
 

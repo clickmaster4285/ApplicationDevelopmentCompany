@@ -32,22 +32,22 @@ export function IndustrySection() {
             </ScopedHeading>
           </div>
           <p className="max-w-md text-white/55 leading-relaxed">
-            Different industries have different users, workflows, regulations,
-            and technology needs.
+            Each industry has its own users, workflows, rules, and technology
+            needs.
           </p>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
           <div>
             <p className="text-white/55 text-lg leading-relaxed">
-              We develop applications for businesses across industries such as
-              healthcare, finance, retail, e-commerce, logistics,
+              We build applications for businesses in many industries. These
+              include healthcare, finance, retail, e-commerce, logistics,
               manufacturing, education, real estate, travel, automotive, and
               professional services.
             </p>
             <p className="mt-6 text-white/55 text-lg leading-relaxed">
-              Our goal is to understand how your industry works before deciding
-              how your application should work.
+              We learn how your industry works first. Then we decide how your
+              application should work.
             </p>
 
             <Link

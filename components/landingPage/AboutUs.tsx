@@ -182,7 +182,7 @@ export function About({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) {
 
             <Link
               href="/solutions"
-              className="group mt-8 inline-flex items-center gap-3 text-xs uppercase tracking-[0.25em] text-white/70 hover:text-white transition-colors"
+              className="group mt-8 inline-flex items-center gap-3 text-xs uppercase tracking-[0.25em] text-white/70 hover:text-white transition-colors max-md:mt-5 max-md:py-3"
             >
               Explore Our Application Solutions
               <ArrowUpRight className="h-4 w-4 text-chrome transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

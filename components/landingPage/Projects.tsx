@@ -129,7 +129,7 @@ function ProjectCard({ p, i }: { p: (typeof projects)[number]; i: number }) {
               <span className="h-px w-12 bg-white/20" />
               <Link
                 href="/case-studies"
-                className="text-xs uppercase tracking-[0.3em] text-white/40 hover:text-white transition-colors"
+                className="text-xs uppercase tracking-[0.3em] text-white/40 hover:text-white transition-colors max-md:-my-3.5 max-md:py-3.5"
               >
                 Case studies
               </Link>

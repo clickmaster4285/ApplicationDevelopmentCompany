@@ -190,13 +190,13 @@ export function Hero() {
 
         <div ref={moreRef} className="translate-y-4 mt-8 md:mt-4 max-w-3xl">
           <p className="text-base md:text-lg text-white/70 leading-relaxed">
-            We are an application development company helping startups, growing
-            businesses, and enterprises build digital products around real
-            business needs. From planning and design to development, testing,
-            launch, and ongoing improvement, our team supports the complete
-            product journey. Whether you want to launch a new application,
-            improve an existing product, or replace an outdated system, we help
-            you move forward with a clear development plan.
+            We are an application development company. We help startups,
+            growing businesses, and enterprises build digital products around
+            real business needs. Our team supports the full product journey:
+            planning, design, development, testing, launch, and ongoing
+            improvement. Do you want to launch a new app, improve an existing
+            product, or replace an old system? We help you move forward with a
+            clear plan.
           </p>
         </div>
 

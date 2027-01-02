@@ -19,20 +19,19 @@ export function USALocationSection() {
             </ScopedHeading>
 
             <p className="text-white/55 text-lg leading-relaxed">
-              ClickMasters is an application development company in USA serving
-              businesses that need custom digital products and business
+              ClickMasters is an application development company in USA. We
+              serve businesses that need custom digital products and business
               applications.
             </p>
             <p className="mt-6 text-white/55 text-lg leading-relaxed">
               We work with startups, established companies, and enterprise
-              teams that need a clear development process from planning through
-              launch and ongoing support.
+              teams. Each one needs a clear development process, from planning
+              through launch and ongoing support.
             </p>
             <p className="mt-6 text-white/55 text-lg leading-relaxed">
-              Whether you are creating a new application, replacing an outdated
-              system, improving an existing product, or turning a business
-              process into a digital solution, our team can help you move from
-              idea to execution.
+              You may be creating a new app, replacing an old system, improving
+              an existing product, or turning a business process into a digital
+              solution. Our team can help you move from idea to execution.
             </p>
             <p className="mt-6 text-white/55 text-lg leading-relaxed">
               Depending on the project, we work as your{" "}

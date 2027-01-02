@@ -16,37 +16,37 @@ const items = [
   {
     icon: Zap,
     title: "Business-Focused Development",
-    desc: "We connect technical decisions with real business needs, user requirements, and project goals.",
+    desc: "We link every technical choice to your business needs, your users, and your project goals.",
     imageUrl: whyUs1,
   },
   {
     icon: Layers,
     title: "Custom Development",
-    desc: "Your application is built around your required features, workflows, users, and integrations instead of a fixed template.",
+    desc: "We build your app around your features, workflows, users, and integrations. We do not use a fixed template.",
     imageUrl: whyUs2,
   },
   {
     icon: Cpu,
     title: "Clear Development Process",
-    desc: "You know what stage your application is in and what work comes next throughout the development process.",
+    desc: "You always know what stage your app is in and what work comes next.",
     imageUrl: whyUs3,
   },
   {
     icon: Gauge,
     title: "Scalable Architecture",
-    desc: "We plan applications so they can support new users, features, integrations, and changing business requirements.",
+    desc: "We plan apps so they can support new users, features, integrations, and changing business needs.",
     imageUrl: whyUs4,
   },
   {
     icon: Shield,
     title: "Security in Development",
-    desc: "Security is considered throughout planning, development, testing, deployment, and ongoing support.",
+    desc: "We think about security at every step: planning, development, testing, deployment, and ongoing support.",
     imageUrl: whyUs5,
   },
   {
     icon: Headphones,
     title: "Long-Term Support",
-    desc: "Our relationship does not need to end at launch. We can continue improving and maintaining your application as your business grows.",
+    desc: "Our work does not need to end at launch. We can keep improving and maintaining your app as your business grows.",
     imageUrl: whyUs6,
   },
 ];
@@ -69,9 +69,8 @@ export function WhyUs() {
             </div>
             <p className="max-w-md text-white/55 leading-relaxed">
               Choosing the right custom application development company is
-              about more than finding a team that can write code. You need a development partner
-              that understands your goals, communicates clearly, and builds with
-              the future in mind.
+              about more than code. You need a partner that understands your
+              goals, communicates clearly, and builds with the future in mind.
             </p>
           </div>
 
