@@ -1001,8 +1001,8 @@ export function SoftwareMaintenanceSupportPage() {
                 lead: (
                   <>
                     Security maintenance reduces risk; it cannot guarantee that software is completely secure. The work is
-                    prioritized by how exposed the system is and how the vulnerability is being used. Penetration testing
-                    and compliance programmes are covered by our <A href="/services/cybersecurity-services/">cybersecurity services</A>.
+                    prioritized by how exposed the system is and how the vulnerability is being used. Security assessments,
+                    penetration test support and compliance readiness are covered by our <A href="/services/cybersecurity-services/">cybersecurity services</A>.
                   </>
                 ),
               }}

@@ -118,6 +118,17 @@ Pages were read through a tool that summarizes them, so small details may be mis
 | Article 32 requires regular testing | [GDPR](https://gdpr-info.eu/art-32-gdpr/) |
 | FAQ rich results ended in May 2026 | [Google](https://developers.google.com/search/docs/appearance/structured-data/faqpage) |
 
+## Second audit (2 January 2027)
+
+| Limitation found | Fix | Source |
+|---|---|---|
+| Nothing on applications that use AI | Section added, with four checks | [OWASP 2026](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) |
+| The risk table missed two groups in the Top 10:2025: supply chain failures and mishandled exceptions | Row widened, row added | [OWASP](https://top10.owasp.org/2025) |
+| PCI DSS was missing from the standards table, although the site has a guide | Row added. Its text is general knowledge, not read at the source | – |
+| "Some standards set their own interval" gave no example | PCI DSS interval added. Wording confirmed through search extracts of the v4.0 questionnaire; v4.0.1 was not read | [PCI SSC](https://listings.pcisecuritystandards.org/documents/PCI-DSS-v4-0-SAQ-D-Merchant.pdf) |
+| Readers may believe that HIPAA already requires yearly tests | Explained that this is a proposal. Its open status comes from secondary sources dated up to December 2026 | [Federal Register](https://www.federalregister.gov/documents/2025/01/06/2024-30983/hipaa-security-rule-to-strengthen-the-cybersecurity-of-electronic-protected-health-information) |
+| "Most clients begin with" and "affects twenty others" had no evidence | Reworded | – |
+
 ## Checks
 
 | Check | Status |
@@ -134,7 +145,8 @@ Pages were read through a tool that summarizes them, so small details may be mis
 1. Run the build. Then check the page at 375px, 768px and 1024px, and both forms.
 2. Confirm with the delivery team: all seven services, the retest, the confidentiality agreement, immediate notice of serious findings, and a test for each fix.
 3. Add proof: an approved security project, a named reviewer, any real certification, and a sample report.
-4. Other pages are less exact about penetration tests: `content/industries.ts` (fintech) and the security section of `SoftwareMaintenanceSupportPage.tsx`. They were not changed.
+4. The fintech page now says that an independent firm does the penetration test. `SoftwareMaintenanceSupportPage.tsx` now says "penetration test support".
+   Recheck the HIPAA proposal every few months; the page says that no final version was found.
 5. `content/case-studies.ts` claims a "HIPAA-compliant" platform with "Zero HIPAA compliance findings". Verify it or reword it.
 6. Get volume and difficulty data from a keyword tool.
 7. Recheck the OWASP versions when WSTG 5.0 is released.

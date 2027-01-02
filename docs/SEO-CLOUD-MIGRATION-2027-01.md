@@ -148,6 +148,15 @@ The main provider claims were read again at the source. None was wrong, but seve
 
 The score is unchanged at 79. The largest gaps (proof, browser and speed tests) cannot be closed by editing text.
 
+## Third audit (2 January 2027)
+
+| Limitation found | Fix | Source |
+|---|---|---|
+| PostgreSQL number counters (sequences) are not carried over by AWS DMS, so new records can fail after the switch | Added to the tool limits and to step 3 of the sample runbook | [AWS](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Target.PostgreSQL.html) |
+| Nothing on test copies that contact live systems | Added | [AWS](https://docs.aws.amazon.com/wellarchitected/latest/migration-lens/migrate-ops.html) |
+| The runbook ignored scheduled jobs, which could run on both systems | Steps 2 and 6 corrected | – |
+| "Most companies end up using several" strategies had no source | Reworded | – |
+
 ## Checks
 
 | Check | Status |
@@ -165,4 +174,4 @@ The score is unchanged at 79. The largest gaps (proof, browser and speed tests) 
 3. Confirm that the working practices described (restore tests, masked test data, handover session, fallback period) match how the team works, and that the team takes on Google Cloud and non-SQL migrations.
 4. Get volume and difficulty data from a keyword tool.
 5. Recheck the platform table after 31 March 2027.
-6. The cloud application, AWS, Azure, DevOps and cost guide pages claim that a first review "typically recovers 20–35%" of cloud spend, without a source. They were outside this task. Verify or remove the figure.
+6. Done in the third audit: the unsourced "20–35%" savings figure was removed from the cloud application, AWS, Azure, comparison and cost guide pages.

@@ -356,6 +356,10 @@ const DB_LIMITS: ReactNode[] = [
     <Ext href="https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Validating.html">needs a primary key or unique index</Ext>. Tables without one have to be checked another way, and so do rows that keep changing during the check.
   </>,
   <>
+    <strong className="font-medium text-white/85">Number counters.</strong> Many databases give each new record the next number. With PostgreSQL as the target,{" "}
+    <Ext href="https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Target.PostgreSQL.html#CHAP_Target.PostgreSQL.Limitations">these counters have to be updated by hand</Ext> once copying stops. Forget it, and the first new order after the switch can fail because its number is already taken.
+  </>,
+  <>
     <strong className="font-medium text-white/85">Delay.</strong> AWS states that ongoing copying is not real time and has no guaranteed speed. A heavy overnight job can put the copy minutes behind, just when you plan to switch.
   </>,
 ];
@@ -400,11 +404,11 @@ const CLIENT_ROLE = [
 /** Sample runbook. The order matters: checks come before the system reopens for writing. */
 const CUTOVER: { step: string; happens: string; back: string }[] = [
   { step: "1. Days before", happens: "Shorten DNS cache times, freeze other changes, and confirm that the copy is keeping up", back: "Nothing has changed for users. Postpone" },
-  { step: "2. Close for changes", happens: "The old system becomes read-only and the last changes are copied across", back: "Reopen the old system" },
-  { step: "3. Compare", happens: "Record counts and business totals are checked on both sides", back: "Reopen the old system and look into the difference" },
+  { step: "2. Close for changes", happens: "The old system becomes read-only, its scheduled jobs stop, and the last changes are copied across", back: "Reopen the old system and restart its jobs" },
+  { step: "3. Compare", happens: "Record counts and business totals are checked on both sides, and number counters are set on the new one", back: "Reopen the old system and look into the difference" },
   { step: "4. Switch", happens: "Traffic is pointed to the new system, while only testers can use it", back: "Point traffic back. No new records exist yet" },
   { step: "5. Decide", happens: "Testers complete real tasks, and their test records are removed. The named person says go or no-go", back: "The last simple way back" },
-  { step: "6. Reopen", happens: "Staff and customers start creating new records in the new system", back: "New records now exist only here. Going back means copying them to the old system or losing them" },
+  { step: "6. Reopen", happens: "Scheduled jobs start on the new system only, and staff and customers begin creating new records there", back: "New records now exist only here. Going back means copying them to the old system or losing them" },
 ];
 
 const SECURITY: { title: string; text: ReactNode }[] = [
@@ -855,7 +859,7 @@ export function CloudMigrationPage() {
               copy={{
                 kicker: "Migration strategies",
                 title: "The 6 Rs of cloud migration",
-                lead: "Six options, chosen separately for each system. Most companies end up using several of them.",
+                lead: "Six options, chosen separately for each system. Unless you run only one or two, expect to use several of them.",
               }}
             />
             <DataTable
@@ -1139,9 +1143,10 @@ export function CloudMigrationPage() {
               justifies it. Running old and new side by side helps with checks, but only one of them should accept
               changes unless the software was designed for two.
             </p>
-            <h3 className={h3Class}>Two details that catch teams out</h3>
+            <h3 className={h3Class}>Three details that catch teams out</h3>
             <Bullets
               items={[
+                <>Test copies: a copied server still has its old settings. Start it with an open network, and it may email customers, run the nightly jobs or write to the live database. AWS warns that this{" "}<Ext href="https://docs.aws.amazon.com/wellarchitected/latest/migration-lens/migrate-ops.html">can cause outages and corrupt data</Ext>, so test in an isolated network</>,
                 "DNS: devices remember the old address until its cache time runs out. Shorten that time well before the switch, or some users will keep reaching the old system",
                 "Cleanup: in AWS Transform MGN, finalizing a cutover stops the copying and deletes the replicated data. Do it after you accept the new system, not on the night",
               ]}

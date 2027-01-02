@@ -61,7 +61,8 @@ const PENTEST_GUIDE = "/resources/security-compliance/penetration-testing-expect
 const OWASP_GUIDE = "/resources/security-compliance/owasp-top-10-business-applications/";
 const SOC2_GUIDE = "/resources/security-compliance/soc-2-compliance-for-saas/";
 const HIPAA_GUIDE = "/resources/security-compliance/hipaa-software-development-checklist/";
-const DEPENDENCY_GUIDE = "/resources/security-compliance/third-party-dependency-risk/";
+const PCI_GUIDE = "/resources/security-compliance/pci-dss-applications-payments/";
+const DEPENDENCY_GUIDE ="/resources/security-compliance/third-party-dependency-risk/";
 const SECRETS_GUIDE = "/resources/cloud-devops/managing-secrets/";
 const CLOUD_BASELINE_GUIDE = "/resources/cloud-devops/cloud-security-baseline/";
 const ABOUT_SECURITY = "/about/security";
@@ -88,7 +89,7 @@ const TOC: TocItem[] = [
   { id: "who", label: "Who it is for" },
   { id: "when", label: "When to assess" },
   { id: "standards", label: "OWASP and NIST" },
-  { id: "compliance", label: "SOC 2, ISO, HIPAA, GDPR" },
+  { id: "compliance", label: "SOC 2, PCI DSS, HIPAA…" },
   { id: "cost", label: "Cost and timeline" },
   { id: "choosing", label: "Choosing a company" },
   { id: "estimate", label: "Start a project" },
@@ -224,9 +225,17 @@ const RISKS: { risk: string; plain: string; cost: string; check: string }[] = [
   { risk: "Security misconfiguration", plain: "Something is open that should be closed", cost: "Files or admin pages are public", check: "Cloud storage, default accounts, error messages" },
   { risk: "Exposed sensitive data", plain: "Data is stored or sent without protection, or kept too long", cost: "A small incident becomes a large one", check: "What you store, where, for how long and how it is encrypted" },
   { risk: "API weaknesses", plain: "The app hides data that the API still sends", cost: "Data is collected without opening your app", check: "What each response contains, limits, old versions still online" },
-  { risk: "Insecure dependencies", plain: "A library you use has a known weakness", cost: "You inherit somebody else’s problem", check: "Library list, versions and whether the weak part is used" },
+  { risk: "Software supply chain", plain: "A library you use has a weakness, or someone tampers with the way your software is built", cost: "You inherit somebody else’s problem", check: "Library list and versions, whether the weak part is used, and who can change the build" },
+  { risk: "Mishandled errors", plain: "When a check fails, the software lets the request through or reveals too much", cost: "A small fault becomes a way in", check: "What happens when a service is down, slow or sends nonsense" },
   { risk: "Poor logging and alerts", plain: "Nobody notices, and nobody can say what happened", cost: "Longer incidents, and questions you cannot answer", check: "Which events are recorded, and who is told" },
   { risk: "Business logic flaws", plain: "Each step works, but the order can be abused", cost: "Discounts used twice, approvals skipped", check: "Your rules, step by step, with someone who knows them" },
+];
+
+const AI_CHECKS = [
+  "Whether the AI sees only what the signed-in user is allowed to see",
+  "What it can do by itself, and which actions need a person’s approval",
+  "Whether its answers are checked before another system uses them",
+  "Which data goes to the model provider, and what is kept in logs",
 ];
 
 const PHASES: { title: string; text: ReactNode; output: string }[] = [
@@ -344,6 +353,13 @@ const ASSURANCE: { key: string; name: string; is: ReactNode; who: string; help: 
     help: "The technical measures in your software. Policies and management stay with you",
   },
   {
+    key: "pci",
+    name: "PCI DSS",
+    is: "The payment card industry’s security standard. It applies if you store, process or transmit card data. How much of it applies depends on how you take payments",
+    who: "Your bank or the card brands say how you must prove it. Some companies need an outside assessor",
+    help: <>Keeping card data out of your own systems where possible, then access, logs and testing. See our <A href={PCI_GUIDE}>PCI DSS guide</A></>,
+  },
+  {
     key: "hipaa",
     name: "HIPAA",
     is: <>US law on health information. Certification is not required, and <Ext href="https://www.hhs.gov/hipaa/for-professionals/faq/2003/are-we-required-to-certify-our-organizations-compliance-with-the-standards/index.html">a private certificate does not remove your legal duties</Ext></>,
@@ -419,7 +435,7 @@ const FAQS = [
   {
     question: "How often should an application be security tested?",
     answer:
-      "Automated checks belong in every release. A review by a person makes sense after important changes, such as a new sign-in or payment process, and at a regular interval that fits your risk. Some contracts and standards set their own interval, so check yours.",
+      "Automated checks belong in every release. A review by a person makes sense after important changes, such as a new sign-in or payment process, and at a regular interval that fits your risk. Some contracts and standards set the interval for you: PCI DSS, for example, asks for a penetration test at least every 12 months where that requirement applies.",
   },
   {
     question: "Can our own development team fix the findings?",
@@ -472,7 +488,7 @@ const RELATED_GUIDES: LinkItem[] = [
   { label: "OWASP Top 10 for business applications", href: OWASP_GUIDE },
   { label: "Security testing in the QA cycle", href: "/resources/qa-testing/security-testing-qa-cycle/" },
   { label: "Risk from third-party libraries", href: DEPENDENCY_GUIDE },
-  { label: "PCI DSS for applications", href: "/resources/security-compliance/pci-dss-applications-payments/" },
+  { label: "PCI DSS for applications", href: PCI_GUIDE },
   { label: "Checking a supplier’s security", href: "/resources/hiring-developers/vetting-security-practices/" },
 ];
 
@@ -678,7 +694,7 @@ export function CybersecurityServicesPage() {
               copy={{
                 kicker: "What we do",
                 title: "Our cybersecurity services",
-                lead: "Most clients begin with one assessment, or with a report they already have. You do not need all seven.",
+                lead: "Begin with one assessment, or with a report you already have. You do not need all seven.",
               }}
             />
             <div className="mt-12 grid gap-6 md:grid-cols-2">
@@ -828,6 +844,15 @@ export function CybersecurityServicesPage() {
               head={["Risk", "In plain words", "What it can cost", "What we check"]}
               rows={RISKS.map((r) => ({ key: r.risk, cells: [r.risk, r.plain, r.cost, r.check] }))}
             />
+            <h3 className={h3Class}>Does your application use AI?</h3>
+            <p className={`mt-3 ${body}`}>
+              A chatbot or document reader adds a risk that the table does not cover. Instructions hidden in an email, a
+              file or a web page can steer the model. This is called prompt injection, and OWASP’s 2026 guidance says that{" "}
+              <Ext href="https://genai.owasp.org/llm2026/llm012026-prompt-injection/">no reliable prevention exists today</Ext>.
+              So we do not ask only whether the model can be fooled. We assume that it can, and check what it could then
+              reach:
+            </p>
+            <Bullets items={AI_CHECKS} label="What we check in AI features" className="mt-5 max-w-3xl text-white/65" />
           </Section>
 
           <Section id="process">
@@ -890,7 +915,7 @@ export function CybersecurityServicesPage() {
               copy={{
                 kicker: "Security and engineering",
                 title: "Patch the symptom, or fix the cause?",
-                lead: "A finding names one page. Its cause is usually in the design, and it affects twenty others.",
+                lead: "A finding names one page. Its cause is often in the design, where it can affect many others.",
               }}
             />
             <DataTable
@@ -936,7 +961,17 @@ export function CybersecurityServicesPage() {
               head={["When", "Focus on"]}
               rows={TRIGGERS.map((r) => ({ key: r.when, cells: [r.when, r.focus] }))}
             />
-            <p className={`mt-8 ${body}`}>
+            <h3 className={h3Class}>Is a schedule set for you?</h3>
+            <p className={`mt-3 ${body}`}>
+              Sometimes. Where its penetration testing rules apply, PCI DSS asks for a test{" "}
+              <Ext href="https://listings.pcisecuritystandards.org/documents/PCI-DSS-v4-0-SAQ-D-Merchant.pdf">at least every 12 months and after significant changes</Ext>.
+              For health data, you may read that HIPAA demands a yearly test. That comes from{" "}
+              <Ext href="https://www.federalregister.gov/documents/2025/01/06/2024-30983/hipaa-security-rule-to-strengthen-the-cybersecurity-of-electronic-protected-health-information">a rule proposed in January 2025</Ext>,
+              and we found no final version when we checked on January 2, 2027. Customer contracts can set their own dates,
+              so read those as well.
+            </p>
+            <h3 className={h3Class}>Leave time for the fixes</h3>
+            <p className={`mt-3 ${body}`}>
               Do not plan the assessment for the last week before a launch. You would learn about the problems and have no
               time to solve them. Between assessments, regular updates are part of{" "}
               <A href={SUPPORT_PATH}>software maintenance</A>.
@@ -970,12 +1005,12 @@ export function CybersecurityServicesPage() {
               id="compliance-heading"
               copy={{
                 kicker: "Compliance",
-                title: "SOC 2, ISO 27001, HIPAA and GDPR are not the same thing",
-                lead: "One is a report, one is a standard and two are laws. A security assessment can support all four and replaces none.",
+                title: "SOC 2, ISO 27001, PCI DSS, HIPAA and GDPR compared",
+                lead: "One is a report, two are standards and two are laws. A security assessment can support all five and replaces none.",
               }}
             />
             <DataTable
-              caption="SOC 2, ISO/IEC 27001, HIPAA and GDPR: what they are, who decides and how we help"
+              caption="SOC 2, ISO/IEC 27001, PCI DSS, HIPAA and GDPR: what they are, who decides and how we help"
               head={["Name", "What it is", "Who decides", "Where we can help"]}
               rows={ASSURANCE.map((r) => ({ key: r.key, cells: [r.name, r.is, r.who, r.help] }))}
             />
@@ -1010,7 +1045,7 @@ export function CybersecurityServicesPage() {
               copy={{
                 kicker: "Why ClickMasters",
                 title: "How to choose a cybersecurity company",
-                lead: "Ask every provider these six questions, including us. Our answers are in the last column.",
+                lead: "You are about to show someone your weak points. These six questions help you decide who, and the last column holds our own answers.",
               }}
             />
             <DataTable
