@@ -129,6 +129,23 @@ The retired `app/solutions/business-process-automation/` folder can be deleted; 
 
 The blogs, case studies, ebooks, industries, locations and resources sitemaps still use today's date. The score stays at 78 for the reasons above.
 
+## Source research (2 January 2027)
+
+Every external source cited on the page was opened again, and claims without a source were researched.
+
+| Finding | Change on the page |
+|---|---|
+| Power BI row-level security also skips workspace contributors | Contributors added |
+| The 48-refresh limit also covers Premium Per User and Fabric capacity | Wording completed |
+| dbt's metric engine is open source; only the hosted Semantic Layer needs a paid plan | Both facts stated |
+| Salesforce logs deal stage, amount and close date itself; most other fields need tracking switched on | The old text wrongly suggested that stage history must be switched on. Corrected |
+| Google names search-term and demographic data as cases where rows are withheld | Examples added |
+| In a 2026 preprint, three models answered 45.5–50.5% of 100 questions from the schema alone and 67.7–68.7% with written definitions | Added under metric definitions |
+
+The Salesforce pages blocked direct reading, so that fact comes from search extracts of Salesforce's own documentation. The margin, average and conversion examples were recalculated and are correct.
+
+Two more competitors were read. MetaDesign Solutions has certifications, named clients and ten FAQs, but headline figures without baselines. SumatoSoft still shows a Big Data page at its analytics address. Neither shows a worked analysis or a metric definition.
+
 ## Still open
 
 1. Run the build, then check the redirect, the page at 375px, 768px and 1024px, and both forms.
@@ -144,5 +161,8 @@ The blogs, case studies, ebooks, industries, locations and resources sitemaps st
 - https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-scheduled-refresh
 - https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security
 - https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl
+- https://docs.getdbt.com/docs/build/about-metricflow
+- https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-opportunityhistory.html
+- https://arxiv.org/abs/2604.25149
 - https://support.google.com/analytics/answer/9383630
 - https://support.google.com/analytics/answer/9358801

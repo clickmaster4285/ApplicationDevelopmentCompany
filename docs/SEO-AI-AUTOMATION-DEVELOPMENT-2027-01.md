@@ -140,8 +140,37 @@ Fixed after scoring, and not scored again: approval now comes before update ever
 
 The scores above were not redone. ESLint passed; the type check and build were still blocked.
 
+## Source research (2 January 2027)
+
+Every external source cited on the page was opened again, and claims without a source were researched.
+
+| Finding | Change on the page |
+|---|---|
+| OWASP published a 2026 LLM list. Prompt injection is still first; excessive agency moved from sixth to third | Links and wording moved from the 2025 entries to the 2026 ones |
+| The OWASP secrets guide covers vaults, rotation and logs, but not prompts | The prompt rule is now stated as our own |
+| Microsoft Agent Framework is the direct successor to Semantic Kernel | Technology table updated |
+| NIST published a draft second version of its framework, renamed, in December 2026 | Mentioned under governance |
+| New York City also requires audit information to be public. Illinois (January 2026) and Colorado (January 2027) have newer laws | Hiring note extended |
+| An experiment with 292 people found that a human in the loop lowered accuracy. Other studies are mixed | Cited as one experiment under approvals |
+| Models tend to overstate their own certainty (ICLR 2024 paper) | Cited beside the confidence threshold |
+| Anthropic batch requests are stored for up to 29 days; retired public models get at least 60 days' notice | Both added |
+| Searches compare BPA with AI automation, and the retired page's topic had no direct answer | One FAQ added (19 in total) |
+
+**Not opened:** the Illinois act and the Colorado bill page did not respond. Their content comes from search extracts of the official sites. Open both links before release.
+
+Three more agencies were read: AY Automate (gives a $3,000 a month starting price but lists its pricing as "not published" in the same article; no human review or runtime exceptions), Software Solutions Inc. (approval steps and private hosting; no client proof) and Scylla Technologies (no exceptions, prices or proof). None explains what happens when a step fails, which remains this page's main difference.
+
 ## Sources
 
+- https://genai.owasp.org/llm2026/llm012026-prompt-injection/
+- https://genai.owasp.org/llm2026/llm032026-excessive-agency/
+- https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
+- https://learn.microsoft.com/en-us/agent-framework/overview/
+- https://pmc.ncbi.nlm.nih.gov/articles/PMC10857587/
+- https://arxiv.org/abs/2306.13063
+- https://platform.claude.com/docs/en/about-claude/model-deprecations
+- https://ilga.gov/Legislation/publicacts/view/103-0804
+- https://leg.colorado.gov/bills/sb26-189
 - https://www.anthropic.com/engineering/building-effective-agents
 - https://platform.claude.com/docs/en/build-with-claude/batch-processing
 - https://developers.openai.com/api/docs/guides/structured-outputs
@@ -154,8 +183,6 @@ The scores above were not redone. ESLint passed; the type check and build were s
 - https://docs.camunda.io/docs/components/concepts/incidents/
 - https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/
 - https://docs.stripe.com/api/idempotent_requests
-- https://genai.owasp.org/llmrisk/llm01-prompt-injection/
-- https://genai.owasp.org/llmrisk/llm062025-excessive-agency/
 - https://www.nist.gov/itl/ai-risk-management-framework
 - https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page
 - https://developers.google.com/search/docs/appearance/structured-data/faqpage

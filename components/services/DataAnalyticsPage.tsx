@@ -221,7 +221,7 @@ const LAYERS: Layer[] = [
 const ACROSS = ["Access: who may see which rows and fields", "Freshness: the age of the data shown beside it", "Tests: totals compared with the source", "Documentation: what each figure includes"];
 
 const SOURCES: { source: string; items: LinkItem[]; gives: string; watch: ReactNode }[] = [
-  { source: "CRM", items: [{ label: "Salesforce", href: "/platforms/salesforce/" }, { label: "HubSpot", href: "/platforms/hubspot/" }], gives: "Deals, stages, accounts and activity", watch: "Many fields show only the current value. Stage history may have to be switched on or captured" },
+  { source: "CRM", items: [{ label: "Salesforce", href: "/platforms/salesforce/" }, { label: "HubSpot", href: "/platforms/hubspot/" }], gives: "Deals, stages, accounts and activity", watch: "Many fields show only the current value. Salesforce, for example, logs changes to deal stage, amount and close date, but history for most other fields starts only when someone switches it on" },
   { source: "ERP and finance", items: [{ label: "Microsoft Dynamics", href: "/platforms/microsoft-dynamics/" }, { label: "SAP", href: "/platforms/sap/" }, { label: "Odoo", href: "/platforms/odoo/" }], gives: "Invoices, costs, stock and purchasing", watch: "Closed periods can be adjusted later, so last month may change" },
   { source: "E-commerce", items: [{ label: "Shopify", href: "/platforms/shopify/" }, { label: "WooCommerce", href: "/platforms/woocommerce/" }], gives: "Orders, returns, products and customers", watch: "A refund can arrive weeks after the sale it belongs to" },
   {
@@ -231,7 +231,7 @@ const SOURCES: { source: string; items: LinkItem[]; gives: string; watch: ReactN
     watch: (
       <>
         Consent choices and ad blockers leave gaps. Google Analytics reports may also{" "}
-        <Ext href="https://support.google.com/analytics/answer/9383630">withhold rows when few users are involved</Ext>
+        <Ext href="https://support.google.com/analytics/answer/9383630">withhold rows when few users are involved</Ext>, for example in search-term or demographic data
       </>
     ),
   },
@@ -249,8 +249,9 @@ const TECHNOLOGY: { role: string; items: LinkItem[]; also: string; when: ReactNo
     also: "dbt, or the semantic model in your BI tool",
     when: (
       <>
-        If you use one BI tool, its own model may do. Consider dbt when several tools need the same figures; its semantic layer{" "}
-        <Ext href="https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl">requires a paid dbt plan</Ext>
+        If you use one BI tool, its own model may do. Consider dbt when several tools need the same figures. Its metric engine,{" "}
+        <Ext href="https://docs.getdbt.com/docs/build/about-metricflow">MetricFlow, is open source</Ext>, but feeding those metrics to other tools through the dbt Semantic Layer{" "}
+        <Ext href="https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl">requires a Starter or Enterprise plan</Ext>
       </>
     ),
   },
@@ -261,7 +262,7 @@ const TECHNOLOGY: { role: string; items: LinkItem[]; also: string; when: ReactNo
     when: (
       <>
         Usually the one you already pay for. Check its limits first: Power BI Pro allows{" "}
-        <Ext href="https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-scheduled-refresh">up to 8 scheduled refreshes a day</Ext>, and Premium up to 48
+        <Ext href="https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-scheduled-refresh">up to 8 scheduled refreshes a day</Ext>, while Premium Per User and Premium or Fabric capacity allow up to 48
       </>
     ),
   },
@@ -277,7 +278,7 @@ const GOVERNANCE: { title: string; text: ReactNode }[] = [
     text: (
       <>
         A regional manager sees one region. This needs testing with real accounts: in Power BI, row-level security{" "}
-        <Ext href="https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security">applies only to workspace viewers</Ext>, not to members or admins.
+        <Ext href="https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security">applies only to workspace viewers</Ext>, not to contributors, members or admins.
       </>
     ),
   },
@@ -829,6 +830,13 @@ export function DataAnalyticsPage() {
               events such as order lines in one table and descriptions such as product or date in others. Microsoft
               recommends this layout, a <Ext href="https://learn.microsoft.com/en-us/power-bi/guidance/star-schema">star schema</Ext>,
               for Power BI as well.
+            </p>
+            <p className={`mt-4 ${body}`}>
+              Written definitions matter even more if people will ask an AI assistant about the numbers. In{" "}
+              <Ext href="https://arxiv.org/abs/2604.25149">a 2026 benchmark of 100 questions</Ext>, three leading models
+              answered about half correctly when they saw only the database structure, and about two thirds once they
+              were also given a short document of definitions. That is a clear gain, and still one wrong answer in three,
+              so the checks below apply to AI answers too.
             </p>
           </Section>
 
