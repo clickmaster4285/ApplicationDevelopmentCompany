@@ -110,6 +110,8 @@ const TOC: TocItem[] = [
   { id: "cost", label: "Cost and engagement" },
   { id: "work", label: "Case studies" },
   { id: "choose", label: "Choosing a partner" },
+  { id: "why-custom", label: "Why custom software" },
+  { id: "consulting", label: "Software consulting" },
   { id: "estimate", label: "Request an estimate" },
   { id: "faq", label: "FAQs" },
 ];
@@ -201,9 +203,9 @@ const PROBLEMS: IconCard[] = [
     title: "Customer experiences you cannot configure",
     body: (
       <>
-        Quoting, onboarding, self-service and portals are where customers judge you. A{" "}
-        <A href="/solutions/customer-portal/">custom customer portal</A> lets you design that
-        experience instead of renting someone else&rsquo;s.
+        Customers judge you on quoting, onboarding, self-service and portals. A{" "}
+        <A href="/solutions/customer-portal/">custom customer portal</A>{" "}
+        lets you design that customer experience yourself instead of renting someone else&rsquo;s.
       </>
     ),
   },
@@ -319,14 +321,15 @@ const SERVICES: ServiceItem[] = [
   },
   {
     icon: RefreshCw,
-    title: "Rebuilds and modernization",
+    title: "Application modernization and rebuilds",
     href: "/services/legacy-software-modernization/",
     linkText: "Explore legacy modernization",
     body: (
       <>
-        Replacing an ageing system module by module using the{" "}
-        <A href="/resources/architecture/strangler-fig-legacy-replacement/">strangler fig pattern</A>,
-        so the business keeps running while the old code is retired.
+        Application modernization replaces an ageing system one module at a time, so the
+        business keeps running while the old code is retired. Engineers know this approach as
+        the{" "}
+        <A href="/resources/architecture/strangler-fig-legacy-replacement/">strangler fig pattern</A>.
       </>
     ),
     deliverables: [
@@ -766,6 +769,31 @@ const BRIEF_CHECKLIST = [
 
 const FAQS = [
   {
+    question: "What is custom software development?",
+    answer:
+      "Custom software development means designing, building and supporting software around how your business works, instead of adapting your work to a packaged product. At ClickMasters this covers operations platforms, system integrations and customer portals, from discovery and architecture through design, development, testing, deployment and maintenance.",
+  },
+  {
+    question: "When is custom software development suitable for your business?",
+    answer:
+      "It fits when the process is how you win work or serve customers better than competitors, when core operations run across spreadsheets, email and re-keyed data, when per-seat SaaS fees are climbing faster than the value the tool delivers, when several systems need to share one accurate record in real time, or when compliance rules require controls a packaged tool cannot enforce. If the process is standard, such as payroll, email or basic accounting, buying a product is usually the better choice.",
+  },
+  {
+    question: "How much does custom software development cost?",
+    answer:
+      "Cost depends on the number of user roles, workflows and screens, the integrations involved (especially with older systems without good APIs), the volume and cleanliness of data to migrate, whether you need web only or web plus mobile or desktop, and the delivery speed, which determines team size. We give a written quote after discovery, once the scope is written down. Engagement models include a build quoted after discovery, time and materials, and a dedicated team. You can contact us for a free written quote.",
+  },
+  {
+    question: "What does the custom software development process look like?",
+    answer:
+      "There are seven phases: discovery and requirements, architecture and planning, UI/UX design, development in sprints, quality assurance and security testing, deployment and integration, and maintenance and continuous improvement. Discovery typically takes 1–3 weeks and ends in a requirements document, a clickable prototype and a written quote. Development runs in two-week sprints, with working software on a staging environment and a demo every sprint.",
+  },
+  {
+    question: "How do you manage the security and quality of the software?",
+    answer:
+      "Unit, integration and end-to-end tests run on every change, and every change is code reviewed. Before release we add performance testing at your expected load, an OWASP-aligned security review and user acceptance testing. The software uses encryption in transit and at rest, secrets in a managed vault, least-privilege cloud access, dependency scanning, role-based permissions enforced on the server and an audit trail for sensitive actions.",
+  },
+  {
     question: "Is bespoke software development different from custom software development?",
     answer:
       "No. Bespoke software development and custom software development describe the same thing: software designed and built for one organization's processes rather than sold to many customers. \"Bespoke\" is more common in the UK, \"custom\" in the US. What matters is the process behind it, which is the same on this page whichever term you use.",
@@ -966,7 +994,7 @@ export function CustomSoftwareDevelopmentPage() {
                     </span>
                   ) : (
                     <>
-                      <HoverPrefetchLink href={crumb.path} className="transition-colors hover:text-white">
+                      <HoverPrefetchLink href={crumb.path} className="transition-colors hover:text-white max-md:-my-2 max-md:py-2">
                         {crumb.name}
                       </HoverPrefetchLink>
                       <ChevronRight aria-hidden="true" className="h-3 w-3 text-white/25" />
@@ -1149,7 +1177,7 @@ export function CustomSoftwareDevelopmentPage() {
                 <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/60">What you receive</p>
                 <Bullets items={item.deliverables} label={`${item.title} deliverables`} className="mt-3 text-sm text-white/60" />
                 <div className="mt-auto pt-6">
-                  <Link href={item.href} className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-300 transition-colors hover:text-cyan-100">
+                  <Link href={item.href} className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-300 transition-colors hover:text-cyan-100 max-md:-my-2 max-md:py-2">
                     {item.linkText}
                     <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </Link>
@@ -1166,7 +1194,7 @@ export function CustomSoftwareDevelopmentPage() {
           id="types-heading"
           copy={{
             kicker: "Custom business software",
-            title: "Types of custom software we build",
+            title: "Types of custom software solutions we build",
             lead: (
               <>
                 The same engineering process produces very different systems. These are the custom
@@ -1443,7 +1471,7 @@ export function CustomSoftwareDevelopmentPage() {
           id="work-heading"
           copy={{
             kicker: "Project evidence",
-            title: "Custom software we have delivered",
+            title: "Custom software development case studies",
             lead: "Three published case studies. Results are as reported on each case study page, where you can read the full challenge, approach and timeline.",
           }}
         />
@@ -1527,6 +1555,57 @@ export function CustomSoftwareDevelopmentPage() {
               ))}
             </tbody>
           </table>
+        </div>
+      </Section>
+
+      {/* Why choose custom software */}
+      <Section id="why-custom">
+        <Header
+          id="why-custom-heading"
+          copy={{ kicker: "Why custom software", title: "Why choose custom software development" }}
+        />
+        <div className="mt-10 max-w-3xl space-y-5 text-base leading-relaxed text-white/65">
+          <p>
+            Custom software is built around how your business works, not around a vendor&rsquo;s way
+            of working. That matters most when a process is how you win work or serve customers
+            better than competitors.
+          </p>
+          <p>
+            It also solves problems a packaged tool cannot. Several systems can share one accurate
+            record in real time, and you can enforce the controls your compliance or audit rules
+            require. Your team stops re-keying data between spreadsheets, email and separate tools.
+          </p>
+          <p>
+            With ClickMasters you own the code, the data and the cloud accounts. If a mature product
+            already covers most of your workflow, we will say so: many businesses buy for standard
+            functions and build only the part that differentiates them.
+          </p>
+        </div>
+      </Section>
+
+      {/* Software consulting */}
+      <Section id="consulting">
+        <Header
+          id="consulting-heading"
+          copy={{ kicker: "Software consulting", title: "Software consulting before you commit to a build" }}
+        />
+        <div className="mt-10 max-w-3xl space-y-5 text-base leading-relaxed text-white/65">
+          <p>
+            Not every project should start with code. Our first reply gives an honest view on
+            whether custom software is the right fit, and our{" "}
+            <A href="/frameworks/build-vs-buy/">build vs buy framework</A> helps you decide with
+            your own numbers.
+          </p>
+          <p>
+            If you need an independent view of an existing or planned system, our{" "}
+            <A href="/software-development/software-architecture-consulting">software architecture consulting</A>{" "}
+            reviews how it is divided, where data lives, how parts communicate and how it copes with
+            failure and growth. Each decision is written down with the reasoning behind it.
+          </p>
+          <p>
+            Discovery then turns the idea into a specification, a prototype and a written quote, so
+            you know the scope before the build is priced.
+          </p>
         </div>
       </Section>
 

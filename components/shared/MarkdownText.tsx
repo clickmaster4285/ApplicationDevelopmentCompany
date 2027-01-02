@@ -9,7 +9,7 @@ import remarkGfm from "remark-gfm";
 import { hasMarkdownSyntax } from "@/lib/markdown";
 
 const DEFAULT_LINK_CLASS =
-  "text-primary underline underline-offset-4 decoration-primary/40 transition-colors hover:text-white";
+  "text-primary underline underline-offset-4 decoration-primary/40 transition-colors hover:text-white max-md:py-1";
 
 export function MarkdownText({
   text,
