@@ -371,14 +371,14 @@ const EXCEPTIONS: { kind: string; example: string; response: string }[] = [
 ];
 
 const SECURITY: { risk: string; control: ReactNode }[] = [
-  { risk: "An email or document contains hidden instructions for the AI (prompt injection)", control: <>OWASP says it is <Ext href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">unclear whether any foolproof prevention exists</Ext>, so we limit what a successful attack could do. The AI step returns data and cannot send, pay or delete</> },
-  { risk: "The automation has more access than it needs", control: <>A separate account for each automation, with the fewest rights that work. OWASP lists <Ext href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/">excessive permissions</Ext> as a main cause of harm</> },
-  { risk: "Passwords and API keys leak", control: <>Keys sit in a secrets vault, are rotated and never appear in prompts or logs, in line with <Ext href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html">OWASP guidance</Ext></> },
+  { risk: "An email or document contains hidden instructions for the AI (prompt injection)", control: <>OWASP’s 2026 guidance says that <Ext href="https://genai.owasp.org/llm2026/llm012026-prompt-injection/">no reliable prevention exists today</Ext>, so we limit what a successful attack could do. The AI step returns data and cannot send, pay or delete</> },
+  { risk: "The automation has more access than it needs", control: <>A separate account for each automation, with the fewest rights that work. OWASP names <Ext href="https://genai.owasp.org/llm2026/llm032026-excessive-agency/">excessive permissions</Ext> as one of three root causes of AI systems doing harm, and advises checking permission in code, not leaving it to the model</> },
+  { risk: "Passwords and API keys leak", control: <>Keys sit in a secrets vault, are rotated and stay out of logs, in line with <Ext href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html">OWASP guidance</Ext>. We keep them out of prompts as well</> },
   { risk: "Sensitive data reaches the model unnecessarily", control: "Send only the pages and fields that the step needs. Mask the rest, and encrypt every connection" },
   { risk: "The provider keeps or uses your data", control: <>Settle this before the build. OpenAI, for example, says API data is <Ext href="https://developers.openai.com/api/docs/guides/your-data">not used for training by default</Ext>, while abuse-monitoring logs are kept for up to 30 days by default, and longer in some legal or safety cases. Terms differ by provider and can change</> },
   { risk: "The AI returns something unusable", control: "The output must match a fixed format, and its values must pass business checks, before any system accepts it" },
   { risk: "Someone approves their own request", control: "Approval rights come from your existing roles, and the workflow enforces them" },
-  { risk: "Nobody can explain a past result", control: "The log holds the input, model and prompt version, result, checks and approver, for a retention period that you set" },
+  { risk: "Nobody can explain a past result", control: "The log holds the input, model and prompt version, result, checks and approver, for a retention period that you set. It also shows which values came from AI and which a person entered or changed" },
 ];
 
 const GOVERNANCE = [
@@ -417,7 +417,7 @@ const STACK: { group: string; options: ReactNode; use: string }[] = [
   { group: "Document processing", options: "Azure Document Intelligence, Amazon Textract, Google Document AI", use: "OCR, tables and form fields at volume, with a confidence score for most fields" },
   { group: "Workflow engines", options: "Temporal, Camunda, AWS Step Functions", use: "Long-running processes that must survive failures" },
   { group: "Automation platforms", options: <><A href="/platforms/power-platform/">Power Automate</A>, n8n, Make, Zapier</>, use: "Connecting common applications quickly" },
-  { group: "AI orchestration", options: <><A href="/technologies/langchain/">LangChain and LangGraph</A>, Semantic Kernel</>, use: "Several linked AI steps. One model call rarely needs a framework" },
+  { group: "AI orchestration", options: <><A href="/technologies/langchain/">LangChain and LangGraph</A>, Microsoft Agent Framework (the successor to Semantic Kernel)</>, use: "Several linked AI steps. One model call rarely needs a framework" },
   { group: "RPA tools", options: "UiPath, Automation Anywhere, Power Automate for desktop", use: "Systems that can only be reached through a screen" },
   { group: "Search and retrieval", options: <LinkedList items={[{ label: "vector databases", href: "/technologies/vector-databases/" }, { label: "RAG", href: "/technologies/rag/" }]} />, use: "Finding the policy or past case that applies" },
   { group: "Integration and backend", options: <><LinkedList items={[{ label: "Python", href: "/technologies/python/" }, { label: "Node.js", href: "/technologies/nodejs/" }, { label: "PostgreSQL", href: "/technologies/postgresql/" }]} />, REST APIs, webhooks, message queues</>, use: "Custom logic, review screens and stored state" },
@@ -495,6 +495,11 @@ const FAQS = [
     question: "What is the difference between AI automation and workflow automation?",
     answer:
       `Workflow automation moves work along a set path. AI automation also understands what is in the work. If every request arrives through a form with clear fields, [workflow automation](${WORKFLOW_PATH}) is enough. If people must read each item first, AI can help.`,
+  },
+  {
+    question: "What is the difference between AI automation and business process automation?",
+    answer:
+      "Business process automation is the wider term: any software that runs a process, usually by fixed rules on structured data. AI automation is the part that handles inputs someone would otherwise have to read. Most processes need mainly rules, with AI at one or two steps.",
   },
   {
     question: "What is the difference between AI automation and RPA?",
@@ -1048,9 +1053,12 @@ export function AiAutomationDevelopmentPage() {
               which rule or person approved.
             </p>
             <p className={`mt-4 ${body}`}>
-              One risk is easy to miss: people start to agree with the screen. We show the evidence beside the
-              recommendation and track how often it is overruled. If nobody ever disagrees over hundreds of cases,
-              reviewers may have stopped reading.
+              One risk is easy to miss: people start to agree with the screen. In{" "}
+              <Ext href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10857587/">one experiment with 292 people</Ext>, putting
+              a human in the loop made decisions less accurate, and people were less likely to step in on the worst
+              recommendations. So an approval button is not enough. We show the evidence beside the recommendation and
+              track how often it is overruled. If nobody ever disagrees over hundreds of cases, reviewers may have
+              stopped reading.
             </p>
           </Section>
 
@@ -1130,8 +1138,12 @@ export function AiAutomationDevelopmentPage() {
             <p className={`mt-8 ${body}`}>
               Hiring needs particular care. New York City, for example,{" "}
               <Ext href="https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page">restricts automated employment decision tools</Ext>{" "}
-              unless they have had a recent bias audit and candidates have been notified. Ask your legal team what
-              applies before AI touches applications.
+              unless they have had a bias audit within the past year, information about it is public and candidates
+              have been notified. States are adding their own rules. Illinois has{" "}
+              <Ext href="https://ilga.gov/Legislation/publicacts/view/103-0804">required notice of AI use in hiring</Ext>{" "}
+              since January 2026, and Colorado’s{" "}
+              <Ext href="https://leg.colorado.gov/bills/sb26-189">law on automated decisions</Ext> took effect on January
+              1, 2027. Ask your legal team what applies before AI touches applications.
             </p>
             <article className={`${s.cardBase} mt-10 p-6 md:p-7`}>
               <p className="text-xs font-medium text-cyan-200">From our case studies</p>
@@ -1168,7 +1180,8 @@ export function AiAutomationDevelopmentPage() {
               Good designs mix them. In the order example, AI reads, rules check, a workflow assigns, and a robot could
               do the typing if the ERP were too old for an API. Anthropic draws a similar line between{" "}
               <Ext href="https://www.anthropic.com/engineering/building-effective-agents">workflows with predefined paths and agents that direct themselves</Ext>,
-              and recommends the simplest solution that works.
+              and recommends the simplest solution that works. Microsoft’s agent documentation is just as direct:{" "}
+              <Ext href="https://learn.microsoft.com/en-us/agent-framework/overview/">if you can write a function for the task, do that instead</Ext>.
             </p>
             <h3 className={h3Class}>A quick test for each step</h3>
             <Bullets
@@ -1205,6 +1218,7 @@ export function AiAutomationDevelopmentPage() {
               the bill down: filter out items that need no AI, send only the relevant pages, use a smaller model for
               simple sorting, and process work that can wait in batches. Anthropic’s batch service, for example,{" "}
               <Ext href="https://platform.claude.com/docs/en/build-with-claude/batch-processing">halves the price of requests that do not need an immediate answer</Ext>.
+              It also stores requests and results for up to 29 days, so check your data rules before using it.
             </p>
           </Section>
 
@@ -1233,8 +1247,9 @@ export function AiAutomationDevelopmentPage() {
               The example assumes that reviewers catch every mistake they see. With one-hour mistakes, the middle setting costs the least time. With ten-hour mistakes, the strictest one
               wins clearly. So the threshold depends on what an error costs, and a bank account number deserves a
               stricter one than a product description. We set it from your own test results. A score that a language
-              model gives itself needs extra caution, and we do not rely on it until it has been compared with real
-              outcomes.
+              model gives itself needs extra caution: research has found that models{" "}
+              <Ext href="https://arxiv.org/abs/2306.13063">tend to be overconfident when they state their own certainty</Ext>.
+              We do not rely on such a score until it has been compared with real outcomes.
             </p>
             <h3 className={h3Class}>When something does not fit</h3>
             <DataTable
@@ -1275,7 +1290,8 @@ export function AiAutomationDevelopmentPage() {
             <p className={`mt-6 ${body}`}>
               If you want a recognized structure for this, the{" "}
               <Ext href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI Risk Management Framework</Ext> is
-              voluntary and has a companion profile for generative AI. If your industry has legal or audit
+              voluntary and has a companion profile for generative AI. NIST published a draft second version, under a
+              new name, in December 2026, so check which version your auditors expect. If your industry has legal or audit
               requirements, tell us at the start and have your compliance team confirm what applies.
             </p>
           </Section>
@@ -1319,8 +1335,10 @@ export function AiAutomationDevelopmentPage() {
             />
             <p className={`mt-8 ${body}`}>
               Models, prompts and rules carry version numbers and are released together, so a bad change can be reversed.
-              Model providers also retire old versions. When that happens, the same test set shows whether the
-              replacement is good enough before it touches live work.
+              Model providers also retire old versions. Anthropic, for example, gives{" "}
+              <Ext href="https://platform.claude.com/docs/en/about-claude/model-deprecations">at least 60 days’ notice for publicly released models</Ext>.
+              When that happens, the same test set shows whether the replacement is good enough before it touches live
+              work.
             </p>
           </Section>
 
