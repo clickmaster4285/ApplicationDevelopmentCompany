@@ -366,7 +366,7 @@ const internalLinks: Record<string, string> = {
   "Data Migration": "/services/data-migration/",
   "Software Maintenance and Support": "/software-development/software-maintenance-support",
   "Data Engineering and Analytics": "/ai-data-cloud-development/data-engineering",
-  "Data Analytics": "/services/data-analytics/",
+  "Data Analytics": "/ai-data-cloud-development/data-analytics",
   "Business Intelligence Development": "/services/business-intelligence-development/",
   "DevOps Services": "/services/devops-services/",
   "CI/CD implementation services": "/services/ci-cd-implementation/",

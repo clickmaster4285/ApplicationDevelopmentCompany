@@ -12,7 +12,7 @@
 // - /technologies/computer-vision, /technologies/pytorch, /technologies/tensorflow,
 //   /solutions/recommendation-engines, /solutions/fraud-detection: their own commercial terms.
 //   This page explains the model behind them and links across.
-// - /ai-data-cloud-development/data-engineering: pipelines and warehouses. /services/data-analytics: dashboards and BI.
+// - /ai-data-cloud-development/data-engineering: pipelines and warehouses. /ai-data-cloud-development/data-analytics: analysis and metrics.
 //
 // Claims policy: no prices, durations, client counts, results or certifications.
 // Commitments (IP, NDAs) come from content/about.ts; case-study facts are features from
@@ -66,7 +66,7 @@ const NLP_PATH = "/technologies/nlp/";
 const AUTOMATION_PATH = siblingPath("AI Automation Development");
 const WORKFLOW_PATH = "/solutions/workflow-automation/";
 const DATA_ENGINEERING_PATH = siblingPath("Data Engineering");
-const DATA_ANALYTICS_PATH = "/services/data-analytics/";
+const DATA_ANALYTICS_PATH = siblingPath("Data Analytics");
 const API_PATH = "/web-development/api-development";
 const CLOUD_PATH = "/services/cloud-application-development/";
 const WEB_APPS_PATH = "/web-development/web-application-development";
@@ -141,7 +141,7 @@ const SERVICES: { icon: typeof Plug; title: string; body: ReactNode; deliverable
     body: (
       <>
         Forecasts and risk scores for planning, sales, service or operations. Where people need to see them
-        beside other figures, our <A href={DATA_ANALYTICS_PATH}>data analytics</A> team builds the dashboard.
+        beside other figures, we add them to an <A href="/solutions/analytics-dashboards/">analytics dashboard</A>.
       </>
     ),
     deliverables: ["Forecasts with a likely range, not one number", "Backtest against past periods", "Scheduled updates into your planning tool"],
@@ -408,7 +408,7 @@ const RELATED_SERVICES: LinkItem[] = [
   { label: "AI agent development", href: AGENTS_PATH },
   { label: "Natural language processing", href: NLP_PATH },
   { label: "Data engineering", href: DATA_ENGINEERING_PATH },
-  { label: "Data analytics and BI", href: DATA_ANALYTICS_PATH },
+  { label: "Data analytics", href: DATA_ANALYTICS_PATH },
   { label: "AI automation development", href: AUTOMATION_PATH },
   { label: "Cloud application development", href: CLOUD_PATH },
 ];

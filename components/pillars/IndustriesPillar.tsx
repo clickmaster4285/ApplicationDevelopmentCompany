@@ -385,7 +385,7 @@ const CAPABILITIES: IconCard[] = [
     title: "Data Analytics and Business Intelligence",
     body: (
       <>
-        <A href="/services/data-analytics/">Data analytics</A> and{" "}
+        <A href="/ai-data-cloud-development/data-analytics">Data analytics</A> and{" "}
         <A href="/solutions/bi-dashboards/">BI dashboards</A> that turn operational data into
         decisions.
       </>

@@ -221,7 +221,7 @@ const SOLUTIONS: { type: string; link?: LinkItem; purpose: string; features: str
   { type: "Booking and scheduling systems", link: { label: "Booking systems", href: "/solutions/booking-system/" }, purpose: "Let people reserve time without calling", features: "Live availability, deposits, reminders, calendar sync", example: "A clinic or studio with several locations" },
   { type: "Internal management systems", link: { label: "Workflow automation", href: "/solutions/workflow-automation/" }, purpose: "Run daily operations in one shared tool", features: "Task queues, approvals, reports, permissions", example: "Job tracking that replaces a shared spreadsheet" },
   { type: "Self-service web applications", link: { label: "Ticketing systems", href: "/solutions/ticketing-system/" }, purpose: "Reduce routine requests to your team", features: "Guided forms, status updates, knowledge base", example: "Customers changing details or raising a ticket" },
-  { type: "Data-driven web platforms", link: { label: "Data analytics", href: "/services/data-analytics/" }, purpose: "Turn stored data into something people can search and use", features: "Search, filtering, imports, scheduled updates", example: "A directory or market-data site with a large catalog" },
+  { type: "Data-driven web platforms", link: { label: "Data analytics", href: "/ai-data-cloud-development/data-analytics" }, purpose: "Turn stored data into something people can search and use", features: "Search, filtering, imports, scheduled updates", example: "A directory or market-data site with a large catalog" },
 ];
 
 const INDUSTRIES: { name: string; href: string; text: string }[] = [

@@ -289,7 +289,7 @@ const DATA_SERVICES: IconCard[] = [
     title: "Data Analytics",
     body: (
       <>
-        Our <A href="/services/data-analytics/">data analytics</A> work answers concrete questions:
+        Our <A href="/ai-data-cloud-development/data-analytics">data analytics</A> work answers concrete questions:
         where margin is lost, which channels bring profitable customers, and what drives delays.
       </>
     ),

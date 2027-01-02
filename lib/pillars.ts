@@ -592,13 +592,15 @@ const aiDataCloudDevelopment: Pillar = {
       ],
     },
     {
-      href: "/services/data-analytics/",
-      label: "Data Analytics & Business Intelligence",
+      href: "/ai-data-cloud-development/data-analytics",
+      label: "Data Analytics",
       summary:
-        "Metrics, dashboards and self-service reporting that give leaders one trusted view of the business.",
-      bestFor: "Decisions currently made from spreadsheets",
+        "Agreed metrics and checked analysis that explain what changed in customers, margin and operations, and why.",
+      bestFor: "Reports that show what happened but not why",
       more: [
+        { href: "/services/business-intelligence-development/", label: "Business Intelligence Development" },
         { href: "/solutions/bi-dashboards/", label: "BI Dashboards" },
+        { href: "/solutions/analytics-dashboards/", label: "Analytics Dashboards" },
       ],
     },
     {
@@ -642,7 +644,8 @@ const aiDataCloudDevelopment: Pillar = {
     { need: "We need to predict demand, risk or customer behavior", service: { label: "Machine Learning Development", href: "/ai-data-cloud-development/machine-learning-development" } },
     { need: "Our team spends hours reading, sorting and retyping documents and emails", service: { label: "AI Automation Development", href: "/ai-data-cloud-development/ai-automation-development" } },
     { need: "Our data is spread across systems and nobody trusts the numbers", service: { label: "Data Engineering", href: "/ai-data-cloud-development/data-engineering" } },
-    { need: "Leaders need dashboards instead of spreadsheet reports", service: { label: "Data Analytics & Business Intelligence", href: "/services/data-analytics/" } },
+    { need: "Our reports show that a number moved, but nobody can say why", service: { label: "Data Analytics", href: "/ai-data-cloud-development/data-analytics" } },
+    { need: "Leaders need dashboards instead of spreadsheet reports", service: { label: "Business Intelligence Development", href: "/services/business-intelligence-development/" } },
     { need: "We're building a new product that must scale", service: { label: "Cloud Application Development", href: "/services/cloud-application-development/" } },
     { need: "We're moving off on-premise servers", service: { label: "Cloud Infrastructure & Migration", href: "/services/cloud-migration/" } },
     { need: "Releases are slow, manual or break production", service: { label: "DevOps Services", href: "/services/devops-services/" } },

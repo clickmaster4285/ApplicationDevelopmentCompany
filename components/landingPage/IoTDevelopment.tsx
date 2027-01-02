@@ -520,7 +520,7 @@ const internalLinks: Record<string, string> = {
   "mobile app development services": "/mobile-app-development",
   "web application development services": "/web-development/web-application-development",
   "API development services": "/web-development/api-development",
-  "data analytics services": "/services/data-analytics/",
+  "data analytics services": "/ai-data-cloud-development/data-analytics",
   "AI application development services": "/services/ai-application-development/",
 };
 
@@ -582,7 +582,7 @@ const serviceSchema = {
       { name: "IoT Mobile App Development", url: `${SITE}/mobile-app-development/mobile-development` },
       { name: "IoT Web Application Development", url: `${SITE}/web-development/web-application-development` },
       { name: "IoT API Integration", url: `${SITE}/web-development/api-development` },
-      { name: "IoT Analytics", url: `${SITE}/services/data-analytics` },
+      { name: "IoT Analytics", url: `${SITE}/ai-data-cloud-development/data-analytics` },
       { name: "IoT Security and Testing" },
       { name: "IoT Maintenance and Support" },
     ].map((item) => ({
