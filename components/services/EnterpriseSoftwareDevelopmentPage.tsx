@@ -998,7 +998,7 @@ const RELATED_SERVICES: LinkItem[] = [
   { label: "Custom software development", href: CUSTOM_SOFTWARE_PATH },
   { label: "Software architecture consulting", href: "/software-development/software-architecture-consulting" },
   { label: "Microservices development", href: "/services/microservices-development/" },
-  { label: "Cloud migration", href: "/services/cloud-migration/" },
+  { label: "Cloud migration", href: "/ai-data-cloud-development/cloud-migration" },
   { label: "DevOps services", href: "/services/devops-services/" },
   { label: "QA and software testing", href: "/services/qa-software-testing/" },
   { label: "Digital transformation consulting", href: "/services/digital-transformation-consulting/" },

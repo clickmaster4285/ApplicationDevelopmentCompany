@@ -747,6 +747,24 @@ const nextConfig: NextConfig = {
         destination: "/ai-data-cloud-development/data-analytics",
         statusCode: 301,
       },
+      // Cloud migration moved under the AI, Data & Cloud pillar (Jan 2027).
+      {
+        source: "/services/cloud-migration",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/ai-data-cloud-development/cloud-migration",
+        statusCode: 301,
+      },
+      {
+        source: "/services/cloud-migration",
+        destination: "/ai-data-cloud-development/cloud-migration",
+        statusCode: 301,
+      },
       // Note: the old URLs with a trailing slash (e.g.
       // /services/custom-software-development/) first
       // gets Next's built-in slash-strip 308, which runs before these rules,

@@ -317,7 +317,7 @@ const MODERNIZATION: PillarServiceSection[] = [
     id: "cloud-migration",
     icon: Cloud,
     title: "Cloud Migration & Modernization",
-    href: "/services/cloud-migration/",
+    href: "/ai-data-cloud-development/cloud-migration",
     body: (
       <>
         Moving to the cloud is a chance to fix problems, not just relocate them. We assess each

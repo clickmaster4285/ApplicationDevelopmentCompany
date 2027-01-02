@@ -636,7 +636,7 @@ const RELATED_SERVICES: LinkItem[] = [
   { label: "API development and integration", href: API_PATH },
   { label: "Web application development", href: WEB_APPLICATION_PATH },
   { label: "SaaS development", href: "/software-development/saas-development" },
-  { label: "Cloud migration", href: "/services/cloud-migration/" },
+  { label: "Cloud migration", href: "/ai-data-cloud-development/cloud-migration" },
   { label: "DevOps services", href: "/services/devops-services/" },
   { label: "Software maintenance and support", href: "/software-development/software-maintenance-support" },
 ];
@@ -1183,7 +1183,7 @@ export function BackendDevelopmentPage() {
                 ["Re-platform", (
                   <>
                     The system needs a new home as well as new code: plan it with{" "}
-                    <A href="/services/cloud-migration/">cloud migration</A> or{" "}
+                    <A href="/ai-data-cloud-development/cloud-migration">cloud migration</A> or{" "}
                     <A href="/services/legacy-software-modernization/">legacy modernization</A>.
                   </>
                 )],
