@@ -681,7 +681,7 @@ const RELATED_SERVICES: LinkItem[] = [
   { label: "Software product development", href: "/services/software-product-development/" },
   { label: "Cloud-native development", href: "/services/cloud-native-development/" },
   { label: "UI/UX design", href: "/services/ui-ux-design/" },
-  { label: "DevOps services", href: "/services/devops-services/" },
+  { label: "DevOps services", href: "/ai-data-cloud-development/devops-services" },
   { label: "QA and software testing", href: "/services/qa-software-testing/" },
   { label: "Enterprise software development", href: ENTERPRISE_SOFTWARE_PATH },
   { label: "Software architecture consulting", href: "/software-development/software-architecture-consulting" },

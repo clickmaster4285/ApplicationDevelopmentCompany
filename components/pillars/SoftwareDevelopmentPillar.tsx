@@ -523,7 +523,7 @@ const REASONS = [
 const RELATED_SERVICES = [
   { label: "UI/UX design", href: "/services/ui-ux-design/" },
   { label: "QA and software testing", href: "/services/qa-software-testing/" },
-  { label: "DevOps services", href: "/services/devops-services/" },
+  { label: "DevOps services", href: "/ai-data-cloud-development/devops-services" },
   { label: "Cloud application development", href: "/services/cloud-application-development/" },
   { label: "Dedicated development teams", href: "/services/dedicated-development-teams/" },
   { label: "IT consulting", href: "/services/it-consulting/" },

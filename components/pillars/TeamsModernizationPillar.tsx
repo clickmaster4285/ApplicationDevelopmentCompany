@@ -623,7 +623,7 @@ const PRACTICES: IconCard[] = [
     body: (
       <>
         Logs, metrics and alerts that show how systems behave in production, delivered with our{" "}
-        <A href="/services/devops-services/">DevOps services</A>.
+        <A href="/ai-data-cloud-development/devops-services">DevOps services</A>.
       </>
     ),
   },
@@ -759,7 +759,7 @@ const REASONS = [
 ];
 
 const RELATED_SERVICES = [
-  { label: "DevOps services", href: "/services/devops-services/" },
+  { label: "DevOps services", href: "/ai-data-cloud-development/devops-services" },
   { label: "Cybersecurity services", href: "/services/cybersecurity-services/" },
   { label: "Automation testing", href: "/services/automation-testing/" },
   { label: "Software development outsourcing", href: "/services/software-development-outsourcing/" },
