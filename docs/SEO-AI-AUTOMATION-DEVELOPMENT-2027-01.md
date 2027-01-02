@@ -128,7 +128,17 @@ Fixed after scoring, and not scored again: approval now comes before update ever
 4. If someone edited the old page's SEO in the ERP CMS, those edits belong to the old path and will not carry over.
 5. Confirm that the team works as described: labelled test sets, launch beside the team, prompt injection tests, prompt versioning, a quality and cost dashboard, a manual fallback. These are not stated in `content/about.ts`. No page now targets "business process automation services", so check in Search Console whether the old page had earned traffic for it.
 6. Add proof: an approved AI automation client result and a named technical reviewer.
-7. The agent and generative AI pages still link to the old machine learning and data engineering URLs, which redirect. Out of scope here.
+7. The document processing page claims "3–5× volume" and "92% extraction into 100% correct records" without a source. Confirm or remove them, because this page links there.
+
+## Follow-up audit (2 January 2027)
+
+| Limitation found | Fix |
+|---|---|
+| Three questions from the brief were missing: how AI automation works, human approvals, security | Added to the FAQ, which now has 18 questions |
+| The document processing and RPA pages did not link here, and workflow automation did so only in its related list | One contextual link added to the body of each |
+| Links to the old machine learning and data engineering URLs went through a redirect (agent, generative AI and chatbot pages, old machine learning entry, homepage services, one ebook, Python page) | Pointed straight at the current URLs |
+
+The scores above were not redone. ESLint passed; the type check and build were still blocked.
 
 ## Sources
 

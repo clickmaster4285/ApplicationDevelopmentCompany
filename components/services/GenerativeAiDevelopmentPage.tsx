@@ -49,7 +49,7 @@ export const GENERATIVE_AI_DEVELOPMENT_PATH = "/ai-data-cloud-development/genera
 const PILLAR_PATH = "/ai-data-cloud-development";
 const AGENTS_PATH = "/ai-data-cloud-development/ai-agent-development";
 const AI_APPS_PATH = "/services/ai-application-development/";
-const ML_PATH = "/services/machine-learning-development/";
+const ML_PATH = "/ai-data-cloud-development/machine-learning-development";
 const CHATBOT_PATH = "/services/chatbot-development/";
 const NLP_PATH = "/technologies/nlp/";
 const AUTOMATION_PATH = "/ai-data-cloud-development/ai-automation-development";
@@ -405,7 +405,7 @@ const RELATED_SERVICES: LinkItem[] = [
   { label: "Chatbot development", href: CHATBOT_PATH },
   { label: "Natural language processing", href: NLP_PATH },
   { label: "AI automation development", href: AUTOMATION_PATH },
-  { label: "Data engineering", href: "/services/data-engineering/" },
+  { label: "Data engineering", href: "/ai-data-cloud-development/data-engineering" },
   { label: "Cloud application development", href: "/services/cloud-application-development/" },
 ];
 
@@ -789,7 +789,7 @@ export function GenerativeAiDevelopmentPage() {
               notes are found better by keyword. Sources can include PDFs, intranet pages, support articles,
               product catalogs and database records. When a document is replaced or deleted, its passages
               must be too. Large or messy collections may need{" "}
-              <A href="/services/data-engineering/">data engineering</A> first.
+              <A href="/ai-data-cloud-development/data-engineering">data engineering</A> first.
             </p>
             <h3 className={h3Class}>When you do not need RAG</h3>
             <Bullets
