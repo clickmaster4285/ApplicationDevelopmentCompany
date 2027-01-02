@@ -75,7 +75,7 @@ No keyword tool was connected. The repository holds an undated import of 5,000 s
 |---|---|
 | `/services/cloud-application-development`, `/services/cloud-native-development` | New cloud software |
 | `/services/legacy-software-modernization`, `/services/application-reengineering` | Changing existing code and design |
-| `/services/devops-services`, `/services/ci-cd-implementation` | Releases and daily operation |
+| `/ai-data-cloud-development/devops-services`, `/services/ci-cd-implementation` | Releases and daily operation |
 | `/services/data-migration` | Moving records between systems |
 | `/resources/cloud-devops/cloud-migration-6rs` | The "6 Rs" question |
 
@@ -156,6 +156,16 @@ The score is unchanged at 79. The largest gaps (proof, browser and speed tests) 
 | Nothing on test copies that contact live systems | Added | [AWS](https://docs.aws.amazon.com/wellarchitected/latest/migration-lens/migrate-ops.html) |
 | The runbook ignored scheduled jobs, which could run on both systems | Steps 2 and 6 corrected | – |
 | "Most companies end up using several" strategies had no source | Reworded | – |
+
+## Fourth audit (2 January 2027)
+
+| Limitation found | Fix | Source |
+|---|---|---|
+| Nothing on versions whose support is ending, although this is a main reason to migrate | Table added: Windows Server 2016, SQL Server 2016, MySQL 8.0 on Amazon RDS | [Windows](https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016), [SQL Server](https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2016), [RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html) |
+| Common advice says extended updates are free on Azure. That is wrong for Windows Server 2016 | Stated in the table | [Microsoft](https://learn.microsoft.com/en-us/windows-server/get-started/extended-security-updates-windows-server-2016) |
+| The DNS advice appeared twice | Merged | – |
+
+Live site, read on 2 January 2027: `/services/cloud-migration` still shows the old page, so this work is not released yet.
 
 ## Checks
 

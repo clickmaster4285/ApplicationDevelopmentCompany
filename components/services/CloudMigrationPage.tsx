@@ -15,7 +15,7 @@
 // Claims policy: no prices, durations, savings, client counts, certifications or partnerships, and no
 // promise of zero downtime. Working practices come from content/about.ts (security page). The linked
 // case studies are new builds on AWS, and the page says so. Worked examples are invented and say so.
-// Provider tools change names and close: recheck the PLATFORMS table against the linked documentation.
+// Provider tools change names and close: recheck PLATFORMS and END_DATES against the linked documentation.
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -209,6 +209,41 @@ const ASSESS: { area: string; find: string; decides: string }[] = [
   { area: "Security and compliance", find: "Types of data, access rights, contracts, and rules on where data is stored", decides: "Region, controls, and what must stay" },
   { area: "Licenses", find: "What you own, and whether the terms allow use in a public cloud", decides: "Provider, server type and real cost" },
   { area: "Current costs", find: "Hosting, hardware, support contracts and staff time", decides: "Whether the move makes financial sense" },
+];
+
+/** Support dates read at the source on January 2, 2027. */
+const END_DATES: { key: string; name: ReactNode; date: string; catchText: ReactNode; action: string }[] = [
+  {
+    key: "ws2016",
+    name: <Ext href="https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016">Windows Server 2016</Ext>,
+    date: "January 12, 2027",
+    catchText: (
+      <>
+        Microsoft sells security updates for up to three more years. They were free on Azure for the 2012 version, but{" "}
+        <Ext href="https://learn.microsoft.com/en-us/windows-server/get-started/extended-security-updates-windows-server-2016">for 2016 they cost extra there too</Ext>, and each Azure server has to be opted in
+      </>
+    ),
+    action: "Move the application to a newer Windows Server version, or budget for the updates and set an end date",
+  },
+  {
+    key: "sql2016",
+    name: <Ext href="https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2016">SQL Server 2016</Ext>,
+    date: "July 14, 2026",
+    catchText: "Extended security updates run until July 2029. After that there are none",
+    action: "Test a newer version during the migration, while you are testing the application anyway",
+  },
+  {
+    key: "mysql80",
+    name: <Ext href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html">MySQL 8.0 on Amazon RDS</Ext>,
+    date: "July 31, 2026",
+    catchText: (
+      <>
+        AWS now charges extra for this version. A database created by script{" "}
+        <Ext href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-creating-db-instance.html">is enrolled in the paid support unless you say otherwise</Ext>
+      </>
+    ),
+    action: "Plan for version 8.4, or include the charge in the cost estimate",
+  },
 ];
 
 /** Invented company. Waves and reasons must stay consistent with each other. */
@@ -906,6 +941,16 @@ export function CloudMigrationPage() {
               job will not appear in a month of data. So we also read job schedules and settings files, and ask the
               people who use each system.
             </p>
+            <h3 className={h3Class}>Is your software still supported?</h3>
+            <p className={`mt-3 ${body}`}>
+              Moving an old version to the cloud does not make it new again. Three common products have reached, or are
+              about to reach, the end of standard support. We checked the dates on January 2, 2027.
+            </p>
+            <DataTable
+              caption="End of standard support for Windows Server 2016, SQL Server 2016 and MySQL 8.0 on Amazon RDS, and what it means for a migration"
+              head={["Product", "Standard support ends", "What to know", "What we suggest"]}
+              rows={END_DATES.map((r) => ({ key: r.key, cells: [r.name, r.date, r.catchText, r.action] }))}
+            />
           </Section>
 
           <Section id="example">
@@ -1147,15 +1192,13 @@ export function CloudMigrationPage() {
             <Bullets
               items={[
                 <>Test copies: a copied server still has its old settings. Start it with an open network, and it may email customers, run the nightly jobs or write to the live database. AWS warns that this{" "}<Ext href="https://docs.aws.amazon.com/wellarchitected/latest/migration-lens/migrate-ops.html">can cause outages and corrupt data</Ext>, so test in an isolated network</>,
-                "DNS: devices remember the old address until its cache time runs out. Shorten that time well before the switch, or some users will keep reaching the old system",
+                <>DNS: devices remember the old address until its cache time runs out.{" "}<Ext href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/best-practices-dns.html">Shorten that time well before the switch</Ext>, or some users will keep reaching the old system</>,
                 "Cleanup: in AWS Transform MGN, finalizing a cutover stops the copying and deletes the replicated data. Do it after you accept the new system, not on the night",
               ]}
               className="mt-5 max-w-3xl text-white/65"
             />
             <p className={`mt-6 ${body}`}>
-              AWS gives the same{" "}
-              <Ext href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/best-practices-dns.html">advice on shortening DNS cache times</Ext>{" "}
-              before important changes. For planning beyond the move itself, see our guide to{" "}
+              For planning beyond the move itself, see our guide to{" "}
               <A href="/resources/cloud-devops/disaster-recovery-rto-rpo/">recovery time and data loss targets</A>.
             </p>
           </Section>

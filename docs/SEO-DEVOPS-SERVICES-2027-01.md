@@ -153,6 +153,15 @@ Downtime figures: 30 days is 43,200 minutes, so 99.9% allows 43.2 minutes. The t
 | Supply chain security was limited to scanning | Signed build records added, with their limits | [GitHub](https://docs.github.com/en/actions/concepts/security/artifact-attestations) |
 | No answer to "hire or use a service?" | Table added | – |
 
+## Third audit (2 January 2027)
+
+| Limitation found | Fix | Source |
+|---|---|---|
+| Nothing on shorter certificate lifetimes, with the next step on 15 March 2027 | Section added | [CA/Browser Forum](https://cabforum.org/working-groups/server/baseline-requirements/requirements/) |
+| No mention of what the customer has to provide | "What we need from your team". To be confirmed by the delivery team | – |
+
+Live site, read on 2 January 2027: the new address returns 404, so this work is not released yet.
+
 ## Checks
 
 | Check | Status |

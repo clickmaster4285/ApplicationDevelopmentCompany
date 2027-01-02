@@ -372,6 +372,13 @@ const PHASES: { title: string; text: ReactNode; output: string }[] = [
   { title: "Review and improvement", text: "We compare the results with the starting figures, and agree what to do next or where to stop.", output: "Before-and-after comparison" },
 ];
 
+const CLIENT_ROLE = [
+  "One person who can decide on priorities and approve changes to production",
+  "A developer who knows the application, with time set aside for questions and reviews",
+  "Read access to code, cloud accounts and the bill first. Wider access comes later, only where the work needs it",
+  "Dates to avoid, such as a product launch or your busiest season",
+];
+
 const CHALLENGES: { problem: string; looks: string; action: ReactNode }[] = [
   { problem: "Manual deployments", looks: "One person knows the steps, and is on vacation", action: "Write the steps down, then turn them into a pipeline one at a time" },
   { problem: "Different environments", looks: "“It worked in staging”", action: "Build one package, and create environments from the same files" },
@@ -907,6 +914,15 @@ export function DevOpsServicesPage() {
               A server that somebody created separately does not appear in the report. We therefore compare the cloud
               account’s own inventory with the code, and decide whether each extra item should be imported or removed.
             </p>
+            <h3 className={h3Class}>Certificates will expire sooner</h3>
+            <p className={`mt-3 ${body}`}>
+              The certificate behind the padlock in a browser has an end date. If nobody renews it, visitors see a warning
+              instead of your website. Under the industry’s rules, a new public certificate{" "}
+              <Ext href="https://cabforum.org/working-groups/server/baseline-requirements/requirements/">may last at most 200 days, falling to 100 days from March 15, 2027 and 47 days from March 15, 2029</Ext>.
+              A yearly reminder in someone’s calendar no longer works. We list every certificate, including those on load
+              balancers, mail servers and partner connections, automate renewal where the system allows it, and add an alert
+              for any that did not renew.
+            </p>
             <h3 className={h3Class}>When does GitOps help?</h3>
             <p className={`mt-3 ${body}`}>
               With GitOps, a program inside your environment{" "}
@@ -1192,6 +1208,8 @@ export function DevOpsServicesPage() {
                 </li>
               ))}
             </ol>
+            <h3 className={h3Class}>What we need from your team</h3>
+            <Bullets items={CLIENT_ROLE} label="What we need from your team" className="mt-5 max-w-3xl text-white/65" />
           </Section>
 
           <Section id="challenges">

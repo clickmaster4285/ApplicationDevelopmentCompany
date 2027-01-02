@@ -62,7 +62,7 @@ const OWASP_GUIDE = "/resources/security-compliance/owasp-top-10-business-applic
 const SOC2_GUIDE = "/resources/security-compliance/soc-2-compliance-for-saas/";
 const HIPAA_GUIDE = "/resources/security-compliance/hipaa-software-development-checklist/";
 const PCI_GUIDE = "/resources/security-compliance/pci-dss-applications-payments/";
-const DEPENDENCY_GUIDE ="/resources/security-compliance/third-party-dependency-risk/";
+const DEPENDENCY_GUIDE = "/resources/security-compliance/third-party-dependency-risk/";
 const SECRETS_GUIDE = "/resources/cloud-devops/managing-secrets/";
 const CLOUD_BASELINE_GUIDE = "/resources/cloud-devops/cloud-security-baseline/";
 const ABOUT_SECURITY = "/about/security";
@@ -249,6 +249,14 @@ const PHASES: { title: string; text: ReactNode; output: string }[] = [
   { title: "Retest", text: "Where it is part of the scope, we try each weakness again after the fix and update the report.", output: "Status of every finding: fixed, open or accepted" },
 ];
 
+const CLIENT_ROLE = [
+  "Written permission from whoever owns the software and its hosting",
+  "A test environment, with two accounts for each role so that we can test one user against another",
+  "Read access to the code and any design documents",
+  "A developer who can answer questions while we test",
+  "Someone who can decide which risks to fix and which to accept",
+];
+
 const DELIVERABLES: ReactNode[] = [
   <><strong className="font-medium text-white/85">Summary for managers.</strong> The main risks, in business terms, on a page or two.</>,
   <><strong className="font-medium text-white/85">Technical findings.</strong> Where each problem is, how to see it and how to fix it.</>,
@@ -420,7 +428,7 @@ const FAQS = [
   {
     question: "Does ClickMasters do penetration testing?",
     answer:
-      `We do security assessments and OWASP-aligned security testing. We do not carry out formal penetration tests, because their value depends on an independent firm. We help you choose the scope, prepare the software and fix the findings. See our [guide to penetration testing](${PENTEST_GUIDE}).`,
+      `We do security assessments and OWASP-aligned security testing. We do not carry out formal penetration tests, because the people who build or repair software should not also be its final judge. We help you choose the scope, prepare the software and fix the findings. See our [guide to penetration testing](${PENTEST_GUIDE}).`,
   },
   {
     question: "What does an application security assessment include?",
@@ -790,6 +798,12 @@ export function CybersecurityServicesPage() {
               head={["Your situation", "Who should do it", "Why"]}
               rows={WHO_TESTS.map((r) => ({ key: r.situation, cells: [r.situation, r.who, r.why] }))}
             />
+            <p className={`mt-8 ${body}`}>
+              Independent does not always mean external. PCI DSS, for example, accepts{" "}
+              <Ext href="https://learn.microsoft.com/en-us/entra/standards/pci-requirement-11">a qualified tester from inside your company</Ext>{" "}
+              if that person is organizationally independent. Customers can be stricter, so ask before you pay for an
+              outside test.
+            </p>
           </Section>
 
           <Section id="example">
@@ -881,6 +895,8 @@ export function CybersecurityServicesPage() {
                 </li>
               ))}
             </ol>
+            <h3 className={h3Class}>What we need from your team</h3>
+            <Bullets items={CLIENT_ROLE} label="What we need from your team" className="mt-5 max-w-3xl text-white/65" />
           </Section>
 
           <Section id="deliverables">
@@ -929,6 +945,12 @@ export function CybersecurityServicesPage() {
               code, or reviewing the <A href={ARCHITECTURE_PATH}>architecture</A>. That is why it helps when the people who
               explain the finding also build software. Our guide to <A href={SECRETS_GUIDE}>managing secrets</A> covers the
               last row.
+            </p>
+            <h3 className={h3Class}>What if you cannot fix it now?</h3>
+            <p className={`mt-3 ${body}`}>
+              A supplier may have no update yet, or the fix may need a redesign. Then reduce the exposure: switch the
+              feature off, limit who can reach it, or watch it closely. Write down who accepted the remaining risk, why, and
+              the date on which you will look again. Without that date, a temporary exception tends to become permanent.
             </p>
           </Section>
 
@@ -1014,6 +1036,21 @@ export function CybersecurityServicesPage() {
               head={["Name", "What it is", "Who decides", "Where we can help"]}
               rows={ASSURANCE.map((r) => ({ key: r.key, cells: [r.name, r.is, r.who, r.help] }))}
             />
+            <h3 className={h3Class}>Do you sell software in the EU?</h3>
+            <p className={`mt-3 ${body}`}>
+              The Cyber Resilience Act covers software products sold there, including many that customers install, such as
+              mobile and desktop apps. Since September 11, 2026, their manufacturers must{" "}
+              <Ext href="https://digital-strategy.ec.europa.eu/en/policies/cra-reporting">send an early warning within 24 hours and a full notification within 72 hours</Ext>{" "}
+              of learning that a weakness is being exploited, or of a severe incident. The reporting duty{" "}
+              <Ext href="https://digital-strategy.ec.europa.eu/en/policies/cra-summary">also applies to products already on the market</Ext>.
+              Most other duties follow on December 11, 2027. Software used only through a browser may fall outside the Act,
+              so ask a lawyer whether yours is covered.
+            </p>
+            <p className={`mt-4 ${body}`}>
+              The engineering part is easier to prepare early. You need a current list of the libraries in each version, an
+              address where people can report a weakness, and a way to release a fix quickly. We can help build these.
+              Reporting remains your responsibility.
+            </p>
             <p className={`mt-8 ${body}`}>
               This is general information and not legal advice. We do not declare software or companies compliant.
             </p>
