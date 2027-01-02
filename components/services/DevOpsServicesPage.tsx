@@ -309,8 +309,8 @@ const SECURITY_CHECKS: { stage: string; check: string; finds: string }[] = [
 
 /** 30 days = 43,200 minutes. 0.5% = 216 min; 0.1% = 43.2; 0.05% = 21.6; 0.01% = 4.3. */
 const BUDGETS: { target: string; allows: string; means: string }[] = [
-  { target: "99.5%", allows: "3 hours 36 minutes", means: "One person can respond during working hours, if faults are rare" },
-  { target: "99.9%", allows: "43 minutes", means: "Someone must be reachable, and recovery must be rehearsed" },
+  { target: "99.5%", allows: "3 hours 36 minutes", means: "Alerts must reach someone outside office hours too. One fault on a Friday night can use the whole month" },
+  { target: "99.9%", allows: "43 minutes", means: "Someone must be able to start work at any hour, and recovery must be rehearsed" },
   { target: "99.95%", allows: "22 minutes", means: "Recovery has to be mostly automatic" },
   { target: "99.99%", allows: "4 minutes", means: "Nobody can react in time. The design itself must survive faults" },
 ];
@@ -352,6 +352,12 @@ const MODELS: { name: string; suits: string; get: string; responsible: string }[
   { name: "DevOps as a service", suits: "You have ongoing work, but not enough for a full-time engineer", get: "Regular upgrades, improvements and agreed support", responsible: "Shared, as the agreement states" },
   { name: "Embedded engineer", suits: "Your platform team needs more hands", get: "An engineer who works in your team and your tools", responsible: "You. Your team leads the work" },
   { name: "Rescue", suits: "The person who built it has left and nothing is written down", get: "Access, backups and monitoring first, then documentation and repairs", responsible: "Agreed at the start, step by step" },
+];
+
+const HIRE_OR_SERVICE: { option: string; fits: string; plan: string }[] = [
+  { option: "Hire", fits: "There is work every day, and production knowledge has to stay in the company", plan: "Vacations, nights and resignations. One person cannot cover them all" },
+  { option: "Use a service", fits: "The work comes in bursts, or needs several skills for a short time", plan: "Time from your developers, and a clear answer on what happens outside support hours" },
+  { option: "Service first, then hire", fits: "You need progress now, and the right person may take months to find", plan: "A date on which the new engineer takes over, and overlap before it" },
 ];
 
 const PHASES: { title: string; text: ReactNode; output: string }[] = [
@@ -743,7 +749,7 @@ export function DevOpsServicesPage() {
                 title: "Our DevOps services",
                 lead: (
                   <>
-                    Few teams need all eight. Most start with an assessment or one pipeline. DevOps is part of our{" "}
+                    Few teams need all eight. An assessment or one pipeline is a good start. DevOps is part of our{" "}
                     <A href={PILLAR_PATH}>AI, data and cloud practice</A>.
                   </>
                 ),
@@ -800,7 +806,7 @@ export function DevOpsServicesPage() {
               copy={{
                 kicker: "Worked example",
                 title: "Where does a release lose its time?",
-                lead: "We followed one small change through a team that releases every week. The team is invented, but the pattern is common.",
+                lead: "Follow one small change through a team that releases every week. The team and its figures are invented, but the pattern is common.",
               }}
             />
             <DataTable
@@ -872,6 +878,14 @@ export function DevOpsServicesPage() {
               column, the old version fails as soon as it returns. The safe way takes two releases: first add the new column
               and let both versions work, then remove the old one later, when nobody needs to go back. Our guide to{" "}
               <A href={DB_CHANGES_GUIDE}>database changes without downtime</A> shows the steps.
+            </p>
+            <h3 className={h3Class}>Your developers use AI. Is the pipeline ready?</h3>
+            <p className={`mt-3 ${body}`}>
+              AI tools write code faster than people can review it. DORA’s research links more AI use with{" "}
+              <Ext href="https://dora.dev/insights/balancing-ai-tensions/">both faster delivery and less stable delivery</Ext>, and
+              it names small changes as a key safeguard. That puts more weight on the pipeline. We would set a limit on the
+              size of a change, strengthen the tests for your main tasks, and apply the same approval and security checks
+              whoever, or whatever, wrote the code. An AI tool should not be able to approve its own work.
             </p>
           </Section>
 
@@ -996,7 +1010,7 @@ export function DevOpsServicesPage() {
               copy={{
                 kicker: "DevSecOps",
                 title: "Security checks in the pipeline",
-                lead: "A weakness found in review takes minutes to fix. The same weakness found after launch becomes an incident.",
+                lead: "A weakness found in review is often a small correction. The same weakness found after launch can become an incident.",
               }}
             />
             <DataTable
@@ -1011,6 +1025,12 @@ export function DevOpsServicesPage() {
               <Ext href="https://docs.github.com/en/actions/reference/security/secure-use">use short-lived access, give each job the fewest rights it needs, and fix third-party actions to an exact version</Ext>.
               We also keep a record of who approved and released each change. See our guide to{" "}
               <A href="/resources/cloud-devops/managing-secrets/">managing secrets</A>.
+            </p>
+            <p className={`mt-4 ${body}`}>
+              Can you prove that the package in production came from your own code? A signed build record, called an
+              attestation, links a package to the commit and workflow that made it. GitHub is clear about its limits: it{" "}
+              <Ext href="https://docs.github.com/en/actions/concepts/security/artifact-attestations">does not show that the package is secure, and it gives no benefit unless something checks it</Ext>.
+              So if we add the record, we also add the check before deployment.
             </p>
             <h3 className={h3Class}>What these checks cannot do</h3>
             <p className={`mt-3 ${body}`}>
@@ -1133,6 +1153,12 @@ export function DevOpsServicesPage() {
               support while your teams move the rest. Embedded engineers are part of our{" "}
               <A href={STAFF_PATH}>IT staff augmentation</A>.
             </p>
+            <h3 className={h3Class}>Should you hire a DevOps engineer instead?</h3>
+            <DataTable
+              caption="Hiring a DevOps engineer compared with using an outside DevOps service"
+              head={["Option", "Makes sense when", "Plan for"]}
+              rows={HIRE_OR_SERVICE.map((r) => ({ key: r.option, cells: [r.option, r.fits, r.plan] }))}
+            />
           </Section>
 
           <Section id="process">
@@ -1256,7 +1282,7 @@ export function DevOpsServicesPage() {
               copy={{
                 kicker: "Why ClickMasters",
                 title: "How to choose a DevOps company",
-                lead: "Ask every provider these six questions, including us. Our answers are in the last column.",
+                lead: "A DevOps supplier gets the keys to your production systems. Ask these six questions first. The last column shows how we answer them.",
               }}
             />
             <DataTable

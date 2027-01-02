@@ -142,6 +142,17 @@ Eight pages were read, through a tool that summarizes pages, so small details ma
 
 Downtime figures: 30 days is 43,200 minutes, so 99.9% allows 43.2 minutes. The team in the worked example is invented and labelled so: 11 hours of work, 7 working days of waiting.
 
+## Second audit (2 January 2027)
+
+| Limitation found | Fix | Source |
+|---|---|---|
+| The reliability table said 99.5% can be met by one person in working hours. It allows 3 h 36 min a month, so one night-time fault can use it all | Corrected, and the 99.9% row made consistent | Own calculation |
+| "We followed one small change" described an invented team as if it were real | Reworded; figures also marked as invented | – |
+| "Most start with an assessment", "takes minutes to fix", "becomes an incident" had no source | Reworded | – |
+| Nothing on AI-written code | Section added | [DORA](https://dora.dev/insights/balancing-ai-tensions/) |
+| Supply chain security was limited to scanning | Signed build records added, with their limits | [GitHub](https://docs.github.com/en/actions/concepts/security/artifact-attestations) |
+| No answer to "hire or use a service?" | Table added | – |
+
 ## Checks
 
 | Check | Status |
@@ -158,7 +169,7 @@ Downtime figures: 30 days is 43,200 minutes, so 99.9% allows 43.2 minutes. The t
 2. Confirm with the delivery team: all five ways of working, platform engineering and SRE work, and the promise that client engineers carry out a release and a rollback before handover.
 3. The repository shows work with AWS, Kubernetes, Docker and Terraform. It shows nothing for Jenkins, Ansible, OpenTofu, Argo CD, Flux, Prometheus, Grafana or OpenTelemetry. The page presents those as options, not as experience.
 4. Add proof: an approved DevOps case study and a named reviewer.
-5. "20–35%" savings remain in `content/technologies.ts` (AWS, Azure), `content/services.ts` (cloud application development), `content/resources.ts` (cost guide) and `content/compare.ts`. Some of them send readers to this page for "your number in a week". They were outside this task. Verify or remove them.
+5. Done in the second audit: the "20–35%" savings and "your number in a week" were removed from `content/technologies.ts`, `content/services.ts`, `content/resources.ts` and `content/compare.ts`. The "with SLAs" promise on the cloud application page was also replaced.
 6. `/services/ci-cd-implementation` is thin and uses shared text. It is the best candidate for the next rewrite.
 7. Get volume and difficulty data from a keyword tool.
 8. Recheck the defaults table and the cloud table every few months.
