@@ -246,14 +246,15 @@ const PLATFORMS: { key: string; name: ReactNode; servers: ReactNode; databases: 
     name: <A href={AWS_PATH}>AWS</A>,
     servers: (
       <>
-        <Ext href="https://docs.aws.amazon.com/mgn/latest/ug/what-is-application-migration-service.html">AWS Transform MGN</Ext> copies physical, virtual and cloud servers continuously, and lets you start test copies before the switch. DataSync moves files
+        <Ext href="https://docs.aws.amazon.com/mgn/latest/ug/what-is-application-migration-service.html">AWS Transform MGN</Ext> copies physical, virtual and cloud servers continuously, and lets you start test copies before the switch. New projects need an agent on each server, because{" "}
+        <Ext href="https://docs.aws.amazon.com/mgn/latest/ug/mgn-agentless-replication-end-of-support.html">agentless copying is being withdrawn</Ext>. DataSync moves files
       </>
     ),
     databases: "AWS Database Migration Service, to the same engine or a different one. Targets include Amazon RDS and Aurora",
     know: (
       <>
-        <Ext href="https://docs.aws.amazon.com/migrationhub/latest/ug/whatishub.html">Migration Hub and Application Discovery Service retire on March 31, 2027</Ext>, and{" "}
-        <Ext href="https://docs.aws.amazon.com/snowball/latest/developer-guide/whatisedge.html">Snowball Edge devices are closed to new customers</Ext>. A plan that depends on them needs updating
+        <Ext href="https://docs.aws.amazon.com/migrationhub/latest/ug/whatishub.html">Migration Hub and Application Discovery Service retire on March 31, 2027</Ext>. AWS directs users to AWS Transform.{" "}
+        <Ext href="https://docs.aws.amazon.com/snowball/latest/developer-guide/whatisedge.html">Snowball Edge devices are closed to new customers</Ext>, who are pointed to DataSync or a Data Transfer Terminal. Older plans may need updating
       </>
     ),
   },
@@ -262,13 +263,14 @@ const PLATFORMS: { key: string; name: ReactNode; servers: ReactNode; databases: 
     name: <A href={AZURE_PATH}>Microsoft Azure</A>,
     servers: (
       <>
-        <Ext href="https://learn.microsoft.com/en-us/azure/migrate/migrate-services-overview">Azure Catalyst, called Azure Migrate until November 2026</Ext>, finds, assesses and moves servers and web apps. Data Box ships large amounts of data on a device
+        <Ext href="https://learn.microsoft.com/en-us/azure/migrate/migrate-services-overview">Azure Catalyst, called Azure Migrate until November 2026</Ext>, finds, assesses and moves servers and web apps. Data Box ships large amounts of data on a device, but later changes still have to follow over the network
       </>
     ),
     databases: (
       <>
         Azure Database Migration Service, mainly for SQL Server. Moves to{" "}
-        <Ext href="https://learn.microsoft.com/en-us/azure/dms/dms-overview">Azure SQL Database are offline only</Ext>; Managed Instance and virtual machines also support online moves
+        <Ext href="https://learn.microsoft.com/en-us/azure/dms/dms-overview">Azure SQL Database are offline only</Ext>; Managed Instance and virtual machines also support online moves. Logins are not moved. PostgreSQL has{" "}
+        <Ext href="https://learn.microsoft.com/en-us/azure/postgresql/migrate/migration-service/overview-migration-service-postgresql">its own migration service</Ext>, online or offline
       </>
     ),
     know: (
@@ -291,7 +293,32 @@ const PLATFORMS: { key: string; name: ReactNode; servers: ReactNode; databases: 
         <Ext href="https://docs.cloud.google.com/database-migration/docs/overview">Database Migration Service</Ext> moves MySQL, PostgreSQL and SQL Server to Cloud SQL, and can convert Oracle or SQL Server to PostgreSQL
       </>
     ),
-    know: "At the switch, the tool stops the old server and makes a final copy. If the new one fails, going back is a manual step",
+    know: "At the switch, the tool stops the old server and makes a final copy. If the new one fails, going back is a manual step, and records created on it are not copied back",
+  },
+];
+
+/** Exit credit terms, read on January 2, 2027. AWS's own pages disagree on its time limit, so none is given. */
+const EXIT_TERMS: { key: string; name: ReactNode; before: string; covers: string; excludes: string }[] = [
+  {
+    key: "aws",
+    name: <Ext href="https://aws.amazon.com/ec2/faqs/">AWS</Ext>,
+    before: "Ask at least two months ahead, and do not start until the credit is approved",
+    covers: "Moving everything off AWS, or everything off one service",
+    excludes: "Specialized transfer services such as Direct Connect and CloudFront",
+  },
+  {
+    key: "azure",
+    name: <Ext href="https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/cancel-azure-subscription">Microsoft Azure</Ext>,
+    before: "Open a support request with your start date and data volume",
+    covers: "Up to 60 days of transfer, claimed after you cancel every subscription. Some UK customers have wider terms",
+    excludes: "ExpressRoute, VPN, Front Door and CDN",
+  },
+  {
+    key: "google",
+    name: <Ext href="https://cloud.google.com/exit-cloud">Google Cloud</Ext>,
+    before: "Submit an exit notice, then follow its dates for starting and finishing",
+    covers: "Leaving an eligible service completely. Moving part of it does not count",
+    excludes: "Transfers that do not use the internet",
   },
 ];
 
@@ -321,18 +348,20 @@ const DB_LIMITS: ReactNode[] = [
     <Ext href="https://docs.aws.amazon.com/dms/latest/userguide/CHAP_BestPractices.html">not secondary indexes, foreign keys or user accounts</Ext>. Skip them, and the new database holds the right data but runs slowly.
   </>,
   <>
-    <strong className="font-medium text-white/85">Large fields.</strong> By default, long text and binary fields are handled up to a size limit of 32 KB. Larger values need a different setting or a separate copy.
+    <strong className="font-medium text-white/85">Large fields.</strong> By default, long text and binary fields are copied up to a limit of 32 KB. Longer values can be cut short, with a warning{" "}
+    <Ext href="https://docs.aws.amazon.com/dms/latest/userguide/CHAP_BestPractices.html#CHAP_BestPractices.TaskLog">only in the task log</Ext>. Measure the longest value first and set the limit to match.
   </>,
   <>
     <strong className="font-medium text-white/85">Unchecked tables.</strong> Its row-by-row comparison{" "}
-    <Ext href="https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Validating.html">needs a primary key or unique index</Ext>. Tables without one have to be checked another way.
+    <Ext href="https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Validating.html">needs a primary key or unique index</Ext>. Tables without one have to be checked another way, and so do rows that keep changing during the check.
   </>,
   <>
     <strong className="font-medium text-white/85">Delay.</strong> AWS states that ongoing copying is not real time and has no guaranteed speed. A heavy overnight job can put the copy minutes behind, just when you plan to switch.
   </>,
 ];
 
-/** bytes × 8 ÷ (line speed × 0.7). Decimal units. 1 TB at 100 Mbps = 31.7 h; 10 TB = 13.2 days; 100 TB = 132 days. */
+/** bytes × 8 ÷ (line speed × 0.7). Decimal units. 1 TB at 100 Mbps = 31.7 h; 10 TB = 13.2 days; 100 TB = 132 days.
+ *  One day at 100 Mbps: 70 Mbps × 86,400 s ÷ 8 = 756 GB. With 200 GB of daily changes, 10 TB takes 10,000 ÷ 556 = 18 days. */
 const TRANSFER: { size: string; slow: string; fast: string; suggests: string }[] = [
   { size: "1 TB", slow: "About 32 hours", fast: "About 3 hours", suggests: "Copy over the internet or a VPN" },
   { size: "10 TB", slow: "About 13 days", fast: "About 32 hours", suggests: "Copy in the background, then send only the changes" },
@@ -360,13 +389,21 @@ const PHASES: { title: string; text: ReactNode; output: string }[] = [
   { title: "Optimization and handover", text: "Sizes are corrected from real usage, backups are restored as a test, and the old environment is shut down.", output: "Runbooks, diagrams and a training session" },
 ];
 
+const CLIENT_ROLE = [
+  "One person who can decide on scope, dates and budget",
+  "An owner for each system, who confirms what it connects to and whether it is still needed",
+  "Read access for discovery, and an administrator who can approve firewall and sign-in changes",
+  "People who use each system every day, to test it before the switch",
+  "Contacts at software vendors and partners, for license questions and address changes",
+];
+
 /** Sample runbook. The order matters: checks come before the system reopens for writing. */
 const CUTOVER: { step: string; happens: string; back: string }[] = [
   { step: "1. Days before", happens: "Shorten DNS cache times, freeze other changes, and confirm that the copy is keeping up", back: "Nothing has changed for users. Postpone" },
   { step: "2. Close for changes", happens: "The old system becomes read-only and the last changes are copied across", back: "Reopen the old system" },
   { step: "3. Compare", happens: "Record counts and business totals are checked on both sides", back: "Reopen the old system and look into the difference" },
   { step: "4. Switch", happens: "Traffic is pointed to the new system, while only testers can use it", back: "Point traffic back. No new records exist yet" },
-  { step: "5. Decide", happens: "Testers complete real tasks. The named person says go or no-go", back: "The last simple way back" },
+  { step: "5. Decide", happens: "Testers complete real tasks, and their test records are removed. The named person says go or no-go", back: "The last simple way back" },
   { step: "6. Reopen", happens: "Staff and customers start creating new records in the new system", back: "New records now exist only here. Going back means copying them to the old system or losing them" },
 ];
 
@@ -485,7 +522,7 @@ const FAQS = [
   {
     question: "Can you move workloads from one cloud provider to another?",
     answer:
-      "Yes. Virtual machines, containers and common databases are usually the easier part. Provider-specific services, such as queues, functions and sign-in, need a replacement or a code change. Ask about data transfer fees early: AWS, Microsoft and Google can all credit them for customers who leave, but each has conditions.",
+      "Yes. Virtual machines, containers and common databases are usually the easier part. Provider-specific services, such as queues, functions and sign-in, need a replacement or a code change. Ask about data transfer fees before copying anything: AWS, Microsoft and Google can credit them for customers who leave, but each must be told first, and AWS asks for at least two months’ notice.",
   },
   {
     question: "Can legacy applications be migrated to the cloud?",
@@ -690,8 +727,8 @@ export function CloudMigrationPage() {
                 {H1}
               </h1>
               <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/65 md:mt-7 md:text-lg">
-                ClickMasters moves applications, databases and servers from your own hardware, a data center or another
-                provider to AWS, Microsoft Azure or Google Cloud. The service suits companies with a contract about to
+                ClickMasters moves applications, databases and servers from on-premises hardware, a data center or
+                another provider to AWS, Microsoft Azure or Google Cloud. The service suits companies with a contract about to
                 end, aging hardware or systems that have become hard to maintain. We assess each workload first, because
                 the right move for one system can be the wrong one for the next.
               </p>
@@ -904,7 +941,7 @@ export function CloudMigrationPage() {
               id="roadmap-heading"
               copy={{
                 kicker: "Strategy and planning",
-                title: "From strategy to cloud migration roadmap",
+                title: "Cloud migration strategy and roadmap",
                 lead: "The assessment says what should happen to each system. The roadmap says when, in what order and who decides.",
               }}
             />
@@ -956,14 +993,17 @@ export function CloudMigrationPage() {
             </p>
             <h3 className={h3Class}>Leaving a provider</h3>
             <p className={`mt-3 ${body}`}>
-              Providers normally charge for data sent out of their network, but may credit the cost when you leave. Ask
-              before you move anything. Microsoft{" "}
-              <Ext href="https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/cancel-azure-subscription">credits up to 60 days of transfer charges</Ext>{" "}
-              and expects you to cancel every subscription, with other terms for UK customers. Google requires{" "}
-              <Ext href="https://cloud.google.com/exit-cloud">an exit notice first</Ext> and does not cover moving only
-              part of a service. AWS has{" "}
-              <Ext href="https://aws.amazon.com/blogs/aws/free-data-transfer-out-to-internet-when-moving-out-of-aws/">a similar program</Ext>{" "}
-              with its own rules.
+              Providers normally charge for data sent out of their network, but all three may credit the cost when you
+              leave. The order matters: start copying before you ask, and you may lose the credit.
+            </p>
+            <DataTable
+              caption="Terms for data transfer credits when leaving AWS, Microsoft Azure or Google Cloud"
+              head={["Leaving", "Before you copy anything", "What is covered", "What is not"]}
+              rows={EXIT_TERMS.map((r) => ({ key: r.key, cells: [r.name, r.before, r.covers, r.excludes] }))}
+            />
+            <p className={`mt-8 ${body}`}>
+              This affects the design. A private line can be the faster route for a large move, yet fall outside the
+              credit, so compare both costs before choosing. Terms change. Confirm them with the provider in writing.
             </p>
             <h3 className={h3Class}>Our work on AWS</h3>
             <p className={`mt-3 ${body}`}>
@@ -1023,6 +1063,13 @@ export function CloudMigrationPage() {
               can be copied while people keep working, so the outage depends on the final changes and the checks, not on
               the full volume.
             </p>
+            <h3 className={h3Class}>Will the copy ever catch up?</h3>
+            <p className={`mt-3 ${body}`}>
+              Check the daily changes as well as the total. On the same assumption, a 100 Mbps line carries about 750 GB
+              a day. If your systems change 200 GB a day, a 10 TB copy takes about 18 days instead of 13, because part of
+              the line is busy keeping up. If they change more than the line can carry, the copy never finishes. You
+              then need a faster connection or smaller groups.
+            </p>
           </Section>
 
           <Section id="process">
@@ -1056,6 +1103,12 @@ export function CloudMigrationPage() {
                 </li>
               ))}
             </ol>
+            <h3 className={h3Class}>What we need from your team</h3>
+            <Bullets items={CLIENT_ROLE} className="mt-5 max-w-3xl text-white/65" />
+            <p className={`mt-6 ${body}`}>
+              A late answer can delay a wave as much as a technical fault, so the roadmap gives each of these a name and
+              a date.
+            </p>
           </Section>
 
           <Section id="cutover">

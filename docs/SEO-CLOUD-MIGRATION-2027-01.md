@@ -123,9 +123,30 @@ Eight pages were read, through a tool that summarizes pages, so small details ma
 | Exit notice, and no partial moves | [Google](https://cloud.google.com/exit-cloud) |
 | Terraform can take over existing infrastructure (background only) | [HashiCorp](https://developer.hashicorp.com/terraform/language/import) |
 
-The body of the [AWS exit announcement](https://aws.amazon.com/blogs/aws/free-data-transfer-out-to-internet-when-moving-out-of-aws/) could not be read, and search extracts disagree on its time limit, so the page gives no number for AWS.
+The body of the [AWS exit announcement](https://aws.amazon.com/blogs/aws/free-data-transfer-out-to-internet-when-moving-out-of-aws/) could not be read, and search extracts disagree on its time limit, so the page gives no time limit for AWS. The other AWS terms come from the [EC2 FAQ](https://aws.amazon.com/ec2/faqs/), see the second audit below.
 
 The transfer times use 70% of the line: 1 TB at 100 Mbps is 8,000,000 megabits ÷ 70 = 31.7 hours. Latency example: 200 queries × 0.5 ms = 0.1 s, and × 20 ms = 4 s. The sample company is invented and labelled so.
+
+## Second audit (2 January 2027)
+
+The main provider claims were read again at the source. None was wrong, but several left out something a customer needs.
+
+| Limitation found | Fix | Source |
+|---|---|---|
+| The advice on leaving a provider did not say that private lines can fall outside the credit, or that AWS wants two months' notice and approval before the move starts | Comparison table and a warning; FAQ updated | [AWS](https://aws.amazon.com/ec2/faqs/), [Microsoft](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/cancel-azure-subscription), [Google](https://cloud.google.com/exit-cloud) |
+| Large database fields: the text did not say that values over the limit can be truncated, with a warning only in the task log | Added, with the preventive step | [AWS](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_BestPractices.html) |
+| Rows that change constantly cannot be validated by AWS DMS | Added | [AWS](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Validating.html) |
+| Agentless copying in AWS Transform MGN is closed to new deployments and ends on 15 December 2027 | Added | [AWS](https://docs.aws.amazon.com/mgn/latest/ug/mgn-agentless-replication-end-of-support.html) |
+| Closing AWS tools were named without their replacements | AWS Transform, DataSync and Data Transfer Terminal added | [Migration Hub](https://docs.aws.amazon.com/migrationhub/latest/ug/whatishub.html), [Snowball](https://docs.aws.amazon.com/snowball/latest/developer-guide/whatisedge.html) |
+| Azure: nothing on PostgreSQL, on logins, or on changes made after a Data Box copy | Added | [PostgreSQL](https://learn.microsoft.com/en-us/azure/postgresql/migrate/migration-service/overview-migration-service-postgresql), [DMS](https://learn.microsoft.com/en-us/azure/dms/dms-overview), [Data Box](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migration/roadmap-waves) |
+| Google: records created after the switch are not copied back | Added | [Google](https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0/concepts/lifecycle) |
+| Transfer times ignored daily changes | Added: 100 Mbps at 70% carries 756 GB a day; 10,000 GB ÷ (756 − 200) = 18 days | Own calculation |
+| No mention of what the customer has to provide | "What we need from your team" | – |
+| Sample runbook left test records in the live system | Step 5 corrected | – |
+| "On-premises" and "cloud migration strategy" missing from the introduction and headings | Added once each | – |
+| Two linked guides gave unsourced figures ("10–20% nobody uses", "the 20–35% recovery") | Removed from `content/resources.ts` | – |
+
+The score is unchanged at 79. The largest gaps (proof, browser and speed tests) cannot be closed by editing text.
 
 ## Checks
 
