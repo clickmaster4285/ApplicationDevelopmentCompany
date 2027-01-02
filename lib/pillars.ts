@@ -634,7 +634,7 @@ const aiDataCloudDevelopment: Pillar = {
       href: "/services/cybersecurity-services/",
       label: "Cybersecurity Services",
       summary:
-        "Security assessments, secure architecture, penetration testing and compliance support for applications and cloud.",
+        "Security assessments, secure development, penetration test support and remediation for applications and cloud.",
       bestFor: "Regulated data and security reviews from customers",
     },
   ],

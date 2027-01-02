@@ -1640,33 +1640,32 @@ export const servicesData: ServicesData = {
     {
       url: "/services/cybersecurity-services/",
       meta: {
-        title: "Cybersecurity Services Company | Clickmasters",
+        title: "Cybersecurity Services for Business Software | ClickMasters",
         description:
-          "Cybersecurity Services for US businesses: agreed milestones and honest scoping. Contact us for a free written quote.",
+          "Cybersecurity services for US companies with web apps, APIs and SaaS products: security assessments, penetration test support and fixes made in the code.",
       },
-      content:
-        "# Cybersecurity Services\n\n**Security is a posture, not a purchase — hardening, testing, and the monitoring that turns incidents into log entries.** Clickmasters provides cybersecurity services for US businesses, with agreed milestones, a free written quote and honest advice when a simpler path serves you better.\n\n## What Our Cybersecurity Service Covers\n\n- **Security audits and OWASP-aligned hardening**\n- **Penetration-test coordination and remediation**\n- **Compliance-driven security programs (SOC 2/HIPAA)**\n\n## How We Deliver\n\nThe same delivery spine as every Clickmasters engagement: discovery that documents your real workflows, milestones you approve before build, weekly demo cadence with working software, and a [support path](/software-development/software-maintenance-support) after launch. Standards throughout: version-controlled everything, [testing discipline](/services/qa-software-testing/), security-baseline engineering, and documentation your next team can inherit.\n\n## When This Is the Right Investment (and When It Isn't)\n\nHonest routing is the house style: if an off-the-shelf tool, a simpler service, or \"not yet\" serves you better, the scoping call says so — the [build-vs-buy framework](/frameworks/build-vs-buy/) with your numbers, not ours. The build case is real when the workflow is yours alone, the integration surface is specific to your stack, or subscription-and-workaround costs have crossed ownership economics.\n\n**What does cybersecurity services cost?**\nIt depends on scope. [Contact us](/contact) for a free written quote. See also our [cost guides](/resources/software-cost-guides/) for what drives the cost.\n\n**How long does delivery take?**\nIt depends on scope, integrations and the data involved. Your free written quote includes milestones and an expected timeline. [Contact us](/contact).\n\n**Do you work with our existing systems and team?**\nYes — integration with your current stack is standard scope, and we work as [embedded staff](/services/it-staff-augmentation/), [dedicated team](/services/dedicated-development-teams/), or full project delivery per your preference.\n\n**Who owns the code and IP?**\nYou do — full ownership, assigned to you on payment, in your repositories where possible, with no license fees on your own software.\n\n**What happens after launch?**\nYour choice of handover to your team (documentation and training included) or [ongoing maintenance and support](/software-development/software-maintenance-support) — most clients run a hybrid.\n",
+      content: "",
       metadata: {
-        primaryKeyword: "cybersecurity services company",
+        primaryKeyword: "cybersecurity services",
         secondaryKeywords: [
-          "cybersecurity services company services",
-          "cybersecurity services company company",
-          "hire cybersecurity experts",
+          "cybersecurity services company",
+          "application security services",
+          "application security assessment",
+          "vulnerability assessment services",
+          "security audit services",
+          "secure software development",
+          "security remediation services",
         ],
         intent: "Commercial",
-        funnel: "",
-        schema: ["Service", "FAQPage", "BreadcrumbList"],
-        cta: "Get a Scoping Call",
+        funnel: "Decision",
+        schema: ["Service", "BreadcrumbList", "Organization"],
+        cta: "Request a Security Assessment",
         wordCount: 0,
-        tier: 2,
-        searchVolume: "500000.0 avg monthly (Keyword Planner import)",
-        productionNote:
-          "Tier-2 generated draft. Per quality gates — enrich with 1+ real case study, verified proof points, and a section of original insight before indexing. Replace all [PLACEHOLDER] items.",
+        tier: "",
+        searchVolume: "",
+        productionNote: "Dedicated page; see components/services/CybersecurityServicesPage.tsx.",
       },
-      internalLinks: [
-        "/software-development/custom-software-development",
-        "/services/it-staff-augmentation/",
-      ],
+      internalLinks: [],
       related: {
         services: [],
         solutions: [],
@@ -1675,41 +1674,15 @@ export const servicesData: ServicesData = {
         industries: [],
         compare: [],
         resources: [],
-        parent: "",
+        parent: "/ai-data-cloud-development/",
         siblings: [],
         children: [],
       },
       structured: {
-        faqs: [
-          {
-            question: "What does cybersecurity services cost?",
-            answer:
-              "It depends on scope. [Contact us](/contact) for a free written quote. See also our [cost guides](/resources/software-cost-guides/) for what drives the cost.",
-          },
-          {
-            question: "How long does delivery take?",
-            answer:
-              "It depends on scope, integrations and the data involved. Your free written quote includes milestones and an expected timeline. [Contact us](/contact).",
-          },
-          {
-            question: "Do you work with our existing systems and team?",
-            answer:
-              "Yes — integration with your current stack is standard scope, and we work as [embedded staff](/services/it-staff-augmentation/), [dedicated team](/services/dedicated-development-teams/), or full project delivery per your preference.",
-          },
-          {
-            question: "Who owns the code and IP?",
-            answer:
-              "You do — full ownership, assigned to you on payment, in your repositories where possible, with no license fees on your own software.",
-          },
-          {
-            question: "What happens after launch?",
-            answer:
-              "Your choice of handover to your team (documentation and training included) or [ongoing maintenance and support](/software-development/software-maintenance-support) — most clients run a hybrid.",
-          },
-        ],
+        faqs: [],
         tables: [],
-        cta: "Get a Scoping Call\nTell us the goal. We reply with an honest view, then a free written quote with milestones and an expected timeline.",
-        sourceFile: "wave1-generated/services/cybersecurity-services.md",
+        cta: "Request a Security Assessment",
+        sourceFile: "",
       },
     },
     {

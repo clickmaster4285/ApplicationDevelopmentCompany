@@ -185,7 +185,7 @@ const FIT: { service: string; link?: string; owns: string; say: string }[] = [
   { service: "Cloud migration", link: MIGRATION_PATH, owns: "Moving existing systems to another place", say: "“Our data center contract ends next year.”" },
   { service: "Cloud application development", link: CLOUD_APPS_PATH, owns: "Building new software for the cloud", say: "“We want to launch a new product.”" },
   { service: "Software maintenance", link: SUPPORT_PATH, owns: "Fixing and updating the application itself", say: "“We have bugs and nobody to fix them.”" },
-  { service: "Cybersecurity services", link: SECURITY_SERVICES_PATH, owns: "Security assessments and penetration tests", say: "“A customer wants a security report.”" },
+  { service: "Cybersecurity services", link: SECURITY_SERVICES_PATH, owns: "Security assessments, penetration test support and fixes", say: "“A customer wants a security report.”" },
 ];
 
 /** Invented team. Totals are quoted in the text: 11 hours of work, 7 working days of waiting. */

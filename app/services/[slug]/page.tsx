@@ -42,8 +42,10 @@ function toRelatedServiceCard(page: RelatedServiceCard): RelatedServiceCard {
 export async function generateStaticParams() {
   // Entries that moved out of /services/ (e.g. custom software development,
   // now /software-development/custom-software-development) have their own route.
+  // So does cybersecurity-services (app/services/cybersecurity-services); generating
+  // it here as well would be a conflicting path.
   return servicesData.pages
-    .filter((page) => page.url.startsWith("/services/"))
+    .filter((page) => page.url.startsWith("/services/") && page.url !== "/services/cybersecurity-services/")
     .map((page) => ({
       slug: page.url.replace(/^\/+|\/+$/g, "").replace(/^services\//, ""),
     }));
