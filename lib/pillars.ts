@@ -574,11 +574,11 @@ const aiDataCloudDevelopment: Pillar = {
       bestFor: "Prediction problems with historical data behind them",
     },
     {
-      href: "/solutions/business-process-automation/",
+      href: "/ai-data-cloud-development/ai-automation-development",
       label: "AI Automation Development",
       summary:
-        "End-to-end process automation that combines workflow engines, integrations, RPA and AI agents, prioritized by return.",
-      bestFor: "Repetitive, rules-heavy processes across several systems",
+        "Workflows in which AI reads documents, emails and requests, rules check the result, people approve what matters and your systems update.",
+      bestFor: "High-volume work that someone has to read before it can move on",
     },
     {
       href: "/ai-data-cloud-development/data-engineering",
@@ -592,13 +592,15 @@ const aiDataCloudDevelopment: Pillar = {
       ],
     },
     {
-      href: "/services/data-analytics/",
-      label: "Data Analytics & Business Intelligence",
+      href: "/ai-data-cloud-development/data-analytics",
+      label: "Data Analytics",
       summary:
-        "Metrics, dashboards and self-service reporting that give leaders one trusted view of the business.",
-      bestFor: "Decisions currently made from spreadsheets",
+        "Agreed metrics and checked analysis that explain what changed in customers, margin and operations, and why.",
+      bestFor: "Reports that show what happened but not why",
       more: [
+        { href: "/services/business-intelligence-development/", label: "Business Intelligence Development" },
         { href: "/solutions/bi-dashboards/", label: "BI Dashboards" },
+        { href: "/solutions/analytics-dashboards/", label: "Analytics Dashboards" },
       ],
     },
     {
@@ -612,14 +614,14 @@ const aiDataCloudDevelopment: Pillar = {
       ],
     },
     {
-      href: "/services/cloud-migration/",
-      label: "Cloud Infrastructure & Migration",
+      href: "/ai-data-cloud-development/cloud-migration",
+      label: "Cloud Migration",
       summary:
-        "Assessment, landing-zone design and phased migration of applications and data from on-premise or between clouds.",
+        "Assessment, a strategy for each workload and staged, tested moves of applications, databases and servers to the cloud or between clouds.",
       bestFor: "Leaving data centers or consolidating cloud estates",
     },
     {
-      href: "/services/devops-services/",
+      href: "/ai-data-cloud-development/devops-services",
       label: "DevOps Services",
       summary:
         "CI/CD pipelines, infrastructure as code, observability and reliability practices that make releases routine.",
@@ -632,20 +634,21 @@ const aiDataCloudDevelopment: Pillar = {
       href: "/services/cybersecurity-services/",
       label: "Cybersecurity Services",
       summary:
-        "Security assessments, secure architecture, penetration testing and compliance support for applications and cloud.",
+        "Security assessments, secure development, penetration test support and remediation for applications and cloud.",
       bestFor: "Regulated data and security reviews from customers",
     },
   ],
   chooser: [
     { need: "We want software that completes tasks, not just answers questions", service: { label: "AI Agent Development", href: "/ai-data-cloud-development/ai-agent-development" } },
     { need: "We want AI features such as search, drafting or a copilot in our product", service: { label: "Generative AI Development", href: "/ai-data-cloud-development/generative-ai-development" } },
-    { need: "We need to predict demand, risk or customer behavior", service: { label: "Machine Learning Development", href: "/services/machine-learning-development/" } },
-    { need: "Our team spends hours on repetitive work between systems", service: { label: "AI Automation Development", href: "/solutions/business-process-automation/" } },
+    { need: "We need to predict demand, risk or customer behavior", service: { label: "Machine Learning Development", href: "/ai-data-cloud-development/machine-learning-development" } },
+    { need: "Our team spends hours reading, sorting and retyping documents and emails", service: { label: "AI Automation Development", href: "/ai-data-cloud-development/ai-automation-development" } },
     { need: "Our data is spread across systems and nobody trusts the numbers", service: { label: "Data Engineering", href: "/ai-data-cloud-development/data-engineering" } },
-    { need: "Leaders need dashboards instead of spreadsheet reports", service: { label: "Data Analytics & Business Intelligence", href: "/services/data-analytics/" } },
+    { need: "Our reports show that a number moved, but nobody can say why", service: { label: "Data Analytics", href: "/ai-data-cloud-development/data-analytics" } },
+    { need: "Leaders need dashboards instead of spreadsheet reports", service: { label: "Business Intelligence Development", href: "/services/business-intelligence-development/" } },
     { need: "We're building a new product that must scale", service: { label: "Cloud Application Development", href: "/services/cloud-application-development/" } },
-    { need: "We're moving off on-premise servers", service: { label: "Cloud Infrastructure & Migration", href: "/services/cloud-migration/" } },
-    { need: "Releases are slow, manual or break production", service: { label: "DevOps Services", href: "/services/devops-services/" } },
+    { need: "We're moving off on-premise servers", service: { label: "Cloud Migration", href: "/ai-data-cloud-development/cloud-migration" } },
+    { need: "Releases are slow, manual or break production", service: { label: "DevOps Services", href: "/ai-data-cloud-development/devops-services" } },
     { need: "A customer or regulator is asking about our security", service: { label: "Cybersecurity Services", href: "/services/cybersecurity-services/" } },
   ],
   capabilities: [
@@ -1002,7 +1005,7 @@ const businessSolutions: Pillar = {
       bestFor: "Operations teams buried in manual steps",
       useCases: ["Approval chains with SLAs", "Document intake and routing", "System-to-system data entry"],
       more: [
-        { label: "Business Process Automation", href: "/solutions/business-process-automation/" },
+        { label: "AI Automation Development", href: "/ai-data-cloud-development/ai-automation-development" },
         { label: "RPA Development", href: "/solutions/rpa-development/" },
       ],
     },

@@ -30,15 +30,19 @@ Contact: sales@clickmastersapplicationdevelopment.com · +1 325 202 4074 · +44 
 - [Backend development](https://clickmastersapplicationdevelopment.com/web-development/backend-development)
 - [Full-stack development](https://clickmastersapplicationdevelopment.com/web-development/full-stack-development)
 - [E-commerce development](https://clickmastersapplicationdevelopment.com/web-development/ecommerce-development)
-- [SaaS development](https://clickmastersapplicationdevelopment.com/services/saas-development)
+- [SaaS development](https://clickmastersapplicationdevelopment.com/software-development/saas-development)
 - [UI/UX design](https://clickmastersapplicationdevelopment.com/services/ui-ux-design)
 - [API development](https://clickmastersapplicationdevelopment.com/web-development/api-development)
 - [AI agent development](https://clickmastersapplicationdevelopment.com/ai-data-cloud-development/ai-agent-development)
 - [Generative AI development](https://clickmastersapplicationdevelopment.com/ai-data-cloud-development/generative-ai-development)
-- [Software maintenance and support](https://clickmastersapplicationdevelopment.com/services/software-maintenance-support)
+- [Software maintenance and support](https://clickmastersapplicationdevelopment.com/software-development/software-maintenance-support)
 - [Machine learning development](https://clickmastersapplicationdevelopment.com/ai-data-cloud-development/machine-learning-development)
 - [Data engineering](https://clickmastersapplicationdevelopment.com/ai-data-cloud-development/data-engineering)
-- [Business process automation](https://clickmastersapplicationdevelopment.com/solutions/business-process-automation)
+- [Data analytics](https://clickmastersapplicationdevelopment.com/ai-data-cloud-development/data-analytics)
+- [AI automation development](https://clickmastersapplicationdevelopment.com/ai-data-cloud-development/ai-automation-development)
+- [Cloud migration](https://clickmastersapplicationdevelopment.com/ai-data-cloud-development/cloud-migration)
+- [DevOps services](https://clickmastersapplicationdevelopment.com/ai-data-cloud-development/devops-services)
+- [Cybersecurity services](https://clickmastersapplicationdevelopment.com/services/cybersecurity-services)
 
 ## Guides and comparisons
 

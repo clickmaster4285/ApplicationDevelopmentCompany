@@ -184,28 +184,28 @@ const SERVICES: PillarServiceSection[] = [
     id: "ai-automation",
     icon: Workflow,
     title: "AI Automation Development",
-    href: "/solutions/business-process-automation/",
+    href: "/ai-data-cloud-development/ai-automation-development",
     body: (
       <>
         Traditional automation follows fixed rules; AI automation can also handle the messy parts,
-        such as reading an invoice, judging a request or deciding where a case should go. We map the
-        process first, then combine{" "}
-        <A href="/solutions/workflow-automation/">workflow automation</A>, AI decision steps and,
+        such as reading an invoice, sorting a request or suggesting where a case should go. We
+        combine AI steps with business rules, system integrations and human approval, using{" "}
+        <A href="/solutions/workflow-automation/">workflow automation</A> to track the work and,
         where legacy screens leave no alternative,{" "}
         <A href="/solutions/rpa-development/">robotic process automation</A>.
       </>
     ),
     useCases: [
-      "Invoice, order and claims processing",
-      "Onboarding and approval workflows",
-      "Back-office tasks that span several systems",
+      "Reading invoices, orders and claims into your systems",
+      "Classifying and routing emails and requests",
+      "Preparing approvals for a person to decide",
     ],
     benefits: [
-      "Shorter cycle times and fewer errors",
-      "Staff freed for work that needs judgement",
+      "Less reading, sorting and retyping by hand",
+      "Uncertain cases sent to a person, not guessed",
       "Every automated step tracked and auditable",
     ],
-    linkText: "See AI-powered business process automation",
+    linkText: "Explore AI automation development",
   },
   {
     id: "ai-integration",
@@ -289,7 +289,7 @@ const DATA_SERVICES: IconCard[] = [
     title: "Data Analytics",
     body: (
       <>
-        Our <A href="/services/data-analytics/">data analytics</A> work answers concrete questions:
+        Our <A href="/ai-data-cloud-development/data-analytics">data analytics</A> work answers concrete questions:
         where margin is lost, which channels bring profitable customers, and what drives delays.
       </>
     ),
@@ -368,7 +368,7 @@ const CLOUD_SERVICES: IconCard[] = [
     title: "Cloud Migration",
     body: (
       <>
-        Planned <A href="/services/cloud-migration/">cloud migration</A> from on-premise servers or
+        Planned <A href="/ai-data-cloud-development/cloud-migration">cloud migration</A> from on-premise servers or
         another provider, choosing the right path for each application using the{" "}
         <A href="/resources/cloud-devops/cloud-migration-6rs/">6 Rs of migration</A>.
       </>
@@ -384,7 +384,7 @@ const CLOUD_SERVICES: IconCard[] = [
     title: "DevOps & CI/CD",
     body: (
       <>
-        <A href="/services/devops-services/">DevOps services</A> and{" "}
+        <A href="/ai-data-cloud-development/devops-services">DevOps services</A> and{" "}
         <A href="/services/ci-cd-implementation/">CI/CD pipelines</A> that test and deploy every
         change automatically, making releases frequent, small and safe.
       </>
@@ -703,12 +703,12 @@ const FAQS = [
   {
     question: "What is cloud migration?",
     answer:
-      "Cloud migration is the process of moving applications, data and infrastructure from on-premise servers or another provider to the cloud. Each application may be rehosted, re-platformed, refactored or replaced depending on its value and condition. A planned [cloud migration](/services/cloud-migration/) reduces downtime and risk and avoids carrying old problems into the new environment.",
+      "Cloud migration is the process of moving applications, data and infrastructure from on-premise servers or another provider to the cloud. Each application may be rehosted, re-platformed, refactored or replaced depending on its value and condition. A planned [cloud migration](/ai-data-cloud-development/cloud-migration) reduces downtime and risk and avoids carrying old problems into the new environment.",
   },
   {
     question: "How can businesses automate workflows using AI?",
     answer:
-      "Start by mapping a process and identifying steps that involve reading, deciding or moving information. Rules-based automation handles the predictable steps, AI handles judgement-based ones such as classifying a request or extracting invoice data, and people review exceptions. Our [business process automation](/solutions/business-process-automation/) work follows this pattern.",
+      "Start by mapping a process and identifying steps that involve reading, deciding or moving information. Rules-based automation handles the predictable steps, AI handles judgement-based ones such as classifying a request or extracting invoice data, and people review exceptions. Our [AI automation development](/ai-data-cloud-development/ai-automation-development) work follows this pattern.",
   },
   {
     question: "Can AI be integrated into existing business software?",
@@ -785,7 +785,7 @@ const DATA: LongFormPillarData = {
             controls, encryption and monitoring set up from day one, the cloud becomes more secure
             than most on-premise estates, and automation removes the manual operations work that
             slows teams down. Our{" "}
-            <A href="/services/devops-services/">DevOps practice</A> keeps that infrastructure
+            <A href="/ai-data-cloud-development/devops-services">DevOps practice</A> keeps that infrastructure
             healthy.
           </>
         ),

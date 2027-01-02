@@ -375,7 +375,7 @@ const CAPABILITIES: IconCard[] = [
     title: "AI and Business Automation",
     body: (
       <>
-        <A href="/solutions/business-process-automation/">Process automation</A> and AI features
+        <A href="/ai-data-cloud-development/ai-automation-development">AI automation</A> and other AI features
         from our <A href="/ai-data-cloud-development">AI, data and cloud</A> practice.
       </>
     ),
@@ -385,7 +385,7 @@ const CAPABILITIES: IconCard[] = [
     title: "Data Analytics and Business Intelligence",
     body: (
       <>
-        <A href="/services/data-analytics/">Data analytics</A> and{" "}
+        <A href="/ai-data-cloud-development/data-analytics">Data analytics</A> and{" "}
         <A href="/solutions/bi-dashboards/">BI dashboards</A> that turn operational data into
         decisions.
       </>

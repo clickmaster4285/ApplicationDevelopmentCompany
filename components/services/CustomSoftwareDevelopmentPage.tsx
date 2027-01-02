@@ -261,8 +261,8 @@ const SERVICES: ServiceItem[] = [
   {
     icon: Workflow,
     title: "Business process automation",
-    href: "/solutions/business-process-automation/",
-    linkText: "Learn about business process automation",
+    href: "/solutions/workflow-automation/",
+    linkText: "Learn about workflow automation",
     body: "Approvals, document generation, notifications and data syncs that run on rules instead of reminders, designed so staff can see and override each automated step.",
     deliverables: [
       "Mapped current and target process",
@@ -815,7 +815,7 @@ const RELATED_SERVICES: LinkItem[] = [
   { label: "Software architecture consulting", href: "/software-development/software-architecture-consulting" },
   { label: "UI/UX design", href: "/services/ui-ux-design/" },
   { label: "QA and software testing", href: "/services/qa-software-testing/" },
-  { label: "DevOps services", href: "/services/devops-services/" },
+  { label: "DevOps services", href: "/ai-data-cloud-development/devops-services" },
   { label: "Cloud application development", href: "/services/cloud-application-development/" },
 ];
 

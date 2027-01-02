@@ -272,9 +272,9 @@ const OUTCOMES: IconCard[] = [
       <>
         Approvals, routing and routine updates can run on rules instead of reminders.{" "}
         <A href="/solutions/workflow-automation/">Workflow automation software</A> tracks every
-        step, while broader{" "}
-        <A href="/solutions/business-process-automation/">business process automation</A> links
-        several systems end to end.
+        step, while{" "}
+        <A href="/ai-data-cloud-development/ai-automation-development">AI automation</A> handles
+        items that someone would otherwise have to read first.
       </>
     ),
   },
@@ -523,7 +523,7 @@ const REASONS = [
 const RELATED_SERVICES = [
   { label: "UI/UX design", href: "/services/ui-ux-design/" },
   { label: "QA and software testing", href: "/services/qa-software-testing/" },
-  { label: "DevOps services", href: "/services/devops-services/" },
+  { label: "DevOps services", href: "/ai-data-cloud-development/devops-services" },
   { label: "Cloud application development", href: "/services/cloud-application-development/" },
   { label: "Dedicated development teams", href: "/services/dedicated-development-teams/" },
   { label: "IT consulting", href: "/services/it-consulting/" },

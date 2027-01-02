@@ -47,9 +47,10 @@ export const AI_AGENT_DEVELOPMENT_PATH = "/ai-data-cloud-development/ai-agent-de
 const PILLAR_PATH = "/ai-data-cloud-development";
 const AI_APPS_PATH = "/services/ai-application-development/";
 const GENAI_PATH = "/ai-data-cloud-development/generative-ai-development";
-const ML_PATH = "/services/machine-learning-development/";
+const ML_PATH = "/ai-data-cloud-development/machine-learning-development";
 const CHATBOT_PATH = "/services/chatbot-development/";
-const AUTOMATION_PATH = "/solutions/business-process-automation/";
+const AUTOMATION_PATH = "/ai-data-cloud-development/ai-automation-development";
+const WORKFLOW_PATH = "/solutions/workflow-automation/";
 const API_PATH = "/web-development/api-development";
 const USE_CASES_PATH = "/solutions/ai-agents/";
 
@@ -106,7 +107,7 @@ const FIT: { option: string; link?: string; decides: string; choose: string }[] 
   { option: "AI agent", decides: "The model chooses the next step, inside limits set in code", choose: "Cases vary, information sits in several systems, and the work ends in an action" },
   { option: "Chatbot", link: CHATBOT_PATH, decides: "The user leads; the bot answers", choose: "People mainly need answers, and few actions follow" },
   { option: "Generative AI application or workflow", link: GENAI_PATH, decides: "The application calls the model at set points", choose: "You need drafts, summaries or document search inside a product" },
-  { option: "Rule-based automation", link: AUTOMATION_PATH, decides: "Fixed rules written in advance", choose: "Inputs are structured and the steps rarely change" },
+  { option: "Rule-based automation", link: WORKFLOW_PATH, decides: "Fixed rules written in advance", choose: "Inputs are structured and the steps rarely change" },
   { option: "System integration", link: API_PATH, decides: "Nobody; data simply moves", choose: "The same record is typed into two systems" },
   { option: "Machine learning model", link: ML_PATH, decides: "A trained model returns a score or forecast", choose: "You have history and need a prediction, such as demand or risk" },
 ];
@@ -444,10 +445,10 @@ const RELATED_SERVICES: LinkItem[] = [
   { label: "Generative AI development", href: GENAI_PATH },
   { label: "Machine learning development", href: ML_PATH },
   { label: "Chatbot development", href: CHATBOT_PATH },
-  { label: "AI-powered process automation", href: AUTOMATION_PATH },
+  { label: "AI automation development", href: AUTOMATION_PATH },
   { label: "Natural language processing", href: "/technologies/nlp/" },
   { label: "Cybersecurity services", href: "/services/cybersecurity-services/" },
-  { label: "Data engineering", href: "/services/data-engineering/" },
+  { label: "Data engineering", href: "/ai-data-cloud-development/data-engineering" },
 ];
 
 const RELATED_GUIDES: LinkItem[] = [

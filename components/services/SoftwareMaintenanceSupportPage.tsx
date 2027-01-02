@@ -415,7 +415,7 @@ const ROUTES: { need: string; service: ReactNode }[] = [
   { need: "Restructure code without changing what it does", service: <A href="/services/application-reengineering/">Application re-engineering</A> },
   { need: "Decide on architecture or a technical roadmap", service: <A href={ARCHITECTURE_PATH}>Software architecture consulting</A> },
   { need: "Build a testing strategy or test automation", service: <A href="/services/qa-software-testing/">QA and software testing</A> },
-  { need: "Set up CI/CD, infrastructure as code or observability", service: <A href="/services/devops-services/">DevOps services</A> },
+  { need: "Set up CI/CD, infrastructure as code or observability", service: <A href="/ai-data-cloud-development/devops-services">DevOps services</A> },
   { need: "A dedicated performance program", service: <A href="/services/application-performance-optimization/">Application performance optimization</A> },
   { need: "Long-term engineering capacity for a product", service: <A href="/services/dedicated-development-teams/">Dedicated development teams</A> },
   { need: "Individual engineers inside your own team", service: <A href="/services/it-staff-augmentation/">IT staff augmentation</A> },
@@ -542,7 +542,7 @@ const RELATED_SERVICES: LinkItem[] = [
   { label: "Software architecture consulting", href: ARCHITECTURE_PATH },
   { label: "Custom software development", href: CUSTOM_SOFTWARE_PATH },
   { label: "QA and software testing", href: "/services/qa-software-testing/" },
-  { label: "DevOps services", href: "/services/devops-services/" },
+  { label: "DevOps services", href: "/ai-data-cloud-development/devops-services" },
   { label: "Application performance optimization", href: "/services/application-performance-optimization/" },
   { label: "Cybersecurity services", href: "/services/cybersecurity-services/" },
   { label: "Database development", href: "/services/database-development/" },
@@ -943,7 +943,7 @@ export function SoftwareMaintenanceSupportPage() {
               ))}
             </Table>
             <p className="mt-6 max-w-3xl text-sm leading-relaxed text-white/55">
-              Setting up a full observability platform is DevOps work; see <A href="/services/devops-services/">DevOps services</A>{" "}
+              Setting up a full observability platform is DevOps work; see <A href="/ai-data-cloud-development/devops-services">DevOps services</A>{" "}
               and the <A href="/resources/cloud-devops/monitoring-observability-stack/">observability stack guide</A>.
             </p>
           </Section>
@@ -1001,8 +1001,8 @@ export function SoftwareMaintenanceSupportPage() {
                 lead: (
                   <>
                     Security maintenance reduces risk; it cannot guarantee that software is completely secure. The work is
-                    prioritized by how exposed the system is and how the vulnerability is being used. Penetration testing
-                    and compliance programmes are covered by our <A href="/services/cybersecurity-services/">cybersecurity services</A>.
+                    prioritized by how exposed the system is and how the vulnerability is being used. Security assessments,
+                    penetration test support and compliance readiness are covered by our <A href="/services/cybersecurity-services/">cybersecurity services</A>.
                   </>
                 ),
               }}

@@ -1,17 +1,7 @@
-import type { Metadata } from "next";
-import { withEditedSeo } from "@/lib/cms/metadata";
-import {
-  BUSINESS_PROCESS_AUTOMATION_PATH,
-  BusinessProcessAutomationPage,
-  businessProcessAutomationMetadata,
-} from "@/components/services/BusinessProcessAutomationPage";
+import { permanentRedirect } from "next/navigation";
 
-// A static route, so it takes precedence over app/solutions/[slug]. The page is also listed
-// in content/solutions.ts for the solutions index, the sitemap and "Related pages" lists.
-export async function generateMetadata(): Promise<Metadata> {
-  return withEditedSeo(BUSINESS_PROCESS_AUTOMATION_PATH, businessProcessAutomationMetadata);
-}
-
+// Retired route. next.config.ts answers this URL with a 301 before this file is reached;
+// the redirect here is only a fallback. Safe to delete together with this folder.
 export default function Page() {
-  return <BusinessProcessAutomationPage />;
+  permanentRedirect("/ai-data-cloud-development/ai-automation-development");
 }

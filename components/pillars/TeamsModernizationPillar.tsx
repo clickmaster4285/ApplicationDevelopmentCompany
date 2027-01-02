@@ -317,7 +317,7 @@ const MODERNIZATION: PillarServiceSection[] = [
     id: "cloud-migration",
     icon: Cloud,
     title: "Cloud Migration & Modernization",
-    href: "/services/cloud-migration/",
+    href: "/ai-data-cloud-development/cloud-migration",
     body: (
       <>
         Moving to the cloud is a chance to fix problems, not just relocate them. We assess each
@@ -623,7 +623,7 @@ const PRACTICES: IconCard[] = [
     body: (
       <>
         Logs, metrics and alerts that show how systems behave in production, delivered with our{" "}
-        <A href="/services/devops-services/">DevOps services</A>.
+        <A href="/ai-data-cloud-development/devops-services">DevOps services</A>.
       </>
     ),
   },
@@ -759,7 +759,7 @@ const REASONS = [
 ];
 
 const RELATED_SERVICES = [
-  { label: "DevOps services", href: "/services/devops-services/" },
+  { label: "DevOps services", href: "/ai-data-cloud-development/devops-services" },
   { label: "Cybersecurity services", href: "/services/cybersecurity-services/" },
   { label: "Automation testing", href: "/services/automation-testing/" },
   { label: "Software development outsourcing", href: "/services/software-development-outsourcing/" },
@@ -768,7 +768,7 @@ const RELATED_SERVICES = [
 ];
 
 const RELATED_SOLUTIONS = [
-  { label: "Business process automation", href: "/solutions/business-process-automation/" },
+  { label: "AI automation development", href: "/ai-data-cloud-development/ai-automation-development" },
   { label: "Workflow automation", href: "/solutions/workflow-automation/" },
   { label: "Custom ERP development", href: "/solutions/erp-development/" },
   { label: "Document management systems", href: "/solutions/document-management-system/" },

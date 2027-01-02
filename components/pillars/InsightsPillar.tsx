@@ -204,8 +204,8 @@ const CATEGORIES: PillarServiceSection[] = [
         cloud, start with <A href="/resources/cloud-devops/cloud-migration-6rs/">the 6 Rs of cloud migration</A> and{" "}
         <A href="/resources/cloud-devops/cloud-cost-optimization/">cloud cost optimization</A>. Delivery is through
         our <A href="/ai-data-cloud-development/ai-agent-development">AI agent</A>,{" "}
-        <A href="/services/data-analytics/">data analytics</A> and{" "}
-        <A href="/services/cloud-migration/">cloud migration</A> services.
+        <A href="/ai-data-cloud-development/data-analytics">data analytics</A> and{" "}
+        <A href="/ai-data-cloud-development/cloud-migration">cloud migration</A> services.
       </>
     ),
     useCases: [
@@ -322,7 +322,7 @@ const TOPICS: IconCard[] = [
   { icon: Brain, title: "Machine Learning", body: <>Prediction, classification and forecasting: <A href="/ai-data-cloud-development/machine-learning-development">machine learning development</A>.</> },
   { icon: Cloud, title: "Cloud Computing", body: <>Scalable, secure cloud platforms: <A href="/services/cloud-application-development/">cloud application development</A>.</> },
   { icon: Database, title: "Data Engineering", body: <>Pipelines and warehouses analytics can trust: <A href="/ai-data-cloud-development/data-engineering">data engineering</A>.</> },
-  { icon: Workflow, title: "Business Automation", body: <>Removing repetitive manual work: <A href="/solutions/business-process-automation/">business process automation</A>.</> },
+  { icon: Workflow, title: "Business Automation", body: <>Removing repetitive manual work: <A href="/ai-data-cloud-development/ai-automation-development">AI automation development</A>.</> },
   { icon: Plug, title: "API Integration", body: <>Connecting the systems you already run: <A href="/web-development/api-development">API development and integration</A>.</> },
   { icon: TestTube2, title: "Software Testing", body: <>Manual and automated quality assurance: <A href="/services/qa-software-testing/">QA and software testing</A>.</> },
   { icon: RefreshCw, title: "Application Modernization", body: <>Updating ageing systems in safe stages: <A href="/services/legacy-software-modernization/">legacy software modernization</A>.</> },
@@ -403,7 +403,7 @@ const DECISION_MAKERS: IconCard[] = [
       <>
         Compare <A href="/compare/aws-vs-azure-vs-google-cloud/">AWS, Azure and Google Cloud</A>, price the move with{" "}
         <A href="/resources/software-cost-guides/cloud-migration-cost-estimation/">cloud migration cost estimation</A>, and
-        see <A href="/services/cloud-migration/">cloud migration services</A>.
+        see <A href="/ai-data-cloud-development/cloud-migration">cloud migration services</A>.
       </>
     ),
   },

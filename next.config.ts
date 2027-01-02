@@ -710,6 +710,79 @@ const nextConfig: NextConfig = {
         destination: "/ai-data-cloud-development/data-engineering",
         statusCode: 301,
       },
+      // Business process automation was replaced by AI automation development
+      // under the AI, Data & Cloud pillar (Jan 2027).
+      {
+        source: "/solutions/business-process-automation",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/ai-data-cloud-development/ai-automation-development",
+        statusCode: 301,
+      },
+      {
+        source: "/solutions/business-process-automation",
+        destination: "/ai-data-cloud-development/ai-automation-development",
+        statusCode: 301,
+      },
+      // Data analytics moved under the AI, Data & Cloud pillar (Jan 2027).
+      {
+        source: "/services/data-analytics",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/ai-data-cloud-development/data-analytics",
+        statusCode: 301,
+      },
+      {
+        source: "/services/data-analytics",
+        destination: "/ai-data-cloud-development/data-analytics",
+        statusCode: 301,
+      },
+      // Cloud migration moved under the AI, Data & Cloud pillar (Jan 2027).
+      {
+        source: "/services/cloud-migration",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/ai-data-cloud-development/cloud-migration",
+        statusCode: 301,
+      },
+      {
+        source: "/services/cloud-migration",
+        destination: "/ai-data-cloud-development/cloud-migration",
+        statusCode: 301,
+      },
+      // DevOps services moved under the AI, Data & Cloud pillar (Jan 2027).
+      {
+        source: "/services/devops-services",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/ai-data-cloud-development/devops-services",
+        statusCode: 301,
+      },
+      {
+        source: "/services/devops-services",
+        destination: "/ai-data-cloud-development/devops-services",
+        statusCode: 301,
+      },
       // Note: the old URLs with a trailing slash (e.g.
       // /services/custom-software-development/) first
       // gets Next's built-in slash-strip 308, which runs before these rules,

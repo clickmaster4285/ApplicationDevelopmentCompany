@@ -49,10 +49,11 @@ export const GENERATIVE_AI_DEVELOPMENT_PATH = "/ai-data-cloud-development/genera
 const PILLAR_PATH = "/ai-data-cloud-development";
 const AGENTS_PATH = "/ai-data-cloud-development/ai-agent-development";
 const AI_APPS_PATH = "/services/ai-application-development/";
-const ML_PATH = "/services/machine-learning-development/";
+const ML_PATH = "/ai-data-cloud-development/machine-learning-development";
 const CHATBOT_PATH = "/services/chatbot-development/";
 const NLP_PATH = "/technologies/nlp/";
-const AUTOMATION_PATH = "/solutions/business-process-automation/";
+const AUTOMATION_PATH = "/ai-data-cloud-development/ai-automation-development";
+const WORKFLOW_PATH = "/solutions/workflow-automation/";
 const API_PATH = "/web-development/api-development";
 const RAG_PATH = "/technologies/rag/";
 
@@ -166,7 +167,7 @@ const FIT: { option: string; link?: string; request: string; why: string }[] = [
   { option: "Chatbot", link: CHATBOT_PATH, request: "“Answer our website visitors day and night.”", why: "The conversation is the product, with channels, intents and handover to staff" },
   { option: "Machine learning model", link: ML_PATH, request: "“Which customers will leave next month?”", why: "You need a forecast, score or category learned from your history" },
   { option: "Natural language processing", link: NLP_PATH, request: "“Sort 50,000 emails into six categories.”", why: "The task is narrow and fixed, so a smaller model can be cheaper and easier to test" },
-  { option: "Rule-based automation", link: AUTOMATION_PATH, request: "“Copy approved orders into the ERP.”", why: "Inputs are structured and the rules are known" },
+  { option: "Rule-based automation", link: WORKFLOW_PATH, request: "“Copy approved orders into the ERP.”", why: "Inputs are structured and the rules are known" },
   { option: "Ready-made AI tool", request: "“Help staff write emails and meeting notes.”", why: "The need is general, and a subscription covers it without a project" },
 ];
 
@@ -403,8 +404,8 @@ const RELATED_SERVICES: LinkItem[] = [
   { label: "Machine learning development", href: ML_PATH },
   { label: "Chatbot development", href: CHATBOT_PATH },
   { label: "Natural language processing", href: NLP_PATH },
-  { label: "AI-powered process automation", href: AUTOMATION_PATH },
-  { label: "Data engineering", href: "/services/data-engineering/" },
+  { label: "AI automation development", href: AUTOMATION_PATH },
+  { label: "Data engineering", href: "/ai-data-cloud-development/data-engineering" },
   { label: "Cloud application development", href: "/services/cloud-application-development/" },
 ];
 
@@ -788,7 +789,7 @@ export function GenerativeAiDevelopmentPage() {
               notes are found better by keyword. Sources can include PDFs, intranet pages, support articles,
               product catalogs and database records. When a document is replaced or deleted, its passages
               must be too. Large or messy collections may need{" "}
-              <A href="/services/data-engineering/">data engineering</A> first.
+              <A href="/ai-data-cloud-development/data-engineering">data engineering</A> first.
             </p>
             <h3 className={h3Class}>When you do not need RAG</h3>
             <Bullets

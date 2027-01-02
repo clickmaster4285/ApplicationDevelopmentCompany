@@ -181,7 +181,7 @@ const MENU: MainNavItem[] = [
           l("AI Agents for Business", "/solutions/ai-agents/"),
           l("AI Chatbot Solutions", "/solutions/ai-chatbot-solutions/"),
           l("Voice AI Solutions", "/solutions/voice-ai/"),
-          l("Business Process Automation", "/solutions/business-process-automation/"),
+          l("AI Automation Development", "/ai-data-cloud-development/ai-automation-development"),
           l("Workflow Automation", "/solutions/workflow-automation/"),
           l("Analytics Dashboards", "/solutions/analytics-dashboards/"),
           l("Fraud Detection Systems", "/solutions/fraud-detection/"),
