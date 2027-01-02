@@ -600,6 +600,7 @@ const aiDataCloudDevelopment: Pillar = {
       more: [
         { href: "/services/business-intelligence-development/", label: "Business Intelligence Development" },
         { href: "/solutions/bi-dashboards/", label: "BI Dashboards" },
+        { href: "/solutions/analytics-dashboards/", label: "Analytics Dashboards" },
       ],
     },
     {

@@ -193,7 +193,7 @@ const METRIC_SPEC: { field: string; value: string }[] = [
   { field: "Formula", value: "Those with a second paid order within 90 days of the first, divided by everyone in the same group" },
   { field: "Leaves out", value: "Fully refunded orders, staff purchases and test orders" },
   { field: "Time rule", value: "Payment date, US Eastern Time" },
-  { field: "Checked against", value: "Paid order count in the store platform, every month" },
+  { field: "Checked against", value: "Paid order count in the store platform, every month. Orders left out above are listed, so the two totals can be matched" },
   { field: "Known limit", value: "People who check out as guests with a new email address count as new customers" },
   { field: "Owner", value: "Head of customer marketing. Changes need this person’s approval and a dated note" },
 ];

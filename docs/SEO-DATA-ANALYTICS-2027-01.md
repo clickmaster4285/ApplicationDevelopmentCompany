@@ -115,7 +115,19 @@ Not counted: SumatoSoft's analytics address now shows a Big Data page, BairesDev
 
 The score stays at 78. These fixes correct errors, but the missing points depend on untested items and on client proof.
 
-Other section sitemaps (`lib/sitemap.ts`) still use today's date. The retired `app/solutions/business-process-automation/` folder can be deleted; its 301 rule runs first.
+The retired `app/solutions/business-process-automation/` folder can be deleted; its 301 rule runs first.
+
+## Third audit (2 January 2027)
+
+| Problem found | Fix |
+|---|---|
+| The second audit's edit broke the first bullet on the dashboard and BI dashboard pages (`-**` without a space). Not released | Space restored |
+| Grammar errors on the same two pages ("A analytics dashboard", "A business intelligence dashboards") | Corrected |
+| Sample metric was checked against all paid orders although it leaves some out, so the totals could not match | Left-out orders are now listed in the check |
+| The analytics dashboard page had no link up to the AI, Data & Cloud pillar | Added beside BI Dashboards in `lib/pillars.ts`, which links both ways |
+| Solutions, platforms, technologies and cost sitemaps gave every page today's date | All use `lastmodTag` in `lib/sitemap.ts` with the real date |
+
+The blogs, case studies, ebooks, industries, locations and resources sitemaps still use today's date. The score stays at 78 for the reasons above.
 
 ## Still open
 

@@ -1,4 +1,5 @@
 import solutionData from "@/content/solutions";
+import { lastmodTag } from "@/lib/sitemap";
 import { NextResponse } from "next/server";
 
 // Base URL for your site
@@ -30,15 +31,11 @@ export async function GET() {
     ...solutionUrls, // All individual solution pages
   ];
 
-  // Get current date in YYYY-MM-DD format
-  const today: string = new Date().toISOString().split('T')[0];
-
   // Generate the sitemap XML with all solution URLs
   const xml: string = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${allUrls.map((url: string) => `  <url>
-    <loc>${url}</loc>
-    <lastmod>${today}</lastmod>
+    <loc>${url}</loc>${lastmodTag(url.slice(siteUrl.length))}
     <changefreq>${url === `${siteUrl}/solutions` ? 'daily' : 'weekly'}</changefreq>
     <priority>${url === `${siteUrl}/solutions` ? '1.0' : '0.8'}</priority>
   </url>`).join('\n')}
