@@ -129,6 +129,17 @@ Pages were read through a tool that summarizes them, so small details may be mis
 | Readers may believe that HIPAA already requires yearly tests | Explained that this is a proposal. Its open status comes from secondary sources dated up to December 2026 | [Federal Register](https://www.federalregister.gov/documents/2025/01/06/2024-30983/hipaa-security-rule-to-strengthen-the-cybersecurity-of-electronic-protected-health-information) |
 | "Most clients begin with" and "affects twenty others" had no evidence | Reworded | – |
 
+## Third audit (2 January 2027)
+
+| Limitation found | Fix | Source |
+|---|---|---|
+| The FAQ said that a penetration test only has value from an independent firm. PCI DSS 4.0 also accepts a qualified internal tester who is organizationally independent | FAQ corrected, explanation added | Requirement 11.4 as quoted by [Microsoft](https://learn.microsoft.com/en-us/entra/standards/pci-requirement-11); the PCI document itself was not read |
+| Nothing on the EU Cyber Resilience Act, whose reporting duty began on 11 September 2026 | Section added. The advice on browser-only software rests on search extracts of Commission material, so it is worded with care. Needs a legal check | [Reporting](https://digital-strategy.ec.europa.eu/en/policies/cra-reporting), [Summary](https://digital-strategy.ec.europa.eu/en/policies/cra-summary) |
+| No advice for findings that cannot be fixed yet | Added | – |
+| No mention of what the customer has to provide | "What we need from your team". To be confirmed by the delivery team | – |
+
+Live site, read on 2 January 2027: the address still shows the old page, so this work is not released yet.
+
 ## Checks
 
 | Check | Status |
