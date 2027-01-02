@@ -710,6 +710,25 @@ const nextConfig: NextConfig = {
         destination: "/ai-data-cloud-development/data-engineering",
         statusCode: 301,
       },
+      // Business process automation was replaced by AI automation development
+      // under the AI, Data & Cloud pillar (Jan 2027).
+      {
+        source: "/solutions/business-process-automation",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/ai-data-cloud-development/ai-automation-development",
+        statusCode: 301,
+      },
+      {
+        source: "/solutions/business-process-automation",
+        destination: "/ai-data-cloud-development/ai-automation-development",
+        statusCode: 301,
+      },
       // Note: the old URLs with a trailing slash (e.g.
       // /services/custom-software-development/) first
       // gets Next's built-in slash-strip 308, which runs before these rules,

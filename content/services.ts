@@ -2170,7 +2170,7 @@ export const servicesData: ServicesData = {
           "Digital transformation consulting: process and system assessment, automation priorities, integration strategy and a phased roadmap we can also deliver.",
       },
       content:
-        "# Digital Transformation Consulting\n\n**Digital transformation succeeds when it starts from the work people actually do, not from a technology wish list.** ClickMasters helps organizations decide what to digitize, automate, replace or keep, then turns that plan into delivered software with measurable results.\n\n## What Our Digital Transformation Consulting Covers\n\n- **Current-state assessment**: processes, systems, data and integrations mapped with the people who use them ([process mapping before automation](/resources/digital-transformation/process-mapping-before-automation/))\n- **Legacy system assessment**: which systems to retain, modernize, replace or retire, with risks and costs ([legacy system assessment guide](/resources/digital-transformation/legacy-system-assessment/))\n- **Automation opportunities** ranked by value and effort ([automation opportunity audit](/resources/digital-transformation/automation-opportunity-audit/))\n- **Integration and data strategy**: how systems will share data, from middleware choices to [data migration planning](/resources/digital-transformation/data-migration-planning/)\n- **Build vs buy decisions** made with your numbers using our [build vs buy framework](/frameworks/build-vs-buy/)\n- **Roadmap and business case**: a phased plan where each phase delivers value on its own\n- **Change management**: training, communication and adoption planning for new systems ([change management for software rollouts](/resources/digital-transformation/change-management-software-rollouts/))\n\n## When Digital Transformation Consulting Is the Right Starting Point\n\nIt fits when several systems or departments are involved, when there is pressure to \"modernize\" without agreement on what that means, or when previous software projects delivered tools nobody adopted. If you already know exactly what needs to be built, you may not need a consulting phase; our [IT consulting](/services/it-consulting/) or a direct scoping call can be the faster path.\n\n## How We Deliver\n\n1. **Discovery**: interviews, workshops and system reviews across the teams involved.\n2. **Assessment**: current-state map, pain points, constraints and opportunities, documented in plain language.\n3. **Roadmap**: prioritized initiatives with scope, cost ranges, dependencies and expected outcomes.\n4. **Delivery**: the same team can build the roadmap through [legacy software modernization](/services/legacy-software-modernization/), [API development and integration](/web-development/api-development), [dedicated development teams](/services/dedicated-development-teams/) or [business process automation](/solutions/business-process-automation/).\n5. **Measure and adjust**: agreed metrics reviewed after each phase so the roadmap stays honest.\n\n## Part of Our Teams & Modernization Practice\n\nDigital transformation connects strategy with modernization and delivery capacity. Explore the full [software engineering teams and modernization overview](/software-engineering-teams-modernization/) to see how these services work together.\n",
+        "# Digital Transformation Consulting\n\n**Digital transformation succeeds when it starts from the work people actually do, not from a technology wish list.** ClickMasters helps organizations decide what to digitize, automate, replace or keep, then turns that plan into delivered software with measurable results.\n\n## What Our Digital Transformation Consulting Covers\n\n- **Current-state assessment**: processes, systems, data and integrations mapped with the people who use them ([process mapping before automation](/resources/digital-transformation/process-mapping-before-automation/))\n- **Legacy system assessment**: which systems to retain, modernize, replace or retire, with risks and costs ([legacy system assessment guide](/resources/digital-transformation/legacy-system-assessment/))\n- **Automation opportunities** ranked by value and effort ([automation opportunity audit](/resources/digital-transformation/automation-opportunity-audit/))\n- **Integration and data strategy**: how systems will share data, from middleware choices to [data migration planning](/resources/digital-transformation/data-migration-planning/)\n- **Build vs buy decisions** made with your numbers using our [build vs buy framework](/frameworks/build-vs-buy/)\n- **Roadmap and business case**: a phased plan where each phase delivers value on its own\n- **Change management**: training, communication and adoption planning for new systems ([change management for software rollouts](/resources/digital-transformation/change-management-software-rollouts/))\n\n## When Digital Transformation Consulting Is the Right Starting Point\n\nIt fits when several systems or departments are involved, when there is pressure to \"modernize\" without agreement on what that means, or when previous software projects delivered tools nobody adopted. If you already know exactly what needs to be built, you may not need a consulting phase; our [IT consulting](/services/it-consulting/) or a direct scoping call can be the faster path.\n\n## How We Deliver\n\n1. **Discovery**: interviews, workshops and system reviews across the teams involved.\n2. **Assessment**: current-state map, pain points, constraints and opportunities, documented in plain language.\n3. **Roadmap**: prioritized initiatives with scope, cost ranges, dependencies and expected outcomes.\n4. **Delivery**: the same team can build the roadmap through [legacy software modernization](/services/legacy-software-modernization/), [API development and integration](/web-development/api-development), [dedicated development teams](/services/dedicated-development-teams/) or [AI automation development](/ai-data-cloud-development/ai-automation-development).\n5. **Measure and adjust**: agreed metrics reviewed after each phase so the roadmap stays honest.\n\n## Part of Our Teams & Modernization Practice\n\nDigital transformation connects strategy with modernization and delivery capacity. Explore the full [software engineering teams and modernization overview](/software-engineering-teams-modernization/) to see how these services work together.\n",
       metadata: {
         primaryKeyword: "digital transformation consulting services",
         secondaryKeywords: [
@@ -2188,7 +2188,7 @@ export const servicesData: ServicesData = {
       internalLinks: [
         "/services/it-consulting/",
         "/services/legacy-software-modernization/",
-        "/solutions/business-process-automation/",
+        "/ai-data-cloud-development/ai-automation-development",
         "/software-engineering-teams-modernization/",
       ],
       related: {
@@ -3176,6 +3176,64 @@ export const servicesData: ServicesData = {
         ],
         cta: "[#assessment]  Get a Free Legacy System Assessment Consultation\n45 minutes: bring the system's history and pain points; leave with a preliminary risk read and a scoped assessment proposal.",
         sourceFile: "wave0-batch2/09-legacy-software-modernization.md",
+      },
+    },
+    {
+      url: "/ai-data-cloud-development/ai-automation-development",
+      meta: {
+        title: "AI Automation Development Services | ClickMasters",
+        description:
+          "AI automation development for US businesses: AI reads documents, emails and requests, rules check the result, people approve and your systems update.",
+      },
+      content:
+        "Rendered by components/services/AiAutomationDevelopmentPage.tsx (route app/ai-data-cloud-development/ai-automation-development). This entry feeds related-page cards and the services sitemap only.",
+      metadata: {
+        primaryKeyword: "AI automation development services",
+        secondaryKeywords: [
+          "AI automation services",
+          "AI automation company",
+          "AI workflow automation",
+          "intelligent process automation",
+          "intelligent document processing",
+          "custom AI automation",
+          "AI data extraction",
+          "human-in-the-loop automation",
+        ],
+        intent: "Commercial",
+        funnel: "Decision",
+        schema: ["Service", "BreadcrumbList", "Organization"],
+        cta: "Discuss Your Workflow",
+        wordCount: 0,
+        tier: 1,
+        searchVolume: "",
+        productionNote: "Dedicated page; see components/services/AiAutomationDevelopmentPage.tsx.",
+      },
+      internalLinks: [],
+      related: {
+        services: [
+          "/ai-data-cloud-development/ai-agent-development",
+          "/ai-data-cloud-development/generative-ai-development",
+          "/web-development/api-development",
+        ],
+        solutions: [
+          "/solutions/workflow-automation/",
+          "/solutions/rpa-development/",
+          "/solutions/document-processing/",
+        ],
+        platforms: [],
+        technologies: [],
+        industries: [],
+        compare: [],
+        resources: [],
+        parent: "/ai-data-cloud-development/",
+        siblings: [],
+        children: [],
+      },
+      structured: {
+        faqs: [],
+        tables: [],
+        cta: "Discuss Your Workflow",
+        sourceFile: "",
       },
     },
     {

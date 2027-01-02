@@ -768,7 +768,7 @@ const RELATED_SERVICES = [
 ];
 
 const RELATED_SOLUTIONS = [
-  { label: "Business process automation", href: "/solutions/business-process-automation/" },
+  { label: "AI automation development", href: "/ai-data-cloud-development/ai-automation-development" },
   { label: "Workflow automation", href: "/solutions/workflow-automation/" },
   { label: "Custom ERP development", href: "/solutions/erp-development/" },
   { label: "Document management systems", href: "/solutions/document-management-system/" },

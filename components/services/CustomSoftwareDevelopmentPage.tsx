@@ -261,8 +261,8 @@ const SERVICES: ServiceItem[] = [
   {
     icon: Workflow,
     title: "Business process automation",
-    href: "/solutions/business-process-automation/",
-    linkText: "Learn about business process automation",
+    href: "/solutions/workflow-automation/",
+    linkText: "Learn about workflow automation",
     body: "Approvals, document generation, notifications and data syncs that run on rules instead of reminders, designed so staff can see and override each automated step.",
     deliverables: [
       "Mapped current and target process",

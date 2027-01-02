@@ -138,7 +138,7 @@ export const solutionsData: SolutionsData = {
           "AI agents for business — the use-case catalog by department: support, sales, ops, finance & admin agents with approval gates and measured ROI. Readiness call free.",
       },
       content:
-        "# SOLUTION 14 — AI Agents for Business\n\n# AI Agents for Business: The Use-Case Catalog\n\n**AI agents are software coworkers that execute real work — reading the inbox, checking the systems, drafting the action, filing it for approval — and this page is the business-side view: which departments they're paying off in right now, what the ROI math looks like, and how deployment actually feels from the operator's chair.** (For the engineering underneath — tool access, permissions, evaluation, security — the [AI agent development page](/ai-data-cloud-development/ai-agent-development) goes deep. Read this one first if you're deciding *whether and where*; that one if you're deciding *how*.)\n\nThe deployment reality worth internalizing before the catalog: **agents don't replace departments; they absorb the bottom of every inbox.** The pattern to aim for is simple — the agent takes the high-volume, pattern-shaped part of a queue (at accuracy you've measured and approved), humans keep the exceptions and the judgment, and the team's day recomposes around the work that needed them all along. Departments feel it as the backlog draining, not the org chart changing. That's also why the losing deployments fail: they aim at the *top* of the inbox — the judgment calls — because that's what demos well. Aim low, measure, expand. [Book a readiness call](#readiness) and we'll rank your inboxes.\n\n## The Catalog, by Department\n\n## What Deployment Actually Feels Like\n\nFirst, we shadow the queue and build the evaluation set from *your* real cases. Then the agent runs in **propose-mode** — it drafts everything, your team one-click approves or corrects, and every correction trains the accuracy dashboard. Then the graduation meeting: action types crossing your accuracy threshold move to supervised autonomy; everything irreversible keeps its gate forever. Your team's experience is a queue that drafts itself; your manager's experience is a dashboard with an accuracy number and a cost-per-task number; your auditor's experience is [a log of every action with its rule](/resources/ai-development/enterprise-ai-governance/). No step of that requires believing anyone's demo. [The full engineering behind it →](/ai-data-cloud-development/ai-agent-development)\n\n## The ROI Math, Template Included\n\nPer agent: *(tasks/month × minutes/task × loaded rate) × auto-resolution % — running costs (modeled per task before you scale)*. We fill this in with your queue data during the readiness call, and the pilot's job is replacing the estimates with measurements. Honest thresholds we hold ourselves to: below ~500 tasks/month per queue, agent economics rarely beat [simpler automation](/solutions/business-process-automation/) — and we'll route you there instead of selling you the fashionable instrument.\n\n## Timeline & Cost\n\nWe start with a free readiness call, then a measured pilot on one queue, then production with integrations and graduated autonomy. Later agents reuse the tool-and-permission layer the first one built. [Contact us](/contact) for a free written quote. [What drives the cost →](/cost/ai-application-development-cost/)\n\n**Which department should go first?**\nThe one with the highest-volume, most pattern-shaped queue and the least catastrophic worst-case — usually support or lead-response, rarely finance-first despite the enthusiasm. The readiness call scores your candidates on volume × variation × reversibility; the ranking is usually obvious once the numbers are on the table.\n\n**How do we know it won't say or do something disastrous?**\nStructurally, not hopefully: scoped tool access (it can't touch what it can't reach), action allow-lists, approval gates on irreversible operations, and [injection-resistant design](/resources/ai-development/ai-application-security-prompt-injection/) for everything that reads external content. Then measured accuracy before any autonomy. Safety here is [architecture](/ai-data-cloud-development/ai-agent-development), and it's inspectable.\n\n**Agents vs the chatbot we already have?**\nChatbots converse; agents *act* — the difference between \"your order shipped Tuesday\" and actually processing the return. Many deployments upgrade an existing [chatbot](/solutions/ai-chatbot-solutions/) into an agent by giving it tools and gates; your bot's conversation logs are excellent evaluation fuel.\n\n**Will our team fight it?**\nTeams fight surveillance and job-threat framing; they adopt backlog relief. Propose-mode is the trust engine — the team corrects the agent for weeks and *watches* it learn their standards before it acts alone. [Design the human role deliberately](/resources/digital-transformation/change-management-software-rollouts/) and the champions emerge from the queue itself.\n\n**What does it cost to run monthly?**\nIt depends on volume, tool depth and model routing. We model it per task before you commit. [Contact us](/contact) for a free written quote. [Cost engineering →](/resources/ai-development/ai-cost-optimization/)\n\n**How fast to first value?**\nIt depends on scope, integrations and the data involved. Your free written quote includes milestones and an expected timeline. [Contact us](/contact). Propose-mode drafting starts early in the pilot. Faster offers exist; ask to see their evaluation suite.\n",
+        "# SOLUTION 14 — AI Agents for Business\n\n# AI Agents for Business: The Use-Case Catalog\n\n**AI agents are software coworkers that execute real work — reading the inbox, checking the systems, drafting the action, filing it for approval — and this page is the business-side view: which departments they're paying off in right now, what the ROI math looks like, and how deployment actually feels from the operator's chair.** (For the engineering underneath — tool access, permissions, evaluation, security — the [AI agent development page](/ai-data-cloud-development/ai-agent-development) goes deep. Read this one first if you're deciding *whether and where*; that one if you're deciding *how*.)\n\nThe deployment reality worth internalizing before the catalog: **agents don't replace departments; they absorb the bottom of every inbox.** The pattern to aim for is simple — the agent takes the high-volume, pattern-shaped part of a queue (at accuracy you've measured and approved), humans keep the exceptions and the judgment, and the team's day recomposes around the work that needed them all along. Departments feel it as the backlog draining, not the org chart changing. That's also why the losing deployments fail: they aim at the *top* of the inbox — the judgment calls — because that's what demos well. Aim low, measure, expand. [Book a readiness call](#readiness) and we'll rank your inboxes.\n\n## The Catalog, by Department\n\n## What Deployment Actually Feels Like\n\nFirst, we shadow the queue and build the evaluation set from *your* real cases. Then the agent runs in **propose-mode** — it drafts everything, your team one-click approves or corrects, and every correction trains the accuracy dashboard. Then the graduation meeting: action types crossing your accuracy threshold move to supervised autonomy; everything irreversible keeps its gate forever. Your team's experience is a queue that drafts itself; your manager's experience is a dashboard with an accuracy number and a cost-per-task number; your auditor's experience is [a log of every action with its rule](/resources/ai-development/enterprise-ai-governance/). No step of that requires believing anyone's demo. [The full engineering behind it →](/ai-data-cloud-development/ai-agent-development)\n\n## The ROI Math, Template Included\n\nPer agent: *(tasks/month × minutes/task × loaded rate) × auto-resolution % — running costs (modeled per task before you scale)*. We fill this in with your queue data during the readiness call, and the pilot's job is replacing the estimates with measurements. Honest thresholds we hold ourselves to: below ~500 tasks/month per queue, agent economics rarely beat [simpler automation](/solutions/workflow-automation/) — and we'll route you there instead of selling you the fashionable instrument.\n\n## Timeline & Cost\n\nWe start with a free readiness call, then a measured pilot on one queue, then production with integrations and graduated autonomy. Later agents reuse the tool-and-permission layer the first one built. [Contact us](/contact) for a free written quote. [What drives the cost →](/cost/ai-application-development-cost/)\n\n**Which department should go first?**\nThe one with the highest-volume, most pattern-shaped queue and the least catastrophic worst-case — usually support or lead-response, rarely finance-first despite the enthusiasm. The readiness call scores your candidates on volume × variation × reversibility; the ranking is usually obvious once the numbers are on the table.\n\n**How do we know it won't say or do something disastrous?**\nStructurally, not hopefully: scoped tool access (it can't touch what it can't reach), action allow-lists, approval gates on irreversible operations, and [injection-resistant design](/resources/ai-development/ai-application-security-prompt-injection/) for everything that reads external content. Then measured accuracy before any autonomy. Safety here is [architecture](/ai-data-cloud-development/ai-agent-development), and it's inspectable.\n\n**Agents vs the chatbot we already have?**\nChatbots converse; agents *act* — the difference between \"your order shipped Tuesday\" and actually processing the return. Many deployments upgrade an existing [chatbot](/solutions/ai-chatbot-solutions/) into an agent by giving it tools and gates; your bot's conversation logs are excellent evaluation fuel.\n\n**Will our team fight it?**\nTeams fight surveillance and job-threat framing; they adopt backlog relief. Propose-mode is the trust engine — the team corrects the agent for weeks and *watches* it learn their standards before it acts alone. [Design the human role deliberately](/resources/digital-transformation/change-management-software-rollouts/) and the champions emerge from the queue itself.\n\n**What does it cost to run monthly?**\nIt depends on volume, tool depth and model routing. We model it per task before you commit. [Contact us](/contact) for a free written quote. [Cost engineering →](/resources/ai-development/ai-cost-optimization/)\n\n**How fast to first value?**\nIt depends on scope, integrations and the data involved. Your free written quote includes milestones and an expected timeline. [Contact us](/contact). Propose-mode drafting starts early in the pilot. Faster offers exist; ask to see their evaluation suite.\n",
       metadata: {
         primaryKeyword: "ai agents for business",
         secondaryKeywords: [
@@ -173,7 +173,7 @@ export const solutionsData: SolutionsData = {
         siblings: [
           "/solutions/ai-chatbot-solutions/",
           "/solutions/voice-ai/",
-          "/solutions/business-process-automation/",
+          "/ai-data-cloud-development/ai-automation-development",
           "/solutions/workflow-automation/",
         ],
         children: [],
@@ -230,7 +230,7 @@ export const solutionsData: SolutionsData = {
                 Department: "**Operations**",
                 "The agent": "Exception-handling agent",
                 "What it absorbs":
-                  "Order discrepancies, status chasing across systems, document collection, data reconciliation — [the BPA judgment steps](/solutions/business-process-automation/)",
+                  "Order discrepancies, status chasing across systems, document collection, data reconciliation — [the steps that need interpretation](/ai-data-cloud-development/ai-automation-development)",
                 "Typical result profile":
                   "The queue nobody staffed properly, staffed",
               },
@@ -762,116 +762,6 @@ export const solutionsData: SolutionsData = {
         ],
         cta: "[#scoping] Book a Booking-System Scoping Call\nBring Maria (seriously) — leave with your availability rules documented, an architecture sketch, and a free written quote.",
         sourceFile: "wave0-batch7/sol05-booking-system.md",
-      },
-    },
-    {
-      url: "/solutions/business-process-automation/",
-      meta: {
-        title: "Business Process Automation Services | ClickMasters",
-        description:
-          "Business process automation services for US companies: we map and simplify the process, connect your systems and automate each step with the right tool.",
-      },
-      content:
-        "# Business Process Automation Services\n\nWe map and simplify a whole process, connect the systems it uses, and automate each step with the tool that fits it: an integration, a workflow, business rules, RPA or AI. People keep the exceptions and the decisions that need judgment.\n",
-      metadata: {
-        primaryKeyword: "business process automation services",
-        secondaryKeywords: [
-          "business process automation company",
-          "business process automation consulting",
-          "business process automation implementation",
-          "business process automation solutions",
-          "end-to-end process automation",
-          "bpa services",
-        ],
-        intent: "Commercial",
-        funnel: "Decision",
-        schema: ["Service", "BreadcrumbList"],
-        cta: "Discuss Your Process",
-        wordCount: 0,
-        tier: 1,
-        searchVolume: "",
-        productionNote: "Dedicated page; see components/services/BusinessProcessAutomationPage.tsx.",
-      },
-      internalLinks: [],
-      related: {
-        services: [
-          "/web-development/api-development",
-          "/services/ai-application-development/",
-          "/software-development/custom-software-development",
-        ],
-        solutions: [
-          "/solutions/workflow-automation/",
-          "/solutions/rpa-development/",
-          "/solutions/ai-agents/",
-          "/solutions/document-management-system/",
-        ],
-        platforms: [],
-        technologies: [],
-        industries: [],
-        compare: [],
-        resources: [
-          "/resources/digital-transformation/automation-opportunity-audit/",
-          "/resources/digital-transformation/process-mapping-before-automation/",
-        ],
-        parent: "",
-        siblings: [],
-        children: [],
-      },
-      structured: {
-        faqs: [],
-        tables: [
-          {
-            headers: ["Instrument", "Right when the step is…", "Wrong when…"],
-            rows: [
-              {
-                Instrument: "[Integration](/web-development/api-development) ",
-                "Right when the step is…":
-                  "Data moving between systems that both have APIs — the permanent fix",
-                "Wrong when…":
-                  "Used as an excuse to rebuild systems that just needed connecting",
-              },
-              {
-                Instrument:
-                  "[Workflow engine](/solutions/workflow-automation) ",
-                "Right when the step is…":
-                  "Approvals, handoffs, SLAs — *human* steps needing tracking and enforcement",
-                "Wrong when…":
-                  "Applied to steps that shouldn't involve humans at all",
-              },
-              {
-                Instrument: "[RPA](/solutions/rpa-development) ",
-                "Right when the step is…":
-                  "Rule-perfect clicking in systems *without* APIs — the pragmatic bridge",
-                "Wrong when…":
-                  "Sold as strategy; bots on top of chaos automate the chaos",
-              },
-              {
-                Instrument: "[AI agents](/solutions/ai-agents) ",
-                "Right when the step is…":
-                  "Judgment-before-action on messy inputs (emails, documents, exceptions) — with [approval gates](/ai-data-cloud-development/ai-agent-development)",
-                "Wrong when…":
-                  "Deployed where rules would do (pay the AI premium only for judgment)",
-              },
-              {
-                Instrument:
-                  "[Document intelligence](/ai-data-cloud-development/generative-ai-development) ",
-                "Right when the step is…":
-                  "Unstructured paper/PDF/email becoming structured data at intake",
-                "Wrong when…":
-                  "Expected to fix downstream process problems it merely feeds",
-              },
-              {
-                Instrument: "**Custom software**",
-                "Right when the step is…":
-                  "The process needs a *system of record* that doesn't exist — [the spreadsheet ceiling](/industries/small-business/)",
-                "Wrong when…":
-                  "Reached for before cheaper instruments were tried",
-              },
-            ],
-          },
-        ],
-        cta: "Discuss Your Process",
-        sourceFile: "",
       },
     },
     {
@@ -4280,7 +4170,7 @@ export const solutionsData: SolutionsData = {
           "/services/ai-application-development/",
         ],
         solutions: [
-          "/solutions/business-process-automation/",
+          "/ai-data-cloud-development/ai-automation-development",
           "/solutions/document-management-system/",
           "/solutions/rpa-development/",
           "/solutions/ai-agents/",
