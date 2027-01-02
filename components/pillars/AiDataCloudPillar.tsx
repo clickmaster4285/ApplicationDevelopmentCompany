@@ -384,7 +384,7 @@ const CLOUD_SERVICES: IconCard[] = [
     title: "DevOps & CI/CD",
     body: (
       <>
-        <A href="/services/devops-services/">DevOps services</A> and{" "}
+        <A href="/ai-data-cloud-development/devops-services">DevOps services</A> and{" "}
         <A href="/services/ci-cd-implementation/">CI/CD pipelines</A> that test and deploy every
         change automatically, making releases frequent, small and safe.
       </>
@@ -785,7 +785,7 @@ const DATA: LongFormPillarData = {
             controls, encryption and monitoring set up from day one, the cloud becomes more secure
             than most on-premise estates, and automation removes the manual operations work that
             slows teams down. Our{" "}
-            <A href="/services/devops-services/">DevOps practice</A> keeps that infrastructure
+            <A href="/ai-data-cloud-development/devops-services">DevOps practice</A> keeps that infrastructure
             healthy.
           </>
         ),

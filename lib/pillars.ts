@@ -621,7 +621,7 @@ const aiDataCloudDevelopment: Pillar = {
       bestFor: "Leaving data centers or consolidating cloud estates",
     },
     {
-      href: "/services/devops-services/",
+      href: "/ai-data-cloud-development/devops-services",
       label: "DevOps Services",
       summary:
         "CI/CD pipelines, infrastructure as code, observability and reliability practices that make releases routine.",
@@ -648,7 +648,7 @@ const aiDataCloudDevelopment: Pillar = {
     { need: "Leaders need dashboards instead of spreadsheet reports", service: { label: "Business Intelligence Development", href: "/services/business-intelligence-development/" } },
     { need: "We're building a new product that must scale", service: { label: "Cloud Application Development", href: "/services/cloud-application-development/" } },
     { need: "We're moving off on-premise servers", service: { label: "Cloud Migration", href: "/ai-data-cloud-development/cloud-migration" } },
-    { need: "Releases are slow, manual or break production", service: { label: "DevOps Services", href: "/services/devops-services/" } },
+    { need: "Releases are slow, manual or break production", service: { label: "DevOps Services", href: "/ai-data-cloud-development/devops-services" } },
     { need: "A customer or regulator is asking about our security", service: { label: "Cybersecurity Services", href: "/services/cybersecurity-services/" } },
   ],
   capabilities: [

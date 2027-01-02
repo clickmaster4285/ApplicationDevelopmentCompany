@@ -8,7 +8,7 @@
 //               Angle: what moves together, in what order, and how to go back if it fails.
 // - /services/cloud-application-development, /services/cloud-native-development: new cloud software.
 // - /services/legacy-software-modernization, /services/application-reengineering: changing the code.
-// - /services/devops-services: CI/CD and running the platform afterwards.
+// - /ai-data-cloud-development/devops-services: CI/CD and running the platform afterwards.
 // - /services/data-migration: moving data between systems when no hosting move is involved.
 // - /resources/cloud-devops/cloud-migration-6rs: the informational "6 Rs" query.
 //

@@ -368,7 +368,7 @@ const internalLinks: Record<string, string> = {
   "Data Engineering and Analytics": "/ai-data-cloud-development/data-engineering",
   "Data Analytics": "/ai-data-cloud-development/data-analytics",
   "Business Intelligence Development": "/services/business-intelligence-development/",
-  "DevOps Services": "/services/devops-services/",
+  "DevOps Services": "/ai-data-cloud-development/devops-services",
   "CI/CD implementation services": "/services/ci-cd-implementation/",
   "QA and Software Testing": "/services/qa-software-testing/",
   "automation testing services": "/services/automation-testing/",

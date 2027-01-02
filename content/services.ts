@@ -335,7 +335,7 @@ export const servicesData: ServicesData = {
           "Application performance optimization: profiling, Core Web Vitals, API and database tuning, load testing and cloud cost reduction for faster, cheaper software.",
       },
       content:
-        "# Application Performance Optimization\n\n**Slow software costs money twice: once in lost users and conversions, and again in the infrastructure you over-provision to hide the problem.** ClickMasters finds where your application actually spends its time, fixes the causes rather than the symptoms, and puts monitoring in place so performance stays fixed.\n\n## What Our Application Performance Optimization Service Covers\n\n- **Performance audit and profiling** across frontend, APIs, database and infrastructure, using real traces rather than guesswork ([how to find a performance bottleneck](/blogs/web-application-performance-optimization))\n- **Frontend speed and Core Web Vitals**: rendering strategy, bundle size, images, caching and third-party scripts ([our Core Web Vitals guide](/resources/best-practices/web-performance-core-web-vitals/) explains the metrics)\n- **Backend and API latency**: slow endpoints, N+1 queries, blocking work moved to [background jobs and queues](/resources/software-engineering/background-jobs-queues/), and sensible caching layers\n- **Database tuning**: query plans, indexing, connection pooling, read replicas and data model fixes\n- **Scalability and load testing**: realistic load profiles, capacity limits found before your users find them ([load testing with JMeter and k6](/resources/qa-testing/performance-testing-jmeter-k6/))\n- **Cloud cost and efficiency**: right-sizing, autoscaling and removing waste once the code is efficient ([cloud cost optimization](/resources/cloud-devops/cloud-cost-optimization/))\n- **Observability**: dashboards, alerts and performance budgets so regressions are caught in review, not in production\n\n## Signs Your Application Needs Performance Work\n\nPages or screens that take seconds to respond, timeouts at busy periods, a database at constant high load, infrastructure bills that grow faster than usage, or a team that is afraid to touch a slow part of the system. If performance problems keep returning after quick fixes, the cause is usually architectural, and a [software architecture review](/software-development/software-architecture-consulting) or [application reengineering](/services/application-reengineering/) may be the better investment.\n\n## How We Deliver\n\n1. **Baseline**: agree the metrics that matter (response times, throughput, error rates, Core Web Vitals, cost) and measure them in production.\n2. **Diagnose**: profile and trace the slowest, most used paths and rank the causes by impact and effort.\n3. **Fix in priority order**: each change is tested, load-tested where relevant and released behind safe deployment practices.\n4. **Prove it**: before-and-after measurements against the baseline, shared with your team.\n5. **Keep it fast**: monitoring, alerts and performance budgets added to your pipeline, with optional ongoing [maintenance and support](/software-development/software-maintenance-support).\n\n## Part of Our Teams & Modernization Practice\n\nPerformance work often sits alongside [legacy modernization](/services/legacy-software-modernization/), [QA and software testing](/services/qa-software-testing/) and [DevOps](/services/devops-services/). See the full [software engineering teams and modernization overview](/software-engineering-teams-modernization/) to compare related services.\n",
+        "# Application Performance Optimization\n\n**Slow software costs money twice: once in lost users and conversions, and again in the infrastructure you over-provision to hide the problem.** ClickMasters finds where your application actually spends its time, fixes the causes rather than the symptoms, and puts monitoring in place so performance stays fixed.\n\n## What Our Application Performance Optimization Service Covers\n\n- **Performance audit and profiling** across frontend, APIs, database and infrastructure, using real traces rather than guesswork ([how to find a performance bottleneck](/blogs/web-application-performance-optimization))\n- **Frontend speed and Core Web Vitals**: rendering strategy, bundle size, images, caching and third-party scripts ([our Core Web Vitals guide](/resources/best-practices/web-performance-core-web-vitals/) explains the metrics)\n- **Backend and API latency**: slow endpoints, N+1 queries, blocking work moved to [background jobs and queues](/resources/software-engineering/background-jobs-queues/), and sensible caching layers\n- **Database tuning**: query plans, indexing, connection pooling, read replicas and data model fixes\n- **Scalability and load testing**: realistic load profiles, capacity limits found before your users find them ([load testing with JMeter and k6](/resources/qa-testing/performance-testing-jmeter-k6/))\n- **Cloud cost and efficiency**: right-sizing, autoscaling and removing waste once the code is efficient ([cloud cost optimization](/resources/cloud-devops/cloud-cost-optimization/))\n- **Observability**: dashboards, alerts and performance budgets so regressions are caught in review, not in production\n\n## Signs Your Application Needs Performance Work\n\nPages or screens that take seconds to respond, timeouts at busy periods, a database at constant high load, infrastructure bills that grow faster than usage, or a team that is afraid to touch a slow part of the system. If performance problems keep returning after quick fixes, the cause is usually architectural, and a [software architecture review](/software-development/software-architecture-consulting) or [application reengineering](/services/application-reengineering/) may be the better investment.\n\n## How We Deliver\n\n1. **Baseline**: agree the metrics that matter (response times, throughput, error rates, Core Web Vitals, cost) and measure them in production.\n2. **Diagnose**: profile and trace the slowest, most used paths and rank the causes by impact and effort.\n3. **Fix in priority order**: each change is tested, load-tested where relevant and released behind safe deployment practices.\n4. **Prove it**: before-and-after measurements against the baseline, shared with your team.\n5. **Keep it fast**: monitoring, alerts and performance budgets added to your pipeline, with optional ongoing [maintenance and support](/software-development/software-maintenance-support).\n\n## Part of Our Teams & Modernization Practice\n\nPerformance work often sits alongside [legacy modernization](/services/legacy-software-modernization/), [QA and software testing](/services/qa-software-testing/) and [DevOps](/ai-data-cloud-development/devops-services). See the full [software engineering teams and modernization overview](/software-engineering-teams-modernization/) to compare related services.\n",
       metadata: {
         primaryKeyword: "application performance optimization services",
         secondaryKeywords: [
@@ -353,14 +353,14 @@ export const servicesData: ServicesData = {
         "/software-development/software-architecture-consulting",
         "/services/application-reengineering/",
         "/services/qa-software-testing/",
-        "/services/devops-services/",
+        "/ai-data-cloud-development/devops-services",
         "/software-engineering-teams-modernization/",
       ],
       related: {
         services: [
           "/services/application-reengineering/",
           "/software-development/software-maintenance-support",
-          "/services/devops-services/",
+          "/ai-data-cloud-development/devops-services",
         ],
         solutions: [],
         platforms: [],
@@ -1043,7 +1043,7 @@ export const servicesData: ServicesData = {
         compare: [],
         resources: [],
         parent: "",
-        siblings: [],
+        siblings: ["/ai-data-cloud-development/devops-services"],
         children: [],
       },
       structured: {
@@ -1087,7 +1087,7 @@ export const servicesData: ServicesData = {
           "Cloud application development on AWS & Azure — cloud-native builds, serverless architecture & migrations with cost engineering built in. Contact us for a free written quote.",
       },
       content:
-        "# Cloud Application Development Company\n\n**Cloud application development means building software that lives natively on cloud infrastructure — [AWS](/technologies/aws/), [Azure](/technologies/azure/), [Google Cloud](/technologies/google-cloud/) — designed from the first line for elasticity, resilience, and pay-for-what-you-use economics, rather than a server-era app merely parked in someone's datacenter.** Clickmasters builds cloud applications and moves existing systems to the cloud for US businesses, with the discipline the cloud actually demands: architecture matched to workload, infrastructure as code, and cost treated as an engineering requirement.\n\nBecause here's the cloud's open secret: it isn't automatically cheaper, faster, or safer — it's automatically *elastic*, and everything else depends on engineering choices. Teams that lift a monolith onto oversized VMs get datacenter problems plus a subscription. Teams that match architecture to workload get systems that scale on demand, survive zone failures, and cost a fraction to run. This page is about being the second team. [Book an architecture consultation](#consult) to see which one your current plan makes you.\n\n## What We Build in Cloud Application Development\n\n- **Cloud-native applications** — new builds designed for the platform: managed services over self-hosted everything, stateless services, queues where workloads spike, [serverless where it fits](/resources/cloud-devops/serverless-lambda-patterns/). [Cloud-native explained →](/resources/architecture/serverless-first-decision-framework/)\n- **Serverless systems** — event-driven backends (Lambda/Functions) for spiky and glue workloads, with honest guidance on where serverless *stops* paying. [Decision framework →](/resources/architecture/serverless-first-decision-framework/)\n- [Cloud migrations](/ai-data-cloud-development/cloud-migration) — on-prem and datacenter systems moved via the right \"R\" (rehost, replatform, refactor…) per workload — never one strategy smeared over the whole estate. [The 6 Rs →](/resources/cloud-devops/cloud-migration-6rs/)\n- **Multi-tenant SaaS infrastructure** — the cloud backbone for [SaaS products](/software-development/saas-development): tenant isolation, per-tenant cost visibility, scale-with-revenue economics.\n- **High-availability platforms** — multi-AZ (and, when genuinely justified, [multi-region](/resources/cloud-devops/multi-region-architecture/)) architectures with tested failover — because untested DR is a hope, not a plan. [RTO/RPO planning →](/resources/cloud-devops/disaster-recovery-rto-rpo/)\n- **Hybrid architectures** — regulated and latency-bound workloads split across cloud and on-prem deliberately. [Hybrid patterns →](/resources/cloud-devops/hybrid-cloud-regulated-industries/)\n- **AI-ready cloud foundations** — GPU-touching workloads, vector stores, and [LLM feature infrastructure](/services/ai-application-development/) with cost controls before the first big invoice, not after.\n\n## Cloud Cost Is an Engineering Requirement Here\n\nMost cloud regret is a bill. So cost discipline is built into how we deliver, not sold as a later cleanup:\n\n1. **Forecast before build** — projected monthly run cost per environment in the proposal, so the TCO you approve includes the utility bill.\n2. **Architecture chooses the bill** — right-sizing, autoscaling, storage lifecycle rules, and spot/reserved strategy designed in. [Tactics →](/resources/cloud-devops/cloud-cost-optimization/)\n3. **Visibility from day one** — tagged resources, per-feature/per-tenant cost dashboards, and budget alerts that fire before finance does.\n4. **Existing-estate audits** — for systems already in the cloud, first-pass optimization typically recovers 20–35%; the [DevOps assessment](/services/devops-services/) quantifies your number.\n\n## Built-In Standards\n\nInfrastructure as code ([Terraform](/technologies/terraform/)) — environments reproducible, reviewable, rebuildable · [CI/CD](/services/ci-cd-implementation/) with one-click rollback · security baseline: least-privilege IAM, encryption at rest/in transit, private networking, [secrets managed properly](/resources/cloud-devops/managing-secrets/) · observability: metrics, logs, traces, and alerts that page before customers notice · compliance-scoped landing zones for [HIPAA](/resources/security-compliance/hipaa-software-development-checklist/), SOC 2, and PCI workloads · and **your accounts, your keys** — we build in your cloud org with access you can revoke; [exit-strategy thinking](/resources/cloud-devops/cloud-exit-strategy/) is part of the architecture review, because portability is cheapest when considered early.\n\n## AWS, Azure, or GCP?\n\nThe boring, correct answer: Microsoft-standardized organizations usually net out better on [Azure](/technologies/azure/) (licensing, identity, support gravity); most everyone else defaults [AWS](/technologies/aws/) for breadth and hiring pool; [GCP](/technologies/google-cloud/) earns picks on data/ML gravity and pricing fit. Multi-cloud on purpose is occasionally right; multi-cloud by drift never is. Written recommendation with reasoning, per your estate: [full comparison →](/compare/aws-vs-azure-vs-google-cloud/).\n\n## Contact Us for a Quote\n\nCost depends on the application you are building, the size of the estate you are moving and the migration approach for each workload. [Contact us](/contact) for a free written quote. What drives the cost: [cloud cost estimation guide](/resources/software-cost-guides/cloud-migration-cost-estimation/).\n\n**Is the cloud actually cheaper than our servers?**\nFor elastic or growing workloads with managed-service discipline — usually yes, and the ops burden drops besides. For steady-state workloads lifted without re-architecture — often no. The assessment does your math with your numbers; we've told clients to keep racks before, and we'll show you the model either way.\n\n**Serverless or containers or Kubernetes?**\nServerless for spiky/event-driven work; managed containers (ECS/Cloud Run/App Service) as the pragmatic default; [Kubernetes](/technologies/kubernetes/) when multi-service scale genuinely demands it. Complexity is a cost we spend only when the workload pays it back. [K8s vs serverless →](/compare/kubernetes-vs-serverless/)\n\n**Can regulated data (HIPAA/financial) live in the cloud?**\nYes — with eligible services, BAAs, encryption, audit logging, and network isolation designed in; regulated architectures are routine here. Hybrid splits handle the truly residency-bound remainder. [Compliance guides →](/resources/security-compliance/)\n\n**How disruptive is a migration?**\nStaged migrations run workload-by-workload with parallel operation and rollback per phase — the business shouldn't feel the move, only the results. Big-bang cutovers are for press releases, not production. [Migration strategy →](/resources/cloud-devops/cloud-migration-6rs/)\n\n**Who runs it after launch?**\nYour team (with our runbooks and training), or ours under [DevOps-as-a-service](/services/devops-services/) with SLAs — most clients start with us operating and transition as they hire.\n\n**We're already in the cloud and the bill keeps growing. Can you help without a rebuild?**\nAlmost always — tagging, right-sizing, storage lifecycle, and commitment strategy recover 20–35% in the first pass, no rebuild required. [Start with the assessment →](/services/devops-services/)\n",
+        "# Cloud Application Development Company\n\n**Cloud application development means building software that lives natively on cloud infrastructure — [AWS](/technologies/aws/), [Azure](/technologies/azure/), [Google Cloud](/technologies/google-cloud/) — designed from the first line for elasticity, resilience, and pay-for-what-you-use economics, rather than a server-era app merely parked in someone's datacenter.** Clickmasters builds cloud applications and moves existing systems to the cloud for US businesses, with the discipline the cloud actually demands: architecture matched to workload, infrastructure as code, and cost treated as an engineering requirement.\n\nBecause here's the cloud's open secret: it isn't automatically cheaper, faster, or safer — it's automatically *elastic*, and everything else depends on engineering choices. Teams that lift a monolith onto oversized VMs get datacenter problems plus a subscription. Teams that match architecture to workload get systems that scale on demand, survive zone failures, and cost a fraction to run. This page is about being the second team. [Book an architecture consultation](#consult) to see which one your current plan makes you.\n\n## What We Build in Cloud Application Development\n\n- **Cloud-native applications** — new builds designed for the platform: managed services over self-hosted everything, stateless services, queues where workloads spike, [serverless where it fits](/resources/cloud-devops/serverless-lambda-patterns/). [Cloud-native explained →](/resources/architecture/serverless-first-decision-framework/)\n- **Serverless systems** — event-driven backends (Lambda/Functions) for spiky and glue workloads, with honest guidance on where serverless *stops* paying. [Decision framework →](/resources/architecture/serverless-first-decision-framework/)\n- [Cloud migrations](/ai-data-cloud-development/cloud-migration) — on-prem and datacenter systems moved via the right \"R\" (rehost, replatform, refactor…) per workload — never one strategy smeared over the whole estate. [The 6 Rs →](/resources/cloud-devops/cloud-migration-6rs/)\n- **Multi-tenant SaaS infrastructure** — the cloud backbone for [SaaS products](/software-development/saas-development): tenant isolation, per-tenant cost visibility, scale-with-revenue economics.\n- **High-availability platforms** — multi-AZ (and, when genuinely justified, [multi-region](/resources/cloud-devops/multi-region-architecture/)) architectures with tested failover — because untested DR is a hope, not a plan. [RTO/RPO planning →](/resources/cloud-devops/disaster-recovery-rto-rpo/)\n- **Hybrid architectures** — regulated and latency-bound workloads split across cloud and on-prem deliberately. [Hybrid patterns →](/resources/cloud-devops/hybrid-cloud-regulated-industries/)\n- **AI-ready cloud foundations** — GPU-touching workloads, vector stores, and [LLM feature infrastructure](/services/ai-application-development/) with cost controls before the first big invoice, not after.\n\n## Cloud Cost Is an Engineering Requirement Here\n\nMost cloud regret is a bill. So cost discipline is built into how we deliver, not sold as a later cleanup:\n\n1. **Forecast before build** — projected monthly run cost per environment in the proposal, so the TCO you approve includes the utility bill.\n2. **Architecture chooses the bill** — right-sizing, autoscaling, storage lifecycle rules, and spot/reserved strategy designed in. [Tactics →](/resources/cloud-devops/cloud-cost-optimization/)\n3. **Visibility from day one** — tagged resources, per-feature/per-tenant cost dashboards, and budget alerts that fire before finance does.\n4. **Existing-estate audits** — for systems already in the cloud, first-pass optimization typically recovers 20–35%; the [DevOps assessment](/ai-data-cloud-development/devops-services) quantifies your number.\n\n## Built-In Standards\n\nInfrastructure as code ([Terraform](/technologies/terraform/)) — environments reproducible, reviewable, rebuildable · [CI/CD](/services/ci-cd-implementation/) with one-click rollback · security baseline: least-privilege IAM, encryption at rest/in transit, private networking, [secrets managed properly](/resources/cloud-devops/managing-secrets/) · observability: metrics, logs, traces, and alerts that page before customers notice · compliance-scoped landing zones for [HIPAA](/resources/security-compliance/hipaa-software-development-checklist/), SOC 2, and PCI workloads · and **your accounts, your keys** — we build in your cloud org with access you can revoke; [exit-strategy thinking](/resources/cloud-devops/cloud-exit-strategy/) is part of the architecture review, because portability is cheapest when considered early.\n\n## AWS, Azure, or GCP?\n\nThe boring, correct answer: Microsoft-standardized organizations usually net out better on [Azure](/technologies/azure/) (licensing, identity, support gravity); most everyone else defaults [AWS](/technologies/aws/) for breadth and hiring pool; [GCP](/technologies/google-cloud/) earns picks on data/ML gravity and pricing fit. Multi-cloud on purpose is occasionally right; multi-cloud by drift never is. Written recommendation with reasoning, per your estate: [full comparison →](/compare/aws-vs-azure-vs-google-cloud/).\n\n## Contact Us for a Quote\n\nCost depends on the application you are building, the size of the estate you are moving and the migration approach for each workload. [Contact us](/contact) for a free written quote. What drives the cost: [cloud cost estimation guide](/resources/software-cost-guides/cloud-migration-cost-estimation/).\n\n**Is the cloud actually cheaper than our servers?**\nFor elastic or growing workloads with managed-service discipline — usually yes, and the ops burden drops besides. For steady-state workloads lifted without re-architecture — often no. The assessment does your math with your numbers; we've told clients to keep racks before, and we'll show you the model either way.\n\n**Serverless or containers or Kubernetes?**\nServerless for spiky/event-driven work; managed containers (ECS/Cloud Run/App Service) as the pragmatic default; [Kubernetes](/technologies/kubernetes/) when multi-service scale genuinely demands it. Complexity is a cost we spend only when the workload pays it back. [K8s vs serverless →](/compare/kubernetes-vs-serverless/)\n\n**Can regulated data (HIPAA/financial) live in the cloud?**\nYes — with eligible services, BAAs, encryption, audit logging, and network isolation designed in; regulated architectures are routine here. Hybrid splits handle the truly residency-bound remainder. [Compliance guides →](/resources/security-compliance/)\n\n**How disruptive is a migration?**\nStaged migrations run workload-by-workload with parallel operation and rollback per phase — the business shouldn't feel the move, only the results. Big-bang cutovers are for press releases, not production. [Migration strategy →](/resources/cloud-devops/cloud-migration-6rs/)\n\n**Who runs it after launch?**\nYour team (with our runbooks and training), or ours under [DevOps-as-a-service](/ai-data-cloud-development/devops-services) with SLAs — most clients start with us operating and transition as they hire.\n\n**We're already in the cloud and the bill keeps growing. Can you help without a rebuild?**\nAlmost always — tagging, right-sizing, storage lifecycle, and commitment strategy recover 20–35% in the first pass, no rebuild required. [Start with the assessment →](/ai-data-cloud-development/devops-services)\n",
       metadata: {
         primaryKeyword: "cloud application development",
         secondaryKeywords: [
@@ -1119,7 +1119,7 @@ export const servicesData: ServicesData = {
         siblings: [
           "/services/cloud-native-development/",
           "/ai-data-cloud-development/cloud-migration",
-          "/services/devops-services/",
+          "/ai-data-cloud-development/devops-services",
           "/web-development/web-application-development",
         ],
         children: [],
@@ -1149,13 +1149,13 @@ export const servicesData: ServicesData = {
           {
             question: "Who runs it after launch?",
             answer:
-              "Your team (with our runbooks and training), or ours under [DevOps-as-a-service](/services/devops-services/) with SLAs — most clients start with us operating and transition as they hire.",
+              "Your team (with our runbooks and training), or ours under [DevOps-as-a-service](/ai-data-cloud-development/devops-services) with SLAs — most clients start with us operating and transition as they hire.",
           },
           {
             question:
               "We're already in the cloud and the bill keeps growing. Can you help without a rebuild?",
             answer:
-              "Almost always — tagging, right-sizing, storage lifecycle, and commitment strategy recover 20–35% in the first pass, no rebuild required. [Start with the assessment →](/services/devops-services/)",
+              "Almost always — tagging, right-sizing, storage lifecycle, and commitment strategy recover 20–35% in the first pass, no rebuild required. [Start with the assessment →](/ai-data-cloud-development/devops-services)",
           },
         ],
         tables: [],
@@ -2215,31 +2215,34 @@ export const servicesData: ServicesData = {
       },
     },
     {
-      url: "/services/devops-services/",
+      url: "/ai-data-cloud-development/devops-services",
       meta: {
-        title: "DevOps Services Company | CI/CD, Cloud & SRE | Clickmasters",
+        title: "DevOps Services & Consulting for US Teams | ClickMasters",
         description:
-          "DevOps services for US teams — CI/CD pipelines, cloud infrastructure as code, Kubernetes, monitoring & cost optimization. Ship faster, break less.",
+          "DevOps services for US software teams: CI/CD pipelines, infrastructure as code, containers, monitoring and security checks, built in accounts you own.",
       },
-      content:
-        "# DevOps Services Company\n\n**DevOps services cover the infrastructure and delivery machinery around your code: CI/CD pipelines, cloud environments defined as code, containerization, monitoring, and the practices that let teams deploy on a Tuesday afternoon without holding their breath.** Clickmasters provides DevOps as a service for US companies — building delivery platforms for teams that don't have platform engineers, and leveling up the ones that do.\n\nThe symptoms that bring teams here are consistent: deployments are scary events scheduled for Friday nights; environments differ in ways nobody can enumerate (\"works on staging\"); the cloud bill grows faster than usage; and when production breaks, diagnosis starts with SSH and prayer. All four are the same root problem — infrastructure and delivery as artisanal craft instead of engineered system — and all four have known fixes. [Book an assessment](#assessment) to find out which fixes pay back first for your team.\n\n## What We Deliver\n\n## DevOps Engagement Models\n\n**DevOps transformation (project).** Assessment → pipeline + IaC + monitoring foundation → team handover. For teams that need the platform built once, right.\n\n**DevOps as a service (ongoing).** Fractional platform team: we run your infrastructure, pipelines, upgrades, and agreed on-call cover while your developers ship product. The economical answer below ~15 engineers, where a full-time platform hire is premature.\n\n**Embedded augmentation.** DevOps engineers inside your existing platform team, in your rituals and repos — capacity and expertise without the hiring cycle.\n\n**Rescue.** Production is fragile, the person who built it left, nothing is documented. We stabilize first (monitoring, backups, access control), document what exists, then improve incrementally. No judgment; this is common.\n\n## Our Defaults (and Why)\n\n- **Boring technology wins.** Managed services over self-hosted; [Kubernetes](/technologies/kubernetes/) only when workload shape demands it — a simple ECS or App Service setup your team understands beats a K8s cluster it fears. [K8s vs serverless →](/compare/kubernetes-vs-serverless/)\n- **Everything in code, everything reviewed.** Infrastructure changes go through pull requests like application changes — [GitOps →](/resources/cloud-devops/gitops-infrastructure-pull-requests/). No console-clicking that nobody can reconstruct.\n- **Your accounts, your keys.** We build in your cloud org with least-privilege access you can revoke in one click. Vendor lock-in to *us* is a design failure.\n- **Deployment safety as UX.** [Blue-green or canary releases](/resources/cloud-devops/blue-green-vs-canary/), automated rollback, feature flags — so shipping fast and sleeping well stop being a tradeoff.\n- **Documentation and runbooks as deliverables.** The 3 a.m. incident is answered by a runbook, not by whoever remembers.\n\n## Security & Compliance Alignment\n\nPipelines and infrastructure built to support your compliance reality: SOC 2 evidence trails (change management, access reviews, logging), HIPAA-eligible architectures with encryption and audit logging, and secrets management ([Vault/Parameter Store/KMS →](/resources/cloud-devops/managing-secrets/)) replacing the `.env` file passed around Slack. [Compliance guides →](/resources/security-compliance/)\n\n## Contact Us for a Quote\n\nAn assessment covers your pipeline, infrastructure, security and cloud costs, and ends in a prioritized roadmap. Transformation projects and ongoing DevOps support depend on scope and support hours. [Contact us](/contact) for a free written quote. Details: [DevOps services cost](/cost/devops-services-cost/).\n\n**Do we need Kubernetes?**\nStatistically, probably not yet. K8s earns its complexity with many services, variable scale, or multi-team platforms. Below that, managed containers (ECS, Cloud Run, App Service) deliver the same deployment hygiene at a fraction of the operational load. We'll give you a written recommendation either way — [comparison →](/compare/kubernetes-vs-serverless/).\n\n**Can you reduce our cloud bill?**\nAlmost always: first-pass optimization typically finds 20–35% — idle resources, over-provisioned instances, missing reserved-capacity commitments, storage without lifecycle rules. The assessment quantifies your number before you commit to anything. [Tactics →](/resources/cloud-devops/cloud-cost-optimization/)\n\n**Our deployments are manual and terrifying. How fast can that change?**\nIt depends on scope, integrations and the data involved. Your free written quote includes milestones and an expected timeline. [Contact us](/contact). The fear usually ends the first week the pipeline catches a bug before production instead of after.\n\n**Do you replace our need to hire a DevOps engineer?**\nFor smaller teams it is often worth comparing a part-time platform team with a full-time hire. Past that scale, we more often build the platform, then help you hire and hand over.\n\n**Who's on call when production breaks at 3 a.m.?**\nThat is agreed with you before we start: who is on call, during which hours, and how incidents are escalated. Otherwise: your team, but equipped with the monitoring, alerting, and runbooks that turn 3 a.m. from archaeology into procedure.\n\n**Can you work with our existing setup rather than rebuilding everything?**\nYes — rip-and-replace is rarely justified. The assessment maps what's sound, what's risky, and what's expensive; the roadmap sequences fixes by payback, and plenty of engagements are 80% \"keep, document, monitor.\"\n\n**AWS or Azure?**\nWhichever fits your estate: Microsoft-centric organizations often net out cheaper and smoother on Azure; otherwise AWS's breadth usually wins. Multi-cloud on purpose is rarely worth it; multi-cloud by accident never is. [Comparison →](/compare/aws-vs-azure-vs-google-cloud/)\n\n**How do you hand over so we're not dependent on you?**\nEverything as code in your repos, architecture docs and runbooks as contract deliverables, and training sessions recorded for your future hires. Dependency on us should be a choice you renew, not a trap you're in.\n",
+      content: "",
       metadata: {
-        primaryKeyword: "devops services company",
+        primaryKeyword: "devops services",
         secondaryKeywords: [
-          "devops services",
           "devops consulting services",
-          "ci cd implementation services",
+          "devops services company",
+          "devops implementation services",
           "devops as a service",
+          "managed devops services",
+          "devops transformation services",
           "cloud devops services",
+          "infrastructure as code services",
+          "devsecops services",
         ],
-        intent: "Commercial/Transactional",
+        intent: "Commercial",
         funnel: "Decision",
-        schema: ["Service", "FAQPage", "BreadcrumbList", "Organization"],
-        cta: "[#assessment] Book a DevOps Assessment",
+        schema: ["Service", "BreadcrumbList", "Organization"],
+        cta: "Request a DevOps Assessment",
         wordCount: 0,
         tier: "",
         searchVolume: "",
-        productionNote: "",
+        productionNote: "Dedicated page; see components/services/DevOpsServicesPage.tsx.",
       },
       internalLinks: [],
       related: {
@@ -2250,115 +2253,15 @@ export const servicesData: ServicesData = {
         industries: [],
         compare: [],
         resources: [],
-        parent: "",
-        siblings: [
-          "/ai-data-cloud-development/cloud-migration",
-          "/services/ci-cd-implementation/",
-          "/services/cybersecurity-services/",
-          "/software-development/software-maintenance-support",
-        ],
+        parent: "/ai-data-cloud-development/",
+        siblings: [],
         children: [],
       },
       structured: {
-        faqs: [
-          {
-            question: "Do we need Kubernetes?",
-            answer:
-              "Statistically, probably not yet. K8s earns its complexity with many services, variable scale, or multi-team platforms. Below that, managed containers (ECS, Cloud Run, App Service) deliver the same deployment hygiene at a fraction of the operational load. We'll give you a written recommendation either way — [comparison →](/compare/kubernetes-vs-serverless/).",
-          },
-          {
-            question: "Can you reduce our cloud bill?",
-            answer:
-              "Almost always: first-pass optimization typically finds 20–35% — idle resources, over-provisioned instances, missing reserved-capacity commitments, storage without lifecycle rules. The assessment quantifies your number before you commit to anything. [Tactics →](/resources/cloud-devops/cloud-cost-optimization/)",
-          },
-          {
-            question:
-              "Our deployments are manual and terrifying. How fast can that change?",
-            answer:
-              "It depends on scope, integrations and the data involved. Your free written quote includes milestones and an expected timeline. [Contact us](/contact). The fear usually ends the first week the pipeline catches a bug before production instead of after.",
-          },
-          {
-            question: "Do you replace our need to hire a DevOps engineer?",
-            answer:
-              "For smaller teams it is often worth comparing a part-time platform team with a full-time hire. Past that scale, we more often build the platform, then help you hire and hand over.",
-          },
-          {
-            question: "Who's on call when production breaks at 3 a.m.?",
-            answer:
-              "That is agreed with you before we start: who is on call, during which hours, and how incidents are escalated. Otherwise: your team, but equipped with the monitoring, alerting, and runbooks that turn 3 a.m. from archaeology into procedure.",
-          },
-          {
-            question:
-              "Can you work with our existing setup rather than rebuilding everything?",
-            answer:
-              "Yes — rip-and-replace is rarely justified. The assessment maps what's sound, what's risky, and what's expensive; the roadmap sequences fixes by payback, and plenty of engagements are 80% \"keep, document, monitor.\"",
-          },
-          {
-            question: "AWS or Azure?",
-            answer:
-              "Whichever fits your estate: Microsoft-centric organizations often net out cheaper and smoother on Azure; otherwise AWS's breadth usually wins. Multi-cloud on purpose is rarely worth it; multi-cloud by accident never is. [Comparison →](/compare/aws-vs-azure-vs-google-cloud/)",
-          },
-          {
-            question: "How do you hand over so we're not dependent on you?",
-            answer:
-              "Everything as code in your repos, architecture docs and runbooks as contract deliverables, and training sessions recorded for your future hires. Dependency on us should be a choice you renew, not a trap you're in.",
-          },
-        ],
-        tables: [
-          {
-            headers: ["Capability", "What changes for you"],
-            rows: [
-              {
-                Capability:
-                  "[CI/CD pipelines](/services/ci-cd-implementation) ",
-                "What changes for you":
-                  "Every commit tested and deployable; releases become boring — daily instead of monthly, with rollback in one click",
-              },
-              {
-                Capability: "**Infrastructure as Code**",
-                "What changes for you":
-                  "Environments defined in [Terraform](/technologies/terraform/) — reproducible, reviewable, and rebuildable in hours, not archaeology",
-              },
-              {
-                Capability: "**Containerization**",
-                "What changes for you":
-                  "Apps packaged with [Docker](/technologies/docker/), orchestrated with [Kubernetes](/technologies/kubernetes/) *where scale justifies it* — and simpler platforms where it doesn't",
-              },
-              {
-                Capability: "**Monitoring & observability**",
-                "What changes for you":
-                  "Metrics, logs, traces, and alerts that page you before customers tweet — [observability stack →](/resources/cloud-devops/monitoring-observability-stack/)",
-              },
-              {
-                Capability: "**Cloud cost optimization**",
-                "What changes for you":
-                  "Right-sizing, reserved capacity, storage lifecycle, and the unused resources audit — typical first-pass savings 20–35% — [tactics →](/resources/cloud-devops/cloud-cost-optimization/)",
-              },
-              {
-                Capability: "[Cloud migration](/ai-data-cloud-development/cloud-migration) ",
-                "What changes for you":
-                  "On-prem or datacenter workloads moved to [AWS](/technologies/aws/)/[Azure](/technologies/azure/) with the 6-Rs discipline — [strategy →](/resources/cloud-devops/cloud-migration-6rs/)",
-              },
-              {
-                Capability: "**DevSecOps**",
-                "What changes for you":
-                  "Security scanning in the pipeline, secrets management, least-privilege IAM — [shifting left →](/resources/cloud-devops/devsecops-shift-left/)",
-              },
-              {
-                Capability: "**SRE practices**",
-                "What changes for you":
-                  "SLOs, error budgets, incident process, and postmortems that produce fixes instead of blame — [SRE fundamentals →](/resources/cloud-devops/sre-error-budgets-slos/)",
-              },
-              {
-                Capability: "**Disaster recovery**",
-                "What changes for you":
-                  "Defined RTO/RPO, automated backups, and — the part most companies skip — *tested restores* — [DR planning →](/resources/cloud-devops/disaster-recovery-rto-rpo/)",
-              },
-            ],
-          },
-        ],
-        cta: "[#assessment]  Book a DevOps Assessment\nA review of your pipeline, infrastructure, security and cloud costs, with a prioritized, payback-ranked roadmap.",
-        sourceFile: "wave0-batch2/10-devops-services.md",
+        faqs: [],
+        tables: [],
+        cta: "Request a DevOps Assessment",
+        sourceFile: "",
       },
     },
     {
@@ -2935,7 +2838,7 @@ export const servicesData: ServicesData = {
           "IT staff augmentation: developers who work inside your team. Your processes, your management, our engineers. Contact us for a free written quote.",
       },
       content:
-        "# IT Staff Augmentation Services\n\n**Staff augmentation places our engineers inside your existing team — your management, your processes, your sprints — filling capacity and skill gaps without a full hiring cycle.** Clickmasters provides developers, QA engineers, and DevOps specialists to US engineering teams that have the leadership and the roadmap, and simply need more hands that don't require training wheels.\n\nThe model's honesty requirement first: augmentation works when *you* have engineering management — someone to direct work, review code, and own delivery. If you don't, augmented engineers idle expensively while everyone assumes someone else is steering; the right product for that situation is a [dedicated team](/services/dedicated-development-teams/) with a delivery lead included, and we'll route you there without a sales fight. [The three models compared →](/resources/hiring-developers/staff-augmentation-vs-dedicated-team-vs-outsourcing/)\n\n## Roles We Fill\n\nFrontend ([React](/technologies/react/)/[Next.js](/technologies/nextjs/), [Angular](/technologies/angular/), [Vue](/technologies/vuejs/)) · Backend ([Node](/technologies/nodejs/), [Python](/technologies/python/), [.NET](/technologies/dotnet/), [Java](/technologies/java/), [Golang](/technologies/golang/)) · Mobile ([Flutter](/mobile-app-development/flutter-app-development), [React Native](/mobile-app-development/react-native), [Swift](/technologies/swift/), [Kotlin](/technologies/kotlin/)) · [QA & automation](/services/qa-software-testing/) · [DevOps/SRE](/services/devops-services/) ([AWS](/technologies/aws/)/[Azure](/technologies/azure/), [Kubernetes](/technologies/kubernetes/), [Terraform](/technologies/terraform/)) · Data engineering · AI engineers ([LLM apps, RAG, agents](/services/ai-application-development/)) — the currently scarcest and most résumé-inflated category, which makes vetting the product; see below.\n\n## How You Choose the Engineer\n\nYou interview the engineers yourself before you decide. Test the skills the role needs: a live technical conversation in your stack, a practical exercise reviewed for code quality, and clear communication in your meetings. If the match is not right, tell us and we keep looking.\n\n**AI-role note:** \"LLM experience\" on résumés currently means anything from shipped production RAG systems to a weekend of API calls. Questions about evaluation design and running costs separate the two, and we can help you prepare them.\n\n## Engagement Mechanics\n\n- **Start:** depends on the role and current availability. We aim to reply within 24 hours.\n- **Integration:** your repos, your rituals, your review standards; our engineers adapt to you — [onboarding guide →](/resources/hiring-developers/onboarding-external-dev-team-codebase/).\n- **Time zones:** daily overlap with your US working hours, agreed before the start.\n- **Terms:** notice period and billing are agreed in your contract. [Contact us](/contact) for a free written quote.\n- **If the fit is wrong:** tell us and we will agree a replacement and a handover with you.\n- **Security:** NDAs, least-privilege access you control, and IP assigned to you on payment. [IP protection →](/resources/hiring-developers/ip-protection-outsourced-teams/)\n\n## When Augmentation Is the Right Call\n\nA deadline moved and the team didn't grow with it · a specialist gap (that one Kubernetes migration; the AI feature the board asked about) blocking a generalist team · backfilling a departure while you run a proper search · smoothing the gap between funding rounds or hiring-freeze quarters · scaling a proven team without the recruiter fees ([rate math here →](/resources/hiring-developers/in-house-vs-agency-rates/)).\n\n## Contact Us for a Quote\n\nRates depend on seniority, stack and how long you need the engineers. [Contact us](/contact) for a free written quote. What affects them: [rate guide](/resources/hiring-developers/developer-rates-technology-seniority/).\n\n**How fast can someone start?**\nIt depends on scope, integrations and the data involved. Your free written quote includes milestones and an expected timeline. [Contact us](/contact).\n\n**How is this different from Upwork/Toptal-style marketplaces?**\nMarketplace platforms hand you a stranger and a rating; we agree the role with you, introduce the engineer before you decide, and stay responsible for the engagement. The failure mode you're avoiding is the three-week discovery that a contractor's portfolio was aspirational.\n\n**Who manages the engineer?**\nYou do — that's the model. We stay involved for HR, escalation, and quality spot-checks, but direction is yours. No engineering management on your side? [Dedicated team](/services/dedicated-development-teams/) instead.\n\n**Can we scale from one engineer to several?**\nYes. You can start with one engineer and add more as the roadmap grows. [Team extension models →](/resources/hiring-developers/team-extension-models/)\n\n**What about our IP and security requirements?**\nIP assigned to you on payment, NDAs, and access under your control. Compliance environments (HIPAA/SOC 2) accommodated: tell us what your auditor needs and we will agree how access, training and records are handled.\n\n**What if it's not working out?**\nTell us early. We will agree a replacement and a handover with you.\n",
+        "# IT Staff Augmentation Services\n\n**Staff augmentation places our engineers inside your existing team — your management, your processes, your sprints — filling capacity and skill gaps without a full hiring cycle.** Clickmasters provides developers, QA engineers, and DevOps specialists to US engineering teams that have the leadership and the roadmap, and simply need more hands that don't require training wheels.\n\nThe model's honesty requirement first: augmentation works when *you* have engineering management — someone to direct work, review code, and own delivery. If you don't, augmented engineers idle expensively while everyone assumes someone else is steering; the right product for that situation is a [dedicated team](/services/dedicated-development-teams/) with a delivery lead included, and we'll route you there without a sales fight. [The three models compared →](/resources/hiring-developers/staff-augmentation-vs-dedicated-team-vs-outsourcing/)\n\n## Roles We Fill\n\nFrontend ([React](/technologies/react/)/[Next.js](/technologies/nextjs/), [Angular](/technologies/angular/), [Vue](/technologies/vuejs/)) · Backend ([Node](/technologies/nodejs/), [Python](/technologies/python/), [.NET](/technologies/dotnet/), [Java](/technologies/java/), [Golang](/technologies/golang/)) · Mobile ([Flutter](/mobile-app-development/flutter-app-development), [React Native](/mobile-app-development/react-native), [Swift](/technologies/swift/), [Kotlin](/technologies/kotlin/)) · [QA & automation](/services/qa-software-testing/) · [DevOps/SRE](/ai-data-cloud-development/devops-services) ([AWS](/technologies/aws/)/[Azure](/technologies/azure/), [Kubernetes](/technologies/kubernetes/), [Terraform](/technologies/terraform/)) · Data engineering · AI engineers ([LLM apps, RAG, agents](/services/ai-application-development/)) — the currently scarcest and most résumé-inflated category, which makes vetting the product; see below.\n\n## How You Choose the Engineer\n\nYou interview the engineers yourself before you decide. Test the skills the role needs: a live technical conversation in your stack, a practical exercise reviewed for code quality, and clear communication in your meetings. If the match is not right, tell us and we keep looking.\n\n**AI-role note:** \"LLM experience\" on résumés currently means anything from shipped production RAG systems to a weekend of API calls. Questions about evaluation design and running costs separate the two, and we can help you prepare them.\n\n## Engagement Mechanics\n\n- **Start:** depends on the role and current availability. We aim to reply within 24 hours.\n- **Integration:** your repos, your rituals, your review standards; our engineers adapt to you — [onboarding guide →](/resources/hiring-developers/onboarding-external-dev-team-codebase/).\n- **Time zones:** daily overlap with your US working hours, agreed before the start.\n- **Terms:** notice period and billing are agreed in your contract. [Contact us](/contact) for a free written quote.\n- **If the fit is wrong:** tell us and we will agree a replacement and a handover with you.\n- **Security:** NDAs, least-privilege access you control, and IP assigned to you on payment. [IP protection →](/resources/hiring-developers/ip-protection-outsourced-teams/)\n\n## When Augmentation Is the Right Call\n\nA deadline moved and the team didn't grow with it · a specialist gap (that one Kubernetes migration; the AI feature the board asked about) blocking a generalist team · backfilling a departure while you run a proper search · smoothing the gap between funding rounds or hiring-freeze quarters · scaling a proven team without the recruiter fees ([rate math here →](/resources/hiring-developers/in-house-vs-agency-rates/)).\n\n## Contact Us for a Quote\n\nRates depend on seniority, stack and how long you need the engineers. [Contact us](/contact) for a free written quote. What affects them: [rate guide](/resources/hiring-developers/developer-rates-technology-seniority/).\n\n**How fast can someone start?**\nIt depends on scope, integrations and the data involved. Your free written quote includes milestones and an expected timeline. [Contact us](/contact).\n\n**How is this different from Upwork/Toptal-style marketplaces?**\nMarketplace platforms hand you a stranger and a rating; we agree the role with you, introduce the engineer before you decide, and stay responsible for the engagement. The failure mode you're avoiding is the three-week discovery that a contractor's portfolio was aspirational.\n\n**Who manages the engineer?**\nYou do — that's the model. We stay involved for HR, escalation, and quality spot-checks, but direction is yours. No engineering management on your side? [Dedicated team](/services/dedicated-development-teams/) instead.\n\n**Can we scale from one engineer to several?**\nYes. You can start with one engineer and add more as the roadmap grows. [Team extension models →](/resources/hiring-developers/team-extension-models/)\n\n**What about our IP and security requirements?**\nIP assigned to you on payment, NDAs, and access under your control. Compliance environments (HIPAA/SOC 2) accommodated: tell us what your auditor needs and we will agree how access, training and records are handled.\n\n**What if it's not working out?**\nTell us early. We will agree a replacement and a handover with you.\n",
       metadata: {
         primaryKeyword: "it staff augmentation services",
         secondaryKeywords: [
@@ -3687,7 +3590,7 @@ export const servicesData: ServicesData = {
         parent: "",
         siblings: [
           "/services/automation-testing/",
-          "/services/devops-services/",
+          "/ai-data-cloud-development/devops-services",
           "/software-development/software-maintenance-support",
         ],
         children: [],
@@ -4016,7 +3919,7 @@ export const servicesData: ServicesData = {
         siblings: [
           "/services/legacy-software-modernization/",
           "/services/qa-software-testing/",
-          "/services/devops-services/",
+          "/ai-data-cloud-development/devops-services",
           "/software-development/software-architecture-consulting",
         ],
         children: [],

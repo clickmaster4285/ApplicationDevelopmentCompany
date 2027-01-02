@@ -765,6 +765,24 @@ const nextConfig: NextConfig = {
         destination: "/ai-data-cloud-development/cloud-migration",
         statusCode: 301,
       },
+      // DevOps services moved under the AI, Data & Cloud pillar (Jan 2027).
+      {
+        source: "/services/devops-services",
+        has: [
+          {
+            type: "host",
+            value: "www.clickmastersapplicationdevelopment.com",
+          },
+        ],
+        destination:
+          "https://clickmastersapplicationdevelopment.com/ai-data-cloud-development/devops-services",
+        statusCode: 301,
+      },
+      {
+        source: "/services/devops-services",
+        destination: "/ai-data-cloud-development/devops-services",
+        statusCode: 301,
+      },
       // Note: the old URLs with a trailing slash (e.g.
       // /services/custom-software-development/) first
       // gets Next's built-in slash-strip 308, which runs before these rules,

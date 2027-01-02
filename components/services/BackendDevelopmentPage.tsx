@@ -415,7 +415,7 @@ const ENGINEERING: IconCard[] = [
         Containers or serverless chosen per workload (see{" "}
         <A href="/compare/kubernetes-vs-serverless/">Kubernetes vs serverless</A>), infrastructure as
         code, ideally in your own cloud account, and automated deployment through a pipeline. See{" "}
-        <A href="/services/devops-services/">DevOps services</A>.
+        <A href="/ai-data-cloud-development/devops-services">DevOps services</A>.
       </>
     ),
   },
@@ -637,7 +637,7 @@ const RELATED_SERVICES: LinkItem[] = [
   { label: "Web application development", href: WEB_APPLICATION_PATH },
   { label: "SaaS development", href: "/software-development/saas-development" },
   { label: "Cloud migration", href: "/ai-data-cloud-development/cloud-migration" },
-  { label: "DevOps services", href: "/services/devops-services/" },
+  { label: "DevOps services", href: "/ai-data-cloud-development/devops-services" },
   { label: "Software maintenance and support", href: "/software-development/software-maintenance-support" },
 ];
 
