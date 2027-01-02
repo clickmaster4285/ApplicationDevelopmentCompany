@@ -101,6 +101,22 @@ Not counted: SumatoSoft's analytics address now shows a Big Data page, BairesDev
 | Type check and production build | **Not run**: blocked in this environment |
 | Redirect, sitemap output, rendering, mobile, console, hydration, forms, rich results test | **Not run** |
 
+## Second audit (2 January 2027)
+
+| Problem found | Fix |
+|---|---|
+| Sample metric: the 90-day rule covered only the bottom of the formula, and the question mentioned discounts the formula ignores | Group defined once and used in both halves; question reworded; reason explained |
+| Fleet case study text said profit appears beside the live dispatch view, which the case study does not say | Reworded to the published features |
+| No section for enterprise data analytics | Short section added under Services |
+| Dashboard and BI dashboard pages did not link here | One contextual link each |
+| Machine learning page said the data analytics team builds dashboards | Now links to dashboard development |
+| `sitemap_services.xml` gave every page today's date | Uses `lib/content-dates.json`; no date when unknown |
+| `llms.txt` listed two redirected addresses | Updated to the final addresses |
+
+The score stays at 78. These fixes correct errors, but the missing points depend on untested items and on client proof.
+
+Other section sitemaps (`lib/sitemap.ts`) still use today's date. The retired `app/solutions/business-process-automation/` folder can be deleted; its 301 rule runs first.
+
 ## Still open
 
 1. Run the build, then check the redirect, the page at 375px, 768px and 1024px, and both forms.

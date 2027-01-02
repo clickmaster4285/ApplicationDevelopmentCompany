@@ -188,8 +188,9 @@ const MARGIN: { channel: string; q2: string; q3: string; change: string }[] = [
 
 const METRIC_SPEC: { field: string; value: string }[] = [
   { field: "Name", value: "90-day repeat purchase rate" },
-  { field: "Question it answers", value: "Do new customers come back without a discount campaign?" },
-  { field: "Formula", value: "Customers with a second paid order within 90 days of their first, divided by all customers whose first order is at least 90 days old" },
+  { field: "Question it answers", value: "Do new customers buy again within three months?" },
+  { field: "Who is counted", value: "Customers whose first paid order was at least 90 days ago, grouped by the month of that order" },
+  { field: "Formula", value: "Those with a second paid order within 90 days of the first, divided by everyone in the same group" },
   { field: "Leaves out", value: "Fully refunded orders, staff purchases and test orders" },
   { field: "Time rule", value: "Payment date, US Eastern Time" },
   { field: "Checked against", value: "Paid order count in the store platform, every month" },
@@ -312,7 +313,7 @@ const PROJECTS: { sector: string; title: string; text: string; link: LinkItem }[
   {
     sector: "Logistics",
     title: "Profit by load and route",
-    text: "A fleet platform reports fuel use by driver, vehicle and route, keeps driver scorecards, and shows profit for each load and route beside the live dispatch view.",
+    text: "A fleet platform reports fuel use by driver, vehicle and route, keeps driver scorecards, and shows profit for each load and route. Dispatchers use the same platform to see every vehicle live.",
     link: { label: "Read the fleet management case study", href: "/case-studies/logistics-fleet-management-platform/" },
   },
 ];
@@ -695,6 +696,13 @@ export function DataAnalyticsPage() {
                 );
               })}
             </div>
+            <h3 className={h3Class}>Enterprise data analytics</h3>
+            <p className={`mt-3 ${body}`}>
+              In a large organization the calculations are rarely the hardest part. Sales, finance and operations each
+              have a figure called “revenue”, and each has a good reason for it. We start with one department and a few
+              shared metrics, keep the versions that need to differ under separate names, and set access by role and
+              region. The next department then builds on agreed definitions instead of adding its own.
+            </p>
           </Section>
 
           <Section id="what">
@@ -810,8 +818,9 @@ export function DataAnalyticsPage() {
               ))}
             </dl>
             <p className={`mt-8 ${body}`}>
-              The “at least 90 days old” rule is easy to miss. Without it, last week’s customers count as people who never
-              came back, and the rate drops whenever you win new ones.
+              The “at least 90 days ago” rule is easy to miss. Without it, last week’s customers count as people who never
+              came back, and the rate drops whenever you win new ones. It must apply to both halves of the formula: if
+              recent customers who already bought twice are counted on top but not below, the rate looks too high.
             </p>
             <h3 className={h3Class}>One definition, used everywhere</h3>
             <p className={`mt-3 ${body}`}>

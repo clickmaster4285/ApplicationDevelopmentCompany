@@ -141,7 +141,7 @@ const SERVICES: { icon: typeof Plug; title: string; body: ReactNode; deliverable
     body: (
       <>
         Forecasts and risk scores for planning, sales, service or operations. Where people need to see them
-        beside other figures, our <A href={DATA_ANALYTICS_PATH}>data analytics</A> team builds the dashboard.
+        beside other figures, we add them to an <A href="/solutions/analytics-dashboards/">analytics dashboard</A>.
       </>
     ),
     deliverables: ["Forecasts with a likely range, not one number", "Backtest against past periods", "Scheduled updates into your planning tool"],
@@ -408,7 +408,7 @@ const RELATED_SERVICES: LinkItem[] = [
   { label: "AI agent development", href: AGENTS_PATH },
   { label: "Natural language processing", href: NLP_PATH },
   { label: "Data engineering", href: DATA_ENGINEERING_PATH },
-  { label: "Data analytics and BI", href: DATA_ANALYTICS_PATH },
+  { label: "Data analytics", href: DATA_ANALYTICS_PATH },
   { label: "AI automation development", href: AUTOMATION_PATH },
   { label: "Cloud application development", href: CLOUD_PATH },
 ];
