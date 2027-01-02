@@ -482,6 +482,11 @@ const FAQS = [
       "AI automation uses AI inside an automated workflow to handle inputs that vary, such as emails, documents and free-text requests. The AI reads or sorts the item. Ordinary rules, integrations and people take care of the rest.",
   },
   {
+    question: "How does AI automation work?",
+    answer:
+      "An email, document or request starts the workflow. AI turns it into a category or a set of fields, and rules compare those with your records. Items that pass continue; the rest wait for a person. The approved result is then saved in your system, with a record of each step. See the [eight-step order example](#workflow).",
+  },
+  {
     question: "What do AI automation development services include?",
     answer:
       "Choosing a suitable workflow, deciding which steps need AI, building the workflow, connecting your systems, testing accuracy on your own cases, adding human review, and monitoring it after launch. You can start with the assessment alone.",
@@ -520,6 +525,16 @@ const FAQS = [
     question: "Can AI automation work with legacy systems?",
     answer:
       "Often. We look for an API, then a scheduled file or a database connection, and use RPA last. The AI step does not care how old the system is. What matters is whether the result can be saved reliably and checked afterwards.",
+  },
+  {
+    question: "Can AI automation include human approvals?",
+    answer:
+      "Yes, at any step you choose. You can ask for approval of every item, only of items above a certain value, or only of those the AI was unsure about. The workflow stops until someone with the right role decides, and passes the item to a deputy if nobody responds in time.",
+  },
+  {
+    question: "How is AI automation secured?",
+    answer:
+      "Mainly by limiting what it can reach. Each automation has its own account with few rights, and the AI step cannot send, pay or delete anything itself. Incoming messages are treated as untrusted, because they may contain hidden instructions. See [security and governance](#security) for each risk and its control.",
   },
   {
     question: "How accurate is AI automation?",

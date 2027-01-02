@@ -47,7 +47,7 @@ export const AI_AGENT_DEVELOPMENT_PATH = "/ai-data-cloud-development/ai-agent-de
 const PILLAR_PATH = "/ai-data-cloud-development";
 const AI_APPS_PATH = "/services/ai-application-development/";
 const GENAI_PATH = "/ai-data-cloud-development/generative-ai-development";
-const ML_PATH = "/services/machine-learning-development/";
+const ML_PATH = "/ai-data-cloud-development/machine-learning-development";
 const CHATBOT_PATH = "/services/chatbot-development/";
 const AUTOMATION_PATH = "/ai-data-cloud-development/ai-automation-development";
 const WORKFLOW_PATH = "/solutions/workflow-automation/";
@@ -448,7 +448,7 @@ const RELATED_SERVICES: LinkItem[] = [
   { label: "AI automation development", href: AUTOMATION_PATH },
   { label: "Natural language processing", href: "/technologies/nlp/" },
   { label: "Cybersecurity services", href: "/services/cybersecurity-services/" },
-  { label: "Data engineering", href: "/services/data-engineering/" },
+  { label: "Data engineering", href: "/ai-data-cloud-development/data-engineering" },
 ];
 
 const RELATED_GUIDES: LinkItem[] = [
